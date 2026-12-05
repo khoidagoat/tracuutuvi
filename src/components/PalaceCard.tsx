@@ -2,7 +2,7 @@
 
 import React from 'react';
 import type { PalaceView, StarView } from '@/lib/tuviTypes';
-import { getElementColorClass, getMutagenBadgeStyle } from '@/lib/tuviInterpreter';
+import { getMutagenBadgeStyle } from '@/lib/tuviInterpreter';
 
 export type RelationRole = 'target' | 'opposite' | 'triad' | null;
 
@@ -12,20 +12,31 @@ interface PalaceCardProps {
   isPinned: boolean;
   onSelect: (index: number) => void;
   onHover: (index: number | null) => void;
+  onInspectStar?: (star: StarView, palace: PalaceView) => void;
   compact?: boolean;
 }
 
-function StarRow({ star, align }: { star: StarView; align: 'left' | 'right' }) {
-  const elColor = getElementColorClass(star.element);
+function StarRow({
+  star,
+  align,
+  onClick,
+}: {
+  star: StarView;
+  align: 'left' | 'right';
+  onClick?: (e: React.MouseEvent) => void;
+}) {
   const mutagenStyle = star.mutagen ? getMutagenBadgeStyle(star.mutagen) : '';
 
   return (
-    <div
-      className={`flex items-center gap-1 text-[11px] leading-[1.35] ${
+    <button
+      type="button"
+      onClick={onClick}
+      title={`${star.name} (${star.element}) — Bấm để tra cứu nhanh`}
+      className={`w-full flex items-center gap-1 text-[11px] leading-[1.35] rounded px-0.5 transition hover:bg-amber-500/15 cursor-pointer ${
         align === 'right' ? 'justify-end text-right' : 'justify-start text-left'
       }`}
     >
-      <span className={`${star.polarity === 'hung' ? 'text-rose-300/90' : elColor.text} truncate`}>
+      <span style={{ color: star.hexDark }} className="truncate hover:underline">
         {star.name}
       </span>
       {star.brightnessShort && (
@@ -38,7 +49,7 @@ function StarRow({ star, align }: { star: StarView; align: 'left' | 'right' }) {
           {star.mutagen}
         </span>
       )}
-    </div>
+    </button>
   );
 }
 
@@ -48,6 +59,7 @@ export default function PalaceCard({
   isPinned,
   onSelect,
   onHover,
+  onInspectStar,
   compact = false,
 }: PalaceCardProps) {
   const borderClass =
@@ -58,6 +70,11 @@ export default function PalaceCard({
       : relationRole === 'triad'
       ? 'border-amber-500/60 bg-[#10192e]/95 shadow-[0_0_16px_rgba(245,158,11,0.1)] z-10'
       : 'border-amber-500/20 bg-[#0b1222]/90 hover:border-amber-400/45';
+
+  const handleStarClick = (e: React.MouseEvent, star: StarView) => {
+    e.stopPropagation();
+    onInspectStar?.(star, palace);
+  };
 
   return (
     <div
@@ -128,18 +145,26 @@ export default function PalaceCard({
           {palace.majorStars.length === 0 ? (
             <span className="text-[11px] italic text-slate-500">Vô Chính Diệu</span>
           ) : (
-            <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
+            <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5">
               {palace.majorStars.map((star) => {
-                const elColor = getElementColorClass(star.element);
                 const mutagenStyle = star.mutagen ? getMutagenBadgeStyle(star.mutagen) : '';
                 return (
-                  <div key={star.name} className="inline-flex items-center gap-1">
-                    <span className={`text-xs sm:text-[13px] font-bold tracking-tight ${elColor.text}`}>
+                  <button
+                    key={star.name}
+                    type="button"
+                    onClick={(e) => handleStarClick(e, star)}
+                    title={`${star.name} (${star.element}${star.dacHamLabel ? ` · ${star.dacHamLabel}` : ''}) — Bấm để tra cứu nhanh`}
+                    className="inline-flex items-center gap-1 rounded px-1 py-0.5 transition hover:bg-amber-500/15 cursor-pointer"
+                  >
+                    <span
+                      style={{ color: star.hexDark }}
+                      className="text-xs sm:text-[13px] font-bold tracking-tight hover:underline"
+                    >
                       {star.name}
                     </span>
                     {star.brightnessShort && (
                       <span
-                        title={star.brightness}
+                        title={star.dacHamLabel || star.brightness}
                         className="text-[10px] font-semibold text-amber-200/80"
                       >
                         ({star.brightnessShort})
@@ -152,7 +177,7 @@ export default function PalaceCard({
                         Hóa {star.mutagen}
                       </span>
                     )}
-                  </div>
+                  </button>
                 );
               })}
             </div>
@@ -163,7 +188,12 @@ export default function PalaceCard({
         <div className="mt-1.5 grid grid-cols-2 gap-1.5 border-t border-slate-800/80 pt-1.5">
           <div className="space-y-0.5">
             {palace.leftStars.slice(0, 6).map((star) => (
-              <StarRow key={star.name} star={star} align="left" />
+              <StarRow
+                key={star.name}
+                star={star}
+                align="left"
+                onClick={(e) => handleStarClick(e, star)}
+              />
             ))}
             {palace.leftStars.length > 6 && (
               <div className="text-[10px] text-emerald-300/70">+{palace.leftStars.length - 6} cát tinh</div>
@@ -172,7 +202,12 @@ export default function PalaceCard({
 
           <div className="space-y-0.5">
             {palace.rightStars.slice(0, 6).map((star) => (
-              <StarRow key={star.name} star={star} align="right" />
+              <StarRow
+                key={star.name}
+                star={star}
+                align="right"
+                onClick={(e) => handleStarClick(e, star)}
+              />
             ))}
             {palace.rightStars.length > 6 && (
               <div className="text-[10px] text-rose-300/70 text-right">

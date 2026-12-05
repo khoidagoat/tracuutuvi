@@ -28,8 +28,17 @@ export interface StarView {
   type: 'major' | 'minor' | 'adjective';
   rawType: string;
   element: FiveElement;
+  hexDark: string;
+  tailwindColor: string;
   brightness: BrightnessLabel;
   brightnessShort: string;
+  dacHamLabel: string;
+  heSo: number;
+  diemCoBan: number;
+  diemCatHung: number;
+  tuKhoa: string[];
+  tomTatMieuVuong?: string;
+  tomTatHamDia?: string;
   mutagen: MutagenLabel;
   polarity: 'cat' | 'hung' | 'neutral';
   isTuanTriet?: boolean;

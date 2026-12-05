@@ -1,14 +1,11 @@
 import { astro } from 'iztro';
 import { getHeavenlyStemAndEarthlyBranchBySolarDate, lunar2solar, solar2lunar } from 'lunar-lite';
 import napAmDictRaw from '@/data/tuvi/napAm.json';
-import majorStarsRaw from '@/data/tuvi/majorStars.json';
-import minorStarsRaw from '@/data/tuvi/minorStars.json';
+import { mapIztroStar } from './tuvi-mapper';
 import type {
   BirthInput,
   BrightnessLabel,
   FiveElement,
-  MajorStarDictEntry,
-  MinorStarDictEntry,
   MutagenLabel,
   NapAmDictEntry,
   PalaceView,
@@ -18,8 +15,6 @@ import type {
 } from './tuviTypes';
 
 const napAmDict = napAmDictRaw as Record<string, NapAmDictEntry>;
-const majorStarsDict = majorStarsRaw as Record<string, MajorStarDictEntry>;
-const minorStarsDict = minorStarsRaw as Record<string, MinorStarDictEntry>;
 
 export const TIME_BRANCH_OPTIONS: TimeBranchOption[] = [
   { index: 0, branch: 'Tý sớm', label: 'Giờ Tý sớm', range: '00:00 - 01:00' },
@@ -85,14 +80,12 @@ export const SAMPLE_PRESETS: Array<{ label: string; description: string; input: 
   },
 ];
 
-const BRIGHTNESS_SHORT: Record<string, string> = {
-  Miếu: 'M',
-  Vượng: 'V',
-  Đắc: 'Đ',
-  Lợi: 'L',
-  Bình: 'B',
-  Bất: 'Bất',
-  Hãm: 'H',
+const CODE_TO_BRIGHTNESS: Record<string, BrightnessLabel> = {
+  M: 'Miếu',
+  V: 'Vượng',
+  Đ: 'Đắc',
+  B: 'Bình',
+  H: 'Hãm',
 };
 
 const YANG_STEMS = new Set(['Giáp', 'Bính', 'Mậu', 'Canh', 'Nhâm']);
@@ -244,33 +237,6 @@ function getElementRelation(menh: FiveElement, cuc: FiveElement): string {
   return 'Bình hòa';
 }
 
-function resolveStarElement(name: string, type: 'major' | 'minor' | 'adjective'): FiveElement {
-  if (type === 'major' && majorStarsDict[name]) {
-    return majorStarsDict[name].element;
-  }
-  if (minorStarsDict[name]) {
-    return minorStarsDict[name].element;
-  }
-  if (name.includes('Hỏa') || name.includes('Mã') || name.includes('Không') || name.includes('Hình')) return 'Hỏa';
-  if (name.includes('Thủy') || name.includes('Khúc') || name.includes('Hỷ') || name.includes('Loan')) return 'Thủy';
-  if (name.includes('Mộc') || name.includes('Tang') || name.includes('Giải')) return 'Mộc';
-  if (name.includes('Kim') || name.includes('Khốc') || name.includes('Bạch') || name.includes('Xương')) return 'Kim';
-  return 'Thổ';
-}
-
-function resolvePolarity(name: string, rawType: string): 'cat' | 'hung' | 'neutral' {
-  if (minorStarsDict[name]) {
-    return minorStarsDict[name].polarity;
-  }
-  if (rawType === 'soft' || rawType === 'lucun' || rawType === 'tianma' || rawType === 'helper' || rawType === 'flower') {
-    return name === 'Thiên Diêu' || name === 'Hàm Trì' ? 'hung' : 'cat';
-  }
-  if (rawType === 'tough') return 'hung';
-  if (EXTRA_CAT_STARS.has(name)) return 'cat';
-  if (EXTRA_HUNG_STARS.has(name)) return 'hung';
-  return 'neutral';
-}
-
 export function previewDateConversion(input: Pick<BirthInput, 'calendarType' | 'year' | 'month' | 'day' | 'isLeapMonth'>): {
   valid: boolean;
   solarText: string;
@@ -386,14 +352,27 @@ export function generateTuViChart(input: BirthInput): TuViChartData {
 
   const palaces: PalaceView[] = chart.palaces.map((p) => {
     const majorStars: StarView[] = p.majorStars.map((s) => {
-      const brightness = (s.brightness || '') as BrightnessLabel;
+      const mapped = mapIztroStar(s.name, p.earthlyBranch, s.brightness, 'major');
+      const brightness: BrightnessLabel =
+        (mapped.dacHamCode && CODE_TO_BRIGHTNESS[mapped.dacHamCode]) ||
+        ((s.brightness || '') as BrightnessLabel);
+
       return {
-        name: s.name,
+        name: mapped.tenVN,
         type: 'major',
         rawType: s.type,
-        element: resolveStarElement(s.name, 'major'),
+        element: mapped.nguHanh,
+        hexDark: mapped.hexDark,
+        tailwindColor: mapped.tailwindColor,
         brightness,
-        brightnessShort: BRIGHTNESS_SHORT[brightness] ?? '',
+        brightnessShort: mapped.dacHamCode,
+        dacHamLabel: mapped.dacHamLabel,
+        heSo: mapped.heSo,
+        diemCoBan: mapped.diemCoBan,
+        diemCatHung: mapped.diemCatHung,
+        tuKhoa: mapped.tuKhoa,
+        tomTatMieuVuong: mapped.tomTatMieuVuong,
+        tomTatHamDia: mapped.tomTatHamDia,
         mutagen: (s.mutagen || '') as MutagenLabel,
         polarity: 'cat',
       };
@@ -405,23 +384,36 @@ export function generateTuViChart(input: BirthInput): TuViChartData {
 
     const allAux = [...p.minorStars, ...p.adjectiveStars];
     for (const s of allAux) {
-      if (TUAN_TRIET_NAMES.has(s.name)) {
-        const shortLabel = s.name.startsWith('Tuần') ? 'Tuần' : 'Triệt';
+      const mapped = mapIztroStar(s.name, p.earthlyBranch, s.brightness, s.type);
+      if (mapped.isTuanTriet) {
+        const shortLabel = mapped.tenVN.startsWith('Tuần') ? 'Tuần' : 'Triệt';
         if (!tuanTrietBadges.includes(shortLabel)) {
           tuanTrietBadges.push(shortLabel);
         }
         continue;
       }
 
-      const polarity = resolvePolarity(s.name, s.type);
-      const brightness = (s.brightness || '') as BrightnessLabel;
+      const polarity: StarView['polarity'] = mapped.isHung ? 'hung' : mapped.isCat ? 'cat' : 'neutral';
+      const brightness: BrightnessLabel =
+        (mapped.dacHamCode && CODE_TO_BRIGHTNESS[mapped.dacHamCode]) ||
+        ((s.brightness || '') as BrightnessLabel);
+
       const starView: StarView = {
-        name: s.name,
+        name: mapped.tenVN,
         type: s.type === 'adjective' || s.type === 'flower' || s.type === 'helper' ? 'adjective' : 'minor',
         rawType: s.type,
-        element: resolveStarElement(s.name, 'minor'),
+        element: mapped.nguHanh,
+        hexDark: mapped.hexDark,
+        tailwindColor: mapped.tailwindColor,
         brightness,
-        brightnessShort: BRIGHTNESS_SHORT[brightness] ?? '',
+        brightnessShort: mapped.dacHamCode,
+        dacHamLabel: mapped.dacHamLabel,
+        heSo: mapped.heSo,
+        diemCoBan: mapped.diemCoBan,
+        diemCatHung: mapped.diemCatHung,
+        tuKhoa: mapped.tuKhoa,
+        tomTatMieuVuong: mapped.tomTatMieuVuong,
+        tomTatHamDia: mapped.tomTatHamDia,
         mutagen: (s.mutagen || '') as MutagenLabel,
         polarity,
       };

@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { NextRequest } from 'next/server';
 
 interface InterpretRequestBody {
@@ -39,7 +41,54 @@ interface InterpretRequestBody {
   };
 }
 
-function buildPrompt(body: InterpretRequestBody): string {
+const KNOWLEDGE_FILES = [
+  'nguy_n_l_m_nh_c_c_c_c_v_ng_sao.md',
+  't_i_n_14_ch_nh_tinh.md',
+  'h_th_ng_ph_tinh_s_t_tinh.md',
+  'tuy_n_t_p_c_ch_c_c_kinh_i_n.md',
+  't_h_a_quy_t_c_lu_n_v_n_h_n.md',
+];
+
+let cachedKnowledgeContext: string | null = null;
+
+function loadTuViKnowledgeContext(): string {
+  if (cachedKnowledgeContext !== null) return cachedKnowledgeContext;
+
+  const baseDir = path.join(process.cwd(), 'tuvi-knowledge');
+  const snippets: string[] = [];
+
+  for (const file of KNOWLEDGE_FILES) {
+    try {
+      const fullPath = path.join(baseDir, file);
+      if (fs.existsSync(fullPath)) {
+        const content = fs.readFileSync(fullPath, 'utf8');
+        // Keep compact, high-signal principles per knowledge doc
+        snippets.push(content.slice(0, 1400).trim());
+      }
+    } catch {
+      // Ignore individual file read failures
+    }
+  }
+
+  cachedKnowledgeContext = snippets.join('\n\n---\n\n');
+  return cachedKnowledgeContext;
+}
+
+function buildSystemInstruction(): string {
+  const knowledge = loadTuViKnowledgeContext();
+  return `Bạn là chuyên gia Tử Vi Đẩu Số Việt Nam (tham khảo hệ phái Tử Vi Hàm Số - Nguyễn Phát Lộc & Tử Vi Nghiệm Lý - Cụ Thiên Lương).
+
+NGUYÊN TẮC LUẬN GIẢI BẮT BUỘC:
+1. Luôn chỉ rõ cung nào, bộ sao nào, trạng thái Miếu/Vượng/Đắc/Bình/Hãm và Tứ Hóa nào tạo nên nhận định.
+2. Không bao giờ luận chính tinh tách rời trạng thái Miếu/Vượng/Đắc/Hãm và Lục Cát / Lục Sát / Tuần - Triệt đi kèm.
+3. Thứ tự ưu tiên xem vận hạn: Lá số gốc (Tiên thiên) -> Đại vận 10 năm -> Lưu Niên / Tiểu Hạn (1 năm).
+4. Giọng văn trang nhã, khách quan, tuyệt đối không mê tín, không hù dọa hay phán xét định mệnh tuyệt đối; mọi tổ hợp thử thách (Sát tinh, Hóa Kỵ, Hãm địa) đều chuyển hóa thành cảnh báo rủi ro thực tế và lời khuyên hành động cụ thể.
+
+TÀI LIỆU NỀN TẢNG THAM CHIẾU:
+${knowledge}`;
+}
+
+function buildUserPrompt(body: InterpretRequestBody): string {
   const palaceInfo = body.selectedPalace
     ? `Cung đang xem: ${body.selectedPalace.name} (${body.selectedPalace.canChi}), Chính tinh: ${
         body.selectedPalace.majorStars.join(', ') || 'Vô Chính Diệu'
@@ -48,11 +97,10 @@ function buildPrompt(body: InterpretRequestBody): string {
       }, Đại vận ${body.selectedPalace.decadalRange[0]}-${body.selectedPalace.decadalRange[1]} tuổi.`
     : '';
 
-  return `Bạn là chuyên gia Tử Vi Đẩu Số phương Đông, giọng văn trang nhã, khách quan, mang tính định hướng tích cực và thực tế.
-Hãy luận giải chuyên sâu lá số sau bằng tiếng Việt theo bố cục rõ ràng gồm:
-1. Tổng quan khí chất & Cách cục nổi bật
+  return `Hãy luận giải chuyên sâu lá số sau bằng tiếng Việt theo 4 phần rõ ràng:
+1. Tổng quan Bản Mệnh, Tương quan Mệnh–Cục & Cách Cục nổi bật
 2. Điểm mạnh cốt lõi
-3. Thách thức cần lưu ý
+3. Thách thức & rủi ro cần lưu ý
 4. Định hướng vận hạn năm ${body.viewYear ?? 2026} (${body.viewYearCanChi ?? 'Bính Ngọ'}) về Công việc, Tài chính, Sức khỏe và Lời khuyên hành động.
 
 Dữ liệu lá số:
@@ -61,7 +109,7 @@ Dữ liệu lá số:
 - Bản mệnh: ${body.napAm ?? ''} | Cục: ${body.fiveElementsClass ?? ''} (${body.elementRelation ?? ''})
 - Âm Dương: ${body.yinYangHarmony ?? ''} | Thân cư: ${body.bodyPalaceName ?? ''}
 - Năm xem hạn: ${body.viewYear ?? 2026} (${body.viewYearCanChi ?? 'Bính Ngọ'}), ${body.nominalAge ?? ''} tuổi âm.
-- Cách cục gợi ý: ${(body.overview?.patterns ?? []).join('; ')}
+- Cách cục nhận diện: ${(body.overview?.patterns ?? []).join('; ')}
 - ${palaceInfo}`;
 }
 
@@ -88,7 +136,7 @@ function buildRuleBasedFallbackStream(body: InterpretRequestBody): string {
     `- **Tài chính:** ${body.fortune?.guidance.finance ?? 'Quản trị dòng tiền an toàn.'}`,
     `- **Sức khỏe:** ${body.fortune?.guidance.health ?? 'Cân bằng nghỉ ngơi và vận động.'}`,
     `\n**Lời khuyên hành động:**\n${advice || '- Kiên định mục tiêu dài hạn và trân trọng quý nhân đồng hành.'}`,
-    `\n_Lưu ý: Đang chạy ở chế độ Rule-based cục bộ. Thêm biến môi trường \`GEMINI_API_KEY\` để kích hoạt streaming trực tiếp từ Gemini API._`,
+    `\n_Lưu ý: Đang chạy ở chế độ Rule-based cục bộ (tham chiếu khung nguyên lý từ 5 tài liệu tuvi-knowledge). Thêm biến môi trường \`GEMINI_API_KEY\` để kích hoạt streaming trực tiếp từ Gemini API._`,
   ]
     .filter(Boolean)
     .join('\n');
@@ -115,7 +163,10 @@ export async function POST(request: NextRequest) {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: buildPrompt(body) }] }],
+            systemInstruction: {
+              parts: [{ text: buildSystemInstruction() }],
+            },
+            contents: [{ role: 'user', parts: [{ text: buildUserPrompt(body) }] }],
             generationConfig: { temperature: 0.7, maxOutputTokens: 1600 },
           }),
         }
@@ -170,7 +221,6 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  // Rule-based streaming response (works out-of-the-box without API key)
   const fallbackText = buildRuleBasedFallbackStream(body);
   const words = fallbackText.split(/(\s+)/);
 

@@ -1,11 +1,15 @@
 'use client';
 
-import React, { useMemo, useRef, useState } from 'react';
-import { Download, FileText, Grid, LayoutList, Loader2, Sparkles } from 'lucide-react';
-import type { TuViChartData } from '@/lib/tuviTypes';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Download, FileText, Grid, LayoutList, Loader2, Sparkles, X } from 'lucide-react';
+import type { PalaceView, StarView, TuViChartData } from '@/lib/tuviTypes';
 import { getSurroundedIndices } from '@/lib/tuviEngine';
+import { NGU_HANH_COLORS } from '@/lib/tuvi-mapper';
+import minorStarsRaw from '@/data/tuvi/minorStars.json';
 import PalaceCard, { type RelationRole } from './PalaceCard';
 import ThienBanCenter from './ThienBanCenter';
+
+const minorStarsDict = minorStarsRaw as Record<string, { meaning?: string; category?: string }>;
 
 interface TuViGridProps {
   chart: TuViChartData;
@@ -43,12 +47,12 @@ const ANCHOR_BY_INDEX: Record<number, [number, number]> = Object.fromEntries(
   GRID_PLACEMENT.map((item) => [item.palaceIndex, item.anchor])
 );
 
-const ELEMENT_LEGEND = [
-  { name: 'Kim', color: 'bg-slate-200', text: 'text-slate-200' },
-  { name: 'Mộc', color: 'bg-emerald-400', text: 'text-emerald-300' },
-  { name: 'Thủy', color: 'bg-sky-400', text: 'text-sky-300' },
-  { name: 'Hỏa', color: 'bg-rose-400', text: 'text-rose-400' },
-  { name: 'Thổ', color: 'bg-amber-400', text: 'text-amber-300' },
+const ELEMENT_LEGEND: Array<{ name: keyof typeof NGU_HANH_COLORS }> = [
+  { name: 'Kim' },
+  { name: 'Mộc' },
+  { name: 'Thủy' },
+  { name: 'Hỏa' },
+  { name: 'Thổ' },
 ];
 
 export default function TuViGrid({
@@ -62,7 +66,21 @@ export default function TuViGrid({
 }: TuViGridProps) {
   const [hoveredPalaceIndex, setHoveredPalaceIndex] = useState<number | null>(null);
   const [mobileMode, setMobileMode] = useState<'cards' | 'grid'>('cards');
+  const [inspectedStar, setInspectedStar] = useState<{
+    star: StarView;
+    palaceName: string;
+    canChi: string;
+  } | null>(null);
   const gridCaptureRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!inspectedStar) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setInspectedStar(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [inspectedStar]);
 
   const activePalaceIndex = hoveredPalaceIndex ?? selectedPalaceIndex;
 
@@ -85,6 +103,14 @@ export default function TuViGrid({
     return Array.from({ length: 12 }, (_, offset) => chart.palaces[(start + offset) % 12]);
   }, [chart]);
 
+  const handleInspectStar = (star: StarView, palace: PalaceView) => {
+    setInspectedStar({
+      star,
+      palaceName: palace.name,
+      canChi: palace.canChi,
+    });
+  };
+
   const handlePngClick = async () => {
     if (!gridCaptureRef.current) return;
     if (gridCaptureRef.current.offsetWidth === 0) {
@@ -102,8 +128,10 @@ export default function TuViGrid({
     await onExportPng(gridCaptureRef.current);
   };
 
+  const isHam = inspectedStar?.star.brightnessShort === 'H' || inspectedStar?.star.brightnessShort === 'B';
+
   return (
-    <section className="space-y-4">
+    <section className="relative space-y-4">
       {/* Legend, Export Actions & Interaction Hint */}
       <div className="flex flex-col gap-3 rounded-xl border border-amber-500/20 bg-[#0b1222]/85 px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
@@ -111,14 +139,17 @@ export default function TuViGrid({
             <Sparkles className="h-3.5 w-3.5 text-amber-400" />
             Ngũ hành sao:
           </span>
-          {ELEMENT_LEGEND.map((el) => (
-            <span key={el.name} className={`inline-flex items-center gap-1.5 ${el.text}`}>
-              <span className={`h-2 w-2 rounded-full ${el.color}`} />
-              {el.name}
-            </span>
-          ))}
+          {ELEMENT_LEGEND.map(({ name }) => {
+            const hex = NGU_HANH_COLORS[name].hexDark;
+            return (
+              <span key={name} style={{ color: hex }} className="inline-flex items-center gap-1.5 font-medium">
+                <span style={{ backgroundColor: hex }} className="h-2 w-2 rounded-full" />
+                {name}
+              </span>
+            );
+          })}
           <span className="text-slate-400 hidden xl:inline">
-            · (M) Miếu · (V) Vượng · (Đ) Đắc · (L) Lợi · (B) Bình · (H) Hãm
+            · Bấm vào bất kỳ sao nào để tra cứu nhanh
           </span>
         </div>
 
@@ -197,6 +228,7 @@ export default function TuViGrid({
                 isPinned={selectedPalaceIndex === palace.index}
                 onSelect={onSelectPalace}
                 onHover={setHoveredPalaceIndex}
+                onInspectStar={handleInspectStar}
                 compact
               />
             ))}
@@ -220,6 +252,7 @@ export default function TuViGrid({
                   isPinned={selectedPalaceIndex === palace.index}
                   onSelect={onSelectPalace}
                   onHover={setHoveredPalaceIndex}
+                  onInspectStar={handleInspectStar}
                 />
               </div>
             );
@@ -268,6 +301,106 @@ export default function TuViGrid({
           </svg>
         </div>
       </div>
+
+      {/* Star Quick-Lookup Popover */}
+      {inspectedStar && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-[2px]"
+          onClick={() => setInspectedStar(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Tra cứu sao ${inspectedStar.star.name}`}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md rounded-2xl border border-amber-400/40 bg-[#0b1326] p-5 shadow-[0_25px_70px_rgba(0,0,0,0.85)] space-y-3"
+          >
+            <div className="flex items-start justify-between gap-3 border-b border-amber-500/20 pb-3">
+              <div>
+                <div className="flex items-center gap-2">
+                  <span
+                    style={{ color: inspectedStar.star.hexDark }}
+                    className="font-serif text-2xl font-bold"
+                  >
+                    {inspectedStar.star.name}
+                  </span>
+                  {inspectedStar.star.brightnessShort && (
+                    <span className="rounded-md border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-xs font-semibold text-amber-200">
+                      {inspectedStar.star.dacHamLabel || inspectedStar.star.brightness} ({inspectedStar.star.brightnessShort})
+                    </span>
+                  )}
+                </div>
+                <p className="mt-0.5 text-xs text-slate-400">
+                  Ngũ hành:{' '}
+                  <strong style={{ color: inspectedStar.star.hexDark }}>{inspectedStar.star.element}</strong> · Đóng tại cung{' '}
+                  <strong className="text-amber-200">
+                    {inspectedStar.palaceName} ({inspectedStar.canChi})
+                  </strong>
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setInspectedStar(null)}
+                aria-label="Đóng tra cứu sao"
+                className="rounded-lg border border-slate-700/80 p-1.5 text-slate-400 hover:border-amber-400/50 hover:text-amber-200 cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {inspectedStar.star.tuKhoa.length > 0 && (
+              <div className="flex flex-wrap gap-1.5">
+                {inspectedStar.star.tuKhoa.map((kw) => (
+                  <span
+                    key={kw}
+                    className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-200"
+                  >
+                    {kw}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <div className="space-y-2.5 text-xs leading-relaxed">
+              {inspectedStar.star.tomTatMieuVuong && (
+                <div
+                  className={`rounded-xl border p-3 ${
+                    !isHam
+                      ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-100'
+                      : 'border-slate-800 bg-[#080d1a] text-slate-300'
+                  }`}
+                >
+                  <strong className="block text-emerald-300 mb-0.5">Khi Miếu / Vượng / Đắc địa:</strong>
+                  {inspectedStar.star.tomTatMieuVuong}
+                </div>
+              )}
+
+              {inspectedStar.star.tomTatHamDia && (
+                <div
+                  className={`rounded-xl border p-3 ${
+                    isHam
+                      ? 'border-rose-400/40 bg-rose-500/10 text-rose-100'
+                      : 'border-slate-800 bg-[#080d1a] text-slate-300'
+                  }`}
+                >
+                  <strong className="block text-rose-300 mb-0.5">Khi Bình hòa / Hãm địa:</strong>
+                  {inspectedStar.star.tomTatHamDia}
+                </div>
+              )}
+
+              {!inspectedStar.star.tomTatMieuVuong && !inspectedStar.star.tomTatHamDia && (
+                <div className="rounded-xl border border-slate-800 bg-[#080d1a] p-3 text-slate-300">
+                  {minorStarsDict[inspectedStar.star.name]?.meaning ??
+                    `Sao thuộc hành ${inspectedStar.star.element}, mang ý nghĩa: ${
+                      inspectedStar.star.tuKhoa.join(', ') || 'phụ tinh trợ lực trên lá số'
+                    }.`}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

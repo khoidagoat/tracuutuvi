@@ -1,0 +1,2118 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "standard": "Tử Vi Việt Nam (Tử Vi Đẩu Số Tân Biên - Thái Thứ Lang & hệ thống lasotuvi)",
+    "description": "Bảng ánh xạ tên sao từ thư viện iztro sang chuẩn Tử Vi Việt Nam, kèm Ngũ hành, phân loại Cát/Hung, điểm định lượng cho biểu đồ Radar và ma trận Miếu/Vượng/Đắc/Bình/Hãm theo 12 Địa Chi.",
+    "kyHieuDacHam": {
+      "M": {
+        "label": "Miếu địa",
+        "short": "M",
+        "heSo": 1.3
+      },
+      "V": {
+        "label": "Vượng địa",
+        "short": "V",
+        "heSo": 1.15
+      },
+      "Đ": {
+        "label": "Đắc địa",
+        "short": "Đ",
+        "heSo": 1.0
+      },
+      "B": {
+        "label": "Bình hòa",
+        "short": "B",
+        "heSo": 0.75
+      },
+      "H": {
+        "label": "Hãm địa",
+        "short": "H",
+        "heSo": 0.45
+      }
+    },
+    "nguHanhColors": {
+      "Kim": {
+        "hexDark": "#E2E8F0",
+        "hexLight": "#64748B",
+        "tailwind": "text-slate-200"
+      },
+      "Mộc": {
+        "hexDark": "#4ADE80",
+        "hexLight": "#15803D",
+        "tailwind": "text-emerald-400"
+      },
+      "Thủy": {
+        "hexDark": "#60A5FA",
+        "hexLight": "#1D4ED8",
+        "tailwind": "text-blue-400"
+      },
+      "Hỏa": {
+        "hexDark": "#F87171",
+        "hexLight": "#DC2626",
+        "tailwind": "text-red-400"
+      },
+      "Thổ": {
+        "hexDark": "#FBBF24",
+        "hexLight": "#B45309",
+        "tailwind": "text-amber-400"
+      }
+    }
+  },
+  "chinhTinh": [
+    {
+      "id": "tu_vi",
+      "tenVN": "Tử Vi",
+      "iztroAliases": [
+        "Tử Vi",
+        "紫微",
+        "ziwei",
+        "ziweiMaj"
+      ],
+      "nguHanh": "Thổ",
+      "amDuong": "Âm",
+      "loaiSao": "chinh_tinh",
+      "nhomSao": "Bắc Đẩu",
+      "diemCoBan": 5,
+      "dacHam": {
+        "Tý": "B",
+        "Sửu": "Đ",
+        "Dần": "M",
+        "Mão": "B",
+        "Thìn": "V",
+        "Tỵ": "M",
+        "Ngọ": "M",
+        "Mùi": "Đ",
+        "Thân": "M",
+        "Dậu": "B",
+        "Tuất": "V",
+        "Hợi": "B"
+      },
+      "tuKhoa": [
+        "Đế tinh",
+        "Lãnh đạo",
+        "Tôn quý",
+        "Giải ách",
+        "Quyền uy"
+      ],
+      "tomTatMieuVuong": "Chí khí cao, có tố chất lãnh đạo, bao dung, uy tín vững chắc, dễ gặp quý nhân phò tá.",
+      "tomTatHamDia": "Không có hãm địa; ở thế Bình hòa dễ cô độc, cố chấp hoặc thiếu trợ lực nếu vắng Tả Hữu, Khôi Việt."
+    },
+    {
+      "id": "thien_co",
+      "tenVN": "Thiên Cơ",
+      "iztroAliases": [
+        "Thiên Cơ",
+        "天機",
+        "天机",
+        "tianji",
+        "tianjiMaj"
+      ],
+      "nguHanh": "Mộc",
+      "amDuong": "Âm",
+      "loaiSao": "chinh_tinh",
+      "nhomSao": "Nam Đẩu",
+      "diemCoBan": 4,
+      "dacHam": {
+        "Tý": "M",
+        "Sửu": "H",
+        "Dần": "Đ",
+        "Mão": "M",
+        "Thìn": "V",
+        "Tỵ": "B",
+        "Ngọ": "M",
+        "Mùi": "H",
+        "Thân": "Đ",
+        "Dậu": "M",
+        "Tuất": "V",
+        "Hợi": "B"
+      },
+      "tuKhoa": [
+        "Trí tuệ",
+        "Mưu lược",
+        "Linh hoạt",
+        "Kỹ nghệ",
+        "Biến động"
+      ],
+      "tomTatMieuVuong": "Thông minh, nhạy bén, giỏi tham mưu, phân tích chiến lược, học nhanh hiểu rộng, nhân hậu.",
+      "tomTatHamDia": "Suy nghĩ nhiều, dễ lo âu, do dự, hay thay đổi kế hoạch hoặc tính toán quá mức gây mệt mỏi."
+    },
+    {
+      "id": "thai_duong",
+      "tenVN": "Thái Dương",
+      "iztroAliases": [
+        "Thái Dương",
+        "太陽",
+        "太阳",
+        "taiyang",
+        "taiyangMaj"
+      ],
+      "nguHanh": "Hỏa",
+      "amDuong": "Dương",
+      "loaiSao": "chinh_tinh",
+      "nhomSao": "Trung Thiên",
+      "diemCoBan": 4.5,
+      "dacHam": {
+        "Tý": "H",
+        "Sửu": "H",
+        "Dần": "V",
+        "Mão": "M",
+        "Thìn": "V",
+        "Tỵ": "M",
+        "Ngọ": "M",
+        "Mùi": "Đ",
+        "Thân": "Đ",
+        "Dậu": "H",
+        "Tuất": "H",
+        "Hợi": "H"
+      },
+      "tuKhoa": [
+        "Quan lộc chủ",
+        "Quang minh",
+        "Hào phóng",
+        "Danh vọng",
+        "Nhiệt huyết"
+      ],
+      "tomTatMieuVuong": "Chính trực, rộng lượng, có sức ảnh hưởng xã hội lớn, công danh hiển đạt, giỏi dẫn dắt cộng đồng.",
+      "tomTatHamDia": "Vất vả lo toan, làm nhiều hưởng ít, dễ nóng nảy, cần lưu ý sức khỏe mắt và tim mạch."
+    },
+    {
+      "id": "vu_khuc",
+      "tenVN": "Vũ Khúc",
+      "iztroAliases": [
+        "Vũ Khúc",
+        "武曲",
+        "wuqu",
+        "wuquMaj"
+      ],
+      "nguHanh": "Kim",
+      "amDuong": "Âm",
+      "loaiSao": "chinh_tinh",
+      "nhomSao": "Bắc Đẩu",
+      "diemCoBan": 4.5,
+      "dacHam": {
+        "Tý": "V",
+        "Sửu": "M",
+        "Dần": "Đ",
+        "Mão": "H",
+        "Thìn": "M",
+        "Tỵ": "B",
+        "Ngọ": "V",
+        "Mùi": "M",
+        "Thân": "Đ",
+        "Dậu": "H",
+        "Tuất": "M",
+        "Hợi": "B"
+      },
+      "tuKhoa": [
+        "Tài tinh",
+        "Quyết đoán",
+        "Thực tế",
+        "Kỷ luật",
+        "Cô khắc"
+      ],
+      "tomTatMieuVuong": "Bản lĩnh vững vàng, giỏi quản trị tài chính và kinh doanh, hành động dứt khoát, nói được làm được.",
+      "tomTatHamDia": "Cứng nhắc, dễ cô độc trong tình cảm, áp lực tiền bạc hoặc quá thiên về vật chất mà thiếu mềm mỏng."
+    },
+    {
+      "id": "thien_dong",
+      "tenVN": "Thiên Đồng",
+      "iztroAliases": [
+        "Thiên Đồng",
+        "天同",
+        "tiantong",
+        "tiantongMaj"
+      ],
+      "nguHanh": "Thủy",
+      "amDuong": "Dương",
+      "loaiSao": "chinh_tinh",
+      "nhomSao": "Nam Đẩu",
+      "diemCoBan": 3.5,
+      "dacHam": {
+        "Tý": "V",
+        "Sửu": "H",
+        "Dần": "M",
+        "Mão": "Đ",
+        "Thìn": "H",
+        "Tỵ": "Đ",
+        "Ngọ": "H",
+        "Mùi": "H",
+        "Thân": "M",
+        "Dậu": "H",
+        "Tuất": "H",
+        "Hợi": "Đ"
+      },
+      "tuKhoa": [
+        "Phúc tinh",
+        "Hiền hòa",
+        "Lạc quan",
+        "Hưởng thụ",
+        "Đổi mới"
+      ],
+      "tomTatMieuVuong": "Tâm tính ôn hòa, giàu phúc khí, thích trải nghiệm và sáng tạo, dễ gặp may mắn hóa giải khó khăn.",
+      "tomTatHamDia": "Dễ cả thèm chóng chán, thiếu kiên trì, hay thay đổi môi trường sống/công việc, ngại va chạm."
+    },
+    {
+      "id": "liem_trinh",
+      "tenVN": "Liêm Trinh",
+      "iztroAliases": [
+        "Liêm Trinh",
+        "廉貞",
+        "廉贞",
+        "lianzhen",
+        "lianzhenMaj"
+      ],
+      "nguHanh": "Hỏa",
+      "amDuong": "Âm",
+      "loaiSao": "chinh_tinh",
+      "nhomSao": "Bắc Đẩu",
+      "diemCoBan": 3.5,
+      "dacHam": {
+        "Tý": "V",
+        "Sửu": "Đ",
+        "Dần": "M",
+        "Mão": "H",
+        "Thìn": "V",
+        "Tỵ": "H",
+        "Ngọ": "V",
+        "Mùi": "Đ",
+        "Thân": "M",
+        "Dậu": "H",
+        "Tuất": "V",
+        "Hợi": "H"
+      },
+      "tuKhoa": [
+        "Thứ đào hoa",
+        "Nguyên tắc",
+        "Chính trị",
+        "Nhạy cảm",
+        "Cương trực"
+      ],
+      "tomTatMieuVuong": "Sắc sảo, có tài tổ chức và giao tiếp, trung thành với lý tưởng, có duyên với luật pháp, quản trị hoặc nghệ thuật.",
+      "tomTatHamDia": "Tính khí nóng nảy, dễ vướng thị phi tình cảm hoặc rắc rối pháp lý nếu hội thêm Sát tinh, Hóa Kỵ."
+    },
+    {
+      "id": "thien_phu",
+      "tenVN": "Thiên Phủ",
+      "iztroAliases": [
+        "Thiên Phủ",
+        "天府",
+        "tianfu",
+        "tianfuMaj"
+      ],
+      "nguHanh": "Thổ",
+      "amDuong": "Dương",
+      "loaiSao": "chinh_tinh",
+      "nhomSao": "Nam Đẩu",
+      "diemCoBan": 5,
+      "dacHam": {
+        "Tý": "M",
+        "Sửu": "M",
+        "Dần": "M",
+        "Mão": "B",
+        "Thìn": "V",
+        "Tỵ": "Đ",
+        "Ngọ": "V",
+        "Mùi": "Đ",
+        "Thân": "M",
+        "Dậu": "B",
+        "Tuất": "M",
+        "Hợi": "Đ"
+      },
+      "tuKhoa": [
+        "Tài khố",
+        "Khoan hậu",
+        "Ổn định",
+        "Quản lý",
+        "Phúc thọ"
+      ],
+      "tomTatMieuVuong": "Điềm đạm, chắc chắn, có khả năng tích lũy tài sản và giữ gìn thành quả, đời sống vững vàng sung túc.",
+      "tomTatHamDia": "Không có hãm địa; ở thế Bình hòa hoặc gặp Không Kiếp/Tuần Triệt cần tránh bảo thủ và đề phòng hao hụt kho tài."
+    },
+    {
+      "id": "thai_am",
+      "tenVN": "Thái Âm",
+      "iztroAliases": [
+        "Thái Âm",
+        "太陰",
+        "太阴",
+        "taiyin",
+        "taiyinMaj"
+      ],
+      "nguHanh": "Thủy",
+      "amDuong": "Âm",
+      "loaiSao": "chinh_tinh",
+      "nhomSao": "Trung Thiên",
+      "diemCoBan": 4.5,
+      "dacHam": {
+        "Tý": "M",
+        "Sửu": "M",
+        "Dần": "H",
+        "Mão": "H",
+        "Thìn": "H",
+        "Tỵ": "H",
+        "Ngọ": "H",
+        "Mùi": "B",
+        "Thân": "Đ",
+        "Dậu": "V",
+        "Tuất": "M",
+        "Hợi": "M"
+      },
+      "tuKhoa": [
+        "Điền trạch chủ",
+        "Tài tinh",
+        "Tinh tế",
+        "Nhân hậu",
+        "Thẩm mỹ"
+      ],
+      "tomTatMieuVuong": "Nhẹ nhàng, sâu sắc, giàu trực giác và khiếu thẩm mỹ, có duyên tích lũy bất động sản và tài sản ngầm.",
+      "tomTatHamDia": "Đa sầu đa cảm, dễ lao tâm vì gia đạo hoặc tài chính, hợp lập nghiệp xa quê hoặc làm công việc âm thầm."
+    },
+    {
+      "id": "tham_lang",
+      "tenVN": "Tham Lang",
+      "iztroAliases": [
+        "Tham Lang",
+        "貪狼",
+        "贪狼",
+        "tanlang",
+        "tanlangMaj"
+      ],
+      "nguHanh": "Thủy",
+      "amDuong": "Dương",
+      "loaiSao": "chinh_tinh",
+      "nhomSao": "Bắc Đẩu",
+      "diemCoBan": 3.5,
+      "dacHam": {
+        "Tý": "H",
+        "Sửu": "M",
+        "Dần": "Đ",
+        "Mão": "H",
+        "Thìn": "M",
+        "Tỵ": "H",
+        "Ngọ": "H",
+        "Mùi": "M",
+        "Thân": "Đ",
+        "Dậu": "H",
+        "Tuất": "M",
+        "Hợi": "H"
+      },
+      "tuKhoa": [
+        "Đào hoa chủ",
+        "Tham vọng",
+        "Đa tài",
+        "Giao tế",
+        "Huyền học"
+      ],
+      "tomTatMieuVuong": "Khéo léo, năng động, giỏi quan hệ xã hội, giàu khát vọng vươn lên; gặp Hỏa/Linh dễ bùng phát tài lộc bất ngờ.",
+      "tomTatHamDia": "Dễ phân tâm vì nhiều ham muốn, thiếu chiều sâu tập trung hoặc vướng rắc rối tình ái, tiệc tùng."
+    },
+    {
+      "id": "cu_mon",
+      "tenVN": "Cự Môn",
+      "iztroAliases": [
+        "Cự Môn",
+        "巨門",
+        "巨门",
+        "jumen",
+        "jumenMaj"
+      ],
+      "nguHanh": "Thủy",
+      "amDuong": "Âm",
+      "loaiSao": "chinh_tinh",
+      "nhomSao": "Bắc Đẩu",
+      "diemCoBan": 3,
+      "dacHam": {
+        "Tý": "V",
+        "Sửu": "H",
+        "Dần": "M",
+        "Mão": "M",
+        "Thìn": "H",
+        "Tỵ": "H",
+        "Ngọ": "V",
+        "Mùi": "H",
+        "Thân": "Đ",
+        "Dậu": "Đ",
+        "Tuất": "H",
+        "Hợi": "V"
+      },
+      "tuKhoa": [
+        "Ám tinh",
+        "Khẩu tài",
+        "Phản biện",
+        "Nghiên cứu",
+        "Thị phi"
+      ],
+      "tomTatMieuVuong": "Ăn nói sắc bén, tư duy logic và phản biện sâu sắc, hợp nghề luật sư, giảng dạy, truyền thông, ngoại giao.",
+      "tomTatHamDia": "Hay hoài nghi, thẳng tính dễ gây hiểu lầm, dễ vướng khẩu thiệt thị phi nếu không biết tiết chế lời nói."
+    },
+    {
+      "id": "thien_tuong",
+      "tenVN": "Thiên Tướng",
+      "iztroAliases": [
+        "Thiên Tướng",
+        "天相",
+        "tianxiang",
+        "tianxiangMaj"
+      ],
+      "nguHanh": "Thủy",
+      "amDuong": "Dương",
+      "loaiSao": "chinh_tinh",
+      "nhomSao": "Nam Đẩu",
+      "diemCoBan": 4,
+      "dacHam": {
+        "Tý": "M",
+        "Sửu": "Đ",
+        "Dần": "M",
+        "Mão": "H",
+        "Thìn": "V",
+        "Tỵ": "Đ",
+        "Ngọ": "M",
+        "Mùi": "Đ",
+        "Thân": "M",
+        "Dậu": "H",
+        "Tuất": "V",
+        "Hợi": "Đ"
+      },
+      "tuKhoa": [
+        "Ấn tinh",
+        "Chính trực",
+        "Trọng nghĩa",
+        "Phò tá",
+        "Công tâm"
+      ],
+      "tomTatMieuVuong": "Đoan trang, trung hậu, trọng chữ tín, giỏi điều phối và làm cánh tay phải đắc lực trong tổ chức.",
+      "tomTatHamDia": "Dễ bị ảnh hưởng bởi môi trường xung quanh, thiếu chính kiến riêng hoặc chịu thiệt vì cả nể."
+    },
+    {
+      "id": "thien_luong",
+      "tenVN": "Thiên Lương",
+      "iztroAliases": [
+        "Thiên Lương",
+        "天梁",
+        "tianliang",
+        "tianliangMaj"
+      ],
+      "nguHanh": "Mộc",
+      "amDuong": "Âm",
+      "loaiSao": "chinh_tinh",
+      "nhomSao": "Nam Đẩu",
+      "diemCoBan": 4,
+      "dacHam": {
+        "Tý": "M",
+        "Sửu": "V",
+        "Dần": "M",
+        "Mão": "M",
+        "Thìn": "V",
+        "Tỵ": "H",
+        "Ngọ": "M",
+        "Mùi": "V",
+        "Thân": "Đ",
+        "Dậu": "H",
+        "Tuất": "V",
+        "Hợi": "H"
+      },
+      "tuKhoa": [
+        "Ấm tinh",
+        "Thọ tinh",
+        "Che chở",
+        "Y dược",
+        "Giáo dục"
+      ],
+      "tomTatMieuVuong": "Tâm đức sáng, chín chắn, thích giúp đời, có năng lực hóa giải tai ách mạnh, hợp nghề y, giáo dục, cố vấn.",
+      "tomTatHamDia": "Hay phiêu bạt, dễ cô đơn, đôi khi quá nguyên tắc hoặc thích dạy bảo người khác gây khoảng cách."
+    },
+    {
+      "id": "that_sat",
+      "tenVN": "Thất Sát",
+      "iztroAliases": [
+        "Thất Sát",
+        "七殺",
+        "七杀",
+        "qisha",
+        "qishaMaj"
+      ],
+      "nguHanh": "Kim",
+      "amDuong": "Dương",
+      "loaiSao": "chinh_tinh",
+      "nhomSao": "Nam Đẩu",
+      "diemCoBan": 3.5,
+      "dacHam": {
+        "Tý": "M",
+        "Sửu": "Đ",
+        "Dần": "M",
+        "Mão": "H",
+        "Thìn": "H",
+        "Tỵ": "Đ",
+        "Ngọ": "M",
+        "Mùi": "Đ",
+        "Thân": "M",
+        "Dậu": "H",
+        "Tuất": "H",
+        "Hợi": "Đ"
+      },
+      "tuKhoa": [
+        "Tướng tinh",
+        "Cương liệt",
+        "Độc lập",
+        "Đột phá",
+        "Uy dũng"
+      ],
+      "tomTatMieuVuong": "Dũng cảm, dám nghĩ dám làm, tự lập cao, có khả năng xoay chuyển cục diện và tạo dựng sự nghiệp lớn.",
+      "tomTatHamDia": "Nóng nảy, cực đoan, đường đời nhiều sóng gió thăng trầm, dễ chịu thương tích hoặc cô độc."
+    },
+    {
+      "id": "pha_quan",
+      "tenVN": "Phá Quân",
+      "iztroAliases": [
+        "Phá Quân",
+        "破軍",
+        "破军",
+        "pojun",
+        "pojunMaj"
+      ],
+      "nguHanh": "Thủy",
+      "amDuong": "Âm",
+      "loaiSao": "chinh_tinh",
+      "nhomSao": "Bắc Đẩu",
+      "diemCoBan": 3,
+      "dacHam": {
+        "Tý": "M",
+        "Sửu": "V",
+        "Dần": "H",
+        "Mão": "H",
+        "Thìn": "Đ",
+        "Tỵ": "H",
+        "Ngọ": "M",
+        "Mùi": "V",
+        "Thân": "H",
+        "Dậu": "H",
+        "Tuất": "Đ",
+        "Hợi": "H"
+      },
+      "tuKhoa": [
+        "Hao tinh",
+        "Tiên phong",
+        "Cải cách",
+        "Phá cũ lập mới",
+        "Táo bạo"
+      ],
+      "tomTatMieuVuong": "Tư duy đột phá, giỏi khai phá thị trường mới và cải tổ hệ thống, càng trải qua thử thách càng vững mạnh.",
+      "tomTatHamDia": "Dễ bốc đồng, làm rồi lại phá, tiêu hao tiền bạc và công sức, thiếu sự ổn định lâu dài."
+    }
+  ],
+  "phuTinhQuanTrong": [
+    {
+      "id": "van_xuong",
+      "tenVN": "Văn Xương",
+      "iztroAliases": [
+        "Văn Xương",
+        "文昌",
+        "wenchang"
+      ],
+      "nguHanh": "Kim",
+      "loaiSao": "cat_tinh",
+      "nhomSao": "Lục Cát",
+      "diemCatHung": 3,
+      "dacHam": {
+        "Tý": "H",
+        "Sửu": "Đ",
+        "Dần": "H",
+        "Mão": "B",
+        "Thìn": "Đ",
+        "Tỵ": "Đ",
+        "Ngọ": "H",
+        "Mùi": "Đ",
+        "Thân": "H",
+        "Dậu": "Đ",
+        "Tuất": "H",
+        "Hợi": "Đ"
+      },
+      "tuKhoa": [
+        "Học vấn",
+        "Khoa bảng",
+        "Chính quy",
+        "Văn chương"
+      ]
+    },
+    {
+      "id": "van_khuc",
+      "tenVN": "Văn Khúc",
+      "iztroAliases": [
+        "Văn Khúc",
+        "文曲",
+        "wenqu"
+      ],
+      "nguHanh": "Thủy",
+      "loaiSao": "cat_tinh",
+      "nhomSao": "Lục Cát",
+      "diemCatHung": 3,
+      "dacHam": {
+        "Tý": "Đ",
+        "Sửu": "Đ",
+        "Dần": "H",
+        "Mão": "Đ",
+        "Thìn": "Đ",
+        "Tỵ": "Đ",
+        "Ngọ": "H",
+        "Mùi": "Đ",
+        "Thân": "H",
+        "Dậu": "Đ",
+        "Tuất": "H",
+        "Hợi": "Đ"
+      },
+      "tuKhoa": [
+        "Tài hoa",
+        "Nghệ thuật",
+        "Hùng biện",
+        "Linh hoạt"
+      ]
+    },
+    {
+      "id": "ta_phu",
+      "tenVN": "Tả Phụ",
+      "iztroAliases": [
+        "Tả Phụ",
+        "Tả Phù",
+        "左輔",
+        "左辅",
+        "zuofu"
+      ],
+      "nguHanh": "Thổ",
+      "loaiSao": "cat_tinh",
+      "nhomSao": "Lục Cát",
+      "diemCatHung": 3,
+      "dacHam": null,
+      "tuKhoa": [
+        "Trợ lực",
+        "Đồng đội",
+        "Quý nhân",
+        "Đắc lực"
+      ]
+    },
+    {
+      "id": "huu_bat",
+      "tenVN": "Hữu Bật",
+      "iztroAliases": [
+        "Hữu Bật",
+        "右弼",
+        "youbi"
+      ],
+      "nguHanh": "Thủy",
+      "loaiSao": "cat_tinh",
+      "nhomSao": "Lục Cát",
+      "diemCatHung": 3,
+      "dacHam": null,
+      "tuKhoa": [
+        "Phò tá",
+        "Nhân duyên",
+        "Cộng sự",
+        "Hanh thông"
+      ]
+    },
+    {
+      "id": "thien_khoi",
+      "tenVN": "Thiên Khôi",
+      "iztroAliases": [
+        "Thiên Khôi",
+        "天魁",
+        "tiankui"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "cat_tinh",
+      "nhomSao": "Lục Cát",
+      "diemCatHung": 3.5,
+      "dacHam": null,
+      "tuKhoa": [
+        "Quý nhân dương",
+        "Cơ hội",
+        "Đứng đầu",
+        "Nâng đỡ"
+      ]
+    },
+    {
+      "id": "thien_viet",
+      "tenVN": "Thiên Việt",
+      "iztroAliases": [
+        "Thiên Việt",
+        "天鉞",
+        "天钺",
+        "tianyue"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "cat_tinh",
+      "nhomSao": "Lục Cát",
+      "diemCatHung": 3.5,
+      "dacHam": null,
+      "tuKhoa": [
+        "Quý nhân âm",
+        "May mắn ngầm",
+        "Học thức",
+        "Hóa giải"
+      ]
+    },
+    {
+      "id": "loc_ton",
+      "tenVN": "Lộc Tồn",
+      "iztroAliases": [
+        "Lộc Tồn",
+        "祿存",
+        "禄存",
+        "lucun"
+      ],
+      "nguHanh": "Thổ",
+      "loaiSao": "cat_tinh",
+      "nhomSao": "Tài Lộc",
+      "diemCatHung": 4,
+      "dacHam": null,
+      "tuKhoa": [
+        "Thiên lộc",
+        "Tích lũy",
+        "Giải ách",
+        "Bền vững"
+      ]
+    },
+    {
+      "id": "thien_ma",
+      "tenVN": "Thiên Mã",
+      "iztroAliases": [
+        "Thiên Mã",
+        "天馬",
+        "天马",
+        "tianma"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "cat_tinh",
+      "nhomSao": "Di Chuyển",
+      "diemCatHung": 2.5,
+      "dacHam": {
+        "Tý": "B",
+        "Sửu": "B",
+        "Dần": "Đ",
+        "Mão": "B",
+        "Thìn": "B",
+        "Tỵ": "Đ",
+        "Ngọ": "B",
+        "Mùi": "B",
+        "Thân": "Đ",
+        "Dậu": "B",
+        "Tuất": "B",
+        "Hợi": "Đ"
+      },
+      "tuKhoa": [
+        "Dịch chuyển",
+        "Năng động",
+        "Bứt phá",
+        "Xuất ngoại"
+      ]
+    },
+    {
+      "id": "kinh_duong",
+      "tenVN": "Kình Dương",
+      "iztroAliases": [
+        "Kình Dương",
+        "擎羊",
+        "qingyang"
+      ],
+      "nguHanh": "Kim",
+      "loaiSao": "sat_tinh",
+      "nhomSao": "Lục Sát",
+      "diemCatHung": -3,
+      "dacHam": {
+        "Tý": "H",
+        "Sửu": "Đ",
+        "Dần": "H",
+        "Mão": "H",
+        "Thìn": "Đ",
+        "Tỵ": "H",
+        "Ngọ": "H",
+        "Mùi": "Đ",
+        "Thân": "H",
+        "Dậu": "H",
+        "Tuất": "Đ",
+        "Hợi": "H"
+      },
+      "tuKhoa": [
+        "Cương cường",
+        "Xung đột",
+        "Phẫu thuật",
+        "Quyết liệt"
+      ]
+    },
+    {
+      "id": "da_la",
+      "tenVN": "Đà La",
+      "iztroAliases": [
+        "Đà La",
+        "陀羅",
+        "陀罗",
+        "tuoluo"
+      ],
+      "nguHanh": "Kim",
+      "loaiSao": "sat_tinh",
+      "nhomSao": "Lục Sát",
+      "diemCatHung": -3,
+      "dacHam": {
+        "Tý": "H",
+        "Sửu": "Đ",
+        "Dần": "H",
+        "Mão": "H",
+        "Thìn": "Đ",
+        "Tỵ": "H",
+        "Ngọ": "H",
+        "Mùi": "Đ",
+        "Thân": "H",
+        "Dậu": "H",
+        "Tuất": "Đ",
+        "Hợi": "H"
+      },
+      "tuKhoa": [
+        "Trì trệ",
+        "Kiên trì âm thầm",
+        "Thị phi ngầm",
+        "Trở ngại"
+      ]
+    },
+    {
+      "id": "hoa_tinh",
+      "tenVN": "Hỏa Tinh",
+      "iztroAliases": [
+        "Hỏa Tinh",
+        "火星",
+        "huoxing"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "sat_tinh",
+      "nhomSao": "Lục Sát",
+      "diemCatHung": -2.5,
+      "dacHam": {
+        "Tý": "H",
+        "Sửu": "H",
+        "Dần": "Đ",
+        "Mão": "Đ",
+        "Thìn": "Đ",
+        "Tỵ": "Đ",
+        "Ngọ": "Đ",
+        "Mùi": "H",
+        "Thân": "H",
+        "Dậu": "H",
+        "Tuất": "H",
+        "Hợi": "H"
+      },
+      "tuKhoa": [
+        "Bộc phát",
+        "Nóng nảy",
+        "Tốc độ",
+        "Biến cố bất ngờ"
+      ]
+    },
+    {
+      "id": "linh_tinh",
+      "tenVN": "Linh Tinh",
+      "iztroAliases": [
+        "Linh Tinh",
+        "鈴星",
+        "铃星",
+        "lingxing"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "sat_tinh",
+      "nhomSao": "Lục Sát",
+      "diemCatHung": -2.5,
+      "dacHam": {
+        "Tý": "H",
+        "Sửu": "H",
+        "Dần": "Đ",
+        "Mão": "Đ",
+        "Thìn": "Đ",
+        "Tỵ": "Đ",
+        "Ngọ": "Đ",
+        "Mùi": "H",
+        "Thân": "H",
+        "Dậu": "H",
+        "Tuất": "H",
+        "Hợi": "H"
+      },
+      "tuKhoa": [
+        "Âm ỉ",
+        "Sắc bén",
+        "Căng thẳng",
+        "Đột biến"
+      ]
+    },
+    {
+      "id": "dia_khong",
+      "tenVN": "Địa Không",
+      "iztroAliases": [
+        "Địa Không",
+        "地空",
+        "dikong"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "sat_tinh",
+      "nhomSao": "Lục Sát",
+      "diemCatHung": -3.5,
+      "dacHam": {
+        "Tý": "H",
+        "Sửu": "H",
+        "Dần": "Đ",
+        "Mão": "H",
+        "Thìn": "H",
+        "Tỵ": "Đ",
+        "Ngọ": "H",
+        "Mùi": "H",
+        "Thân": "Đ",
+        "Dậu": "H",
+        "Tuất": "H",
+        "Hợi": "Đ"
+      },
+      "tuKhoa": [
+        "Tư duy khác biệt",
+        "Hao tán",
+        "Trắc trở",
+        "Tâm linh"
+      ]
+    },
+    {
+      "id": "dia_kiep",
+      "tenVN": "Địa Kiếp",
+      "iztroAliases": [
+        "Địa Kiếp",
+        "地劫",
+        "dijie"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "sat_tinh",
+      "nhomSao": "Lục Sát",
+      "diemCatHung": -3.5,
+      "dacHam": {
+        "Tý": "H",
+        "Sửu": "H",
+        "Dần": "Đ",
+        "Mão": "H",
+        "Thìn": "H",
+        "Tỵ": "Đ",
+        "Ngọ": "H",
+        "Mùi": "H",
+        "Thân": "Đ",
+        "Dậu": "H",
+        "Tuất": "H",
+        "Hợi": "Đ"
+      },
+      "tuKhoa": [
+        "Táo bạo",
+        "Thăng trầm dữ dội",
+        "Phá cách",
+        "Rủi ro"
+      ]
+    }
+  ],
+  "tuHoa": [
+    {
+      "id": "hoa_loc",
+      "tenVN": "Hóa Lộc",
+      "iztroAliases": [
+        "Hóa Lộc",
+        "Lộc",
+        "化祿",
+        "化禄",
+        "lu"
+      ],
+      "nguHanh": "Mộc",
+      "loaiSao": "hoa_tinh",
+      "diemCatHung": 4,
+      "tuKhoa": [
+        "Tài lộc",
+        "Duyên lành",
+        "Thuận lợi",
+        "Dồi dào"
+      ]
+    },
+    {
+      "id": "hoa_quyen",
+      "tenVN": "Hóa Quyền",
+      "iztroAliases": [
+        "Hóa Quyền",
+        "Quyền",
+        "化權",
+        "化权",
+        "quan"
+      ],
+      "nguHanh": "Mộc",
+      "loaiSao": "hoa_tinh",
+      "diemCatHung": 3.5,
+      "tuKhoa": [
+        "Quyền lực",
+        "Chủ động",
+        "Thăng tiến",
+        "Thực thi"
+      ]
+    },
+    {
+      "id": "hoa_khoa",
+      "tenVN": "Hóa Khoa",
+      "iztroAliases": [
+        "Hóa Khoa",
+        "Khoa",
+        "化科",
+        "ke"
+      ],
+      "nguHanh": "Thủy",
+      "loaiSao": "hoa_tinh",
+      "diemCatHung": 3.5,
+      "tuKhoa": [
+        "Danh tiếng",
+        "Học thuật",
+        "Đệ nhất giải thần",
+        "Quý nhân"
+      ]
+    },
+    {
+      "id": "hoa_ky",
+      "tenVN": "Hóa Kỵ",
+      "iztroAliases": [
+        "Hóa Kỵ",
+        "Kỵ",
+        "化忌",
+        "ji"
+      ],
+      "nguHanh": "Thủy",
+      "loaiSao": "hoa_tinh",
+      "diemCatHung": -3.5,
+      "tuKhoa": [
+        "Chấp niệm",
+        "Thị phi",
+        "Trắc trở",
+        "Tập trung sâu"
+      ]
+    }
+  ],
+  "phuTinhMoRong": [
+    {
+      "id": "dao_hoa",
+      "tenVN": "Đào Hoa",
+      "iztroAliases": [
+        "Đào Hoa",
+        "桃花",
+        "咸池",
+        "Hàm Trì"
+      ],
+      "nguHanh": "Mộc",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 1.5,
+      "tuKhoa": [
+        "Duyên dáng",
+        "Thu hút",
+        "Nghệ thuật"
+      ]
+    },
+    {
+      "id": "hong_loan",
+      "tenVN": "Hồng Loan",
+      "iztroAliases": [
+        "Hồng Loan",
+        "紅鸞",
+        "红鸾"
+      ],
+      "nguHanh": "Thủy",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 2,
+      "tuKhoa": [
+        "Hỷ sự",
+        "Hôn nhân",
+        "Khéo léo"
+      ]
+    },
+    {
+      "id": "thien_hy",
+      "tenVN": "Thiên Hỷ",
+      "iztroAliases": [
+        "Thiên Hỷ",
+        "Thiên Hỉ",
+        "天喜"
+      ],
+      "nguHanh": "Thủy",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 2,
+      "tuKhoa": [
+        "Tin vui",
+        "Cởi mở",
+        "Hòa hợp"
+      ]
+    },
+    {
+      "id": "co_than",
+      "tenVN": "Cô Thần",
+      "iztroAliases": [
+        "Cô Thần",
+        "孤辰"
+      ],
+      "nguHanh": "Thổ",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1.5,
+      "tuKhoa": [
+        "Độc lập",
+        "Khó gần",
+        "Muộn duyên"
+      ]
+    },
+    {
+      "id": "qua_tu",
+      "tenVN": "Quả Tú",
+      "iztroAliases": [
+        "Quả Tú",
+        "寡宿"
+      ],
+      "nguHanh": "Thổ",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1.5,
+      "tuKhoa": [
+        "Nội tâm",
+        "Khép kín",
+        "Thận trọng"
+      ]
+    },
+    {
+      "id": "an_quang",
+      "tenVN": "Ân Quang",
+      "iztroAliases": [
+        "Ân Quang",
+        "恩光"
+      ],
+      "nguHanh": "Mộc",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 2,
+      "tuKhoa": [
+        "Vinh dự",
+        "Ân đức",
+        "Trọng nghĩa"
+      ]
+    },
+    {
+      "id": "thien_quy",
+      "tenVN": "Thiên Quý",
+      "iztroAliases": [
+        "Thiên Quý",
+        "天貴",
+        "天贵"
+      ],
+      "nguHanh": "Thổ",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 2,
+      "tuKhoa": [
+        "Phúc đức",
+        "Học hành",
+        "Quý nhân"
+      ]
+    },
+    {
+      "id": "tam_thai",
+      "tenVN": "Tam Thai",
+      "iztroAliases": [
+        "Tam Thai",
+        "三台"
+      ],
+      "nguHanh": "Thủy",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 1.5,
+      "tuKhoa": [
+        "Địa vị",
+        "Đàng hoàng",
+        "Bệ phóng"
+      ]
+    },
+    {
+      "id": "bat_toa",
+      "tenVN": "Bát Tọa",
+      "iztroAliases": [
+        "Bát Tọa",
+        "八座"
+      ],
+      "nguHanh": "Mộc",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 1.5,
+      "tuKhoa": [
+        "Vững vàng",
+        "Uy tín",
+        "Hậu thuẫn"
+      ]
+    },
+    {
+      "id": "long_tri",
+      "tenVN": "Long Trì",
+      "iztroAliases": [
+        "Long Trì",
+        "龍池",
+        "龙池"
+      ],
+      "nguHanh": "Thủy",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 1.5,
+      "tuKhoa": [
+        "Thanh lịch",
+        "Nhà cửa",
+        "Danh tiếng"
+      ]
+    },
+    {
+      "id": "phuong_cac",
+      "tenVN": "Phượng Các",
+      "iztroAliases": [
+        "Phượng Các",
+        "鳳閣",
+        "凤阁"
+      ],
+      "nguHanh": "Thổ",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 1.5,
+      "tuKhoa": [
+        "Thẩm mỹ",
+        "Tài hoa",
+        "Sang trọng"
+      ]
+    },
+    {
+      "id": "thien_quan",
+      "tenVN": "Thiên Quan",
+      "iztroAliases": [
+        "Thiên Quan",
+        "天官"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 2,
+      "tuKhoa": [
+        "Thiện tâm",
+        "Phúc khí",
+        "Công chức"
+      ]
+    },
+    {
+      "id": "thien_phuc",
+      "tenVN": "Thiên Phúc",
+      "iztroAliases": [
+        "Thiên Phúc",
+        "天福"
+      ],
+      "nguHanh": "Thổ",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 2,
+      "tuKhoa": [
+        "May mắn",
+        "Hưởng phúc",
+        "Tâm linh"
+      ]
+    },
+    {
+      "id": "thien_giai",
+      "tenVN": "Thiên Giải",
+      "iztroAliases": [
+        "Thiên Giải",
+        "天解"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 2,
+      "tuKhoa": [
+        "Giải ách",
+        "Giảm hung",
+        "Bình an"
+      ]
+    },
+    {
+      "id": "dia_giai",
+      "tenVN": "Địa Giải",
+      "iztroAliases": [
+        "Địa Giải",
+        "地解"
+      ],
+      "nguHanh": "Thổ",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 1.5,
+      "tuKhoa": [
+        "Hóa giải",
+        "An ổn",
+        "Vượt khó"
+      ]
+    },
+    {
+      "id": "giai_than",
+      "tenVN": "Giải Thần",
+      "iztroAliases": [
+        "Giải Thần",
+        "解神"
+      ],
+      "nguHanh": "Mộc",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 1.5,
+      "tuKhoa": [
+        "Giải trừ tai ương",
+        "Thanh lọc"
+      ]
+    },
+    {
+      "id": "quoc_an",
+      "tenVN": "Quốc Ấn",
+      "iztroAliases": [
+        "Quốc Ấn",
+        "國印",
+        "国印"
+      ],
+      "nguHanh": "Thổ",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 2,
+      "tuKhoa": [
+        "Con dấu",
+        "Chức vụ",
+        "Chứng chỉ"
+      ]
+    },
+    {
+      "id": "duong_phu",
+      "tenVN": "Đường Phù",
+      "iztroAliases": [
+        "Đường Phù",
+        "唐符"
+      ],
+      "nguHanh": "Mộc",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 1.5,
+      "tuKhoa": [
+        "Điền sản",
+        "Bệ vệ",
+        "Khen thưởng"
+      ]
+    },
+    {
+      "id": "thai_phu",
+      "tenVN": "Thai Phụ",
+      "iztroAliases": [
+        "Thai Phụ",
+        "台輔",
+        "台辅"
+      ],
+      "nguHanh": "Kim",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 1.5,
+      "tuKhoa": [
+        "Bằng cấp",
+        "Tước vị",
+        "Khen tặng"
+      ]
+    },
+    {
+      "id": "phong_cao",
+      "tenVN": "Phong Cáo",
+      "iztroAliases": [
+        "Phong Cáo",
+        "封誥",
+        "封诰"
+      ],
+      "nguHanh": "Thổ",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 1.5,
+      "tuKhoa": [
+        "Tôn vinh",
+        "Giấy khen",
+        "Công nhận"
+      ]
+    },
+    {
+      "id": "thien_tai",
+      "tenVN": "Thiên Tài",
+      "iztroAliases": [
+        "Thiên Tài",
+        "天才"
+      ],
+      "nguHanh": "Mộc",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 1.5,
+      "tuKhoa": [
+        "Tài năng",
+        "Nhạy bén",
+        "Sáng tạo"
+      ]
+    },
+    {
+      "id": "thien_tho",
+      "tenVN": "Thiên Thọ",
+      "iztroAliases": [
+        "Thiên Thọ",
+        "天壽",
+        "天寿"
+      ],
+      "nguHanh": "Thổ",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 1.5,
+      "tuKhoa": [
+        "Trường thọ",
+        "Điềm tĩnh",
+        "Chín chắn"
+      ]
+    },
+    {
+      "id": "thien_tru",
+      "tenVN": "Thiên Trù",
+      "iztroAliases": [
+        "Thiên Trù",
+        "天廚",
+        "天厨"
+      ],
+      "nguHanh": "Thổ",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 1.5,
+      "tuKhoa": [
+        "Lộc ăn",
+        "Ẩm thực",
+        "Đủ đầy"
+      ]
+    },
+    {
+      "id": "hoa_cai",
+      "tenVN": "Hoa Cái",
+      "iztroAliases": [
+        "Hoa Cái",
+        "華蓋",
+        "华盖"
+      ],
+      "nguHanh": "Kim",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 1,
+      "tuKhoa": [
+        "Tôn giáo",
+        "Nghệ thuật",
+        "Kiêu hãnh"
+      ]
+    },
+    {
+      "id": "thien_duc",
+      "tenVN": "Thiên Đức",
+      "iztroAliases": [
+        "Thiên Đức",
+        "天德"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 1.5,
+      "tuKhoa": [
+        "Phúc đức",
+        "Nhân hậu",
+        "Cứu giải"
+      ]
+    },
+    {
+      "id": "nguyet_duc",
+      "tenVN": "Nguyệt Đức",
+      "iztroAliases": [
+        "Nguyệt Đức",
+        "月德"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 1.5,
+      "tuKhoa": [
+        "Hòa nhã",
+        "Ôn hòa",
+        "Hóa hung"
+      ]
+    },
+    {
+      "id": "thien_y",
+      "tenVN": "Thiên Y",
+      "iztroAliases": [
+        "Thiên Y",
+        "天醫",
+        "天医"
+      ],
+      "nguHanh": "Thủy",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 1.5,
+      "tuKhoa": [
+        "Y dược",
+        "Chữa lành",
+        "Sức khỏe"
+      ]
+    },
+    {
+      "id": "thien_hinh",
+      "tenVN": "Thiên Hình",
+      "iztroAliases": [
+        "Thiên Hình",
+        "天刑"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -2,
+      "tuKhoa": [
+        "Kỷ luật",
+        "Pháp luật",
+        "Dao kéo",
+        "Nghiêm khắc"
+      ]
+    },
+    {
+      "id": "thien_rieu",
+      "tenVN": "Thiên Riêu",
+      "iztroAliases": [
+        "Thiên Riêu",
+        "Thiên Diêu",
+        "天姚"
+      ],
+      "nguHanh": "Thủy",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1.5,
+      "tuKhoa": [
+        "Đào hoa ám",
+        "Sức hút",
+        "Đam mê"
+      ]
+    },
+    {
+      "id": "thien_khoc",
+      "tenVN": "Thiên Khốc",
+      "iztroAliases": [
+        "Thiên Khốc",
+        "天哭"
+      ],
+      "nguHanh": "Kim",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1.5,
+      "tuKhoa": [
+        "Ưu tư",
+        "Khẩu khí mạnh",
+        "Buồn phiền"
+      ]
+    },
+    {
+      "id": "thien_hu",
+      "tenVN": "Thiên Hư",
+      "iztroAliases": [
+        "Thiên Hư",
+        "天虛",
+        "天虚"
+      ],
+      "nguHanh": "Thủy",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1.5,
+      "tuKhoa": [
+        "Hư ảo",
+        "Lo lắng",
+        "Thiếu thực tế"
+      ]
+    },
+    {
+      "id": "tang_mon",
+      "tenVN": "Tang Môn",
+      "iztroAliases": [
+        "Tang Môn",
+        "喪門",
+        "丧门"
+      ],
+      "nguHanh": "Mộc",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -2,
+      "tuKhoa": [
+        "Lo âu",
+        "Nặng lòng",
+        "Tang sự"
+      ]
+    },
+    {
+      "id": "bach_ho",
+      "tenVN": "Bạch Hổ",
+      "iztroAliases": [
+        "Bạch Hổ",
+        "白虎"
+      ],
+      "nguHanh": "Kim",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -2,
+      "tuKhoa": [
+        "Bản lĩnh",
+        "Áp lực",
+        "Huyết quang"
+      ]
+    },
+    {
+      "id": "dai_hao",
+      "tenVN": "Đại Hao",
+      "iztroAliases": [
+        "Đại Hao",
+        "大耗"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -2,
+      "tuKhoa": [
+        "Chi tiêu lớn",
+        "Đầu tư mạnh",
+        "Hao tài"
+      ]
+    },
+    {
+      "id": "tieu_hao",
+      "tenVN": "Tiểu Hao",
+      "iztroAliases": [
+        "Tiểu Hao",
+        "小耗"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1.5,
+      "tuKhoa": [
+        "Chi tiêu lặt vặt",
+        "Thay đổi"
+      ]
+    },
+    {
+      "id": "kiep_sat",
+      "tenVN": "Kiếp Sát",
+      "iztroAliases": [
+        "Kiếp Sát",
+        "劫煞",
+        "劫殺"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -2,
+      "tuKhoa": [
+        "Bất ngờ",
+        "Cạnh tranh gắt",
+        "Tai nạn"
+      ]
+    },
+    {
+      "id": "luu_ha",
+      "tenVN": "Lưu Hà",
+      "iztroAliases": [
+        "Lưu Hà",
+        "流霞"
+      ],
+      "nguHanh": "Thủy",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1.5,
+      "tuKhoa": [
+        "Hoạt ngôn",
+        "Sông nước",
+        "Sản nạn"
+      ]
+    },
+    {
+      "id": "phuc_binh",
+      "tenVN": "Phục Binh",
+      "iztroAliases": [
+        "Phục Binh",
+        "伏兵"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1.5,
+      "tuKhoa": [
+        "Mưu kế",
+        "Tiểu nhân",
+        "Đề phòng"
+      ]
+    },
+    {
+      "id": "thien_khong",
+      "tenVN": "Thiên Không",
+      "iztroAliases": [
+        "Thiên Không",
+        "天空"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -2,
+      "tuKhoa": [
+        "Giác ngộ",
+        "Sắc sắc không không",
+        "Thăng trầm"
+      ]
+    },
+    {
+      "id": "tuan",
+      "tenVN": "Tuần",
+      "iztroAliases": [
+        "Tuần",
+        "Tuần Không",
+        "Tuần Trung Không Vong",
+        "旬空"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "dac_biet",
+      "diemCatHung": 0,
+      "tuKhoa": [
+        "Đảo ngược cát hung",
+        "Kìm hãm tiền vận",
+        "Bảo vệ Vô Chính Diệu"
+      ]
+    },
+    {
+      "id": "triet",
+      "tenVN": "Triệt",
+      "iztroAliases": [
+        "Triệt",
+        "Triệt Lộ",
+        "Triệt Không",
+        "截空",
+        "截路"
+      ],
+      "nguHanh": "Kim",
+      "loaiSao": "dac_biet",
+      "diemCatHung": 0,
+      "tuKhoa": [
+        "Cắt đứt",
+        "Chuyển biến mạnh trước 30 tuổi",
+        "Hóa giải Sát tinh"
+      ]
+    }
+  ],
+  "vongThaiTue": [
+    {
+      "tenVN": "Thái Tuế",
+      "iztroAliases": [
+        "Thái Tuế",
+        "歲建",
+        "太歲"
+      ],
+      "nguHanh": "Hỏa",
+      "diemCatHung": 1
+    },
+    {
+      "tenVN": "Thiếu Dương",
+      "iztroAliases": [
+        "Thiếu Dương",
+        "Hối Khí",
+        "晦氣"
+      ],
+      "nguHanh": "Hỏa",
+      "diemCatHung": 1
+    },
+    {
+      "tenVN": "Tang Môn",
+      "iztroAliases": [
+        "Tang Môn",
+        "喪門"
+      ],
+      "nguHanh": "Mộc",
+      "diemCatHung": -2
+    },
+    {
+      "tenVN": "Thiếu Âm",
+      "iztroAliases": [
+        "Thiếu Âm",
+        "Quán Sách",
+        "貫索"
+      ],
+      "nguHanh": "Thủy",
+      "diemCatHung": 1
+    },
+    {
+      "tenVN": "Quan Phù",
+      "iztroAliases": [
+        "Quan Phù",
+        "官符"
+      ],
+      "nguHanh": "Hỏa",
+      "diemCatHung": -1
+    },
+    {
+      "tenVN": "Tử Phù",
+      "iztroAliases": [
+        "Tử Phù",
+        "Tiểu Hao",
+        "死符"
+      ],
+      "nguHanh": "Hỏa",
+      "diemCatHung": -1.5
+    },
+    {
+      "tenVN": "Tuế Phá",
+      "iztroAliases": [
+        "Tuế Phá",
+        "歲破"
+      ],
+      "nguHanh": "Hỏa",
+      "diemCatHung": -1.5
+    },
+    {
+      "tenVN": "Long Đức",
+      "iztroAliases": [
+        "Long Đức",
+        "龍德"
+      ],
+      "nguHanh": "Thủy",
+      "diemCatHung": 2
+    },
+    {
+      "tenVN": "Bạch Hổ",
+      "iztroAliases": [
+        "Bạch Hổ",
+        "白虎"
+      ],
+      "nguHanh": "Kim",
+      "diemCatHung": -2
+    },
+    {
+      "tenVN": "Phúc Đức",
+      "iztroAliases": [
+        "Phúc Đức",
+        "Thiên Đức",
+        "福德"
+      ],
+      "nguHanh": "Thổ",
+      "diemCatHung": 2
+    },
+    {
+      "tenVN": "Điếu Khách",
+      "iztroAliases": [
+        "Điếu Khách",
+        "弔客"
+      ],
+      "nguHanh": "Hỏa",
+      "diemCatHung": -1.5
+    },
+    {
+      "tenVN": "Trực Phù",
+      "iztroAliases": [
+        "Trực Phù",
+        "Bệnh Phù",
+        "病符"
+      ],
+      "nguHanh": "Hỏa",
+      "diemCatHung": -1
+    }
+  ],
+  "vongTrangSinh": [
+    {
+      "tenVN": "Tràng Sinh",
+      "iztroAliases": [
+        "Tràng Sinh",
+        "Trường Sinh",
+        "長生",
+        "长生"
+      ],
+      "nguHanh": "Thủy",
+      "diemCatHung": 2.5
+    },
+    {
+      "tenVN": "Mộc Dục",
+      "iztroAliases": [
+        "Mộc Dục",
+        "沐浴"
+      ],
+      "nguHanh": "Thủy",
+      "diemCatHung": 0
+    },
+    {
+      "tenVN": "Quan Đới",
+      "iztroAliases": [
+        "Quan Đới",
+        "冠帶",
+        "冠带"
+      ],
+      "nguHanh": "Kim",
+      "diemCatHung": 1.5
+    },
+    {
+      "tenVN": "Lâm Quan",
+      "iztroAliases": [
+        "Lâm Quan",
+        "臨官",
+        "临官"
+      ],
+      "nguHanh": "Kim",
+      "diemCatHung": 2
+    },
+    {
+      "tenVN": "Đế Vượng",
+      "iztroAliases": [
+        "Đế Vượng",
+        "帝旺"
+      ],
+      "nguHanh": "Kim",
+      "diemCatHung": 2.5
+    },
+    {
+      "tenVN": "Suy",
+      "iztroAliases": [
+        "Suy",
+        "衰"
+      ],
+      "nguHanh": "Thủy",
+      "diemCatHung": -1
+    },
+    {
+      "tenVN": "Bệnh",
+      "iztroAliases": [
+        "Bệnh",
+        "病"
+      ],
+      "nguHanh": "Hỏa",
+      "diemCatHung": -1.5
+    },
+    {
+      "tenVN": "Tử",
+      "iztroAliases": [
+        "Tử",
+        "死"
+      ],
+      "nguHanh": "Hỏa",
+      "diemCatHung": -1.5
+    },
+    {
+      "tenVN": "Mộ",
+      "iztroAliases": [
+        "Mộ",
+        "墓"
+      ],
+      "nguHanh": "Thổ",
+      "diemCatHung": 0.5
+    },
+    {
+      "tenVN": "Tuyệt",
+      "iztroAliases": [
+        "Tuyệt",
+        "絕",
+        "绝"
+      ],
+      "nguHanh": "Thổ",
+      "diemCatHung": -2
+    },
+    {
+      "tenVN": "Thai",
+      "iztroAliases": [
+        "Thai",
+        "胎"
+      ],
+      "nguHanh": "Thổ",
+      "diemCatHung": 0.5
+    },
+    {
+      "tenVN": "Dưỡng",
+      "iztroAliases": [
+        "Dưỡng",
+        "養",
+        "养"
+      ],
+      "nguHanh": "Mộc",
+      "diemCatHung": 1
+    }
+  ],
+  "vongBacSy": [
+    {
+      "tenVN": "Bác Sỹ",
+      "iztroAliases": [
+        "Bác Sỹ",
+        "Bác Sĩ",
+        "博士"
+      ],
+      "nguHanh": "Thủy",
+      "diemCatHung": 1.5
+    },
+    {
+      "tenVN": "Lực Sỹ",
+      "iztroAliases": [
+        "Lực Sỹ",
+        "Lực Sĩ",
+        "力士"
+      ],
+      "nguHanh": "Hỏa",
+      "diemCatHung": 1
+    },
+    {
+      "tenVN": "Thanh Long",
+      "iztroAliases": [
+        "Thanh Long",
+        "青龍",
+        "青龙"
+      ],
+      "nguHanh": "Thủy",
+      "diemCatHung": 2
+    },
+    {
+      "tenVN": "Tiểu Hao",
+      "iztroAliases": [
+        "Tiểu Hao",
+        "小耗"
+      ],
+      "nguHanh": "Hỏa",
+      "diemCatHung": -1.5
+    },
+    {
+      "tenVN": "Tướng Quân",
+      "iztroAliases": [
+        "Tướng Quân",
+        "將軍",
+        "将军"
+      ],
+      "nguHanh": "Mộc",
+      "diemCatHung": 1
+    },
+    {
+      "tenVN": "Tấu Thư",
+      "iztroAliases": [
+        "Tấu Thư",
+        "奏書",
+        "奏书"
+      ],
+      "nguHanh": "Kim",
+      "diemCatHung": 1.5
+    },
+    {
+      "tenVN": "Phi Liêm",
+      "iztroAliases": [
+        "Phi Liêm",
+        "飛廉",
+        "飞廉"
+      ],
+      "nguHanh": "Hỏa",
+      "diemCatHung": -1
+    },
+    {
+      "tenVN": "Hỷ Thần",
+      "iztroAliases": [
+        "Hỷ Thần",
+        "Hỉ Thần",
+        "喜神"
+      ],
+      "nguHanh": "Hỏa",
+      "diemCatHung": 1.5
+    },
+    {
+      "tenVN": "Bệnh Phù",
+      "iztroAliases": [
+        "Bệnh Phù",
+        "病符"
+      ],
+      "nguHanh": "Thổ",
+      "diemCatHung": -1.5
+    },
+    {
+      "tenVN": "Đại Hao",
+      "iztroAliases": [
+        "Đại Hao",
+        "大耗"
+      ],
+      "nguHanh": "Hỏa",
+      "diemCatHung": -2
+    },
+    {
+      "tenVN": "Phục Binh",
+      "iztroAliases": [
+        "Phục Binh",
+        "伏兵"
+      ],
+      "nguHanh": "Hỏa",
+      "diemCatHung": -1.5
+    },
+    {
+      "tenVN": "Quan Phủ",
+      "iztroAliases": [
+        "Quan Phủ",
+        "官府"
+      ],
+      "nguHanh": "Hỏa",
+      "diemCatHung": -1.5
+    }
+  ]
+}

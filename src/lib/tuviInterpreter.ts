@@ -14,6 +14,7 @@ import type {
   TuViChartData,
 } from './tuviTypes';
 import { getSurroundedIndices } from './tuviEngine';
+import { mapMutagenInfo } from './tuvi-mapper';
 
 const majorStarsDict = majorStarsRaw as Record<string, MajorStarDictEntry>;
 const minorStarsDict = minorStarsRaw as Record<string, MinorStarDictEntry>;
@@ -44,54 +45,51 @@ export interface PalaceInterpretation {
   narrative: StructuredNarrative;
 }
 
-const BRIGHTNESS_SCORE: Record<string, number> = {
-  Miếu: 16,
-  Vượng: 13,
-  Đắc: 10,
-  Lợi: 6,
-  Bình: 2,
-  Bất: -4,
-  Hãm: -10,
-};
-
-function computePalaceScore(chart: TuViChartData, palace: PalaceView): number {
-  let score = 58;
+function rawPalaceDelta(palace: PalaceView): number {
+  let delta = 0;
 
   if (palace.majorStars.length === 0) {
-    score -= 4;
+    delta -= 2.5;
   } else {
     for (const s of palace.majorStars) {
-      score += BRIGHTNESS_SCORE[s.brightness] ?? 2;
-      if (s.mutagen === 'Lộc') score += 8;
-      if (s.mutagen === 'Quyền') score += 7;
-      if (s.mutagen === 'Khoa') score += 8;
-      if (s.mutagen === 'Kỵ') score -= 7;
+      const base = s.diemCoBan > 0 ? s.diemCoBan : 3.5;
+      delta += base * s.heSo * 2.2;
+      if (s.mutagen) {
+        const mInfo = mapMutagenInfo(s.mutagen);
+        if (mInfo) delta += mInfo.diemCatHung * 1.8;
+      }
     }
   }
 
-  for (const s of palace.leftStars) {
-    if (s.type === 'minor') score += 4.5;
-    else score += 2;
-    if (s.mutagen === 'Lộc' || s.mutagen === 'Khoa' || s.mutagen === 'Quyền') score += 5;
+  for (const s of [...palace.leftStars, ...palace.rightStars]) {
+    const coef = s.brightnessShort ? s.heSo : 1;
+    delta += s.diemCatHung * coef * 1.6;
+    if (s.mutagen) {
+      const mInfo = mapMutagenInfo(s.mutagen);
+      if (mInfo) delta += mInfo.diemCatHung * 1.5;
+    }
   }
 
-  for (const s of palace.rightStars) {
-    if (s.type === 'minor') score -= 4.5;
-    else score -= 2;
-    if (s.mutagen === 'Kỵ') score -= 5;
+  if (palace.tuanTrietBadges.length > 0 && palace.majorStars.length > 0) {
+    const avgHeSo = palace.majorStars.reduce((acc, s) => acc + s.heSo, 0) / palace.majorStars.length;
+    delta += avgHeSo < 0.8 ? 4 : -2.5;
   }
 
-  // Tam Phương Tứ Chính subtle boost/drag
+  return delta;
+}
+
+function computePalaceScore(chart: TuViChartData, palace: PalaceView): number {
+  let score = 52 + rawPalaceDelta(palace);
+
+  // Cộng hưởng từ Tam Phương Tứ Chính (Xung chiếu & Tam hợp)
   const surrounded = getSurroundedIndices(palace.index);
   for (const idx of [surrounded.opposite, surrounded.triadA, surrounded.triadB]) {
     const p = chart.palaces[idx];
     if (!p) continue;
-    const cat = p.leftStars.filter((s) => s.type === 'minor').length;
-    const hung = p.rightStars.filter((s) => s.type === 'minor').length;
-    score += (cat - hung) * 1.5;
+    score += rawPalaceDelta(p) * 0.22;
   }
 
-  return Math.max(32, Math.min(96, Math.round(score)));
+  return Math.max(30, Math.min(98, Math.round(score)));
 }
 
 function buildPalaceNarrative(
