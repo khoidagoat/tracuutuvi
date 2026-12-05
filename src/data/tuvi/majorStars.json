@@ -1,0 +1,282 @@
+{
+  "Tử Vi": {
+    "name": "Tử Vi",
+    "hanViet": "Đế Tinh",
+    "element": "Thổ",
+    "yinYang": "Âm Thổ",
+    "group": "Bắc Đẩu Tinh",
+    "huaQi": "Tôn Quý",
+    "summary": "Vua của các chòm sao, tượng trưng cho quyền uy, lãnh đạo, phúc đức và khả năng chế hóa hung tinh.",
+    "personality": "Chính trực, khoan hậu, có cốt cách quản trị, trọng thể diện, tư duy bao quát và bản lĩnh vững vàng trước nghịch cảnh.",
+    "brightnessMeanings": {
+      "Miếu": "Đế tinh đắc vị, khí chất tôn quý, dễ nắm giữ trọng trách, được quý nhân phò trợ, sự nghiệp hanh thông.",
+      "Vượng": "Uy quyền vững chãi, khả năng tổ chức và dẫn dắt xuất sắc, có tiếng nói và vị thế xã hội.",
+      "Đắc": "Có tài xoay xở, kiên định, biết tiến thoái hợp thời, công danh bền bỉ theo năm tháng.",
+      "Lợi": "Tài trí ổn định, thích hợp vai trò điều phối, cần thêm cát tinh phụ tá để phát huy hết uy lực.",
+      "Bình": "Tính cách điềm đạm nhưng dễ do dự, cần sự trợ lực của Tả Phù, Hữu Bật, Khôi Việt để bứt phá.",
+      "Bất": "Đế tinh cô độc nếu thiếu tả hữu phò tá, dễ vất vả tâm trí vì ôm đồm trách nhiệm.",
+      "Hãm": "Uy lực suy giảm, dễ gặp cảnh hữu danh vô thực hoặc áp lực nặng nề, nên lấy đức phục người."
+    },
+    "advice": "Phát huy tinh thần bao dung và cầu hiền; tránh độc đoán hay quá nặng thể diện mà bỏ lỡ cơ hội hợp tác."
+  },
+  "Thiên Cơ": {
+    "name": "Thiên Cơ",
+    "hanViet": "Thiện Tinh",
+    "element": "Mộc",
+    "yinYang": "Âm Mộc",
+    "group": "Nam Đẩu Tinh",
+    "huaQi": "Thiện, Trí Tuệ",
+    "summary": "Chủ về mưu lược, trí tuệ, sự linh hoạt, tham mưu và biến hóa không ngừng.",
+    "personality": "Thông minh, nhạy bén, giàu lòng trắc ẩn, giỏi phân tích chiến lược nhưng tâm tư hay suy nghĩ nhiều.",
+    "brightnessMeanings": {
+      "Miếu": "Trí tuệ sắc bén, mưu lược cao minh, rất hợp làm cố vấn, công nghệ, hoạch định chiến lược.",
+      "Vượng": "Nhanh nhạy thời cuộc, xoay chuyển tình thế khéo léo, nhân duyên tốt và có tài ngoại giao.",
+      "Đắc": "Tư duy logic, ham học hỏi, dễ thành công trong các ngành nghề chuyên môn và nghiên cứu.",
+      "Lợi": "Khéo léo ứng biến, cuộc sống có nhiều dịch chuyển tích cực, cần giữ sự tập trung.",
+      "Bình": "Suy nghĩ nhiều dễ phân tâm, nên kiên định một mục tiêu dài hạn thay vì đổi hướng liên tục.",
+      "Bất": "Dễ rơi vào lo âu, đa nghi hoặc thiếu dứt khoát khi đứng trước lựa chọn lớn.",
+      "Hãm": "Tâm trí bất an, hay thay đổi chỗ ở hoặc công việc, cần tu dưỡng sự tĩnh tại."
+    },
+    "advice": "Biến sự nhạy bén thành hành động cụ thể, tránh suy nghĩ quá mức gây hao tổn tinh thần."
+  },
+  "Thái Dương": {
+    "name": "Thái Dương",
+    "hanViet": "Quý Tinh",
+    "element": "Hỏa",
+    "yinYang": "Dương Hỏa",
+    "group": "Trung Thiên Tinh",
+    "huaQi": "Quý, Quang Minh",
+    "summary": "Biểu tượng của mặt trời, ánh sáng, danh dự, phụ thân, nam giới và tinh thần phụng sự.",
+    "personality": "Quang minh lỗi lạc, nhiệt huyết, hào sảng, trọng chữ tín, thích cống hiến và bảo bọc người khác.",
+    "brightnessMeanings": {
+      "Miếu": "Nhật lệ trung thiên: danh vọng rực rỡ, sự nghiệp quang minh, uy tín lớn và sức khỏe dồi dào.",
+      "Vượng": "Nhiệt tâm, năng lượng tích cực lan tỏa, dễ đạt thành tựu trong quản lý, giáo dục, truyền thông.",
+      "Đắc": "Công việc minh bạch, có chí tiến thủ, được cấp trên tin cậy và bạn bè quý mến.",
+      "Lợi": "Có tinh thần trách nhiệm cao, càng về hậu vận danh tiếng càng vững.",
+      "Bình": "Ánh sáng vừa phải, làm nhiều hưởng vừa, cần kiên trì bồi đắp chuyên môn.",
+      "Bất": "Nhật trầm thủy để: vất vả âm thầm, hay lo toan cho gia đạo nhưng ít được ghi nhận xứng đáng.",
+      "Hãm": "Ánh sáng suy yếu (ban đêm), dễ hao tâm tổn sức, cần chú ý thị lực, tim mạch và cân bằng nghỉ ngơi."
+    },
+    "advice": "Giữ ngọn lửa nhiệt huyết nhưng biết lượng sức, tránh ôm đồm việc người khác thành gánh nặng."
+  },
+  "Vũ Khúc": {
+    "name": "Vũ Khúc",
+    "hanViet": "Tài Tinh",
+    "element": "Kim",
+    "yinYang": "Âm Kim",
+    "group": "Bắc Đẩu Tinh",
+    "huaQi": "Tài, Quả Quyết",
+    "summary": "Chính tài tinh bậc nhất trong Tử Vi, chủ về tài chính, thực thi, kỷ luật và ý chí sắt đá.",
+    "personality": "Thẳng thắn, quyết đoán, trọng thực tế, kỷ luật cao, làm việc dứt khoát nhưng đôi khi hơi khô khan.",
+    "brightnessMeanings": {
+      "Miếu": "Tài tinh đắc địa: nhạy bén tiền bạc, giàu năng lực quản trị tài sản, kinh doanh và tài chính vững mạnh.",
+      "Vượng": "Ý chí kiên cường, hành động hiệu quả, dễ gây dựng cơ nghiệp từ năng lực thực chất.",
+      "Đắc": "Cần cù, tiết chế tốt, tích lũy tài sản bền vững theo thời gian.",
+      "Lợi": "Thích hợp nghề kỹ thuật, tài chính, quân đội hoặc vận hành doanh nghiệp.",
+      "Bình": "Tài vận ổn định nếu biết hợp tác, tránh cứng nhắc trong giao tiếp tình cảm.",
+      "Bất": "Có xu hướng cô đơn trong quan điểm, tiền bạc đến rồi đi nếu thiếu kế hoạch dự phòng.",
+      "Hãm": "Dễ gặp trắc trở tài chính hoặc cô khắc tình duyên, cần học cách mềm mỏng và lắng nghe."
+    },
+    "advice": "Kết hợp kỷ luật tài chính với sự mềm dẻo trong đối nhân xử thế để tài lộc và nhân hòa song hành."
+  },
+  "Thiên Đồng": {
+    "name": "Thiên Đồng",
+    "hanViet": "Phúc Tinh",
+    "element": "Thủy",
+    "yinYang": "Dương Thủy",
+    "group": "Nam Đẩu Tinh",
+    "huaQi": "Phúc, Hòa Hợp",
+    "summary": "Ngôi sao chủ về phúc hậu, an vui, tuổi thọ, nghệ thuật và khả năng thích nghi ôn hòa.",
+    "personality": "Hiền hòa, lạc quan, giàu cảm xúc, yêu thích cái đẹp và sự bình yên, ít thích tranh đoạt.",
+    "brightnessMeanings": {
+      "Miếu": "Phúc lộc song toàn, tâm tính an nhiên, gặp dữ hóa lành, cuộc sống nhiều niềm vui và quý nhân.",
+      "Vượng": "Hòa đồng, có khiếu thẩm mỹ, ngoại giao khéo léo, hậu vận an nhàn sung túc.",
+      "Đắc": "Dễ thích nghi với hoàn cảnh mới, công việc nhẹ nhàng hoặc mang tính sáng tạo, dịch vụ.",
+      "Lợi": "Có phúc khí nâng đỡ, nên giữ kỷ luật bản thân để tránh tâm lý cầu an quá mức.",
+      "Bình": "Cuộc sống bình ổn nhưng thiếu động lực bứt phá nếu không có sát tinh kích thích nhẹ.",
+      "Bất": "Dễ cả nể hoặc thay đổi sở thích nhanh, cần người đồng hành kiên định.",
+      "Hãm": "Tâm lý dễ dao động, hay buồn phiền chuyện tình cảm, cần rèn luyện nghị lực và thói quen kỷ luật."
+    },
+    "advice": "Trân trọng phúc khí trời ban nhưng vẫn cần chủ động đặt mục tiêu dài hạn, tránh trì hoãn."
+  },
+  "Liêm Trinh": {
+    "name": "Liêm Trinh",
+    "hanViet": "Tù Tinh / Thứ Đào Hoa",
+    "element": "Hỏa",
+    "yinYang": "Âm Hỏa",
+    "group": "Bắc Đẩu Tinh",
+    "huaQi": "Tù, Liêm Khiết, Đào Hoa",
+    "summary": "Ngôi sao phức tạp giàu nội lực, chủ về pháp độ, chính trị, liêm chính và sức hút đào hoa.",
+    "personality": "Thông minh, cá tính mạnh, giàu khát vọng, có nguyên tắc riêng, vừa quyến rũ vừa nghiêm khắc.",
+    "brightnessMeanings": {
+      "Miếu": "Thanh liêm chính trực, tài năng quản trị và ngoại giao sắc sảo, dễ giữ chức vụ cao.",
+      "Vượng": "Sức hút cá nhân mạnh, quyết tâm cao độ, thành công trong luật pháp, nghệ thuật hoặc quản lý.",
+      "Đắc": "Khéo léo xoay chuyển giữa nguyên tắc và thực tế, có năng lực cạnh tranh tốt.",
+      "Lợi": "Nội tâm sâu sắc, hợp làm việc độc lập hoặc lĩnh vực đòi hỏi sự tinh tế.",
+      "Bình": "Cảm xúc và lý trí hay giằng co, cần giữ chuẩn mực đạo đức và pháp lý rõ ràng.",
+      "Bất": "Dễ vướng thị phi hoặc áp lực tinh thần nếu nóng nảy, bốc đồng.",
+      "Hãm": "Cẩn trọng giấy tờ pháp lý, kiện tụng và rắc rối tình cảm; tránh lối sống cực đoan."
+    },
+    "advice": "Giữ tâm sáng và kỷ luật bản thân trước cám dỗ, biến nội lực mạnh mẽ thành động lực sáng tạo."
+  },
+  "Thiên Phủ": {
+    "name": "Thiên Phủ",
+    "hanViet": "Lệnh Tinh / Kho Tài Lộc",
+    "element": "Thổ",
+    "yinYang": "Dương Thổ",
+    "group": "Nam Đẩu Tinh",
+    "huaQi": "Hiền, Kho Tàng",
+    "summary": "Nam Đẩu Đế Tinh, tượng trưng cho ngân khố, sự bảo toàn, điền sản và phong thái ung dung.",
+    "personality": "Điềm đạm, cẩn trọng, đáng tin cậy, có năng lực tích lũy và giữ gìn thành quả rất tốt.",
+    "brightnessMeanings": {
+      "Miếu": "Kho lộc đầy đặn: tài chính vững vàng, giỏi quản trị tài sản, gia đạo ổn định và có uy tín.",
+      "Vượng": "Phong thái đĩnh đạc, làm việc chắc chắn, dễ trở thành chỗ dựa vững vàng cho tập thể.",
+      "Đắc": "Biết tích cóp, có duyên với bất động sản, tài chính, quản trị nguồn lực.",
+      "Lợi": "An toàn, thận trọng, ít gặp biến động lớn nếu đi đúng quỹ đạo sở trường.",
+      "Bình": "Tính tình bảo thủ nhẹ, cần mở lòng đón nhận cái mới để không bị chậm nhịp.",
+      "Bất": "Dễ giữ quá chặt hoặc lo xa quá mức; cần kiểm tra kỹ tính thanh khoản khi đầu tư.",
+      "Hãm": "Kho lộ nếu gặp Không Kiếp: cẩn trọng hao hụt tài sản vì chủ quan hoặc tin nhầm người."
+    },
+    "advice": "Phát huy khả năng quản trị và tích lũy bền vững, đồng thời linh hoạt đổi mới đúng lúc."
+  },
+  "Thái Âm": {
+    "name": "Thái Âm",
+    "hanViet": "Phú Tinh",
+    "element": "Thủy",
+    "yinYang": "Âm Thủy",
+    "group": "Trung Thiên Tinh",
+    "huaQi": "Phú, Nhu Thuận",
+    "summary": "Biểu tượng của mặt trăng, điền trạch, tài sản ngầm, mẫu thân, nữ giới và chiều sâu nội tâm.",
+    "personality": "Tinh tế, dịu dàng, giàu trí tưởng tượng, chu đáo, yêu nghệ thuật và có khiếu tích sản.",
+    "brightnessMeanings": {
+      "Miếu": "Nguyệt lãng thiên môn: giàu sang thanh nhã, điền sản dồi dào, tâm hồn cao đẹp và trực giác chuẩn xác.",
+      "Vượng": "Thuận lợi về bất động sản, tài chính tích lũy, nghệ thuật và đời sống gia đình êm ấm.",
+      "Đắc": "Khéo léo, điềm tĩnh, giỏi chăm lo hậu phương và quản lý chi tiết.",
+      "Lợi": "Có duyên tài lộc âm thầm, hợp công việc sáng tạo, chăm sóc, tài chính.",
+      "Bình": "Tâm trạng nhạy cảm theo hoàn cảnh, cần giữ tinh thần lạc quan.",
+      "Bất": "Dễ suy nghĩ nội tâm, muộn phiền vì gia đạo hoặc thiếu tự tin thể hiện mình.",
+      "Hãm": "Nhật nguyệt phản bối (ban ngày): vất vả bôn ba, dễ hao tổn tình cảm, nên chú ý giấc ngủ và sức khỏe."
+    },
+    "advice": "Tin vào trực giác tinh tế nhưng đừng để cảm xúc chi phối quyết định tài chính và tình cảm."
+  },
+  "Tham Lang": {
+    "name": "Tham Lang",
+    "hanViet": "Đào Hoa Tinh / Dục Vọng",
+    "element": "Thủy",
+    "yinYang": "Dương Thủy (đới Mộc)",
+    "group": "Bắc Đẩu Tinh",
+    "huaQi": "Đào Hoa, Đa Tài",
+    "summary": "Ngôi sao của khát vọng, giao tiếp xã hội, nghệ thuật, huyền học và sức sống mãnh liệt.",
+    "personality": "Hoạt bát, đa tài, khéo léo trong giao tế, nhiều đam mê, thích khám phá và chinh phục cái mới.",
+    "brightnessMeanings": {
+      "Miếu": "Đa tài đa nghệ, giao thiệp rộng, dễ đạt danh lợi lớn đặc biệt từ trung vận trở đi.",
+      "Vượng": "Sức hút mạnh mẽ, linh hoạt nắm bắt cơ hội kinh doanh, truyền thông, giải trí.",
+      "Đắc": "Khéo ứng xử, nhiều sáng kiến, hợp nghề cần sức thuyết phục và sáng tạo.",
+      "Lợi": "Năng động, thích trải nghiệm, cần tiết chế ham muốn dàn trải.",
+      "Bình": "Dễ đứng núi này trông núi nọ nếu thiếu kỷ luật cá nhân.",
+      "Bất": "Dễ vướng thị phi tình ái hoặc tiêu xài theo cảm hứng.",
+      "Hãm": "Ham muốn quá đà dễ dẫn đến thất thoát hoặc mệt mỏi, rất cần Hỏa/Linh hoặc tu tập tiết chế."
+    },
+    "advice": "Tập trung đam mê vào một lĩnh vực mũi nhọn và giữ ranh giới lành mạnh trong các mối quan hệ."
+  },
+  "Cự Môn": {
+    "name": "Cự Môn",
+    "hanViet": "Ám Tinh / Khẩu Thiệt",
+    "element": "Thủy",
+    "yinYang": "Âm Thủy",
+    "group": "Bắc Đẩu Tinh",
+    "huaQi": "Ám, Ngôn Ngữ",
+    "summary": "Chủ về ngôn ngữ, biện luận, nghiên cứu chiều sâu, nghi ngờ và thử thách thị phi.",
+    "personality": "Sắc sảo, quan sát tinh tường, nói năng có trọng lượng, thích tìm hiểu bản chất vấn đề.",
+    "brightnessMeanings": {
+      "Miếu": "Thạch trung ẩn ngọc: tài ăn nói xuất chúng, sắc bén trong luật, giảng dạy, truyền thông, ngoại giao.",
+      "Vượng": "Tư duy phản biện tốt, phân tích sâu sắc, nói là làm và tạo được uy tín chuyên môn.",
+      "Đắc": "Có năng lực thuyết phục, hợp nghiên cứu, tư vấn, thương thuyết.",
+      "Lợi": "Chăm chỉ tìm tòi, càng tích lũy kinh nghiệm lời nói càng có giá trị.",
+      "Bình": "Hay suy xét kỹ lưỡng dẫn đến đa nghi, dễ có hiểu lầm nhỏ trong giao tiếp.",
+      "Bất": "Dễ gặp chuyện khẩu thiệt thị phi nếu thiếu sự tiết chế lời nói.",
+      "Hãm": "Hay lo âu, vướng tranh cãi hoặc bất hòa gia đạo; cần học cách nói lời hòa ái và minh bạch."
+    },
+    "advice": "Dùng lời nói để khai mở và kết nối thay vì tranh thắng; sự minh bạch sẽ hóa giải mọi nghi kỵ."
+  },
+  "Thiên Tướng": {
+    "name": "Thiên Tướng",
+    "hanViet": "Ấn Tinh",
+    "element": "Thủy",
+    "yinYang": "Dương Thủy",
+    "group": "Nam Đẩu Tinh",
+    "huaQi": "Ấn, Công Bình",
+    "summary": "Biểu tượng của ấn tín, tể tướng, lòng trượng nghĩa, sự công minh và phong độ lịch thiệp.",
+    "personality": "Đôn hậu, trọng nghĩa khí, công tư phân minh, biết lắng nghe và sẵn sàng giúp đỡ kẻ yếu.",
+    "brightnessMeanings": {
+      "Miếu": "Ấn tinh rạng rỡ: có chức quyền hoặc vị thế cố vấn cao, được tín nhiệm tuyệt đối.",
+      "Vượng": "Phong thái đĩnh đạc, công danh thuận lợi, giỏi điều hòa mâu thuẫn trong tập thể.",
+      "Đắc": "Trung thành, tận tụy, hợp vai trò quản lý, nhân sự, pháp chế, đối ngoại.",
+      "Lợi": "Sống có trước có sau, thường được người trên nâng đỡ và cấp dưới kính nể.",
+      "Bình": "Đôi khi quá cả nể hoặc gánh vác thay người khác.",
+      "Bất": "Dễ bị áp lực vì đứng giữa các phe phái, cần giữ lập trường vững.",
+      "Hãm": "Ấn bị sứt mẻ nếu gặp Hình Kỵ/Triệt: cẩn trọng văn bản, hợp đồng và bảo vệ uy tín cá nhân."
+    },
+    "advice": "Giữ vững nguyên tắc công minh nhưng tránh bảo lãnh hay đứng mũi chịu sào thiếu cân nhắc."
+  },
+  "Thiên Lương": {
+    "name": "Thiên Lương",
+    "hanViet": "Ấm Tinh / Thọ Tinh",
+    "element": "Mộc",
+    "yinYang": "Dương Mộc (đới Thổ)",
+    "group": "Nam Đẩu Tinh",
+    "huaQi": "Ấm, Che Chở, Trường Thọ",
+    "summary": "Ngôi sao che chở, giải ách, chủ về đạo đức, y học, giáo dục và sự trường thọ.",
+    "personality": "Từ tâm, điềm tĩnh, sống có nguyên tắc đạo lý, thích khuyên giải và bảo bọc người thân.",
+    "brightnessMeanings": {
+      "Miếu": "Phúc thọ miên trường: gặp hung hóa cát, rất hợp ngành y dược, giáo dục, luật pháp, tâm linh.",
+      "Vượng": "Uy tín đạo đức cao, được mọi người kính trọng như bậc thầy hoặc trưởng bối.",
+      "Đắc": "Tâm tính ngay thẳng, có năng lực hóa giải khủng hoảng bằng sự bình tĩnh.",
+      "Lợi": "Cuộc sống thanh cao, ít chạy theo vật chất phù phiếm nhưng vẫn đủ đầy.",
+      "Bình": "Có phần nghiêm nghị hoặc thích dạy bảo người khác, nên mềm mỏng hơn.",
+      "Bất": "Dễ cô độc trong quan điểm vì quá lý tưởng hóa.",
+      "Hãm": "Hay lo chuyện bao đồng, vất vả vì người thân, cần chú ý cân bằng giữa lý tưởng và thực tế."
+    },
+    "advice": "Mang lòng từ ái giúp đời bằng trí tuệ tỉnh táo, tránh biến sự quan tâm thành áp đặt."
+  },
+  "Thất Sát": {
+    "name": "Thất Sát",
+    "hanViet": "Tướng Tinh",
+    "element": "Kim",
+    "yinYang": "Dương Kim (đới Hỏa)",
+    "group": "Nam Đẩu Tinh",
+    "huaQi": "Quyền, Sát Phạt, Đột Phá",
+    "summary": "Đại tướng nơi sa trường, tượng trưng cho bản lĩnh tiên phong, đột phá và uy quyền độc lập.",
+    "personality": "Mạnh mẽ, quả cảm, dám nghĩ dám làm, ghét sự ràng buộc, trực tính và chịu áp lực cực tốt.",
+    "brightnessMeanings": {
+      "Miếu": "Thất Sát triều đẩu: anh hùng lập nghiệp lớn, bản lĩnh phi thường, bứt phá qua mọi nghịch cảnh.",
+      "Vượng": "Quyết đoán, tốc chiến tốc thắng, rất hợp khởi nghiệp, kỹ thuật, quân sự hoặc quản trị khủng hoảng.",
+      "Đắc": "Tự lực cánh sinh thành công, càng thử thách càng tôi luyện nên bản lĩnh.",
+      "Lợi": "Thẳng thắn, năng lượng hành động cao, cần rèn thêm sự kiên nhẫn.",
+      "Bình": "Cuộc đời có nhiều bước ngoặt lớn, cần giữ cái đầu lạnh.",
+      "Bất": "Dễ nóng nảy, đơn độc vì cá tính quá mạnh.",
+      "Hãm": "Biến động mạnh và dễ tổn thương sức khỏe/va chạm; nên lấy nhu thắng cương và tránh mạo hiểm."
+    },
+    "advice": "Lấy sự điềm tĩnh làm vỏ bọc cho thanh gươm sắc bén, biết chọn trận đánh đáng giá."
+  },
+  "Phá Quân": {
+    "name": "Phá Quân",
+    "hanViet": "Hao Tinh / Tiên Phong",
+    "element": "Thủy",
+    "yinYang": "Âm Thủy",
+    "group": "Bắc Đẩu Tinh",
+    "huaQi": "Hao, Cải Cách, Sáng Tạo",
+    "summary": "Chủ về sự phá bỏ cái cũ để kiến tạo cái mới, tiên phong cải cách và biến động lớn.",
+    "personality": "Táo bạo, giàu sáng tạo, không thích lối mòn, hào phóng, dám đổi mới toàn diện.",
+    "brightnessMeanings": {
+      "Miếu": "Cải cách thành công rực rỡ: phá cũ lập mới đúng thời, tạo dựng sự nghiệp đột phá.",
+      "Vượng": "Ý tưởng độc đáo, năng lực tái cấu trúc mạnh mẽ, hợp lĩnh vực đổi mới sáng tạo.",
+      "Đắc": "Dám chấp nhận rủi ro có tính toán, càng trải nghiệm nhiều càng bản lĩnh.",
+      "Lợi": "Hợp công việc năng động, thiết kế, công nghệ hoặc khai phá thị trường mới.",
+      "Bình": "Dễ làm xong rồi bỏ dở nếu thiếu người giữ thành quả bên cạnh.",
+      "Bất": "Thăng trầm tài lộc và chỗ ở, cần học cách quản trị rủi ro.",
+      "Hãm": "Dễ hao tán tiền bạc hoặc phá vỡ quan hệ vì bốc đồng; cần thận trọng trước mọi quyết định thay đổi lớn."
+    },
+    "advice": "Hãy cải cách có lộ trình và xây đội ngũ giữ thành quả, đừng phá bỏ khi chưa có phương án thay thế."
+  }
+}

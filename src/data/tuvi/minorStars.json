@@ -1,0 +1,436 @@
+{
+  "Tả Phù": {
+    "name": "Tả Phù",
+    "category": "Lục Cát Tinh",
+    "polarity": "cat",
+    "element": "Thổ",
+    "meaning": "Sao trợ lực hàng đầu bên trái, chủ về quý nhân đồng hành, cộng sự đắc lực và sự nâng đỡ từ tập thể."
+  },
+  "Hữu Bật": {
+    "name": "Hữu Bật",
+    "category": "Lục Cát Tinh",
+    "polarity": "cat",
+    "element": "Thủy",
+    "meaning": "Sao trợ lực bên phải, chủ về tài xoay xở khéo léo, bạn bè hỗ trợ âm thầm và tăng cường phúc lộc."
+  },
+  "Văn Xương": {
+    "name": "Văn Xương",
+    "category": "Lục Cát Tinh",
+    "polarity": "cat",
+    "element": "Kim",
+    "meaning": "Chủ về học vấn, thi cử, bằng cấp, tư duy mạch lạc, văn chương và danh tiếng trí thức."
+  },
+  "Văn Khúc": {
+    "name": "Văn Khúc",
+    "category": "Lục Cát Tinh",
+    "polarity": "cat",
+    "element": "Thủy",
+    "meaning": "Chủ về tài hoa nghệ thuật, hùng biện, sự linh hoạt ứng biến và sức hút trí tuệ."
+  },
+  "Thiên Khôi": {
+    "name": "Thiên Khôi",
+    "category": "Lục Cát Tinh",
+    "polarity": "cat",
+    "element": "Hỏa",
+    "meaning": "Dương Quý Nhân: chủ về cơ hội rõ ràng, người bề trên nâng đỡ, đỗ đạt đầu bảng và giải nạn kịp thời."
+  },
+  "Thiên Việt": {
+    "name": "Thiên Việt",
+    "category": "Lục Cát Tinh",
+    "polarity": "cat",
+    "element": "Hỏa",
+    "meaning": "Âm Quý Nhân: chủ về sự giúp đỡ kín đáo, cơ duyên bất ngờ và quý nhân khác giới hỗ trợ."
+  },
+  "Lộc Tồn": {
+    "name": "Lộc Tồn",
+    "category": "Quý Tinh / Tài Tinh",
+    "polarity": "cat",
+    "element": "Thổ",
+    "meaning": "Chủ về tiền bạc tích lũy, bổng lộc bền vững, sự cẩn trọng và phúc giải ách; đi kèm Kình Đà nên dễ phải tự lực."
+  },
+  "Thiên Mã": {
+    "name": "Thiên Mã",
+    "category": "Động Tinh",
+    "polarity": "cat",
+    "element": "Hỏa",
+    "meaning": "Chủ về dịch chuyển, đi xa, năng động, thăng tiến nhanh qua hành động và buôn bán phương xa."
+  },
+  "Kình Dương": {
+    "name": "Kình Dương",
+    "category": "Lục Sát Tinh",
+    "polarity": "hung",
+    "element": "Kim",
+    "meaning": "Chủ về sự quyết liệt, bộc trực, xung đột hoặc thương tích kim loại; đắc địa lại tạo ý chí bứt phá mạnh."
+  },
+  "Đà La": {
+    "name": "Đà La",
+    "category": "Lục Sát Tinh",
+    "polarity": "hung",
+    "element": "Kim",
+    "meaning": "Chủ về sự trì trệ, dây dưa, ám hại ngầm hoặc suy nghĩ quanh quẩn; đắc địa cho sự bền bỉ kiên trì."
+  },
+  "Hỏa Tinh": {
+    "name": "Hỏa Tinh",
+    "category": "Lục Sát Tinh",
+    "polarity": "hung",
+    "element": "Hỏa",
+    "meaning": "Chủ về bùng nổ nhanh, nóng nảy, đột biến; khi hợp cách với Tham Lang tạo thành cách cục phát tài bất ngờ."
+  },
+  "Linh Tinh": {
+    "name": "Linh Tinh",
+    "category": "Lục Sát Tinh",
+    "polarity": "hung",
+    "element": "Hỏa",
+    "meaning": "Chủ về sự âm ỉ, sắc sảo, phản ứng nhanh và áp lực tinh thần; đắc địa hỗ trợ mưu lược và tài lộc."
+  },
+  "Địa Không": {
+    "name": "Địa Không",
+    "category": "Lục Sát Tinh",
+    "polarity": "hung",
+    "element": "Hỏa",
+    "meaning": "Chủ về tư duy khác biệt, phá cách, biến động bất ngờ về tài sản và tâm linh sâu sắc."
+  },
+  "Địa Kiếp": {
+    "name": "Địa Kiếp",
+    "category": "Lục Sát Tinh",
+    "polarity": "hung",
+    "element": "Hỏa",
+    "meaning": "Chủ về thử thách khắc nghiệt, hao tán đột ngột nhưng cũng mang lại trực giác nhạy bén và sức sáng tạo táo bạo."
+  },
+  "Hóa Lộc": {
+    "name": "Hóa Lộc",
+    "category": "Tứ Hóa",
+    "polarity": "cat",
+    "element": "Mộc",
+    "meaning": "Biến sao đi cùng thành nguồn tài lộc, nhân duyên tốt đẹp, sự thoải mái và cơ hội sinh lợi."
+  },
+  "Hóa Quyền": {
+    "name": "Hóa Quyền",
+    "category": "Tứ Hóa",
+    "polarity": "cat",
+    "element": "Mộc",
+    "meaning": "Gia tăng quyền lực, ý chí làm chủ, năng lực kiểm soát và sự quyết đoán trong hành động."
+  },
+  "Hóa Khoa": {
+    "name": "Hóa Khoa",
+    "category": "Tứ Hóa",
+    "polarity": "cat",
+    "element": "Thủy",
+    "meaning": "Đệ nhất giải thần: chủ về danh tiếng, học thức, sự thanh cao, quý nhân và hóa giải tai ương."
+  },
+  "Hóa Kỵ": {
+    "name": "Hóa Kỵ",
+    "category": "Tứ Hóa",
+    "polarity": "hung",
+    "element": "Thủy",
+    "meaning": "Chủ về trắc trở, thị phi, chấp niệm và sự đòi hỏi khắt khe; đồng thời thúc đẩy chuyên sâu nếu biết chuyển hóa."
+  },
+  "Hồng Loan": {
+    "name": "Hồng Loan",
+    "category": "Đào Hoa Tinh",
+    "polarity": "cat",
+    "element": "Thủy",
+    "meaning": "Chủ về hỷ tín, hôn nhân, duyên dáng, thẩm mỹ và sức hấp dẫn tự nhiên."
+  },
+  "Thiên Hỷ": {
+    "name": "Thiên Hỷ",
+    "category": "Đào Hoa Tinh",
+    "polarity": "cat",
+    "element": "Thủy",
+    "meaning": "Chủ về niềm vui, tin mừng, cưới hỏi, sinh nở và tâm trạng lạc quan."
+  },
+  "Đào Hoa": {
+    "name": "Đào Hoa",
+    "category": "Đào Hoa Tinh",
+    "polarity": "cat",
+    "element": "Mộc",
+    "meaning": "Chủ về nhân duyên, nghệ thuật, sự thu hút người khác phái và giao tế xã hội."
+  },
+  "Hàm Trì": {
+    "name": "Hàm Trì",
+    "category": "Đào Hoa Tinh",
+    "polarity": "neutral",
+    "element": "Thủy",
+    "meaning": "Chủ về cảm xúc lãng mạn, duyên ngầm và sự say mê nghệ thuật, cần tiết chế tránh đa tình."
+  },
+  "Thiên Diêu": {
+    "name": "Thiên Diêu",
+    "category": "Đào Hoa / Sát Phụ",
+    "polarity": "hung",
+    "element": "Thủy",
+    "meaning": "Chủ về sức quyến rũ, đa tình, nghi ngờ hoặc duyên với huyền học, y thuật nếu hội cát tinh."
+  },
+  "Thiên Hình": {
+    "name": "Thiên Hình",
+    "category": "Hình Sát Tinh",
+    "polarity": "hung",
+    "element": "Hỏa",
+    "meaning": "Chủ về kỷ luật, pháp luật, phẫu thuật và sự nghiêm khắc; đắc địa rất hợp ngành y, luật, quân đội."
+  },
+  "Thiên Không": {
+    "name": "Thiên Không",
+    "category": "Không Vong Tinh",
+    "polarity": "hung",
+    "element": "Hỏa",
+    "meaning": "Chủ về sự buông bỏ, hư ảo, sáng tạo phi truyền thống và giác ngộ tâm linh."
+  },
+  "Tuần Không": {
+    "name": "Tuần Không",
+    "category": "Không Vong",
+    "polarity": "neutral",
+    "element": "Hỏa",
+    "meaning": "Tuần Trung Không Vong: làm chậm và kìm bớt sát tinh hoặc giảm độ rực rỡ ở tiền vận, về hậu vận dần mở."
+  },
+  "Tuần Trung": {
+    "name": "Tuần Trung",
+    "category": "Không Vong",
+    "polarity": "neutral",
+    "element": "Hỏa",
+    "meaning": "Tuần Trung Không Vong: có tác dụng ngăn cách, chế hóa hung sát và tạo bước ngoặt chuyển hóa giữa các giai đoạn."
+  },
+  "Triệt Lộ": {
+    "name": "Triệt Lộ",
+    "category": "Không Vong",
+    "polarity": "neutral",
+    "element": "Kim",
+    "meaning": "Triệt Lộ Không Vong: tác động mạnh ở nửa đời đầu, ngắt bớt sự thái quá của chính tinh hoặc chặn đứng sát tinh."
+  },
+  "Triệt Không": {
+    "name": "Triệt Không",
+    "category": "Không Vong",
+    "polarity": "neutral",
+    "element": "Kim",
+    "meaning": "Triệt Lộ Không Vong: làm gián đoạn hoặc chuyển hướng dòng khí ở cung đóng, mạnh nhất trước năm 30 tuổi."
+  },
+  "Không Vong": {
+    "name": "Không Vong",
+    "category": "Không Vong",
+    "polarity": "neutral",
+    "element": "Hỏa",
+    "meaning": "Giảm cường độ các sao đồng cung, thiên về sự trống trải vật chất nhưng giàu chiêm nghiệm."
+  },
+  "Ân Quang": {
+    "name": "Ân Quang",
+    "category": "Quý Tinh",
+    "polarity": "cat",
+    "element": "Hỏa",
+    "meaning": "Chủ về ân phúc, tôn kính, sự nâng đỡ nhân hậu và gặp may mắn bất ngờ lúc khó khăn."
+  },
+  "Thiên Quý": {
+    "name": "Thiên Quý",
+    "category": "Quý Tinh",
+    "polarity": "cat",
+    "element": "Thổ",
+    "meaning": "Chủ về danh giá, lòng biết ơn, được quý nhân che chở và phúc đức từ gia tiên."
+  },
+  "Tam Thai": {
+    "name": "Tam Thai",
+    "category": "Cát Tinh",
+    "polarity": "cat",
+    "element": "Thủy",
+    "meaning": "Chủ về địa vị, sự thăng tiến, bề thế và trật tự ổn định."
+  },
+  "Bát Tọa": {
+    "name": "Bát Tọa",
+    "category": "Cát Tinh",
+    "polarity": "cat",
+    "element": "Mộc",
+    "meaning": "Chủ về chỗ đứng vững vàng, nhàn nhã, được người xung quanh tôn trọng."
+  },
+  "Long Trì": {
+    "name": "Long Trì",
+    "category": "Cát Tinh",
+    "polarity": "cat",
+    "element": "Thủy",
+    "meaning": "Chủ về sự thanh tao, khéo tay, duyên với nhà cửa đất đai và khứu giác tinh tế."
+  },
+  "Phụng Các": {
+    "name": "Phụng Các",
+    "category": "Cát Tinh",
+    "polarity": "cat",
+    "element": "Thổ",
+    "meaning": "Chủ về văn chương, thanh danh, nhà cửa khang trang và khí chất thanh lịch."
+  },
+  "Thiên Quan": {
+    "name": "Thiên Quan",
+    "category": "Quý Tinh",
+    "polarity": "cat",
+    "element": "Hỏa",
+    "meaning": "Chủ về công danh, phúc lộc từ sự chính trực và lòng thiện lương."
+  },
+  "Thiên Phúc": {
+    "name": "Thiên Phúc",
+    "category": "Quý Tinh",
+    "polarity": "cat",
+    "element": "Thổ",
+    "meaning": "Chủ về phúc lành, thọ mệnh, tâm tính từ bi và khả năng cứu giải tai họa."
+  },
+  "Giải Thần": {
+    "name": "Giải Thần",
+    "category": "Giải Tinh",
+    "polarity": "cat",
+    "element": "Mộc",
+    "meaning": "Chủ về hóa giải tai ương, giảm nhẹ bệnh tật, kiện tụng và xung khắc."
+  },
+  "Niên Giải": {
+    "name": "Niên Giải",
+    "category": "Giải Tinh",
+    "polarity": "cat",
+    "element": "Mộc",
+    "meaning": "Sao giải ách theo năm, giúp làm dịu mâu thuẫn và vượt qua trở ngại."
+  },
+  "Cô Thần": {
+    "name": "Cô Thần",
+    "category": "Hình Cô Tinh",
+    "polarity": "hung",
+    "element": "Thổ",
+    "meaning": "Chủ về sự độc lập, khép kín nội tâm, dễ cảm thấy cô đơn hoặc muộn duyên."
+  },
+  "Quả Tú": {
+    "name": "Quả Tú",
+    "category": "Hình Cô Tinh",
+    "polarity": "hung",
+    "element": "Thổ",
+    "meaning": "Chủ về sự trầm lặng, tiết kiệm, khó chia sẻ tình cảm và sống thiên về nội tâm."
+  },
+  "Thiên Khốc": {
+    "name": "Thiên Khốc",
+    "category": "Bại Tinh",
+    "polarity": "hung",
+    "element": "Kim",
+    "meaning": "Chủ về nỗi buồn, tiếng khóc, sự nhạy cảm; đắc địa lại có tài diễn thuyết và vang danh."
+  },
+  "Thiên Hư": {
+    "name": "Thiên Hư",
+    "category": "Bại Tinh",
+    "polarity": "hung",
+    "element": "Thủy",
+    "meaning": "Chủ về sự hao hụt, lo lắng hoặc hư danh; hội Thiên Khôi/Khốc đắc địa tăng sức vang danh."
+  },
+  "Tang Môn": {
+    "name": "Tang Môn",
+    "category": "Vòng Thái Tuế",
+    "polarity": "hung",
+    "element": "Mộc",
+    "meaning": "Chủ về tâm trạng ưu tư, tang chế hoặc sự chăm lo nặng lòng cho gia đình."
+  },
+  "Bạch Hổ": {
+    "name": "Bạch Hổ",
+    "category": "Vòng Thái Tuế",
+    "polarity": "hung",
+    "element": "Kim",
+    "meaning": "Chủ về khí phách mạnh mẽ, quyết liệt, dễ liên quan đến huyết quang hoặc tranh tụng; đắc địa rất có uy."
+  },
+  "Thiên Tài": {
+    "name": "Thiên Tài",
+    "category": "Tạp Diệu",
+    "polarity": "cat",
+    "element": "Thổ",
+    "meaning": "Chủ về tài năng bẩm sinh, trí thông minh và năng lực ứng biến nhanh."
+  },
+  "Thiên Thọ": {
+    "name": "Thiên Thọ",
+    "category": "Tạp Diệu",
+    "polarity": "cat",
+    "element": "Thổ",
+    "meaning": "Chủ về sự điềm đạm, nhẫn nại, sức bền và tuổi thọ."
+  },
+  "Thiên Trù": {
+    "name": "Thiên Trù",
+    "category": "Tạp Diệu",
+    "polarity": "cat",
+    "element": "Thổ",
+    "meaning": "Chủ về lộc ăn uống, ẩm thực, tài nấu nướng và sự sung túc đời sống."
+  },
+  "Hoa Cái": {
+    "name": "Hoa Cái",
+    "category": "Cát Tinh",
+    "polarity": "cat",
+    "element": "Kim",
+    "meaning": "Chủ về sự thanh cao, nghệ thuật, tôn giáo, gu thẩm mỹ và phong thái quý phái."
+  },
+  "Nguyệt Đức": {
+    "name": "Nguyệt Đức",
+    "category": "Đức Tinh",
+    "polarity": "cat",
+    "element": "Hỏa",
+    "meaning": "Chủ về đức độ ôn hòa, giải trừ tai ách và tăng duyên thiện lành."
+  },
+  "Thiên Đức": {
+    "name": "Thiên Đức",
+    "category": "Đức Tinh",
+    "polarity": "cat",
+    "element": "Hỏa",
+    "meaning": "Sao phúc đức che chở, giúp tính tình nhân hậu và giảm bớt hung họa."
+  },
+  "Phong Cáo": {
+    "name": "Phong Cáo",
+    "category": "Cát Tinh",
+    "polarity": "cat",
+    "element": "Thổ",
+    "meaning": "Chủ về bằng khen, sắc phong, danh hiệu và sự công nhận thành tích."
+  },
+  "Đài Phụ": {
+    "name": "Đài Phụ",
+    "category": "Cát Tinh",
+    "polarity": "cat",
+    "element": "Thổ",
+    "meaning": "Chủ về chức vị phụ tá tin cậy, danh vọng và sự nâng đỡ từ cấp trên."
+  },
+  "Kiếp Sát": {
+    "name": "Kiếp Sát",
+    "category": "Sát Tinh",
+    "polarity": "hung",
+    "element": "Hỏa",
+    "meaning": "Chủ về sự cản trở đột ngột, va chạm hoặc mất mát bất ngờ, cần cẩn trọng khi di chuyển."
+  },
+  "Phá Toái": {
+    "name": "Phá Toái",
+    "category": "Bại Tinh",
+    "polarity": "hung",
+    "element": "Hỏa",
+    "meaning": "Chủ về sự hao tổn nhỏ, chia rẽ hoặc đồ đạc dễ hư hỏng, cần chú ý cổ họng và lời nói."
+  },
+  "Phi Liêm": {
+    "name": "Phi Liêm",
+    "category": "Tạp Diệu",
+    "polarity": "hung",
+    "element": "Hỏa",
+    "meaning": "Chủ về tốc độ nhanh, tin tức lan truyền nhanh nhưng cũng dễ vướng thị phi."
+  },
+  "Âm Sát": {
+    "name": "Âm Sát",
+    "category": "Ám Tinh",
+    "polarity": "hung",
+    "element": "Thủy",
+    "meaning": "Chủ về trực giác tâm linh mạnh nhưng dễ gặp tiểu nhân hoặc cảm giác bất an."
+  },
+  "Thiên Vu": {
+    "name": "Thiên Vu",
+    "category": "Tạp Diệu",
+    "polarity": "neutral",
+    "element": "Thổ",
+    "meaning": "Chủ về sự thăng tiến, thừa hưởng tài sản và duyên với lĩnh vực tâm linh, y học."
+  },
+  "Thiên Nguyệt": {
+    "name": "Thiên Nguyệt",
+    "category": "Bệnh Tinh",
+    "polarity": "hung",
+    "element": "Thủy",
+    "meaning": "Chủ về sức đề kháng suy giảm theo thời tiết, nhắc nhở chăm sóc sức khỏe định kỳ."
+  },
+  "Thiên Thương": {
+    "name": "Thiên Thương",
+    "category": "Ách Tinh",
+    "polarity": "hung",
+    "element": "Thổ",
+    "meaning": "Thường đóng ở cung Nô Bộc, nhắc nhở giữ ranh giới trong giao kết bạn bè và hợp tác."
+  },
+  "Thiên Sứ": {
+    "name": "Thiên Sứ",
+    "category": "Ách Tinh",
+    "polarity": "hung",
+    "element": "Thủy",
+    "meaning": "Thường đóng ở cung Tật Ách, nhắc nhở giữ gìn thân tâm thanh tịnh và cẩn trọng khi đi xa."
+  }
+}

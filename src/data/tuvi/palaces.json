@@ -1,0 +1,86 @@
+{
+  "Mệnh": {
+    "name": "Cung Mệnh",
+    "shortName": "Mệnh",
+    "role": "Trung tâm toàn bộ lá số",
+    "focus": "Tính cách bẩm sinh, ngoại hình, năng lực cốt lõi, chí hướng và xu hướng vận mệnh cả đời.",
+    "triad": "Hợp với Tài Bạch và Quan Lộc thành thế Tam Hợp Mệnh - Tài - Quan, xung chiếu Thiên Di."
+  },
+  "Phụ Mẫu": {
+    "name": "Cung Phụ Mẫu",
+    "shortName": "Phụ Mẫu",
+    "role": "Gia đạo thượng tầng & Quý nhân",
+    "focus": "Mối quan hệ với cha mẹ, trưởng bối, cấp trên trực tiếp, nền tảng gia phong và phúc ấm thuở nhỏ.",
+    "triad": "Hợp với Nô Bộc và Tử Nữ, xung chiếu Tật Ách."
+  },
+  "Phúc Đức": {
+    "name": "Cung Phúc Đức",
+    "shortName": "Phúc Đức",
+    "role": "Cội nguồn phúc khí & Đời sống tinh thần",
+    "focus": "Phúc phần dòng họ, đời sống nội tâm, khả năng cảm nhận hạnh phúc và sự che chở vô hình.",
+    "triad": "Hợp với Phu Thê và Thiên Di, xung chiếu Tài Bạch."
+  },
+  "Điền Trạch": {
+    "name": "Cung Điền Trạch",
+    "shortName": "Điền Trạch",
+    "role": "Nhà cửa, đất đai & Hậu phương",
+    "focus": "Khả năng tích lũy bất động sản, môi trường sống, sự ổn định nơi ăn chốn ở và tài sản cố định.",
+    "triad": "Hợp với Huynh Đệ và Tật Ách, xung chiếu Tử Nữ."
+  },
+  "Quan Lộc": {
+    "name": "Cung Quan Lộc",
+    "shortName": "Quan Lộc",
+    "role": "Sự nghiệp, công danh & Cách hành động",
+    "focus": "Ngành nghề phù hợp, con đường thăng tiến, năng lực quản trị, danh tiếng và phong cách làm việc.",
+    "triad": "Hợp với Mệnh và Tài Bạch, xung chiếu Phu Thê."
+  },
+  "Nô Bộc": {
+    "name": "Cung Nô Bộc",
+    "shortName": "Nô Bộc",
+    "role": "Bạn bè, đồng nghiệp & Mạng lưới xã hội",
+    "focus": "Mối quan hệ với bạn bè, cấp dưới, đối tác hợp tác và sự ủng hộ hay cạnh tranh từ cộng đồng.",
+    "triad": "Hợp với Phụ Mẫu và Tử Nữ, xung chiếu Huynh Đệ."
+  },
+  "Thiên Di": {
+    "name": "Cung Thiên Di",
+    "shortName": "Thiên Di",
+    "role": "Môi trường bên ngoài & Xuất hành",
+    "focus": "Vận hội khi bước ra xã hội, xuất ngoại, khả năng thích nghi, hình ảnh trong mắt người ngoài.",
+    "triad": "Hợp với Phúc Đức và Phu Thê, xung chiếu Mệnh."
+  },
+  "Tật Ách": {
+    "name": "Cung Tật Ách",
+    "shortName": "Tật Ách",
+    "role": "Sức khỏe, tai ách & Tiềm thức",
+    "focus": "Thể chất bẩm sinh, các cơ quan cần lưu tâm, cách vượt qua bệnh tật và phản ứng trong khủng hoảng.",
+    "triad": "Hợp với Huynh Đệ và Điền Trạch, xung chiếu Phụ Mẫu."
+  },
+  "Tài Bạch": {
+    "name": "Cung Tài Bạch",
+    "shortName": "Tài Bạch",
+    "role": "Tiền tài, cách kiếm tiền & Quản trị tài chính",
+    "focus": "Nguồn thu nhập chính/phụ, tư duy tiền bạc, khả năng giữ tiền và mức độ sung túc vật chất.",
+    "triad": "Hợp với Mệnh và Quan Lộc, xung chiếu Phúc Đức."
+  },
+  "Tử Nữ": {
+    "name": "Cung Tử Nữ",
+    "shortName": "Tử Nữ",
+    "role": "Con cái, học trò & Thế hệ kế thừa",
+    "focus": "Duyên con cái, tính cách và thành tựu của con, đồng thời phản ánh sự sáng tạo và đời sống tình dục.",
+    "triad": "Hợp với Phụ Mẫu và Nô Bộc, xung chiếu Điền Trạch."
+  },
+  "Phu Thê": {
+    "name": "Cung Phu Thê",
+    "shortName": "Phu Thê",
+    "role": "Hôn nhân, bạn đời & Đối tác gắn bó",
+    "focus": "Nhân duyên vợ chồng, khí chất người bạn đời, mức độ hòa hợp và thời điểm kết hôn thuận lợi.",
+    "triad": "Hợp với Phúc Đức và Thiên Di, xung chiếu Quan Lộc."
+  },
+  "Huynh Đệ": {
+    "name": "Cung Huynh Đệ",
+    "shortName": "Huynh Đệ",
+    "role": "Anh chị em, đồng môn & Quỹ dự phòng",
+    "focus": "Tình cảm anh chị em ruột thịt, bạn thân chí cốt và dòng tiền lưu động trong gia đình.",
+    "triad": "Hợp với Điền Trạch và Tật Ách, xung chiếu Nô Bộc."
+  }
+}
