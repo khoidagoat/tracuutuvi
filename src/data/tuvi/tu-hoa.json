@@ -1,0 +1,74 @@
+{
+  "Lộc": {
+    "ten": "Hóa Lộc",
+    "banChat": "Chủ về tài lộc, cơ hội sinh lợi, nhân duyên tốt đẹp, sự thoải mái và hanh thông.",
+    "cung": {
+      "Mệnh": "Tính tình cởi mở, vui vẻ, có duyên giao tiếp, dễ nắm bắt cơ hội kiếm tiền và gặp may mắn tự nhiên.",
+      "Phụ Mẫu": "Cha mẹ có nền tảng tốt hoặc tính tình hào sảng, dễ được trưởng bối nâng đỡ vật chất và tinh thần.",
+      "Phúc Đức": "Phúc khí dồi dào, đời sống tinh thần lạc quan, dòng họ có nhiều người làm ăn thuận lợi.",
+      "Điền Trạch": "Rất có duyên với bất động sản, nhà cửa khang trang, dễ gia tăng tài sản cố định.",
+      "Quan Lộc": "Công việc hanh thông, làm việc có hứng thú và dễ tạo nguồn thu tốt từ nghề nghiệp.",
+      "Nô Bộc": "Bạn bè, cộng sự và khách hàng mang lại nhiều cơ hội hợp tác sinh lời.",
+      "Thiên Di": "Ra ngoài gặp quý nhân, thuận lợi giao thương, đi xa càng mở rộng tài lộc.",
+      "Tật Ách": "Tâm trạng lạc quan giúp tiêu trừ bệnh tật nhẹ, nhưng cần tránh ăn uống hưởng thụ quá đà.",
+      "Tài Bạch": "Nguồn thu dồi dào, dòng tiền lưu thông thuận lợi, có duyên kinh doanh buôn bán.",
+      "Tử Nữ": "Con cái thông minh, hiếu thuận, sau này tự lập và có tài lộc tốt.",
+      "Phu Thê": "Tình cảm ngọt ngào, bạn đời có duyên làm ăn hoặc hỗ trợ tốt cho tài chính gia đình.",
+      "Huynh Đệ": "Anh chị em hòa thuận, có thể tương trợ nhau về kinh tế và cơ hội làm ăn."
+    }
+  },
+  "Quyền": {
+    "ten": "Hóa Quyền",
+    "banChat": "Chủ về quyền chủ động, năng lực điều hành, ý chí vươn lên và uy tín thực thi.",
+    "cung": {
+      "Mệnh": "Ý chí mạnh mẽ, quyết đoán, thích làm chủ tình huống và dễ nắm vai trò lãnh đạo.",
+      "Phụ Mẫu": "Cha mẹ nghiêm khắc, có uy thế hoặc ảnh hưởng lớn đến định hướng cuộc đời đương số.",
+      "Phúc Đức": "Dòng họ có người có chức vị; đương số luôn muốn chủ động xoay chuyển vận mệnh.",
+      "Điền Trạch": "Có quyền quản lý tài sản gia đình hoặc chủ động nâng cấp, mở rộng cơ ngơi.",
+      "Quan Lộc": "Năng lực điều hành xuất sắc, dễ thăng chức, nắm quyền quyết định trong công việc.",
+      "Nô Bộc": "Bạn bè, đối tác có nhiều người tài giỏi, bản lĩnh nhưng đôi khi dễ cạnh tranh ngầm.",
+      "Thiên Di": "Ra ngoài có uy tín, dễ giữ vai trò chủ chốt trong môi trường xã hội.",
+      "Tật Ách": "Sức đề kháng tinh thần tốt nhưng dễ tự tạo áp lực; chú ý bệnh do làm việc quá sức.",
+      "Tài Bạch": "Chủ động điều phối dòng tiền, thích đầu tư quy mô lớn và quản lý tài chính chặt chẽ.",
+      "Tử Nữ": "Con cái cá tính mạnh, tự chủ sớm; cha mẹ cần mềm mỏng khi định hướng cho con.",
+      "Phu Thê": "Bạn đời có cá tính và tiếng nói lớn trong gia đình; cần tôn trọng nhau để tránh tranh luận.",
+      "Huynh Đệ": "Anh chị em có năng lực, độc lập, mỗi người đều giữ lập trường riêng."
+    }
+  },
+  "Khoa": {
+    "ten": "Hóa Khoa",
+    "banChat": "Đệ nhất giải thần — chủ về trí tuệ, bằng cấp, danh tiếng thanh cao và khả năng hóa giải tai ương.",
+    "cung": {
+      "Mệnh": "Thông minh, điềm đạm, ham học hỏi, có danh tiếng chuyên môn và gặp dữ hóa lành.",
+      "Phụ Mẫu": "Cha mẹ có học thức, gia phong nền nếp, giáo dục con cái bài bản.",
+      "Phúc Đức": "Phúc đức thanh cao, tư duy sáng suốt, dễ tìm thấy sự bình an trong tri thức và tu dưỡng.",
+      "Điền Trạch": "Nhà cửa gọn gàng, có thư phòng, hàng xóm trí thức và ít rắc rối tranh chấp.",
+      "Quan Lộc": "Thuận lợi học vấn, thi cử, chứng chỉ, nghiên cứu; làm việc bài bản và được trọng vọng.",
+      "Nô Bộc": "Kết giao với bạn bè trí thức, chuyên gia; khi khó khăn có người chỉ lối đúng đắn.",
+      "Thiên Di": "Ra ngoài được quý nhân tôn trọng về uy tín học thức và cách ứng xử văn minh.",
+      "Tật Ách": "Gặp bệnh dễ gặp thầy thuốc giỏi, phương pháp chữa trị đúng đắn, tai qua nạn khỏi.",
+      "Tài Bạch": "Kiếm tiền bằng tri thức, chuyên môn, tài chính minh bạch và kế hoạch rõ ràng.",
+      "Tử Nữ": "Con cái hiếu học, thông minh, ngoan ngoãn và có thành tích học tập tốt.",
+      "Phu Thê": "Vợ chồng cư xử văn minh, tôn trọng nhau, bạn đời có học thức và hiểu biết.",
+      "Huynh Đệ": "Anh chị em có học vấn tốt, cư xử có trước có sau và sẵn sàng cố vấn cho nhau."
+    }
+  },
+  "Kỵ": {
+    "ten": "Hóa Kỵ",
+    "banChat": "Chủ về nút thắt, tâm sức dồn nén, thử thách, thị phi hoặc sự đòi hỏi hoàn hảo buộc ta phải trưởng thành.",
+    "cung": {
+      "Mệnh": "Nội tâm sâu sắc nhưng hay lo xa, dễ tự tạo áp lực và đôi khi cố chấp với quan điểm riêng.",
+      "Phụ Mẫu": "Dễ có khác biệt thế hệ hoặc trăn trở nhiều về sức khỏe, quan điểm với cha mẹ.",
+      "Phúc Đức": "Tâm trí hay suy nghĩ nhiều, khó thả lỏng hoàn toàn; cần rèn luyện thiền định hoặc buông bỏ.",
+      "Điền Trạch": "Cẩn trọng giấy tờ pháp lý nhà đất hoặc môi trường sống hay có thay đổi, sửa chữa.",
+      "Quan Lộc": "Áp lực công việc cao, dễ gặp cạnh tranh hoặc thị phi công sở; hợp nghề nghiên cứu chuyên sâu.",
+      "Nô Bộc": "Cẩn trọng trong hợp tác, tránh cả tin hoặc đứng ra bảo lãnh cho bạn bè.",
+      "Thiên Di": "Ra ngoài dễ gặp hiểu lầm nhỏ hoặc vất vả ban đầu, cần giao tiếp rõ ràng minh bạch.",
+      "Tật Ách": "Lưu tâm sức khỏe tinh thần, giấc ngủ, căng thẳng kéo dài hoặc bệnh mãn tính.",
+      "Tài Bạch": "Hay lo nghĩ về tiền bạc, dễ chi tiêu phát sinh bất ngờ; tránh đầu tư rủi ro cao hoặc cho vay thiếu ràng buộc.",
+      "Tử Nữ": "Lo lắng nhiều cho con cái hoặc có khoảng cách giao tiếp giữa cha mẹ và con.",
+      "Phu Thê": "Dễ có hiểu lầm, ghen tuông hoặc bất đồng quan điểm; cần đối thoại thẳng thắn và bao dung.",
+      "Huynh Đệ": "Anh chị em ít gần gũi hoặc dễ bất đồng về quan điểm tài chính chung."
+    }
+  }
+}

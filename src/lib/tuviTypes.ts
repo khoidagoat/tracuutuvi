@@ -163,8 +163,16 @@ export interface StructuredNarrative {
   advice: string[];
 }
 
+export interface PatternMatch {
+  id?: string;
+  name: string;
+  nhom?: 'cat_cach' | 'hung_cach' | 'dac_biet';
+  description: string;
+  conditionNote?: string;
+}
+
 export interface OverviewReport {
-  patternNames: Array<{ name: string; description: string }>;
+  patternNames: PatternMatch[];
   corePersonality: string;
   elementAndHarmony: string;
   bodyPalaceAnalysis: string;

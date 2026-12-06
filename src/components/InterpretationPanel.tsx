@@ -347,15 +347,39 @@ export default function InterpretationPanel({
           <div className="space-y-2.5">
             <h3 className="font-serif text-lg font-semibold text-amber-200">Cách Cục Nổi Bật Trên Lá Số</h3>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              {overview.patternNames.map((pat) => (
-                <div
-                  key={pat.name}
-                  className="rounded-xl border border-amber-500/25 bg-[#080d1a]/85 p-4 space-y-1"
-                >
-                  <div className="font-serif text-base font-bold text-amber-300">{pat.name}</div>
-                  <p className="text-xs text-slate-300 leading-relaxed">{pat.description}</p>
-                </div>
-              ))}
+              {overview.patternNames.map((pat) => {
+                const badgeStyle =
+                  pat.nhom === 'cat_cach'
+                    ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300'
+                    : pat.nhom === 'hung_cach'
+                    ? 'border-rose-400/40 bg-rose-500/15 text-rose-300'
+                    : 'border-amber-400/40 bg-amber-500/15 text-amber-300';
+                const badgeText =
+                  pat.nhom === 'cat_cach'
+                    ? 'Cát cách'
+                    : pat.nhom === 'hung_cach'
+                    ? 'Lưu ý'
+                    : 'Đặc biệt';
+                return (
+                  <div
+                    key={pat.name}
+                    className="rounded-xl border border-amber-500/25 bg-[#080d1a]/85 p-4 space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="font-serif text-base font-bold text-amber-300">{pat.name}</div>
+                      {pat.nhom && (
+                        <span className={`rounded border px-2 py-0.5 text-[10px] font-semibold ${badgeStyle}`}>
+                          {badgeText}
+                        </span>
+                      )}
+                    </div>
+                    {pat.conditionNote && (
+                      <p className="text-[11px] text-slate-400 italic">{pat.conditionNote}</p>
+                    )}
+                    <p className="text-xs text-slate-300 leading-relaxed">{pat.description}</p>
+                  </div>
+                );
+              })}
             </div>
           </div>
 

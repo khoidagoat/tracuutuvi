@@ -12,11 +12,19 @@ interface BirthChartFormProps {
   errorMsg?: string | null;
 }
 
-const VIEW_YEAR_CAN_CHI = (year: number): string => {
+export const VIEW_YEAR_CAN_CHI = (year: number): string => {
   const stems = ['Canh', 'Tân', 'Nhâm', 'Quý', 'Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ'];
   const branches = ['Thân', 'Dậu', 'Tuất', 'Hợi', 'Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi'];
   return `${stems[((year % 10) + 10) % 10]} ${branches[((year % 12) + 12) % 12]}`;
 };
+
+const VIEW_YEAR_OPTIONS = Array.from({ length: 11 }, (_, idx) => {
+  const y = 2022 + idx; // 2022..2032, prominently featuring 2024..2030
+  return {
+    year: y,
+    label: `${y} - ${VIEW_YEAR_CAN_CHI(y)}`,
+  };
+});
 
 export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: BirthChartFormProps) {
   const conversion = useMemo(
@@ -253,17 +261,25 @@ export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: 
           <div className="md:col-span-3">
             <label htmlFor="viewYear" className="mb-1.5 flex items-center justify-between text-xs font-medium text-slate-300">
               <span>Năm xem hạn</span>
-              <span className="text-amber-300 font-semibold">{VIEW_YEAR_CAN_CHI(value.viewYear)}</span>
+              <span className="text-amber-300 font-semibold">{value.viewYear} - {VIEW_YEAR_CAN_CHI(value.viewYear)}</span>
             </label>
-            <input
+            <select
               id="viewYear"
-              type="number"
-              min={1920}
-              max={2099}
               value={value.viewYear}
               onChange={(e) => handleField('viewYear', Number(e.target.value) || 2026)}
               className="w-full rounded-xl border border-slate-700/80 bg-[#080d1a] px-3.5 py-2.5 text-sm text-slate-100 outline-none transition focus:border-amber-400/70"
-            />
+            >
+              {!VIEW_YEAR_OPTIONS.some((o) => o.year === value.viewYear) && (
+                <option value={value.viewYear}>
+                  {value.viewYear} - {VIEW_YEAR_CAN_CHI(value.viewYear)}
+                </option>
+              )}
+              {VIEW_YEAR_OPTIONS.map((opt) => (
+                <option key={opt.year} value={opt.year}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
 
