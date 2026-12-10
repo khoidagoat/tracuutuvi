@@ -73,7 +73,17 @@ export interface PalaceView {
   yearlyStars: string[];
 }
 
+export interface BoneWeight {
+  yearChi: number;
+  monthChi: number;
+  dayChi: number;
+  hourChi: number;
+  totalChi: number;
+  label: string;
+}
+
 export interface ThienBanSummary {
+  boneWeight: BoneWeight;
   fullName: string;
   genderText: string;
   solarDateText: string;

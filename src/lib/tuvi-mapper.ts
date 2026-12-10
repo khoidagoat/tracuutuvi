@@ -104,6 +104,19 @@ const FALLBACK_BRIGHTNESS_TO_CODE: Record<string, DacHamCode> = {
   Hãm: 'H',
 };
 
+// Removed from both natal and annual input. Hoa Cái and Kiếp Sát are retained
+// only through their independent natal positions, outside the jiangqian12 cycle.
+const NON_VIETNAMESE_STARS = new Set([
+  'Tướng Tinh', 'Phan Án', 'Tuế Dịch', 'Tức Thần', 'Tai Sát', 'Thiên Sát',
+  'Chỉ Bối', 'Hàm Trì', 'Nguyệt Sát', 'Vong Thần', 'Thiên Vu', 'Âm Sát', 'Niên Giải',
+]);
+
+export function isVietnameseStar(rawName: string): boolean {
+  const name = rawName.replace(/^(?:L\.\s*|Lưu\s+)/, '').trim().toLowerCase();
+  const canonicalName = ALIAS_INDEX.get(name)?.tenVN ?? name;
+  return !NON_VIETNAMESE_STARS.has(canonicalName);
+}
+
 const TUAN_TRIET_IDS = new Set(['tuan', 'triet', 'tuan_khong', 'triet_lo']);
 
 /**

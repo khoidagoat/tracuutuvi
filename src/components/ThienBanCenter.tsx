@@ -98,6 +98,13 @@ export default function ThienBanCenter({ thienBan, connections }: ThienBanCenter
               {thienBan.bodyStar} (cư {thienBan.bodyPalaceName})
             </span>
           </div>
+          <div className="flex justify-between gap-2 border-b border-slate-800/70 pb-1">
+            <span className="text-slate-400">Cân lượng</span>
+            <span className="whitespace-nowrap font-semibold text-amber-200"
+              title={`Năm ${thienBan.boneWeight.yearChi} + tháng ${thienBan.boneWeight.monthChi} + ngày ${thienBan.boneWeight.dayChi} + giờ ${thienBan.boneWeight.hourChi} chỉ`}>
+              {thienBan.boneWeight.label}
+            </span>
+          </div>
         </div>
       </div>
 

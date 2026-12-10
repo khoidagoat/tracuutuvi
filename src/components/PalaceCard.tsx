@@ -36,7 +36,7 @@ function StarRow({
         align === 'right' ? 'justify-end text-right' : 'justify-start text-left'
       }`}
     >
-      <span style={{ color: star.hexDark }} className={`hover:underline ${star.isYearly ? 'italic underline decoration-dotted underline-offset-2' : ''}`}>
+      <span style={{ color: star.hexDark }} className={`hover:underline ${star.isYearly ? 'italic underline decoration-dotted underline-offset-2' : ''} ${star.mutagen ? 'whitespace-nowrap shrink-0' : ''}`}>
         {star.name}
       </span>
       {star.brightnessShort && (

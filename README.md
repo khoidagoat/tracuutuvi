@@ -54,8 +54,17 @@ Tiểu Hạn năm xem, đếm nghịch đến tháng sinh rồi thuận đến g
 tháng Giêng, sau đó an các tháng còn lại thuận theo địa chi. Chi ở chân cung
 là chi của năm ứng với Tiểu Hạn tại cung đó.
 
-Các vòng Bác Sỹ, Thái Tuế và Tướng Tinh nằm trong hai cột phụ tinh. Vòng Tràng
+Các vòng Bác Sỹ và Thái Tuế nằm trong hai cột phụ tinh. Vòng Tướng Tinh
+(`jiangqian12`) được loại khỏi dữ liệu hiển thị gốc và lưu. Hoa Cái, Kiếp Sát
+và Đào Hoa được an theo tam hợp năm sinh; mỗi sao chỉ xuất hiện một lần.
+Thiên Vu, Âm Sát và Niên Giải được lọc khỏi sao gốc và sao lưu. Vòng Tràng
 Sinh nằm riêng ở chân cung. Tên trùng trong cùng cung được hiển thị một lần,
 Tuần/Triệt được tính theo Can Chi và hiển thị trên ranh giới hai cung. Sao lưu
 có tiền tố `L.` và cập nhật theo năm xem. Điểm và cách cục bản mệnh chỉ dùng
 sao gốc. Số sao mỗi cung phụ thuộc ngày, giờ và năm xem.
+
+Cân lượng lưu bằng số nguyên chỉ (10 chỉ bằng một lượng) trong
+`src/data/tuvi/can-luong.json`. Bảng tháng theo quy ước người dùng xác nhận
+với lyso.vn và tracuutuvi.com, trong đó tháng 10 âm là 18 chỉ. Tháng nhuận
+lấy trọng lượng tháng âm đang mang tên. Mẫu nữ 16/11/2007, giờ Thìn,
+âm lịch 07/10 Đinh Hợi có 16 + 18 + 8 + 9 = 51 chỉ, tức 5 lượng 1 chỉ.

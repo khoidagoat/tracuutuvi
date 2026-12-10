@@ -854,15 +854,15 @@ export function getElementColorClass(element: string): {
 export function getMutagenBadgeStyle(mutagen: string): string {
   switch (mutagen) {
     case 'Lộc':
-      return 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40';
+      return 'whitespace-nowrap shrink-0 bg-emerald-500/20 text-emerald-300 border-emerald-400/40';
     case 'Quyền':
-      return 'bg-amber-500/20 text-amber-300 border-amber-400/40';
+      return 'whitespace-nowrap shrink-0 bg-amber-500/20 text-amber-300 border-amber-400/40';
     case 'Khoa':
-      return 'bg-sky-500/20 text-sky-300 border-sky-400/40';
+      return 'whitespace-nowrap shrink-0 bg-sky-500/20 text-sky-300 border-sky-400/40';
     case 'Kỵ':
-      return 'bg-rose-500/20 text-rose-300 border-rose-400/40';
+      return 'whitespace-nowrap shrink-0 bg-rose-500/20 text-rose-300 border-rose-400/40';
     default:
-      return '';
+      return 'whitespace-nowrap shrink-0';
   }
 }
 

@@ -4,10 +4,10 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { astro } from 'iztro';
 import { generateTuViChart, getElementRelation, SAMPLE_PRESETS } from './tuviEngine';
-import { BRANCHES, STEMS, PALACE_GRID, getVoidBranches, getMinorFortune, getDecadalDirection, wrap12 } from './tuviRules';
-import { mapIztroStar } from './tuvi-mapper';
+import { BRANCHES, STEMS, PALACE_GRID, getVoidBranches, getMinorFortune, getDecadalDirection, getVietnameseSoulMaster, getLuuHaIndex, getDauQuanIndex, getVoidBadgeAnchor, calculateBoneWeight, wrap12 } from './tuviRules';
+import { isVietnameseStar, mapIztroStar } from './tuvi-mapper';
 import type { BirthInput } from './tuviTypes';
-import { computeLifeAspects } from './tuviInterpreter';
+import { computeLifeAspects, getMutagenBadgeStyle } from './tuviInterpreter';
 import PalaceCard from '../components/PalaceCard';
 import TuViGrid from '../components/TuViGrid';
 import ThienBanCenter from '../components/ThienBanCenter';
@@ -30,7 +30,8 @@ test('15/08/1995, nam, Tý sớm, năm 2026 — Mệnh, Thân, Tuần, Triệt v
   assert.equal(sample.palaces.find(p => p.isAgePalace)?.earthlyBranch, 'Thân');
   assert.equal(sample.thienBan.currentDecadalPalace, 'Tử Nữ');
   for (const palace of sample.palaces) {
-    assert.ok(allStars(palace).length >= 8, `${palace.earthlyBranch} thiếu sao`);
+    assert.ok(allStars(palace).some(star => star.name === palace.boshi12));
+    assert.ok(allStars(palace).some(star => star.name === palace.suiqian12));
     assert.equal(new Set(allStars(palace).map(s => s.name)).size, allStars(palace).length);
     assert.ok(!allStars(palace).some(s => s.name === palace.changsheng12));
     assert.equal(palace.ages.includes(32), palace.isAgePalace);
@@ -96,7 +97,7 @@ test('Map đúng tên chuẩn, alias và không lẫn các sao trong vòng sao',
   assert.equal(mapIztroStar('Tuần Trung', 'Thân').isTuanTriet, true);
 });
 
-test('Giữ các mảng sao iztro, ba vòng phụ và bổ sung sao Việt trên cả ba mẫu', () => {
+test('Giữ sao iztro dùng trong Tử Vi Việt Nam, hai vòng phụ và bổ sung sao Việt trên cả ba mẫu', () => {
   for (const preset of SAMPLE_PRESETS) {
     const result = generateTuViChart(preset.input);
     const date = `${preset.input.year}-${preset.input.month}-${preset.input.day}`;
@@ -108,10 +109,10 @@ test('Giữ các mảng sao iztro, ba vòng phụ và bổ sung sao Việt trên
       const names = new Set(allStars(palace).map(s => s.name));
       for (const star of [...p.majorStars, ...p.minorStars, ...p.adjectiveStars]) {
         const mapped = mapIztroStar(star.name, p.earthlyBranch);
-        if (mapped.isTuanTriet || star.name === 'Thiên Không') continue;
+        if (mapped.isTuanTriet || star.name === 'Thiên Không' || !isVietnameseStar(star.name)) continue;
         assert.ok(names.has(mapped.tenVN), `${p.earthlyBranch}: thiếu ${mapped.tenVN}`);
       }
-      for (const name of [p.boshi12, palace.suiqian12, p.jiangqian12]) {
+      for (const name of [p.boshi12, palace.suiqian12]) {
         assert.ok(names.has(mapIztroStar(name, p.earthlyBranch).tenVN));
       }
     });
@@ -167,4 +168,95 @@ test('Tuần/Triệt chung ranh giới và SVG có đúng ba đường nối', (
   assert.match(html, /TUẦN - TRIỆT/);
   const svg = html.match(/<svg viewBox="100 100 200 200"[\s\S]*?<\/svg>/)?.[0] ?? '';
   assert.equal((svg.match(/<line /g) ?? []).length, 3);
+});
+
+
+const femaleInput: BirthInput = {
+  fullName: 'Nữ 16/11/2007', gender: 'female', calendarType: 'solar',
+  year: 2007, month: 11, day: 16, isLeapMonth: false, timeIndex: 4, viewYear: 2026,
+};
+
+test('Nữ 16/11/2007 giờ Thìn — Mệnh chủ, Đẩu Quân, Lưu Hà và 5 lượng 1 chỉ', () => {
+  const chart = generateTuViChart(femaleInput);
+  assert.deepEqual([chart.thienBan.lunarDay, chart.thienBan.lunarMonth, chart.thienBan.lunarYear], [7, 10, 2007]);
+  assert.equal(chart.thienBan.soulBranch, 'Mùi');
+  assert.equal(chart.thienBan.soulStar, 'Cự Môn');
+  assert.equal(chart.palaces.find(p => p.rightStars.some(s => s.name === 'Đẩu Quân'))?.canChi, 'Bính Ngọ');
+  assert.equal(chart.palaces.find(p => p.rightStars.some(s => s.name === 'Lưu Hà'))?.canChi, 'Mậu Thân');
+  assert.deepEqual(chart.thienBan.boneWeight, {
+    yearChi: 16, monthChi: 18, dayChi: 8, hourChi: 9, totalChi: 51, label: '5 lượng 1 chỉ',
+  });
+  const center = renderToStaticMarkup(<ThienBanCenter thienBan={chart.thienBan} />);
+  assert.ok(center.includes('5 lượng 1 chỉ'));
+  const lunar = generateTuViChart({ ...femaleInput, calendarType: 'lunar', month: 10, day: 7 });
+  assert.deepEqual(lunar.palaces, chart.palaces);
+  assert.deepEqual(lunar.thienBan.boneWeight, chart.thienBan.boneWeight);
+});
+
+test('Mệnh chủ Việt đủ 12 chi và Lưu Hà đủ 10 Can', () => {
+  assert.deepEqual(BRANCHES.map(getVietnameseSoulMaster), [
+    'Tham Lang', 'Cự Môn', 'Lộc Tồn', 'Văn Khúc', 'Liêm Trinh', 'Vũ Khúc',
+    'Phá Quân', 'Cự Môn', 'Liêm Trinh', 'Văn Khúc', 'Lộc Tồn', 'Vũ Khúc',
+  ]);
+  assert.deepEqual(STEMS.map(stem => BRANCHES[wrap12(getLuuHaIndex(stem) + 2)]),
+    ['Dậu', 'Tuất', 'Mùi', 'Thân', 'Tỵ', 'Ngọ', 'Thìn', 'Mão', 'Hợi', 'Dần']);
+  assert.throws(() => getVietnameseSoulMaster('không hợp lệ'));
+  assert.throws(() => getLuuHaIndex('không hợp lệ'));
+  assert.equal(getDauQuanIndex('Hợi', 10, 4), 4);
+  assert.equal(getDauQuanIndex('Tý', 1, 0), 10);
+  assert.equal(getDauQuanIndex('Tý', 1, 12), 10);
+  assert.equal(getDauQuanIndex('Dần', 12, 1), 2);
+});
+
+test('Bảng cân lượng 12 tháng theo quy ước người dùng, đủ chu kỳ 60 năm và 12 giờ', () => {
+  const monthWeights = Array.from({ length: 12 }, (_, month) => calculateBoneWeight(2007, month + 1, 7, 4).monthChi);
+  assert.deepEqual(monthWeights, [6, 7, 18, 9, 5, 16, 9, 15, 18, 18, 9, 5]);
+  for (let year = 1984; year < 2044; year++) {
+    assert.equal(calculateBoneWeight(year, 10, 7, 4).yearChi, calculateBoneWeight(year + 60, 10, 7, 4).yearChi);
+  }
+  assert.deepEqual(Array.from({ length: 12 }, (_, hour) => calculateBoneWeight(2007, 10, 7, hour).hourChi),
+    [16, 6, 7, 10, 9, 16, 10, 8, 8, 9, 6, 6]);
+  assert.equal(calculateBoneWeight(2007, 10, 7, 12).hourChi, 16);
+  assert.throws(() => calculateBoneWeight(2007, 13, 7, 4));
+  assert.throws(() => calculateBoneWeight(2007, 10, 31, 4));
+  assert.throws(() => calculateBoneWeight(2007, 10, 7, 13));
+});
+
+test('Loại vòng Tướng Tinh cả gốc/lưu, giữ Hoa Cái và Kiếp Sát bản mệnh độc lập', () => {
+  const banned = new Set([
+    'Tướng Tinh', 'Phan Án', 'Tuế Dịch', 'Tức Thần', 'Tai Sát', 'Thiên Sát',
+    'Chỉ Bối', 'Hàm Trì', 'Nguyệt Sát', 'Vong Thần', 'Thiên Vu', 'Âm Sát', 'Niên Giải',
+  ]);
+  for (const preset of [femaleInput, ...SAMPLE_PRESETS.map(p => p.input)]) {
+    const chart = generateTuViChart(preset);
+    const stars = chart.palaces.flatMap(allStars);
+    for (const star of stars) assert.ok(!banned.has(star.name.replace(/^L\. /, '')), star.name);
+    for (const name of ['Hoa Cái', 'Kiếp Sát', 'Đào Hoa', 'Giải Thần', 'Tướng Quân', 'Đẩu Quân', 'Lưu Hà']) {
+      assert.equal(stars.filter(star => star.name === name).length, 1, name);
+    }
+    for (const palace of chart.palaces) {
+      assert.equal(palace.jiangqian12, '');
+      assert.ok(!palace.leftStars.some(star => star.name.endsWith('Thái Tuế')));
+    }
+    assert.equal(stars.filter(star => star.name === 'L. Hoa Cái' || star.name === 'L. Kiếp Sát').length, 0);
+    assert.equal(chart.palaces.flatMap(p => p.rightStars).filter(star => star.name === 'Thái Tuế').length, 1);
+    assert.equal(chart.palaces.flatMap(p => p.rightStars).filter(star => star.name === 'L. Thái Tuế').length, 1);
+  }
+  assert.equal(isVietnameseStar('Âm Sát'), false);
+});
+
+test('Badge dọc Ngọ–Mùi và Tý–Sửu neo sát Thiên Bàn, Tứ Hóa giữ nguyên một dòng', () => {
+  assert.deepEqual(getVoidBadgeAnchor([4, 5]), { x: 50, y: 25 });
+  assert.deepEqual(getVoidBadgeAnchor([10, 11]), { x: 50, y: 75 });
+  assert.deepEqual(getVoidBadgeAnchor([6, 7]), { x: 87.5, y: 25 });
+  assert.deepEqual(getVoidBadgeAnchor([0, 1]), { x: 12.5, y: 75 });
+  const female = generateTuViChart(femaleInput);
+  const html = renderToStaticMarkup(<TuViGrid chart={female} selectedPalaceIndex={female.soulPalaceIndex}
+    onSelectPalace={() => {}} onExportPng={async () => {}} onExportPdf={async () => {}} />);
+  assert.match(html, /left:50%;top:25%[^>]*>TUẦN/);
+  for (const mutagen of ['Lộc', 'Quyền', 'Khoa', 'Kỵ']) {
+    const style = getMutagenBadgeStyle(mutagen);
+    assert.ok(style.includes('whitespace-nowrap'));
+    assert.ok(style.includes('shrink-0'));
+  }
 });

@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Download, FileText, Grid, LayoutList, Loader2, Sparkles, X } from 'lucide-react';
 import type { PalaceView, StarView, TuViChartData } from '@/lib/tuviTypes';
 import { getSurroundedIndices } from '@/lib/tuviEngine';
-import { PALACE_GRID } from '@/lib/tuviRules';
+import { getVoidBadgeAnchor, PALACE_GRID } from '@/lib/tuviRules';
 import { NGU_HANH_COLORS } from '@/lib/tuvi-mapper';
 import minorStarsRaw from '@/data/tuvi/minorStars.json';
 import PalaceCard, { type RelationRole } from './PalaceCard';
@@ -80,10 +80,10 @@ export default function TuViGrid({
   const connectionTargets = [surrounded.triadA, surrounded.triadB, surrounded.opposite];
   const boundaryBadges = new Map<string, { x: number; y: number; labels: string[] }>();
   for (const label of ['Tuần', 'Triệt']) {
-    const cells = PALACE_GRID.filter(cell => chart.palaces[cell.index].tuanTrietBadges.includes(label));
-    if (cells.length !== 2) continue;
-    const x = ((cells[0].col + cells[1].col) / 2 + 0.5) * 25;
-    const y = ((cells[0].row + cells[1].row) / 2 + 0.5) * 25;
+    const indices = chart.palaces.filter(palace => palace.tuanTrietBadges.includes(label)).map(palace => palace.index);
+    const anchor = getVoidBadgeAnchor(indices);
+    if (!anchor) continue;
+    const { x, y } = anchor;
     const key = `${x}-${y}`;
     const badge = boundaryBadges.get(key) ?? { x, y, labels: [] };
     badge.labels.push(label.toUpperCase());

@@ -1977,6 +1977,21 @@
       "loaiSao": "sat_tinh",
       "diemCatHung": -1,
       "tuKhoa": []
+    },
+    {
+      "id": "dau_quan",
+      "tenVN": "Đẩu Quân",
+      "iztroAliases": [
+        "Đẩu Quân",
+        "斗君"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1,
+      "tuKhoa": [
+        "Điều phối",
+        "Kỷ luật"
+      ]
     }
   ],
   "vongThaiTue": [
@@ -1989,7 +2004,8 @@
         "Tuế Kiện"
       ],
       "nguHanh": "Hỏa",
-      "diemCatHung": 1
+      "diemCatHung": -1,
+      "loaiSao": "sat_tinh"
     },
     {
       "tenVN": "Thiếu Dương",

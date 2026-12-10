@@ -1,8 +1,8 @@
 import { astro } from 'iztro';
 import { getHeavenlyStemAndEarthlyBranchBySolarDate, lunar2solar, solar2lunar } from 'lunar-lite';
 import napAmDictRaw from '@/data/tuvi/napAm.json';
-import { mapIztroStar } from './tuvi-mapper';
-import { BRANCHES, STEMS, getVoidBranches, getDecadalDirection, getMinorFortune, palaceIndexOfBranch, wrap12 } from './tuviRules';
+import { isVietnameseStar, mapIztroStar } from './tuvi-mapper';
+import { BRANCHES, STEMS, getVoidBranches, getVietnameseSoulMaster, getLuuHaIndex, getDauQuanIndex, calculateBoneWeight, getDecadalDirection, getMinorFortune, palaceIndexOfBranch, wrap12 } from './tuviRules';
 import type {
   BirthInput,
   BrightnessLabel,
@@ -295,6 +295,11 @@ export function generateTuViChart(input: BirthInput): TuViChartData {
   const monthOffset = rawLunar.lunarMonth - 1;
   const mutagenLabels: MutagenLabel[] = ['Lộc', 'Quyền', 'Khoa', 'Kỵ'];
   const additionalStars = [
+    { name: 'Lưu Hà', index: getLuuHaIndex(yearlyCan) },
+    { name: 'Đẩu Quân', index: getDauQuanIndex(yearlyChi, rawLunar.lunarMonth, input.timeIndex) },
+    { name: 'Đào Hoa', index: wrap12([9, 6, 3, 0][birthBranchIndex % 4] - 2) },
+    { name: 'Hoa Cái', index: wrap12([4, 1, 10, 7][birthBranchIndex % 4] - 2) },
+    { name: 'Kiếp Sát', index: wrap12([5, 2, 11, 8][birthBranchIndex % 4] - 2) },
     { name: 'Thiên La', index: palaceIndexOfBranch('Thìn') },
     { name: 'Địa Võng', index: palaceIndexOfBranch('Tuất') },
     { name: 'Quốc Ấn', index: wrap12(locTonIndex + 8) },
@@ -349,14 +354,10 @@ export function generateTuViChart(input: BirthInput): TuViChartData {
       ...additionalStars.filter(st => st.index === p.index).map(st => ({ ...st, type: 'adjective', brightness: '', mutagen: '' })),
       { name: p.boshi12, type: 'cycle', brightness: '', mutagen: '' },
       { name: suiqian12, type: 'cycle', brightness: '', mutagen: '' },
-      { name: p.jiangqian12, type: 'cycle', brightness: '', mutagen: '' },
     ];
-    // Đào Hoa is the Vietnamese natal flower at the Hàm Trì position.
-    if (p.jiangqian12 === 'Hàm Trì') {
-      auxiliary.push({ name: 'Đào Hoa', type: 'flower', brightness: '', mutagen: '' });
-    }
     const seen = new Set<string>();
     const addAuxiliary = (name: string, rawType: string, brightness = '', mutagen: MutagenLabel = '', isYearly = false) => {
+      if (!isVietnameseStar(name)) return;
       const mapped = mapIztroStar(name, p.earthlyBranch, brightness, rawType);
       if (mapped.isTuanTriet) return;
       const displayName = isYearly ? `L. ${mapped.tenVN}` : mapped.tenVN;
@@ -392,8 +393,6 @@ export function generateTuViChart(input: BirthInput): TuViChartData {
     if (p.index === wrap12(6 + viewBranchIndex - 2)) addAuxiliary('Thiên Hư', 'yearly', '', '', true);
     const annualThaiTue = thaiTueCycle[wrap12(p.index + 2 - viewBranchIndex)];
     addAuxiliary(annualThaiTue, 'yearly', '', '', true);
-    const annualGeneral = horoscope.yearly.yearlyDecStar?.jiangqian12[p.index];
-    if (annualGeneral) addAuxiliary(annualGeneral, 'yearly', '', '', true);
     horoscope.yearly.mutagen.forEach((name, index) => {
       if ([...p.majorStars, ...p.minorStars].some(star => star.name === name)) {
         addAuxiliary(`Hóa ${mutagenLabels[index]}`, 'yearly', '', mutagenLabels[index], true);
@@ -422,7 +421,7 @@ export function generateTuViChart(input: BirthInput): TuViChartData {
       changsheng12,
       boshi12: p.boshi12,
       suiqian12,
-      jiangqian12: p.jiangqian12,
+      jiangqian12: '',
       decadalRange: [decadalStart, decadalStart + 9],
       decadalStart,
       ages: minorFortune.agesAtPalace(p.index),
@@ -456,6 +455,7 @@ export function generateTuViChart(input: BirthInput): TuViChartData {
 
   return {
     thienBan: {
+      boneWeight: calculateBoneWeight(rawLunar.lunarYear, rawLunar.lunarMonth, rawLunar.lunarDay, input.timeIndex),
       fullName: input.fullName.trim() || 'Đương số ẩn danh',
       genderText: chart.gender,
       solarDateText,
@@ -480,7 +480,7 @@ export function generateTuViChart(input: BirthInput): TuViChartData {
       elementRelation,
       yinYangHarmony,
       yinYangNote,
-      soulStar: chart.soul,
+      soulStar: getVietnameseSoulMaster(soulPalace.earthlyBranch),
       bodyStar: chart.body,
       soulBranch: chart.earthlyBranchOfSoulPalace,
       bodyBranch: chart.earthlyBranchOfBodyPalace,
