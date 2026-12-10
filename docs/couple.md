@@ -80,6 +80,31 @@ Người nhận link sẽ thấy thông tin sinh của cả hai được ghi tro
 
 ## Kiểm chứng
 
+### Nội dung dễ đọc và chống lặp
+
+`tuvi-couple-narrative.ts` sinh bảy chương với cùng bốn trường nội dung:
+`opening`, `compatible`, `frictions`, `reconciliation`. Mỗi điểm hợp/lệch pha có
+tiêu đề, tình huống cụ thể và căn cứ riêng. Chương bảy dùng ba điểm hợp để trình
+bày ba nguyên tắc thực hành cho cặp đôi. Căn cứ sao, cung và công thức được đặt
+trong phần mở rộng; không chèn thuật ngữ chấm điểm vào lời tư vấn chính.
+
+`tuvi-couple-voices.ts` có câu viết riêng cho vai A/B, 14 chính tinh và năm ngữ
+cảnh: Mệnh, Phu Thê, Tài Bạch, Điền Trạch, Tử Tức. Hai vai có cả cách diễn đạt
+điểm thuận lẫn điều dễ va chạm; không chỉ thay tên trong một câu mẫu. Các nhóm
+sao phụ và bốn Tứ Hóa cũng có hai giọng riêng. Việc thay giọng không đổi bảng
+Tứ Hóa hoặc điểm số.
+
+Tháng được gợi ý từ dữ liệu của `getFortuneDetails` cho cả hai người. Xếp hạng
+khoảng dễ thu xếp dùng 70% mức thấp hơn giữa hai người và 30% trung bình, tránh
+để tháng rất tốt của một người che lấp áp lực của người còn lại. Hai tháng cần
+chậm lại chọn theo mức thấp hơn, không trùng hai tháng đã gợi ý; nếu không có
+mức áp lực rõ thì nội dung nói rõ đây chỉ là lúc nên để lịch linh hoạt hơn.
+Không suy ra sự kiện cưới hỏi, sinh con hoặc thành công đầu tư chắc chắn.
+
+Kiểm thử so câu sau khi bỏ tên riêng để bắt cách lặp chỉ thay tên, kiểm tra
+14 sao ở từng ngữ cảnh, và dùng cả cặp cùng ngày giờ sinh/cùng tên. Cặp mẫu
+Minh Khôi – Ngọc Anh năm 2026 vẫn giữ điểm tổng 65 như trước khi viết lại.
+
 ```sh
 npm test
 npm run lint -- --max-warnings=0

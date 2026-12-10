@@ -71,19 +71,19 @@ export function comparePalaceBranches(a: string, b: string) {
   return { label: 'Khác nhịp cung vị', score: 55 };
 }
 
-export const STAR_PROFILES: Record<string, { group: 'lead' | 'care' | 'think' | 'move'; prose: string; need: string }> = {
-  'Tử Vi': { group: 'lead', prose: 'thường muốn được tin cậy và có tiếng nói trong những quyết định chung', need: 'sự tôn trọng và một lời hứa có trách nhiệm' },
-  'Thiên Phủ': { group: 'lead', prose: 'dễ thể hiện tình cảm bằng việc thu xếp một cuộc sống có nền nếp', need: 'sự ổn định và cách chia sẻ nguồn lực rõ ràng' },
-  'Vũ Khúc': { group: 'lead', prose: 'nghiêng về hành động thiết thực hơn những lời bày tỏ dài', need: 'sự nhất quán giữa lời nói và việc làm' },
-  'Thiên Tướng': { group: 'care', prose: 'hay cân nhắc cảm giác công bằng và vị trí của người mình yêu', need: 'một mối quan hệ biết đáp lại sự quan tâm' },
-  'Thiên Lương': { group: 'care', prose: 'có xu hướng bảo bọc và coi trọng cách sống có nguyên tắc', need: 'sự tử tế và khả năng bàn bạc có chừng mực' },
-  'Thiên Đồng': { group: 'care', prose: 'dễ mở lòng trong bầu không khí gần gũi, ít bị thúc ép', need: 'sự dịu dàng và thời gian vui vẻ bên nhau' },
-  'Thái Âm': { group: 'care', prose: 'thường để ý những thay đổi nhỏ và cần không gian riêng để sắp xếp cảm xúc', need: 'cảm giác an toàn và sự lắng nghe đều đặn' },
-  'Thái Dương': { group: 'lead', prose: 'dễ bày tỏ sự quan tâm bằng việc đứng ra giải quyết hoặc hỗ trợ', need: 'sự ghi nhận và mục tiêu có thể cùng theo đuổi' },
-  'Thiên Cơ': { group: 'think', prose: 'hay suy nghĩ nhiều phương án trước khi đi đến một lựa chọn', need: 'khả năng trò chuyện linh hoạt và cùng tháo gỡ vấn đề' },
-  'Cự Môn': { group: 'think', prose: 'thường cần nói rõ điều còn băn khoăn để thực sự yên tâm', need: 'câu trả lời minh bạch và quyền được nói hết suy nghĩ' },
-  'Liêm Trinh': { group: 'think', prose: 'coi trọng ranh giới, sự chân thành và cảm giác được lựa chọn rõ ràng', need: 'lòng tin được xây từ những cam kết cụ thể' },
-  'Tham Lang': { group: 'move', prose: 'dễ gắn bó qua trải nghiệm mới và những cuộc trò chuyện có cảm hứng', need: 'sự hấp dẫn trong đời sống chung mà vẫn giữ được tự do cá nhân' },
-  'Thất Sát': { group: 'move', prose: 'thường thích quyết định dứt khoát và tự chịu trách nhiệm cho phần việc của mình', need: 'sự thẳng thắn và không gian để chủ động' },
-  'Phá Quân': { group: 'move', prose: 'dễ muốn thay đổi điều không còn phù hợp thay vì kéo dài sự miễn cưỡng', need: 'một người đồng hành sẵn sàng thử cách mới nhưng biết thống nhất giới hạn' },
+export const STAR_PROFILES: Record<string, { group: 'lead' | 'care' | 'think' | 'move' }> = {
+  'Tử Vi': { group: 'lead' },
+  'Thiên Phủ': { group: 'lead' },
+  'Vũ Khúc': { group: 'lead' },
+  'Thiên Tướng': { group: 'care' },
+  'Thiên Lương': { group: 'care' },
+  'Thiên Đồng': { group: 'care' },
+  'Thái Âm': { group: 'care' },
+  'Thái Dương': { group: 'lead' },
+  'Thiên Cơ': { group: 'think' },
+  'Cự Môn': { group: 'think' },
+  'Liêm Trinh': { group: 'think' },
+  'Tham Lang': { group: 'move' },
+  'Thất Sát': { group: 'move' },
+  'Phá Quân': { group: 'move' },
 };
