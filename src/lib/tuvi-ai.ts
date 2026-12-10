@@ -11,7 +11,7 @@ export interface AiRequest {
   question?: string;
   history?: ChatTurn[];
 }
-export type AiEvent = { type: 'text'; text: string } | { type: 'notice'; message: string } | { type: 'error'; message: string } | { type: 'done'; cached?: boolean };
+export type AiEvent = { type: 'text'; text: string } | { type: 'notice'; message: string; code?: string } | { type: 'error'; message: string; code?: string } | { type: 'done'; cached?: boolean };
 export function stableHash(text: string): string {
   let a = 2166136261, b = 3339675911;
   for (let i = 0; i < text.length; i++) { a = Math.imul(a ^ text.charCodeAt(i), 16777619); b = Math.imul(b ^ text.charCodeAt(i), 2246822519); }

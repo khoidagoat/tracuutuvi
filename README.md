@@ -106,3 +106,25 @@ Cache máy chủ tối đa 64 kết quả/24 giờ và gộp yêu cầu trùng �
 10 yêu cầu mới/phút/IP, tối đa 4 tác vụ đồng thời và thời gian chờ 45 giây.
 Các giới hạn/cache máy chủ có phạm vi **từng process**; khi chạy nhiều instance,
 cần kho cache/rate limit chung nếu muốn một ngân sách toàn hệ thống.
+
+### Chẩn đoán lỗi AI trên Vercel
+
+Nếu AI trả thông báo lỗi, vào project Vercel → **Logs** (Runtime Logs), lọc
+`/api/interpret`, bấm AI một lần rồi tìm dòng bắt đầu bằng `[tuvi-ai]`.
+Log chứa `code`, `httpStatus`, tên model và mã trạng thái/lý do đã lọc an toàn.
+Không ghi API key, nội dung phản hồi thô của Google, tên người hay dữ liệu lá số.
+Response SSE cũng có mã trong trường `code` và header `X-AI-Error`.
+
+- `AI_KEY_INVALID`: kiểm tra lại khóa, không dán kèm dấu nháy hoặc nhãn `GEMINI_API_KEY=`.
+- `AI_ACCESS_DENIED` / `AI_SERVICE_DISABLED`: kiểm tra API được bật và restrictions của khóa/dự án Google.
+- `AI_MODEL_NOT_FOUND` / `AI_MODEL_CONFIG`: kiểm tra tên model và quyền dùng model của dự án; không suy đoán rằng quota đã hết.
+- `AI_QUOTA_LIMIT` / `AI_DAILY_QUOTA` / `AI_QUOTA_UNAVAILABLE`: xem quota đúng project/model trong Google AI Studio; nếu có `retrySeconds`, chờ ít nhất khoảng đó. Hạn mức bằng 0 không được giả định chỉ cần chờ vài giây.
+- `AI_BILLING_REQUIRED`: kiểm tra trạng thái tài khoản Google; ứng dụng không tự bật billing.
+- `AI_PROVIDER_UNAVAILABLE`: lỗi 5xx từ Google; thử lại sau.
+- `AI_CONNECTION` / `AI_TIMEOUT` / `AI_STREAM_INTERRUPTED`: kiểm tra kết nối hoặc thời gian chờ.
+
+Đổi model hoặc khóa trong Environment Variables cần redeploy. Mặc định model
+vẫn là `gemini-2.5-flash`; ứng dụng không tự chuyển model hay thử nhiều lần khi
+bị từ chối để tránh phát sinh thêm chi phí. Nếu dùng model khác qua `GEMINI_MODEL`,
+ứng dụng chỉ gửi `thinkingBudget: 0` cho dòng Flash 2.5, không áp tham số này cho
+mọi model Gemini. Log build thành công không xác nhận rằng lời gọi Gemini đã thành công.
