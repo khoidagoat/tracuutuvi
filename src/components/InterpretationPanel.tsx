@@ -11,6 +11,10 @@ import { NGU_HANH_COLORS } from '@/lib/tuvi-mapper';
 import MutagenBadge from './MutagenBadge';
 import LifeAspectsRadar from './LifeAspectsRadar';
 import ReadingTools from './ReadingTools';
+import AiSection from './AiSection';
+import AiChat from './AiChat';
+import FortuneSection from './FortuneSection';
+import { chartHash } from '@/lib/tuvi-ai';
 
 export type TabId = 'overview' | 'palaces' | 'fortune' | 'dictionary';
 interface InterpretationPanelProps {
@@ -91,7 +95,7 @@ function NarrativeList({ title, items, kind }: { title: string; items: string[];
   </div>;
 }
 
-function PalaceReading({ insight, selected }: { insight: ReadingPalace; selected: boolean }) {
+function PalaceReading({ insight, selected, chart }: { insight: ReadingPalace; selected: boolean; chart: TuViChartData }) {
   const { palace, topic } = insight;
   return <section id={`reading-${topic.id}`} data-reading-section data-palace={palace.name}
     aria-labelledby={`heading-${topic.id}`} className="reading-section reading-card" data-selected={selected || undefined}>
@@ -153,10 +157,11 @@ function PalaceReading({ insight, selected }: { insight: ReadingPalace; selected
       </div>}
       <NarrativeList title="Hành động nên ưu tiên" items={insight.advice} kind="advice" />
     </div>
+    <AiSection chart={chart} sectionId={topic.id} />
   </section>;
 }
 
-export default function InterpretationPanel({ chart, theme, fortune, aspects, selectedPalaceIndex, onSelectPalace, onJumpToPalace, requestedTab }: InterpretationPanelProps) {
+export default function InterpretationPanel({ chart, theme, aspects, selectedPalaceIndex, onSelectPalace, onJumpToPalace, requestedTab }: InterpretationPanelProps) {
   const report = useMemo(() => generateReadingReport(chart), [chart]);
   const [active, setActive] = useState('overview');
   const rootRef = useRef<HTMLElement | null>(null);
@@ -235,27 +240,12 @@ export default function InterpretationPanel({ chart, theme, fortune, aspects, se
             </div>
           </div>
           <div className="reading-prose"><LifeAspectsRadar aspects={aspects} onJumpToPalace={onJumpToPalace} /></div>
-          <div className="reading-prose"><ReadingTools chart={chart} overview={report.overview} fortune={fortune} selectedPalaceIndex={selectedPalaceIndex} /></div>
+          <div className="reading-prose"><ReadingTools /></div>
+          <AiSection chart={chart} sectionId="overview" />
         </section>
-        {report.palaces.map(insight => <PalaceReading key={insight.palace.name} insight={insight} selected={insight.palace.index === selectedPalaceIndex} />)}
-        <section id="reading-fortune" data-reading-section aria-labelledby="heading-fortune" className="reading-section reading-card">
-          <header className="reading-card-heading"><div><p className="reading-label">Lá số gốc → Đại vận → Lưu niên</p><h3 id="heading-fortune" className="mt-2 font-serif text-2xl font-semibold text-amber-50">Vận hạn Đại vận & Năm {fortune.viewYear}</h3></div><Waypoints className="h-7 w-7 text-amber-300" /></header>
-          <div className="reading-prose space-y-4 text-sm leading-7 text-slate-300"><p>{fortune.decadalAnalysis}</p><p>{fortune.yearlyAnalysis}</p></div>
-          <div className="reading-prose"><h4 className="reading-subheading">Các chặng Đại vận</h4><div className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
-            {fortune.decadalTimeline.map(item => <div key={item.range[0]} className="reading-inset rounded-xl border border-transparent p-3" data-current={item.isCurrent || undefined}>
-              <strong className="text-sm text-amber-200">{item.range[0]}–{item.range[1]} tuổi · {item.palaceName}</strong>
-              <p className="mt-1 text-xs leading-6 text-slate-400">{item.canChi} · {item.majorStarsText}</p>
-            </div>)}
-          </div></div>
-          <div className="reading-prose"><h4 className="reading-subheading">Lưu Tứ Hóa năm {fortune.viewYearCanChi}</h4><div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {fortune.mutagenImpacts.map(item => <div key={item.mutagen} className="reading-inset rounded-xl p-4"><div className="flex flex-wrap items-center gap-2"><strong className="text-sm">{item.star} · {item.palaceName}</strong><MutagenBadge mutagen={item.mutagen} yearly /></div><p className="mt-3 text-sm leading-7 text-slate-300">{item.effect}</p></div>)}
-          </div></div>
-          <div className="reading-prose grid gap-3 xl:grid-cols-3">
-            {[
-              ['Công việc', fortune.guidance.work], ['Tài chính', fortune.guidance.finance], ['Sức khỏe', fortune.guidance.health],
-            ].map(([label,text]) => <div key={label} className="reading-inset rounded-xl p-4"><h4 className="text-sm font-semibold">{label}</h4><p className="mt-2 text-sm leading-7 text-slate-300">{text}</p></div>)}
-          </div>
-        </section>
+        {report.palaces.map(insight => <PalaceReading key={insight.palace.name} insight={insight} chart={chart} selected={insight.palace.index === selectedPalaceIndex} />)}
+        <FortuneSection key={`fortune-${chartHash(chart)}`} chart={chart} />
+        <AiChat key={`chat-${chartHash(chart)}`} chart={chart} />
       </div>
     </div>
   </section>;

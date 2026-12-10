@@ -1,245 +1,91 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import { NextRequest } from 'next/server';
+import { createHash } from 'node:crypto';
+import { encodeAiEvent, readEventData, type AiEvent } from '@/lib/tuvi-ai';
+import { buildSystemInstruction, buildUserPrompt, parseAiRequest, prepareAiContext } from '@/lib/tuvi-ai-server';
 
-interface InterpretRequestBody {
-  fullName?: string;
-  genderText?: string;
-  solarDateText?: string;
-  lunarDateText?: string;
-  yearlyCanChi?: string;
-  napAm?: string;
-  fiveElementsClass?: string;
-  elementRelation?: string;
-  yinYangHarmony?: string;
-  bodyPalaceName?: string;
-  viewYear?: number;
-  viewYearCanChi?: string;
-  nominalAge?: number;
-  selectedPalace?: {
-    name: string;
-    canChi: string;
-    majorStars: string[];
-    leftStars: string[];
-    rightStars: string[];
-    decadalRange: [number, number];
-  };
-  overview?: {
-    patterns: string[];
-    strengths: string[];
-    challenges: string[];
-    advice: string[];
-  };
-  fortune?: {
-    decadalAnalysis: string;
-    yearlyAnalysis: string;
-    guidance: {
-      work: string;
-      finance: string;
-      health: string;
-    };
-  };
+const encoder = new TextEncoder();
+const headers = { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store, no-transform', 'X-Accel-Buffering': 'no' };
+const cache = new Map<string, { text: string; expires: number }>();
+const pending = new Map<string, Promise<string | null>>();
+const rate = new Map<string, { count: number; until: number }>();
+function events(items: AiEvent[], extra: Record<string,string> = {}, status = 200) {
+  return new Response(items.map(encodeAiEvent).join(''), { status, headers: { ...headers, ...extra } });
 }
+const unavailable = (message: string) => events([{ type: 'notice', message }, { type: 'done' }]);
 
-const KNOWLEDGE_FILES = [
-  'nguy_n_l_m_nh_c_c_c_c_v_ng_sao.md',
-  't_i_n_14_ch_nh_tinh.md',
-  'h_th_ng_ph_tinh_s_t_tinh.md',
-  'tuy_n_t_p_c_ch_c_c_kinh_i_n.md',
-  't_h_a_quy_t_c_lu_n_v_n_h_n.md',
-];
-
-let cachedKnowledgeContext: string | null = null;
-
-function loadTuViKnowledgeContext(): string {
-  if (cachedKnowledgeContext !== null) return cachedKnowledgeContext;
-
-  const baseDir = path.join(process.cwd(), 'tuvi-knowledge');
-  const snippets: string[] = [];
-
-  for (const file of KNOWLEDGE_FILES) {
-    try {
-      const fullPath = path.join(baseDir, file);
-      if (fs.existsSync(fullPath)) {
-        const content = fs.readFileSync(fullPath, 'utf8');
-        // Read each source completely so later stars and rules remain available.
-        snippets.push(content.trim());
-      }
-    } catch {
-      // Ignore individual file read failures
-    }
-  }
-
-  cachedKnowledgeContext = snippets.join('\n\n---\n\n');
-  return cachedKnowledgeContext;
-}
-
-function buildSystemInstruction(): string {
-  const knowledge = loadTuViKnowledgeContext();
-  return `Bạn là chuyên gia Tử Vi Đẩu Số Việt Nam (tham khảo hệ phái Tử Vi Hàm Số - Nguyễn Phát Lộc & Tử Vi Nghiệm Lý - Cụ Thiên Lương).
-
-NGUYÊN TẮC LUẬN GIẢI BẮT BUỘC:
-1. Luôn chỉ rõ cung nào, bộ sao nào, trạng thái Miếu/Vượng/Đắc/Bình/Hãm và Tứ Hóa nào tạo nên nhận định.
-2. Không bao giờ luận chính tinh tách rời trạng thái Miếu/Vượng/Đắc/Hãm và Lục Cát / Lục Sát / Tuần - Triệt đi kèm.
-3. Thứ tự ưu tiên xem vận hạn: Lá số gốc (Tiên thiên) -> Đại vận 10 năm -> Lưu Niên / Tiểu Hạn (1 năm).
-4. Giọng văn trang nhã, khách quan, tuyệt đối không mê tín, không hù dọa hay phán xét định mệnh tuyệt đối; mọi tổ hợp thử thách (Sát tinh, Hóa Kỵ, Hãm địa) đều chuyển hóa thành cảnh báo rủi ro thực tế và lời khuyên hành động cụ thể.
-
-TÀI LIỆU NỀN TẢNG THAM CHIẾU:
-${knowledge}`;
-}
-
-function buildUserPrompt(body: InterpretRequestBody): string {
-  const palaceInfo = body.selectedPalace
-    ? `Cung đang xem: ${body.selectedPalace.name} (${body.selectedPalace.canChi}), Chính tinh: ${
-        body.selectedPalace.majorStars.join(', ') || 'Vô Chính Diệu'
-      }, Cát tinh: ${body.selectedPalace.leftStars.join(', ') || 'Không'}, Sát tinh: ${
-        body.selectedPalace.rightStars.join(', ') || 'Không'
-      }, Đại vận ${body.selectedPalace.decadalRange[0]}-${body.selectedPalace.decadalRange[1]} tuổi.`
-    : '';
-
-  return `Hãy luận giải chuyên sâu lá số sau bằng tiếng Việt theo 4 phần rõ ràng:
-1. Tổng quan Bản Mệnh, Tương quan Mệnh–Cục & Cách Cục nổi bật
-2. Điểm mạnh cốt lõi
-3. Thách thức & rủi ro cần lưu ý
-4. Định hướng vận hạn năm ${body.viewYear ?? 2026} (${body.viewYearCanChi ?? 'Bính Ngọ'}) về Công việc, Tài chính, Sức khỏe và Lời khuyên hành động.
-
-Dữ liệu lá số:
-- Đương số: ${body.fullName ?? 'Ẩn danh'} (${body.genderText ?? ''})
-- Sinh: Dương lịch ${body.solarDateText ?? ''} | ${body.lunarDateText ?? ''} | Năm ${body.yearlyCanChi ?? ''}
-- Bản mệnh: ${body.napAm ?? ''} | Cục: ${body.fiveElementsClass ?? ''} (${body.elementRelation ?? ''})
-- Âm Dương: ${body.yinYangHarmony ?? ''} | Thân cư: ${body.bodyPalaceName ?? ''}
-- Năm xem hạn: ${body.viewYear ?? 2026} (${body.viewYearCanChi ?? 'Bính Ngọ'}), ${body.nominalAge ?? ''} tuổi âm.
-- Cách cục nhận diện: ${(body.overview?.patterns ?? []).join('; ')}
-- ${palaceInfo}`;
-}
-
-function buildRuleBasedFallbackStream(body: InterpretRequestBody): string {
-  const name = body.fullName || 'Đương số';
-  const patterns = (body.overview?.patterns ?? []).join(', ') || 'Trung hòa';
-  const strengths = (body.overview?.strengths ?? []).map((s) => `- ${s}`).join('\n');
-  const challenges = (body.overview?.challenges ?? []).map((c) => `- ${c}`).join('\n');
-  const advice = (body.overview?.advice ?? []).map((a) => `- ${a}`).join('\n');
-  const palace = body.selectedPalace;
-
-  return [
-    `### Luận Giải Tổng Hợp — ${name}`,
-    `**Bản mệnh & Cách cục:** ${body.napAm ?? ''} · ${body.fiveElementsClass ?? ''} (${body.elementRelation ?? ''}). ${body.yinYangHarmony ?? ''}, Thân cư **${body.bodyPalaceName ?? ''}**. Cách cục nổi bật: **${patterns}**.`,
-    palace
-      ? `\n**Trọng tâm cung ${palace.name} (${palace.canChi}):** Chính tinh ${
-          palace.majorStars.join(', ') || 'Vô Chính Diệu'
-        }. Cát tinh hỗ trợ: ${palace.leftStars.slice(0, 5).join(', ') || 'Ít'}.`
-      : '',
-    `\n**Điểm mạnh nổi bật:**\n${strengths || '- Nền khí ổn định, có khả năng tự chủ.'}`,
-    `\n**Thách thức cần lưu tâm:**\n${challenges || '- Giữ kỷ luật và sự điềm tĩnh trước biến động.'}`,
-    `\n**Định hướng năm ${body.viewYear ?? 2026} (${body.viewYearCanChi ?? 'Bính Ngọ'}):**`,
-    `- **Công việc:** ${body.fortune?.guidance.work ?? 'Tập trung củng cố năng lực lõi.'}`,
-    `- **Tài chính:** ${body.fortune?.guidance.finance ?? 'Quản trị dòng tiền an toàn.'}`,
-    `- **Sức khỏe:** ${body.fortune?.guidance.health ?? 'Cân bằng nghỉ ngơi và vận động.'}`,
-    `\n**Lời khuyên hành động:**\n${advice || '- Kiên định mục tiêu dài hạn và trân trọng quý nhân đồng hành.'}`,
-    `\n_Lưu ý: Đang chạy ở chế độ Rule-based cục bộ (tham chiếu khung nguyên lý từ 5 tài liệu tuvi-knowledge). Thêm biến môi trường \`GEMINI_API_KEY\` để kích hoạt streaming trực tiếp từ Gemini API._`,
-  ]
-    .filter(Boolean)
-    .join('\n');
-}
-
-export async function POST(request: NextRequest) {
-  let body: InterpretRequestBody;
+export async function POST(request: Request) {
+  let body;
   try {
-    body = (await request.json()) as InterpretRequestBody;
-  } catch {
-    return new Response('Dữ liệu yêu cầu không hợp lệ.', { status: 400 });
+    if (Number(request.headers.get('content-length')) > 112000) return new Response('Yêu cầu quá dài.', { status: 413 });
+    const raw = await request.text();
+    if (raw.length > 28000) return new Response('Yêu cầu quá dài.', { status: 413 });
+    body = parseAiRequest(JSON.parse(raw));
+  } catch { return new Response('Dữ liệu yêu cầu chưa hợp lệ. Bạn kiểm tra lại ngày sinh và câu hỏi nhé.', { status: 400 }); }
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) return unavailable('Trợ lý AI chưa được bật trên phiên bản này. Bạn vẫn có thể đọc miễn phí đầy đủ 14 mục, các Đại vận và 12 tháng âm lịch.');
+  const model = /^gemini-[a-z0-9.-]+$/.test(process.env.GEMINI_MODEL ?? '') ? process.env.GEMINI_MODEL! : 'gemini-2.5-flash';
+  const key = createHash('sha256').update(JSON.stringify([model, body])).digest('hex');
+  const saved = cache.get(key);
+  if (saved && saved.expires > Date.now()) return events([{ type:'text', text:saved.text }, { type:'done', cached:true }], { 'X-AI-Cache': 'hit' });
+  if (pending.has(key)) {
+    const text = await pending.get(key)!;
+    return text ? events([{ type:'text', text }, { type:'done', cached:true }], { 'X-AI-Cache': 'hit' }) : unavailable('Lần phân tích vừa rồi chưa hoàn tất. Bạn thử lại sau nhé.');
   }
-
-  const apiKey = process.env.GEMINI_API_KEY;
-  const encoder = new TextEncoder();
-
-  if (apiKey) {
-    try {
-      const geminiRes = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse&key=${encodeURIComponent(
-          apiKey
-        )}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: {
-              parts: [{ text: buildSystemInstruction() }],
-            },
-            contents: [{ role: 'user', parts: [{ text: buildUserPrompt(body) }] }],
-            generationConfig: { temperature: 0.7, maxOutputTokens: 1600 },
-          }),
-        }
-      );
-
-      if (geminiRes.ok && geminiRes.body) {
-        const reader = geminiRes.body.getReader();
-        const decoder = new TextDecoder();
-
-        const stream = new ReadableStream({
-          async start(controller) {
-            let buffer = '';
-            try {
-              while (true) {
-                const { done, value } = await reader.read();
-                if (done) break;
-                buffer += decoder.decode(value, { stream: true });
-                const lines = buffer.split('\n');
-                buffer = lines.pop() ?? '';
-
-                for (const line of lines) {
-                  const trimmed = line.trim();
-                  if (!trimmed.startsWith('data:')) continue;
-                  const payload = trimmed.slice(5).trim();
-                  if (!payload || payload === '[DONE]') continue;
-                  try {
-                    const parsed = JSON.parse(payload) as {
-                      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-                    };
-                    const text = parsed.candidates?.[0]?.content?.parts?.[0]?.text;
-                    if (text) controller.enqueue(encoder.encode(text));
-                  } catch {
-                    // Ignore partial SSE JSON chunk
-                  }
-                }
-              }
-            } finally {
-              controller.close();
-            }
-          },
-        });
-
-        return new Response(stream, {
-          headers: {
-            'Content-Type': 'text/plain; charset=utf-8',
-            'Cache-Control': 'no-cache, no-transform',
-          },
-        });
-      }
-    } catch {
-      // Fall through cleanly to rule-based streaming fallback
+  const now = Date.now();
+  for (const [ip, entry] of rate) if (entry.until <= now) rate.delete(ip);
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'local';
+  const budget = rate.get(ip) ?? { count: 0, until: now + 60000 };
+  if (budget.count >= 10 || pending.size >= 4 || rate.size >= 2000) return events([{ type:'notice', message:'Trợ lý đang nhận nhiều câu hỏi. Bạn thử lại sau một phút nhé; các luận giải nền vẫn luôn sẵn sàng.' }, { type:'done' }], { 'Retry-After': '60' }, 429);
+  budget.count++; rate.set(ip,budget);
+  let resolveJob!: (text: string | null) => void;
+  pending.set(key, new Promise(resolve => { resolveJob = resolve; }));
+  const finish = (text: string | null) => {
+    if (text) {
+      cache.set(key, { text, expires: Date.now() + 86400000 });
+      while (cache.size > 64) cache.delete(cache.keys().next().value!);
     }
+    pending.delete(key); resolveJob(text);
+  };
+  const abort = new AbortController();
+  const signal = AbortSignal.any([request.signal, abort.signal, AbortSignal.timeout(45000)]);
+  try {
+    const context = prepareAiContext(body);
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
+      method: 'POST', headers: { 'Content-Type':'application/json', 'x-goog-api-key':apiKey }, signal,
+      body: JSON.stringify({ systemInstruction: { parts:[{ text:buildSystemInstruction(context.chart) }] },
+        contents: [...(body.history ?? []).map(turn=>({ role:turn.role === 'assistant' ? 'model' : 'user', parts:[{text:turn.content}] })), { role:'user', parts:[{ text:buildUserPrompt(body,context) }] }],
+        generationConfig: { temperature:0.35, maxOutputTokens:body.sectionId === 'chat' ? 900 : 1600, thinkingConfig:{thinkingBudget:0} },
+      }),
+    });
+    if (!response.ok || !response.body) { finish(null); return unavailable('Trợ lý AI đang tạm bận hoặc đã hết lượt xử lý của dịch vụ. Bạn thử lại sau nhé; toàn bộ luận giải miễn phí vẫn dùng được.'); }
+    let cancelled = false;
+    const stream = new ReadableStream<Uint8Array>({
+      async start(controller) {
+        let text = '', completed = false;
+        const send = (event: AiEvent) => { if (!cancelled) controller.enqueue(encoder.encode(encodeAiEvent(event))); };
+        try {
+          for await (const data of readEventData(response.body!)) {
+            if (data === '[DONE]') continue;
+            const chunk = JSON.parse(data) as { error?: unknown; candidates?: { finishReason?: string; content?: { parts?: { text?: string; thought?: boolean }[] } }[] };
+            if (chunk.error) throw new Error('provider error');
+            const candidate = chunk.candidates?.[0];
+            for (const part of candidate?.content?.parts ?? []) {
+              if (part.text && !part.thought) { text += part.text; if (text.length > 48000) throw new Error('output limit'); send({ type:'text', text:part.text }); }
+            }
+            if (candidate?.finishReason) {
+              completed = ['STOP','MAX_TOKENS'].includes(candidate.finishReason);
+              if (!completed) throw new Error('incomplete answer');
+            }
+          }
+          if (!completed || !text.trim()) throw new Error('empty or interrupted stream');
+          finish(text); send({ type:'done' });
+        } catch {
+          finish(null); send({ type:'error', message:'Phần trả lời chưa hoàn tất do kết nối hoặc dịch vụ đang bận. Nội dung dở dang chưa được lưu; bạn có thể thử lại.' });
+        } finally { if (!cancelled) controller.close(); }
+      },
+      cancel() { cancelled = true; abort.abort(); },
+    });
+    return new Response(stream, { headers: { ...headers, 'X-AI-Cache':'miss' } });
+  } catch {
+    finish(null); return unavailable('Chưa thể kết nối trợ lý AI lúc này. Bạn vẫn có thể đọc toàn bộ luận giải và vận hạn bên trên, rồi thử lại sau.');
   }
-
-  const fallbackText = buildRuleBasedFallbackStream(body);
-  const words = fallbackText.split(/(\s+)/);
-
-  const fallbackStream = new ReadableStream({
-    async start(controller) {
-      const chunkSize = 6;
-      for (let i = 0; i < words.length; i += chunkSize) {
-        const slice = words.slice(i, i + chunkSize).join('');
-        controller.enqueue(encoder.encode(slice));
-        await new Promise((r) => setTimeout(r, 18));
-      }
-      controller.close();
-    },
-  });
-
-  return new Response(fallbackStream, {
-    headers: {
-      'Content-Type': 'text/plain; charset=utf-8',
-      'Cache-Control': 'no-cache, no-transform',
-    },
-  });
 }

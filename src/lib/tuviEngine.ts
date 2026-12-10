@@ -463,6 +463,7 @@ export function generateTuViChart(input: BirthInput): TuViChartData {
   };
 
   return {
+    birthInput: { ...input },
     thienBan: {
       boneWeight: calculateBoneWeight(rawLunar.lunarYear, rawLunar.lunarMonth, rawLunar.lunarDay, input.timeIndex),
       fullName: input.fullName.trim() || 'Đương số ẩn danh',

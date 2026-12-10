@@ -68,3 +68,41 @@ Cân lượng lưu bằng số nguyên chỉ (10 chỉ bằng một lượng) tr
 với lyso.vn và tracuutuvi.com, trong đó tháng 10 âm là 18 chỉ. Tháng nhuận
 lấy trọng lượng tháng âm đang mang tên. Mẫu nữ 16/11/2007, giờ Thìn,
 âm lịch 07/10 Đinh Hợi có 16 + 18 + 8 + 9 = 51 chỉ, tức 5 lượng 1 chỉ.
+
+## Vận hạn và trợ lý AI
+
+Mục 14 có 12 Đại vận để chọn, 9 sao lưu, 4 Lưu Tứ Hóa và 12 tháng âm lịch.
+Bảng tháng dùng cung `monthlyFortune` đã an theo Tiểu Hạn; tháng nhuận dùng cùng
+cung với tháng mang tên đó. Mức thuận lợi là chỉ số tham khảo nội bộ từ điểm cung
+bản mệnh, ảnh hưởng sao lưu và nền Đại vận hiện hành, không phải xác suất sự kiện.
+Chọn xem Đại vận khác không đổi năm xem hoặc sao lưu của năm đang xem.
+
+Toàn bộ 14 mục hoạt động miễn phí mà không cần API. Để bật phân tích và chat AI,
+đặt biến **phía máy chủ** trong `.env.local` hoặc cấu hình hosting, rồi khởi động
+lại ứng dụng (không dùng tiền tố `NEXT_PUBLIC_`, không commit khóa):
+
+```dotenv
+GEMINI_API_KEY=your_server_side_key
+GEMINI_MODEL=gemini-2.5-flash
+```
+
+Không cấu hình khóa, quota hết, mạng lỗi hoặc dịch vụ bận đều trả thông báo thân
+thiện; không giả vờ đó là kết quả AI. Có thể dùng quota miễn phí của nhà cung cấp
+nếu tài khoản được cấp; ứng dụng không thu phí hoặc bán nội dung. Chi phí API
+thực tế phụ thuộc tài khoản Google của đơn vị vận hành.
+
+Client lưu **chỉ câu trả lời hoàn tất** trong localStorage theo phiên bản + hash
+của dữ liệu sinh (bao gồm năm xem) + mục, và Đại vận đang chọn nếu có. Cache tối
+đa 80 kết quả, hạn 7 ngày; nếu storage bị chặn thì dùng bộ nhớ của phiên truy cập.
+Chat giữ tối đa 12 tin nhắn trên thiết bị, gửi tối đa 6 tin gần nhất của các cặp
+hỏi đáp thành công và hỗ trợ xóa lịch sử tại giao diện. Đổi lá số sẽ tách lịch sử.
+Thông báo thiếu khóa và câu trả lời bị ngắt không được cache như kết quả thành công.
+
+Máy chủ xác thực dữ liệu sinh, **tính lại lá số**, gửi JSON gọn đủ Thiên Bàn,
+Tứ Trụ và 12 cung cho AI, kèm nguyên tắc rút từ đủ 5 tài liệu trong `tuvi-knowledge/`.
+Không gửi màu sắc, từ khóa UI hoặc toàn bộ tài liệu lặp lại. Cấu hình hiện tại tắt
+thinking, giới hạn output 1.600 token/phân tích hoặc 900 token/chat; nhiệt độ 0,35.
+Cache máy chủ tối đa 64 kết quả/24 giờ và gộp yêu cầu trùng đang chạy. Giới hạn
+10 yêu cầu mới/phút/IP, tối đa 4 tác vụ đồng thời và thời gian chờ 45 giây.
+Các giới hạn/cache máy chủ có phạm vi **từng process**; khi chạy nhiều instance,
+cần kho cache/rate limit chung nếu muốn một ngân sách toàn hệ thống.

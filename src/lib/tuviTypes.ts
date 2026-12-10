@@ -125,6 +125,7 @@ export interface ThienBanSummary {
 }
 
 export interface TuViChartData {
+  birthInput: BirthInput;
   thienBan: ThienBanSummary;
   palaces: PalaceView[];
   soulPalaceIndex: number;
