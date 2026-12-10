@@ -1,3 +1,4 @@
+export type ChartTheme = 'dark' | 'light';
 export type CalendarType = 'solar' | 'lunar';
 export type GenderCode = 'male' | 'female';
 export type FiveElement = 'Kim' | 'Mộc' | 'Thủy' | 'Hỏa' | 'Thổ';
@@ -43,6 +44,7 @@ export interface StarView {
   polarity: 'cat' | 'hung' | 'neutral';
   isTuanTriet?: boolean;
   isYearly?: boolean;
+  mutagenSource?: string;
 }
 
 export interface PalaceView {
@@ -113,6 +115,7 @@ export interface ThienBanSummary {
   soulBranch: string;
   bodyBranch: string;
   bodyPalaceName: string;
+  originalPalaceName: string;
   viewYear: number;
   viewYearCanChi: string;
   nominalAge: number;

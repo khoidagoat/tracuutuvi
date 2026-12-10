@@ -2,7 +2,7 @@
 
 import React from 'react';
 import type { PalaceView, StarView } from '@/lib/tuviTypes';
-import { getMutagenBadgeStyle } from '@/lib/tuviInterpreter';
+import MutagenBadge from './MutagenBadge';
 
 export type RelationRole = 'target' | 'opposite' | 'triad' | null;
 
@@ -25,29 +25,35 @@ function StarRow({
   align: 'left' | 'right';
   onClick?: (e: React.MouseEvent) => void;
 }) {
-  const mutagenStyle = star.mutagen ? getMutagenBadgeStyle(star.mutagen) : '';
-
+  const isYearlyMutagen = Boolean(star.isYearly && star.mutagen);
   return (
     <button
       type="button"
       onClick={onClick}
-      title={`${star.name} (${star.element}) — Bấm để tra cứu nhanh`}
-      className={`w-full flex items-center gap-1 text-[11px] leading-[1.35] rounded px-0.5 transition hover:bg-amber-500/15 cursor-pointer ${
+      data-source-star={star.mutagenSource}
+      title={`${star.name}${star.mutagenSource ? ` · ${star.mutagenSource}` : ''} (${star.element}) — Bấm để tra cứu nhanh`}
+      className={`w-full flex flex-wrap items-center gap-1 text-[11px] leading-[1.35] rounded px-0.5 transition hover:bg-amber-500/15 cursor-pointer ${
         align === 'right' ? 'justify-end text-right' : 'justify-start text-left'
       }`}
     >
-      <span style={{ color: star.hexDark }} className={`hover:underline ${star.isYearly ? 'italic underline decoration-dotted underline-offset-2' : ''} ${star.mutagen ? 'whitespace-nowrap shrink-0' : ''}`}>
-        {star.name}
-      </span>
-      {star.brightnessShort && (
-        <span className="text-[10px] text-slate-400 shrink-0">({star.brightnessShort})</span>
-      )}
-      {star.mutagen && (
-        <span
-          className={`rounded px-1 py-0 text-[9px] font-semibold border shrink-0 ${mutagenStyle}`}
-        >
-          {star.mutagen}
-        </span>
+      {isYearlyMutagen ? (
+        <>
+          <MutagenBadge mutagen={star.mutagen} yearly />
+          {star.mutagenSource && <span className="w-full text-[10px] text-slate-400">{star.mutagenSource}</span>}
+        </>
+      ) : (
+        <>
+          <span className="inline-flex items-center gap-1">
+            <span style={{ color: `var(--tuvi-${star.element}, ${star.hexDark})` }}
+              className={`hover:underline ${star.isYearly ? 'italic underline decoration-dotted underline-offset-2' : ''}`}>
+              {star.name}
+            </span>
+            {star.brightnessShort && (
+              <span className="text-[10px] text-slate-400 shrink-0">({star.brightnessShort})</span>
+            )}
+          </span>
+          <MutagenBadge mutagen={star.mutagen} />
+        </>
       )}
     </button>
   );
@@ -63,12 +69,12 @@ export default function PalaceCard({
 }: PalaceCardProps) {
   const borderClass =
     relationRole === 'target'
-      ? 'border-amber-400 ring-1 ring-amber-400/60 bg-[#141f38]/95 shadow-[0_0_25px_rgba(251,191,36,0.22)] z-10'
+      ? 'border-amber-400 ring-1 ring-amber-400/60 bg-[var(--chart-selected)] shadow-[0_0_25px_rgba(251,191,36,0.22)] z-10'
       : relationRole === 'opposite'
-      ? 'border-amber-400/75 bg-[#121c33]/95 shadow-[0_0_18px_rgba(251,191,36,0.14)] z-10'
+      ? 'border-amber-400/75 bg-[var(--chart-opposite)] shadow-[0_0_18px_rgba(251,191,36,0.14)] z-10'
       : relationRole === 'triad'
-      ? 'border-amber-500/60 bg-[#10192e]/95 shadow-[0_0_16px_rgba(245,158,11,0.1)] z-10'
-      : 'border-amber-500/20 bg-[#0b1222]/90 hover:border-amber-400/45';
+      ? 'border-amber-500/60 bg-[var(--chart-triad)] shadow-[0_0_16px_rgba(245,158,11,0.1)] z-10'
+      : 'border-amber-500/20 bg-[var(--chart-panel)] hover:border-amber-400/45';
 
   const handleStarClick = (e: React.MouseEvent, star: StarView) => {
     e.stopPropagation();
@@ -130,7 +136,6 @@ export default function PalaceCard({
           ) : (
             <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5">
               {palace.majorStars.map((star) => {
-                const mutagenStyle = star.mutagen ? getMutagenBadgeStyle(star.mutagen) : '';
                 return (
                   <button
                     key={star.name}
@@ -140,7 +145,7 @@ export default function PalaceCard({
                     className="inline-flex items-center gap-1 rounded px-1 py-0.5 transition hover:bg-amber-500/15 cursor-pointer"
                   >
                     <span
-                      style={{ color: star.hexDark }}
+                      style={{ color: `var(--tuvi-${star.element}, ${star.hexDark})` }}
                       className="text-xs sm:text-[13px] font-bold tracking-tight hover:underline"
                     >
                       {star.name}
@@ -153,13 +158,7 @@ export default function PalaceCard({
                         ({star.brightnessShort})
                       </span>
                     )}
-                    {star.mutagen && (
-                      <span
-                        className={`rounded px-1 py-0 text-[9px] font-bold border ${mutagenStyle}`}
-                      >
-                        Hóa {star.mutagen}
-                      </span>
-                    )}
+                    <MutagenBadge mutagen={star.mutagen} />
                   </button>
                 );
               })}

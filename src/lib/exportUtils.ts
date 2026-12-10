@@ -17,7 +17,7 @@ function slugifyFileName(name: string): string {
 export async function exportElementToPng(element: HTMLElement, personName: string): Promise<void> {
   const dataUrl = await toPng(element, {
     pixelRatio: 2,
-    backgroundColor: '#070b14',
+    backgroundColor: getComputedStyle(element).backgroundColor,
     cacheBust: true,
   });
 
@@ -54,12 +54,19 @@ export async function exportReportContainerToPdf(
   const contentWidth = pageWidth - marginX * 2;
   const usableHeight = pageHeight - marginTop - marginBottom;
 
+  const backgroundColor = getComputedStyle(container).backgroundColor;
+  const channels = backgroundColor.match(/[\d.]+/g)?.slice(0, 3).map(Number) ?? [253, 251, 247];
+  const fillPage = () => {
+    pdf.setFillColor(channels[0], channels[1], channels[2]);
+    pdf.rect(0, 0, pageWidth, pageHeight, 'F');
+  };
+  fillPage();
   let cursorY = marginTop;
 
   for (const block of blocks) {
     const dataUrl = await toPng(block, {
       pixelRatio: 2,
-      backgroundColor: '#fdfbf7',
+      backgroundColor,
       cacheBust: true,
     });
 
@@ -78,6 +85,7 @@ export async function exportReportContainerToPdf(
     // Never split a block across pages: move to a new page cleanly before drawing
     if (cursorY > marginTop && cursorY + imgHeightMm > pageHeight - marginBottom) {
       pdf.addPage();
+      fillPage();
       cursorY = marginTop;
     }
 
@@ -91,7 +99,7 @@ export async function exportReportContainerToPdf(
   for (let i = 1; i <= totalPages; i++) {
     pdf.setPage(i);
     pdf.setFontSize(8.5);
-    pdf.setTextColor(120, 113, 108);
+    pdf.setTextColor(container.dataset.chartTheme === 'dark' ? '#b9c4d5' : '#78716c');
     pdf.text(
       `Huyen Co Tu Vi  |  Trang ${i} / ${totalPages}`,
       pageWidth / 2,

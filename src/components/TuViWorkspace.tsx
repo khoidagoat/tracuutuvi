@@ -30,6 +30,7 @@ import {
 } from '@/lib/tuviShare';
 import BirthChartForm, { VIEW_YEAR_CAN_CHI } from './BirthChartForm';
 import TuViGrid from './TuViGrid';
+import type { ChartTheme } from '@/lib/tuviTypes';
 import LifeAspectsRadar from './LifeAspectsRadar';
 import InterpretationPanel, { type TabId } from './InterpretationPanel';
 import PrintableReport from './PrintableReport';
@@ -41,6 +42,7 @@ interface TuViWorkspaceProps {
 }
 
 export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
+  const [chartTheme, setChartTheme] = useState<ChartTheme>('dark');
   const [formInput, setFormInput] = useState<BirthInput>(DEFAULT_INPUT);
   const [chart, setChart] = useState<TuViChartData>(initialChart);
   const [selectedPalaceIndex, setSelectedPalaceIndex] = useState<number>(initialChart.soulPalaceIndex);
@@ -343,6 +345,8 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
         )}
 
         <TuViGrid
+          theme={chartTheme}
+          onThemeChange={setChartTheme}
           chart={chart}
           selectedPalaceIndex={selectedPalaceIndex}
           onSelectPalace={setSelectedPalaceIndex}
@@ -369,6 +373,7 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
 
         <PrintableReport
           ref={printableRef}
+          theme={chartTheme}
           chart={chart}
           aspects={aspects}
           overview={overview}

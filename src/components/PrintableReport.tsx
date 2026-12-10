@@ -2,6 +2,7 @@
 
 import React, { forwardRef } from 'react';
 import type {
+  ChartTheme,
   FortuneReport,
   LifeAspectScore,
   OverviewReport,
@@ -11,6 +12,7 @@ import { interpretPalace } from '@/lib/tuviInterpreter';
 
 interface PrintableReportProps {
   chart: TuViChartData;
+  theme: ChartTheme;
   aspects: LifeAspectScore[];
   overview: OverviewReport;
   fortune: FortuneReport;
@@ -22,7 +24,7 @@ interface PrintableReportProps {
  * a section or palace card in half.
  */
 const PrintableReport = forwardRef<HTMLDivElement, PrintableReportProps>(function PrintableReport(
-  { chart, aspects, overview, fortune },
+  { chart, theme, aspects, overview, fortune },
   ref
 ) {
   // Group 12 palaces (starting from Mệnh) into pairs for clean A4 blocks
@@ -40,10 +42,11 @@ const PrintableReport = forwardRef<HTMLDivElement, PrintableReportProps>(functio
     <div
       ref={ref}
       aria-hidden="true"
-      className="fixed left-[-15000px] top-0 w-[794px] bg-[#fdfbf7] text-slate-900 p-6 space-y-5 pointer-events-none"
+      data-chart-theme={theme}
+      className="tuvi-report fixed left-[-15000px] top-0 w-[794px] text-slate-900 p-6 space-y-5 pointer-events-none"
     >
       {/* Block 1: Header + Thiên Bàn + 5 Aspects */}
-      <div data-pdf-block className="rounded-xl border border-amber-700/30 bg-[#fdfbf7] p-5 space-y-4">
+      <div data-pdf-block className="rounded-xl border border-amber-700/30 bg-[var(--report-background)] p-5 space-y-4">
         <div className="border-b border-amber-700/25 pb-3 flex items-center justify-between">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-700">
@@ -74,6 +77,7 @@ const PrintableReport = forwardRef<HTMLDivElement, PrintableReportProps>(functio
           </div>
           <div className="space-y-1">
             <p><strong>Bản mệnh:</strong> {chart.thienBan.napAm} ({chart.thienBan.napAmElement})</p>
+            <p><strong>Lai nhân cung:</strong> {chart.thienBan.originalPalaceName}</p>
             <p><strong>Cục:</strong> {chart.thienBan.fiveElementsClass}</p>
             <p><strong>Tương quan:</strong> {chart.thienBan.elementRelation}</p>
             <p><strong>Mệnh chủ / Thân chủ:</strong> {chart.thienBan.soulStar} / {chart.thienBan.bodyStar} (cư {chart.thienBan.bodyPalaceName})</p>
@@ -202,8 +206,8 @@ const PrintableReport = forwardRef<HTMLDivElement, PrintableReportProps>(functio
                 <p className="text-[11px] text-slate-600">
                   <strong>Chính tinh:</strong>{' '}
                   {item.palace.majorStars.map((s) => `${s.name}${s.brightnessShort ? `(${s.brightnessShort})` : ''}${s.mutagen ? ` Hóa ${s.mutagen}` : ''}`).join(', ') || 'Vô Chính Diệu'}{' '}
-                  | <strong>Cát tinh:</strong> {item.palace.leftStars.map((s) => s.name).join(', ') || 'Ít'}{' '}
-                  | <strong>Sát tinh:</strong> {item.palace.rightStars.map((s) => s.name).join(', ') || 'Ít'}
+                  | <strong>Cát tinh:</strong> {item.palace.leftStars.map((s) => `${s.name}${s.mutagenSource ? ` (${s.mutagenSource})` : ''}${s.mutagen && !s.isYearly ? ` Hóa ${s.mutagen}` : ''}`).join(', ') || 'Ít'}{' '}
+                  | <strong>Sát tinh:</strong> {item.palace.rightStars.map((s) => `${s.name}${s.mutagenSource ? ` (${s.mutagenSource})` : ''}${s.mutagen && !s.isYearly ? ` Hóa ${s.mutagen}` : ''}`).join(', ') || 'Ít'}
                 </p>
                 <p className="text-xs text-slate-800 leading-relaxed">{item.synthesis}</p>
                 <div className="grid grid-cols-3 gap-2 text-[11px] pt-1">

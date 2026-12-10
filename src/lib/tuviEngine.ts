@@ -269,6 +269,7 @@ export function generateTuViChart(input: BirthInput): TuViChartData {
   const isMale = input.gender === 'male';
 
   const soulPalace = chart.palaces.find((p) => p.name === 'Mệnh') ?? chart.palaces[0];
+  const originalPalace = chart.palaces.find(palace => palace.heavenlyStem === yearlyCan);
   const bodyPalace = chart.palaces.find((p) => p.isBodyPalace) ?? soulPalace;
   const isSoulYangBranch = YANG_BRANCHES.has(soulPalace.earthlyBranch);
 
@@ -356,7 +357,10 @@ export function generateTuViChart(input: BirthInput): TuViChartData {
       { name: suiqian12, type: 'cycle', brightness: '', mutagen: '' },
     ];
     const seen = new Set<string>();
-    const addAuxiliary = (name: string, rawType: string, brightness = '', mutagen: MutagenLabel = '', isYearly = false) => {
+    const addAuxiliary = (
+      name: string, rawType: string, brightness = '',
+      mutagen: MutagenLabel = '', isYearly = false, mutagenSource?: string
+    ) => {
       if (!isVietnameseStar(name)) return;
       const mapped = mapIztroStar(name, p.earthlyBranch, brightness, rawType);
       if (mapped.isTuanTriet) return;
@@ -382,6 +386,7 @@ export function generateTuViChart(input: BirthInput): TuViChartData {
         mutagen,
         polarity: mapped.isHung ? 'hung' : mapped.isCat ? 'cat' : 'neutral',
         isYearly,
+        mutagenSource,
       };
       (mapped.isHung ? rightStars : leftStars).push(star);
     };
@@ -393,9 +398,13 @@ export function generateTuViChart(input: BirthInput): TuViChartData {
     if (p.index === wrap12(6 + viewBranchIndex - 2)) addAuxiliary('Thiên Hư', 'yearly', '', '', true);
     const annualThaiTue = thaiTueCycle[wrap12(p.index + 2 - viewBranchIndex)];
     addAuxiliary(annualThaiTue, 'yearly', '', '', true);
-    horoscope.yearly.mutagen.forEach((name, index) => {
-      if ([...p.majorStars, ...p.minorStars].some(star => star.name === name)) {
-        addAuxiliary(`Hóa ${mutagenLabels[index]}`, 'yearly', '', mutagenLabels[index], true);
+    // Match canonical Vietnamese names across every natal star group. Alias changes
+    // such as Tả Phù/Tả Phụ must not hide a transformation on an auxiliary star.
+    const natalStars = [...majorStars, ...leftStars, ...rightStars].filter(star => !star.isYearly);
+    horoscope.yearly.mutagen.forEach((rawName, index) => {
+      const sourceName = mapIztroStar(rawName, p.earthlyBranch).tenVN;
+      if (natalStars.some(star => star.name === sourceName)) {
+        addAuxiliary(`Hóa ${mutagenLabels[index]}`, 'yearly', '', mutagenLabels[index], true, sourceName);
       }
     });
     const decadalStart = soulPalace.decadal.range[0] + wrap12(direction * (p.index - soulPalace.index)) * 10;
@@ -413,7 +422,7 @@ export function generateTuViChart(input: BirthInput): TuViChartData {
       canChi: `${p.heavenlyStem} ${p.earthlyBranch}`,
       isBodyPalace: p.isBodyPalace,
       isSoulPalace: p.name === 'Mệnh',
-      isOriginalPalace: p.isOriginalPalace,
+      isOriginalPalace: p.index === originalPalace?.index,
       majorStars,
       leftStars,
       rightStars,
@@ -485,6 +494,7 @@ export function generateTuViChart(input: BirthInput): TuViChartData {
       soulBranch: chart.earthlyBranchOfSoulPalace,
       bodyBranch: chart.earthlyBranchOfBodyPalace,
       bodyPalaceName: bodyPalace.name,
+      originalPalaceName: originalPalace?.name ?? '—',
       viewYear: input.viewYear,
       viewYearCanChi: getCanChiOfYear(input.viewYear),
       nominalAge,

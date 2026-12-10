@@ -164,7 +164,7 @@ test('Lưới đúng 12 chi, header/footer đầy đủ và không cắt danh s�
 
 test('Tuần/Triệt chung ranh giới và SVG có đúng ba đường nối', () => {
   const combined = generateTuViChart({ ...input, year: 1994 });
-  const html = renderToStaticMarkup(<TuViGrid chart={combined} selectedPalaceIndex={combined.soulPalaceIndex} onSelectPalace={() => {}} onExportPng={async () => {}} onExportPdf={async () => {}} />);
+  const html = renderToStaticMarkup(<TuViGrid theme="dark" onThemeChange={() => {}} chart={combined} selectedPalaceIndex={combined.soulPalaceIndex} onSelectPalace={() => {}} onExportPng={async () => {}} onExportPdf={async () => {}} />);
   assert.match(html, /TUẦN - TRIỆT/);
   const svg = html.match(/<svg viewBox="100 100 200 200"[\s\S]*?<\/svg>/)?.[0] ?? '';
   assert.equal((svg.match(/<line /g) ?? []).length, 3);
@@ -251,12 +251,81 @@ test('Badge dọc Ngọ–Mùi và Tý–Sửu neo sát Thiên Bàn, Tứ Hóa g
   assert.deepEqual(getVoidBadgeAnchor([6, 7]), { x: 87.5, y: 25 });
   assert.deepEqual(getVoidBadgeAnchor([0, 1]), { x: 12.5, y: 75 });
   const female = generateTuViChart(femaleInput);
-  const html = renderToStaticMarkup(<TuViGrid chart={female} selectedPalaceIndex={female.soulPalaceIndex}
+  const html = renderToStaticMarkup(<TuViGrid theme="dark" onThemeChange={() => {}} chart={female} selectedPalaceIndex={female.soulPalaceIndex}
     onSelectPalace={() => {}} onExportPng={async () => {}} onExportPdf={async () => {}} />);
   assert.match(html, /left:50%;top:25%[^>]*>TUẦN/);
   for (const mutagen of ['Lộc', 'Quyền', 'Khoa', 'Kỵ']) {
     const style = getMutagenBadgeStyle(mutagen);
     assert.ok(style.includes('whitespace-nowrap'));
     assert.ok(style.includes('shrink-0'));
+  }
+});
+
+test('Bính Ngọ 2026 — L. Hóa Khoa của Văn Xương hiện rõ tại cung Ngọ', () => {
+  const chart = generateTuViChart(femaleInput);
+  const ngo = chart.palaces.find(palace => palace.earthlyBranch === 'Ngọ')!;
+  assert.ok(ngo.leftStars.some(star => star.name === 'Văn Xương'));
+  const khoa = ngo.leftStars.find(star => star.name === 'L. Hóa Khoa');
+  assert.equal(khoa?.mutagenSource, 'Văn Xương');
+  assert.equal(khoa?.mutagen, 'Khoa');
+  assert.equal(khoa?.isYearly, true);
+  assert.equal(allStars(ngo).filter(star => star.name === 'L. Hóa Khoa').length, 1);
+  const html = renderToStaticMarkup(<PalaceCard palace={ngo} relationRole={null} isPinned={false}
+    onSelect={() => {}} onHover={() => {}} />);
+  assert.match(html, /data-source-star="Văn Xương"[\s\S]*?L\. Hóa Khoa/);
+  assert.ok(html.includes('Văn Xương'));
+});
+
+test('Tứ Hóa gốc và lưu đủ Văn Xương, Văn Khúc, Tả Phù, Hữu Bật', () => {
+  const cases = [
+    { birthYear: 2006, viewYear: 2026, source: 'Văn Xương', mutagen: 'Khoa' },
+    { birthYear: 2008, viewYear: 2028, source: 'Hữu Bật', mutagen: 'Khoa' },
+    { birthYear: 2009, viewYear: 2029, source: 'Văn Khúc', mutagen: 'Kỵ' },
+    { birthYear: 2011, viewYear: 2031, source: 'Văn Khúc', mutagen: 'Khoa' },
+    { birthYear: 2011, viewYear: 2031, source: 'Văn Xương', mutagen: 'Kỵ' },
+    { birthYear: 2012, viewYear: 2032, source: 'Tả Phù', mutagen: 'Khoa' },
+  ];
+  for (const { birthYear, viewYear, source, mutagen } of cases) {
+    const chart = generateTuViChart({ ...femaleInput, year: birthYear, viewYear });
+    const palace = chart.palaces.find(p => [...p.leftStars, ...p.rightStars].some(star => star.name === source))!;
+    const natal = allStars(palace).find(star => star.name === source)!;
+    assert.equal(natal.mutagen, mutagen, `${birthYear}: ${source}`);
+    const annual = allStars(palace).find(star => star.name === `L. Hóa ${mutagen}`);
+    assert.equal(annual?.mutagenSource, source, `${viewYear}: ${source}`);
+    const html = renderToStaticMarkup(<PalaceCard palace={palace} relationRole={null} isPinned={false}
+      onSelect={() => {}} onHover={() => {}} />);
+    assert.ok(html.includes(`Hóa ${mutagen}`));
+    assert.ok(html.includes(`L. Hóa ${mutagen}`));
+    assert.ok(html.includes(`data-source-star="${source}"`));
+  }
+});
+
+test('Lai nhân cung khớp Can năm sinh, mỗi lá số có một cung được đánh dấu', () => {
+  const female = generateTuViChart(femaleInput);
+  assert.equal(female.thienBan.originalPalaceName, 'Mệnh');
+  assert.equal(female.palaces.find(p => p.isOriginalPalace)?.canChi, 'Đinh Mùi');
+  const html = renderToStaticMarkup(<ThienBanCenter thienBan={female.thienBan} />);
+  assert.ok(html.includes('Lai nhân cung'));
+  for (let year = 2000; year < 2010; year++) {
+    const chart = generateTuViChart({ ...femaleInput, year });
+    const original = chart.palaces.filter(palace => palace.isOriginalPalace);
+    assert.equal(original.length, 1);
+    assert.equal(original[0].heavenlyStem, chart.thienBan.yearlyCanChi.split(' ')[0]);
+    assert.equal(original[0].name, chart.thienBan.originalPalaceName);
+  }
+});
+
+test('Lưới xuất đủ thông tin và điều khiển nền sáng/tối', () => {
+  const chart = generateTuViChart(femaleInput);
+  for (const theme of ['dark', 'light'] as const) {
+    const html = renderToStaticMarkup(<TuViGrid chart={chart} theme={theme} onThemeChange={() => {}}
+      selectedPalaceIndex={chart.soulPalaceIndex} onSelectPalace={() => {}}
+      onExportPng={async () => {}} onExportPdf={async () => {}} />);
+    assert.ok(html.includes(`data-chart-theme="${theme}"`));
+    assert.ok(html.includes('Nền Huyền Học (Tối)'));
+    assert.ok(html.includes('Nền Giấy Cổ (Sáng)'));
+    assert.ok(html.includes('Lai nhân cung'));
+    assert.ok(html.includes('L. Hóa Khoa'));
+    assert.ok(html.includes('data-chart-canvas'));
   }
 });

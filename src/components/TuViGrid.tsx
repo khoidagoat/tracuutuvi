@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Download, FileText, Grid, LayoutList, Loader2, Sparkles, X } from 'lucide-react';
-import type { PalaceView, StarView, TuViChartData } from '@/lib/tuviTypes';
+import { Download, FileText, Grid, LayoutList, Loader2, Moon, Sun, Sparkles, X } from 'lucide-react';
+import type { ChartTheme, PalaceView, StarView, TuViChartData } from '@/lib/tuviTypes';
 import { getSurroundedIndices } from '@/lib/tuviEngine';
 import { getVoidBadgeAnchor, PALACE_GRID } from '@/lib/tuviRules';
 import { NGU_HANH_COLORS } from '@/lib/tuvi-mapper';
@@ -14,6 +14,8 @@ const minorStarsDict = minorStarsRaw as Record<string, { meaning?: string; categ
 
 interface TuViGridProps {
   chart: TuViChartData;
+  theme: ChartTheme;
+  onThemeChange: (theme: ChartTheme) => void;
   selectedPalaceIndex: number;
   onSelectPalace: (index: number) => void;
   onExportPng: (gridEl: HTMLElement) => Promise<void>;
@@ -40,6 +42,8 @@ const ELEMENT_LEGEND: Array<{ name: keyof typeof NGU_HANH_COLORS }> = [
 
 export default function TuViGrid({
   chart,
+  theme,
+  onThemeChange,
   selectedPalaceIndex,
   onSelectPalace,
   onExportPng,
@@ -122,16 +126,19 @@ export default function TuViGrid({
   const isHam = inspectedStar?.star.brightnessShort === 'H' || inspectedStar?.star.brightnessShort === 'B';
 
   return (
-    <section className="relative space-y-4">
+    <section className="tuvi-theme relative space-y-4" data-chart-theme={theme}
+      style={Object.fromEntries(Object.entries(NGU_HANH_COLORS).map(([element, colors]) => [
+        `--tuvi-${element}`, theme === 'light' ? colors.hexLight : colors.hexDark,
+      ])) as React.CSSProperties}>
       {/* Legend, Export Actions & Interaction Hint */}
-      <div className="flex flex-col gap-3 rounded-xl border border-amber-500/20 bg-[#0b1222]/85 px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border border-amber-500/20 bg-[var(--chart-panel)] px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
           <span className="font-semibold text-amber-200 flex items-center gap-1.5">
             <Sparkles className="h-3.5 w-3.5 text-amber-400" />
             Ngũ hành sao:
           </span>
           {ELEMENT_LEGEND.map(({ name }) => {
-            const hex = NGU_HANH_COLORS[name].hexDark;
+            const hex = `var(--tuvi-${name})`;
             return (
               <span key={name} style={{ color: hex }} className="inline-flex items-center gap-1.5 font-medium">
                 <span style={{ backgroundColor: hex }} className="h-2 w-2 rounded-full" />
@@ -151,6 +158,20 @@ export default function TuViGrid({
           </span>
 
           <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex rounded-lg border border-amber-500/30 p-0.5" role="group" aria-label="Nền lá số">
+              {([
+                { value: 'dark', label: 'Nền Huyền Học (Tối)', icon: Moon },
+                { value: 'light', label: 'Nền Giấy Cổ (Sáng)', icon: Sun },
+              ] as const).map(({ value, label, icon: Icon }) => (
+                <button key={value} type="button" aria-pressed={theme === value}
+                  onClick={() => onThemeChange(value)} disabled={isExportingPng || isExportingPdf}
+                  className={`inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-xs transition disabled:opacity-50 ${
+                    theme === value ? 'bg-amber-500/20 font-semibold text-amber-200' : 'text-slate-400 hover:text-amber-200'
+                  }`}>
+                  <Icon className="h-3.5 w-3.5" /><span>{label}</span>
+                </button>
+              ))}
+            </div>
             <button
               type="button"
               onClick={handlePngClick}
@@ -180,7 +201,7 @@ export default function TuViGrid({
             </button>
 
             {/* Mobile Layout Switcher */}
-            <div className="flex md:hidden items-center rounded-lg border border-slate-700 bg-[#080d1a] p-0.5 text-xs">
+            <div className="flex md:hidden items-center rounded-lg border border-slate-700 bg-[var(--chart-center)] p-0.5 text-xs">
               <button
                 type="button"
                 onClick={() => setMobileMode('cards')}
@@ -231,7 +252,9 @@ export default function TuViGrid({
       <div className={`${mobileMode === 'grid' ? 'block overflow-x-auto pb-2' : 'hidden md:block'}`}>
         <div
           ref={gridCaptureRef}
-          className="relative min-w-[760px] md:min-w-0 grid grid-cols-4 grid-rows-[repeat(4,minmax(300px,1fr))] gap-2 sm:gap-2.5 rounded-2xl bg-[#070b14] p-2"
+          data-chart-canvas
+          data-chart-theme={theme}
+          className="relative min-w-[760px] md:min-w-0 grid grid-cols-4 grid-rows-[repeat(4,minmax(300px,1fr))] gap-2 sm:gap-2.5 rounded-2xl bg-[var(--chart-background)] p-2"
         >
           {GRID_PLACEMENT.map(({ palaceIndex, style }) => {
             const palace = chart.palaces[palaceIndex];
@@ -264,7 +287,7 @@ export default function TuViGrid({
           </div>
           {[...boundaryBadges.entries()].map(([key, badge]) => (
             <span key={key} style={{ left: `${badge.x}%`, top: `${badge.y}%` }}
-              className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded border-2 border-amber-200 bg-slate-950 px-2 py-1 text-xs font-extrabold text-amber-100 shadow-lg">
+              className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded border-2 border-amber-200 bg-[var(--chart-void-background)] px-2 py-1 text-xs font-extrabold text-[var(--chart-void-text)] shadow-lg">
               {badge.labels.join(' - ')}
             </span>
           ))}
@@ -282,13 +305,13 @@ export default function TuViGrid({
             aria-modal="true"
             aria-label={`Tra cứu sao ${inspectedStar.star.name}`}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-2xl border border-amber-400/40 bg-[#0b1326] p-5 shadow-[0_25px_70px_rgba(0,0,0,0.85)] space-y-3"
+            className="w-full max-w-md rounded-2xl border border-amber-400/40 bg-[var(--chart-panel)] p-5 shadow-[0_25px_70px_rgba(0,0,0,0.85)] space-y-3"
           >
             <div className="flex items-start justify-between gap-3 border-b border-amber-500/20 pb-3">
               <div>
                 <div className="flex items-center gap-2">
                   <span
-                    style={{ color: inspectedStar.star.hexDark }}
+                    style={{ color: `var(--tuvi-${inspectedStar.star.element})` }}
                     className="font-serif text-2xl font-bold"
                   >
                     {inspectedStar.star.name}
@@ -301,7 +324,7 @@ export default function TuViGrid({
                 </div>
                 <p className="mt-0.5 text-xs text-slate-400">
                   Ngũ hành:{' '}
-                  <strong style={{ color: inspectedStar.star.hexDark }}>{inspectedStar.star.element}</strong> · Đóng tại cung{' '}
+                  <strong style={{ color: `var(--tuvi-${inspectedStar.star.element})` }}>{inspectedStar.star.element}</strong> · Đóng tại cung{' '}
                   <strong className="text-amber-200">
                     {inspectedStar.palaceName} ({inspectedStar.canChi})
                   </strong>
@@ -337,7 +360,7 @@ export default function TuViGrid({
                   className={`rounded-xl border p-3 ${
                     !isHam
                       ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-100'
-                      : 'border-slate-800 bg-[#080d1a] text-slate-300'
+                      : 'border-slate-800 bg-[var(--chart-center)] text-slate-300'
                   }`}
                 >
                   <strong className="block text-emerald-300 mb-0.5">Khi Miếu / Vượng / Đắc địa:</strong>
@@ -350,7 +373,7 @@ export default function TuViGrid({
                   className={`rounded-xl border p-3 ${
                     isHam
                       ? 'border-rose-400/40 bg-rose-500/10 text-rose-100'
-                      : 'border-slate-800 bg-[#080d1a] text-slate-300'
+                      : 'border-slate-800 bg-[var(--chart-center)] text-slate-300'
                   }`}
                 >
                   <strong className="block text-rose-300 mb-0.5">Khi Bình hòa / Hãm địa:</strong>
@@ -359,7 +382,7 @@ export default function TuViGrid({
               )}
 
               {!inspectedStar.star.tomTatMieuVuong && !inspectedStar.star.tomTatHamDia && (
-                <div className="rounded-xl border border-slate-800 bg-[#080d1a] p-3 text-slate-300">
+                <div className="rounded-xl border border-slate-800 bg-[var(--chart-center)] p-3 text-slate-300">
                   {minorStarsDict[inspectedStar.star.name]?.meaning ??
                     `Sao thuộc hành ${inspectedStar.star.element}, mang ý nghĩa: ${
                       inspectedStar.star.tuKhoa.join(', ') || 'phụ tinh trợ lực trên lá số'

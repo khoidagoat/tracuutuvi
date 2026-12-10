@@ -35,3 +35,77 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(217, 165, 67, 0.45);
 }
+
+.tuvi-theme {
+  --chart-background: #070b14;
+  --chart-panel: #0b1222;
+  --chart-center: #080e1c;
+  --chart-inset: #1e293b;
+  --chart-selected: #141f38;
+  --chart-opposite: #121c33;
+  --chart-triad: #10192e;
+  --chart-void-background: #020617;
+  --chart-void-text: #fef3c7;
+  color: #f1f5f9;
+  color-scheme: dark;
+}
+
+.tuvi-theme[data-chart-theme='light'] {
+  --chart-background: #f5ecdb;
+  --chart-panel: #fffaf0;
+  --chart-center: #fcf5e7;
+  --chart-inset: #eee2cc;
+  --chart-selected: #f0dfbb;
+  --chart-opposite: #f5e8cd;
+  --chart-triad: #f9efd9;
+  --chart-void-background: #795321;
+  --chart-void-text: #fffaf0;
+  --color-slate-100: #292524;
+  --color-slate-200: #334155;
+  --color-slate-300: #475569;
+  --color-slate-400: #655849;
+  --color-slate-500: #786b5c;
+  --color-slate-700: #c5b89e;
+  --color-slate-800: #d7c7aa;
+  --color-amber-50: #422a13;
+  --color-amber-100: #573916;
+  --color-amber-200: #684416;
+  --color-amber-300: #7c4b11;
+  --color-emerald-200: #14532d;
+  --color-emerald-300: #166534;
+  --color-emerald-400: #15803d;
+  --color-rose-200: #881337;
+  --color-rose-300: #9f1239;
+  --color-sky-300: #075985;
+  color: #292524;
+  color-scheme: light;
+}
+
+.tuvi-report {
+  --report-background: #fdfbf7;
+  background: var(--report-background);
+  color-scheme: light;
+}
+
+.tuvi-report[data-chart-theme='dark'] {
+  --report-background: #070b14;
+  --color-white: #101a2c;
+  --color-slate-50: #0c1424;
+  --color-slate-200: #334155;
+  --color-slate-500: #a8b3c5;
+  --color-slate-600: #b9c4d5;
+  --color-slate-700: #cbd5e1;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f1f5f9;
+  --color-amber-50: #2b241b;
+  --color-amber-100: #3c2e17;
+  --color-amber-700: #fbbf24;
+  --color-amber-800: #fcd34d;
+  --color-amber-900: #fde68a;
+  --color-emerald-50: #102c24;
+  --color-emerald-900: #a7f3d0;
+  --color-rose-50: #301724;
+  --color-rose-900: #fecdd3;
+  --color-sky-900: #bae6fd;
+  color-scheme: dark;
+}

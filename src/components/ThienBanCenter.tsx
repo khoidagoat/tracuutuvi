@@ -15,7 +15,7 @@ export default function ThienBanCenter({ thienBan, connections }: ThienBanCenter
   const cucEl = getElementColorClass(thienBan.cucElement);
 
   return (
-    <div className="relative flex h-full flex-col justify-between rounded-xl border border-amber-500/30 bg-[#080e1c]/95 p-4 sm:p-5 shadow-[inset_0_0_50px_rgba(245,158,11,0.06)] overflow-hidden">
+    <div className="relative flex h-full flex-col justify-between rounded-xl border border-amber-500/30 bg-[var(--chart-center, #080e1c)] p-4 sm:p-5 shadow-[inset_0_0_50px_rgba(245,158,11,0.06)] overflow-hidden">
       {/* Subtle mystical corner ornaments */}
       <div className="pointer-events-none absolute inset-2 rounded-lg border border-amber-500/10" />
       <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-amber-500/5 blur-2xl" />
@@ -35,7 +35,7 @@ export default function ThienBanCenter({ thienBan, connections }: ThienBanCenter
         </h3>
 
         <div className="mt-1 flex flex-wrap items-center justify-center gap-2 text-xs">
-          <span className="rounded-md bg-slate-800/80 px-2 py-0.5 text-amber-200 font-medium">
+          <span className="rounded-md bg-[var(--chart-inset, #1e293b)] px-2 py-0.5 text-amber-200 font-medium">
             {thienBan.genderText} · {thienBan.zodiac}
           </span>
           <span className="rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-amber-300 font-medium">
@@ -64,7 +64,7 @@ export default function ThienBanCenter({ thienBan, connections }: ThienBanCenter
               {thienBan.timeLabel} ({thienBan.timeRange})
             </span>
           </div>
-          <dl className="grid grid-cols-2 gap-1 rounded border border-amber-500/20 bg-[#080e1c]/85 p-2" aria-label="Tứ Trụ Can Chi">
+          <dl className="grid grid-cols-2 gap-1 rounded border border-amber-500/20 bg-[var(--chart-center, #080e1c)] p-2" aria-label="Tứ Trụ Can Chi">
             {([
               ['Năm', thienBan.fourPillars.year], ['Tháng', thienBan.fourPillars.month],
               ['Ngày', thienBan.fourPillars.day], ['Giờ', thienBan.fourPillars.hour],
@@ -104,6 +104,10 @@ export default function ThienBanCenter({ thienBan, connections }: ThienBanCenter
               title={`Năm ${thienBan.boneWeight.yearChi} + tháng ${thienBan.boneWeight.monthChi} + ngày ${thienBan.boneWeight.dayChi} + giờ ${thienBan.boneWeight.hourChi} chỉ`}>
               {thienBan.boneWeight.label}
             </span>
+          </div>
+          <div className="flex justify-between gap-2 border-b border-slate-800/70 pb-1">
+            <span className="text-slate-400">Lai nhân cung</span>
+            <span className="font-medium text-amber-100">{thienBan.originalPalaceName}</span>
           </div>
         </div>
       </div>
