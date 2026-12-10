@@ -31,6 +31,15 @@ python3 -m http.server 3000 --directory out
 Các font được `next/font` tải khi build và đóng gói cùng website. Khi sử dụng,
 font, dữ liệu sao và mã luận giải đều được tải từ chính hosting của website.
 
+## Lá số cặp đôi
+
+Truy cập `/cap-doi/` để đối chiếu Tình Duyên & Hôn Nhân: hai lá số Việt Nam,
+5 tầng phân tích, Tứ Hóa chéo hai chiều, 6 chỉ số và 7 chương luận giải miễn phí.
+Form hỗ trợ cả âm/dương lịch, tháng nhuận, đảo A/B và năm xem chung. Có thể
+chia sẻ kết quả qua URL hoặc tải thẻ tổng quan PNG. Hai tab lá số giữ cả xuất
+PNG/PDF và nền tối/giấy cổ sáng. Xem quy tắc và cách kiểm chứng tại
+[docs/couple.md](docs/couple.md).
+
 ## Kiểm chứng lá số
 
 Chạy `npm test`, `npm run lint -- --max-warnings=0` và `npm run build`.

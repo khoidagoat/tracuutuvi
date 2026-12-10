@@ -14,7 +14,7 @@ function slugifyFileName(name: string): string {
     .toLowerCase();
 }
 
-export async function exportElementToPng(element: HTMLElement, personName: string): Promise<void> {
+export async function exportElementToPng(element: HTMLElement, personName: string, filePrefix = 'la-so-tu-vi'): Promise<void> {
   const dataUrl = await toPng(element, {
     pixelRatio: 2,
     backgroundColor: getComputedStyle(element).backgroundColor,
@@ -23,7 +23,7 @@ export async function exportElementToPng(element: HTMLElement, personName: strin
 
   const link = document.createElement('a');
   const slug = slugifyFileName(personName || 'duong-so') || 'duong-so';
-  link.download = `la-so-tu-vi-${slug}.png`;
+  link.download = `${filePrefix}-${slug}.png`;
   link.href = dataUrl;
   document.body.appendChild(link);
   link.click();

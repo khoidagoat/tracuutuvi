@@ -33,6 +33,7 @@ import TuViGrid from './TuViGrid';
 import type { ChartTheme } from '@/lib/tuviTypes';
 import InterpretationPanel, { type TabId } from './InterpretationPanel';
 import PrintableReport from './PrintableReport';
+import ChartNavigation from './ChartNavigation';
 
 const DEFAULT_INPUT: BirthInput = SAMPLE_PRESETS[0].input;
 
@@ -290,6 +291,7 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
             </span>
           </div>
         </div>
+        <ChartNavigation active="individual" />
       </header>
 
       {/* Main Content */}
