@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test src/lib/tuviEngine.test.tsx"
+    "test": "tsx --test src/lib/*.test.tsx"
   },
   "dependencies": {
     "html-to-image": "^1.11.13",

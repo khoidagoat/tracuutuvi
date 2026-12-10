@@ -31,6 +31,7 @@ interface ChinhTinhEntry {
   luanGiaiMieuVuong: string;
   luanGiaiHamDia: string;
   loiKhuyen: string;
+  cung?: Record<string, { mieuVuong: string; binhHoa: string; hamDia: string; loiKhuyen: string }>;
 }
 
 interface CachCucRule {
@@ -54,6 +55,12 @@ interface CachCucRule {
     requireMenhThanKhongKiep?: boolean;
     requireHinhKyGiapAn?: boolean;
     requireDuongDaGiapKy?: boolean;
+    tamHopOnly?: boolean;
+    requireLocMa?: boolean;
+    requireBrightOpposite?: boolean;
+    requireWeakKhongKiep?: boolean;
+    requireCuNhatAlignment?: boolean;
+    samePalaceAnyPair?: [string, string][];
     motaDieuKien: string;
   };
   luanGiai: string;
@@ -159,16 +166,20 @@ function detectCachCuc(chart: TuViChartData): Array<CachCucRule> {
 
   for (const rule of cachCucList) {
     const c = rule.dieuKien;
+    const fieldPalaces = c.tamHopOnly
+      ? [menh, chart.palaces[surrounded.triadA], chart.palaces[surrounded.triadB]]
+      : tamPhuongPalaces;
+    const fieldNames = new Set(fieldPalaces.flatMap(palace => [...getAllStarNamesInPalace(palace)]));
     let ok = true;
 
     if (c.menhBranches && !c.menhBranches.includes(menh.earthlyBranch)) ok = false;
     if (ok && c.menhStarsAny && !c.menhStarsAny.some((s) => menhNames.has(s))) ok = false;
     if (ok && c.menhStarsAll && !c.menhStarsAll.every((s) => menhNames.has(s))) ok = false;
-    if (ok && c.tamPhuongStarsAny && !c.tamPhuongStarsAny.some((s) => tamPhuongNames.has(s))) ok = false;
+    if (ok && c.tamPhuongStarsAny && !c.tamPhuongStarsAny.some((s) => fieldNames.has(s))) ok = false;
     if (ok && c.phuTheStarsAny && !c.phuTheStarsAny.some((s) => phuTheNames.has(s))) ok = false;
 
     if (ok && c.tamPhuongStarsMatchAtLeast) {
-      const count = c.tamPhuongStarsMatchAtLeast.stars.filter((s) => tamPhuongNames.has(s)).length;
+      const count = c.tamPhuongStarsMatchAtLeast.stars.filter((s) => fieldNames.has(s)).length;
       if (count < c.tamPhuongStarsMatchAtLeast.minCount) ok = false;
     }
 
@@ -186,14 +197,14 @@ function detectCachCuc(chart: TuViChartData): Array<CachCucRule> {
     }
 
     if (ok && c.requireNhatNguyetBright) {
-      const sunOk = thaiDuong && ['M', 'V', 'Đ'].includes(thaiDuong.star.brightnessShort);
-      const moonOk = thaiAm && ['M', 'V', 'Đ'].includes(thaiAm.star.brightnessShort);
+      const sunOk = thaiDuong && surrounded.all.includes(thaiDuong.palace.index) && ['M', 'V', 'Đ'].includes(thaiDuong.star.brightnessShort);
+      const moonOk = thaiAm && surrounded.all.includes(thaiAm.palace.index) && ['M', 'V', 'Đ'].includes(thaiAm.star.brightnessShort);
       if (!(sunOk && moonOk)) ok = false;
     }
 
     if (ok && c.requireNhatNguyetHam) {
-      const sunHam = thaiDuong && ['H', 'B'].includes(thaiDuong.star.brightnessShort);
-      const moonHam = thaiAm && ['H', 'B'].includes(thaiAm.star.brightnessShort);
+      const sunHam = thaiDuong && ['Tuất', 'Hợi', 'Tý'].includes(thaiDuong.palace.earthlyBranch);
+      const moonHam = thaiAm && ['Thìn', 'Tỵ', 'Ngọ'].includes(thaiAm.palace.earthlyBranch);
       if (!(sunHam && moonHam)) ok = false;
     }
 
@@ -221,12 +232,9 @@ function detectCachCuc(chart: TuViChartData): Array<CachCucRule> {
       } else {
         const prev = chart.palaces[(thienTuong.palace.index + 11) % 12];
         const next = chart.palaces[(thienTuong.palace.index + 1) % 12];
-        const pNames = getAllStarNamesInPalace(thienTuong.palace);
-        const adjNames = new Set([...getAllStarNamesInPalace(prev), ...getAllStarNamesInPalace(next)]);
-        const adjMutagens = getAllMutagensInPalaces([prev, next, thienTuong.palace]);
-        const hasHinhOrKinh = pNames.has('Thiên Hình') || adjNames.has('Thiên Hình') || adjNames.has('Kình Dương');
-        const hasKy = adjMutagens.has('Kỵ');
-        if (!(hasHinhOrKinh && hasKy)) ok = false;
+        const hasBlade = (p: PalaceView) => getNatalStars(p).some(star => ['Thiên Hình', 'Kình Dương'].includes(star.name));
+        const hasKy = (p: PalaceView) => getNatalStars(p).some(star => star.mutagen === 'Kỵ');
+        ok = (hasBlade(prev) && hasKy(next)) || (hasBlade(next) && hasKy(prev));
       }
     }
 
@@ -236,6 +244,28 @@ function detectCachCuc(chart: TuViChartData): Array<CachCucRule> {
       const next = chart.palaces[(menh.index + 1) % 12];
       const flanking = new Set([...getAllStarNamesInPalace(prev), ...getAllStarNamesInPalace(next)]);
       if (!(menhHasKy && flanking.has('Kình Dương') && flanking.has('Đà La'))) ok = false;
+    }
+
+    if (ok && c.samePalaceAnyPair) {
+      ok = fieldPalaces.some(palace => c.samePalaceAnyPair!.some(pair => pair.every(name => getAllStarNamesInPalace(palace).has(name))));
+    }
+    if (ok && c.requireBrightOpposite) {
+      ok = chart.palaces[surrounded.opposite].majorStars.some(star => ['M', 'V', 'Đ'].includes(star.brightnessShort));
+    }
+    if (ok && c.requireWeakKhongKiep) {
+      const stars = [menh, than].flatMap(getNatalStars).filter(star => ['Địa Không', 'Địa Kiếp'].includes(star.name));
+      ok = stars.length >= 2 && stars.every(star => star.brightnessShort === 'H');
+    }
+    if (ok && c.requireCuNhatAlignment) {
+      const cuMon = findMajor('Cự Môn');
+      ok = Boolean(cuMon && thaiDuong && surrounded.all.includes(cuMon.palace.index) &&
+        surrounded.all.includes(thaiDuong.palace.index) &&
+        (cuMon.palace.index === thaiDuong.palace.index || (cuMon.palace.index + 6) % 12 === thaiDuong.palace.index));
+    }
+    if (ok && c.requireLocMa) {
+      ok = fieldPalaces.some(ma => getAllStarNamesInPalace(ma).has('Thiên Mã') && ma.tuanTrietBadges.length === 0 &&
+        fieldPalaces.some(loc => (loc.index === ma.index || (loc.index + 6) % 12 === ma.index) &&
+          getNatalStars(loc).some(star => star.name === 'Lộc Tồn' || star.mutagen === 'Lộc')));
     }
 
     if (ok) matched.push(rule);
@@ -324,17 +354,18 @@ function buildPalaceNarrative(
     const ct = chinhTinhDict[star.name];
     const legacy = majorStarsDict[star.name];
     const isBright = ['M', 'V', 'Đ'].includes(star.brightnessShort);
-    const isWeak = ['H', 'B'].includes(star.brightnessShort);
+    const isWeak = star.brightnessShort === 'H';
+    const palaceMeaning = ct?.cung?.[palace.name];
 
     if (ct) {
       if (isBright) {
-        strengths.push(`${star.name} (${star.dacHamLabel || star.brightness}): ${ct.luanGiaiMieuVuong}`);
+        strengths.push(`${star.name} (${star.dacHamLabel || star.brightness}): ${palaceMeaning?.mieuVuong ?? ct.luanGiaiMieuVuong}`);
       } else if (isWeak) {
-        challenges.push(`${star.name} (${star.dacHamLabel || star.brightness}): ${ct.luanGiaiHamDia}`);
+        challenges.push(`${star.name} (${star.dacHamLabel || star.brightness}): ${palaceMeaning?.hamDia ?? ct.luanGiaiHamDia}`);
       } else {
-        strengths.push(`${star.name}: ${ct.banChat}`);
+        strengths.push(`${star.name} (${star.brightness || 'Bình'}): ${palaceMeaning?.binhHoa ?? ct.banChat}`);
       }
-      advice.push(ct.loiKhuyen);
+      advice.push(palaceMeaning?.loiKhuyen ?? ct.loiKhuyen);
     } else if (legacy) {
       strengths.push(`${star.name}: ${legacy.summary}`);
       advice.push(legacy.advice);
@@ -446,8 +477,11 @@ export function interpretPalace(chart: TuViChartData, palaceIndex: number): Pala
         advice: ct.loiKhuyen,
       };
 
-      const isWeak = ['H', 'B'].includes(star.brightnessShort);
-      const brightnessText = ct
+      const isWeak = star.brightnessShort === 'H';
+      const palaceMeaning = ct?.cung?.[palace.name];
+      const brightnessText = palaceMeaning
+        ? isWeak ? palaceMeaning.hamDia : ['M', 'V', 'Đ'].includes(star.brightnessShort) ? palaceMeaning.mieuVuong : palaceMeaning.binhHoa
+        : ct
         ? isWeak
           ? ct.luanGiaiHamDia
           : ct.luanGiaiMieuVuong
@@ -457,8 +491,8 @@ export function interpretPalace(chart: TuViChartData, palaceIndex: number): Pala
         star,
         entry: resolvedEntry,
         brightnessText,
-        mieuVuongText: ct?.luanGiaiMieuVuong ?? resolvedEntry.summary,
-        hamDiaText: ct?.luanGiaiHamDia ?? resolvedEntry.summary,
+        mieuVuongText: palaceMeaning?.mieuVuong ?? ct?.luanGiaiMieuVuong ?? resolvedEntry.summary,
+        hamDiaText: palaceMeaning?.hamDia ?? ct?.luanGiaiHamDia ?? resolvedEntry.summary,
       };
     })
     .filter((item): item is NonNullable<typeof item> => item !== null);
@@ -666,8 +700,11 @@ export function generateOverviewReport(chart: TuViChartData): OverviewReport {
       ? menh.majorStars
           .map((s) => {
             const ct = chinhTinhDict[s.name];
-            const isWeak = ['H', 'B'].includes(s.brightnessShort);
-            const stateDesc = ct ? (isWeak ? ct.luanGiaiHamDia : ct.luanGiaiMieuVuong) : '';
+            const isWeak = s.brightnessShort === 'H';
+            const scoped = ct?.cung?.['Mệnh'];
+            const stateDesc = scoped
+              ? isWeak ? scoped.hamDia : ['M', 'V', 'Đ'].includes(s.brightnessShort) ? scoped.mieuVuong : scoped.binhHoa
+              : ct ? (isWeak ? ct.luanGiaiHamDia : ct.luanGiaiMieuVuong) : '';
             return `${s.name}${s.dacHamLabel ? ` (${s.dacHamLabel})` : ''}: ${stateDesc}`;
           })
           .join(' ')
@@ -686,7 +723,7 @@ export function generateOverviewReport(chart: TuViChartData): OverviewReport {
   const strengths = Array.from(
     new Set([
       ...matchedRules.filter((r) => r.nhom === 'cat_cach').map((r) => `${r.ten}: ${r.diemManh}`),
-      `${chart.thienBan.elementRelation} — nền tảng khí chất hỗ trợ phát triển đường dài.`,
+      ...(chart.thienBan.elementRelation.includes('Tỷ Hòa') || chart.thienBan.elementRelation.startsWith('Cục Sinh Mệnh') ? [chart.thienBan.elementRelation] : []),
       ...menhInterpretation.narrative.strengths,
     ])
   ).slice(0, 4);
@@ -696,6 +733,7 @@ export function generateOverviewReport(chart: TuViChartData): OverviewReport {
       ...matchedRules.filter((r) => r.nhom !== 'cat_cach').map((r) => `${r.ten}: ${r.thachThuc}`),
       ...menhInterpretation.narrative.challenges,
       ...thanInterpretation.narrative.challenges.slice(0, 1),
+      ...(chart.thienBan.elementRelation.startsWith('Cục Khắc Mệnh') || chart.thienBan.elementRelation.startsWith('Mệnh Sinh Cục') ? [chart.thienBan.elementRelation] : []),
     ])
   ).slice(0, 4);
 

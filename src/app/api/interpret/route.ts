@@ -62,8 +62,8 @@ function loadTuViKnowledgeContext(): string {
       const fullPath = path.join(baseDir, file);
       if (fs.existsSync(fullPath)) {
         const content = fs.readFileSync(fullPath, 'utf8');
-        // Keep compact, high-signal principles per knowledge doc
-        snippets.push(content.slice(0, 1400).trim());
+        // Read each source completely so later stars and rules remain available.
+        snippets.push(content.trim());
       }
     } catch {
       // Ignore individual file read failures

@@ -6,10 +6,96 @@
     "amDuong": "Âm Thổ",
     "nhomSao": "Bắc Đẩu Tinh",
     "banChat": "Vua của các chòm sao, chủ về quyền uy, lãnh đạo, tôn quý và năng lực chế hóa hung tinh.",
-    "tuKhoa": ["Đế tinh", "Lãnh đạo", "Tôn quý", "Giải ách", "Quyền uy"],
+    "tuKhoa": [
+      "Đế tinh",
+      "Lãnh đạo",
+      "Tôn quý",
+      "Giải ách",
+      "Quyền uy"
+    ],
     "luanGiaiMieuVuong": "Ở các cung Tý, Ngọ, Dần, Thân, Tỵ, Hợi, Thìn, Tuất: Có tố chất lãnh đạo bẩm sinh, đĩnh đạc, trọng thể diện, khả năng tổ chức và quản trị xuất sắc. Khi hội Tả Phù, Hữu Bật, Khôi Việt, Lộc Tồn sẽ thành cách Quân Thần Khánh Hội, sự nghiệp hiển đạt.",
     "luanGiaiHamDia": "Tử Vi không có hãm địa, nhưng ở thế Bình hòa (Mão, Dậu) hoặc thiếu Tả Hữu phò tá dễ thành 'Tại dã cô quân' — tự cao, bảo thủ, hay ôm đồm tự làm mọi việc và thiếu người ủng hộ.",
-    "loiKhuyen": "Phát huy tinh thần bao dung và trọng dụng người tài; tránh độc đoán hay quá nặng thể diện mà bỏ lỡ cơ hội hợp tác."
+    "loiKhuyen": "Phát huy tinh thần bao dung và trọng dụng người tài; tránh độc đoán hay quá nặng thể diện mà bỏ lỡ cơ hội hợp tác.",
+    "cung": {
+      "Mệnh": {
+        "mieuVuong": "Năng lực tự chủ và tổ chức đời sống.",
+        "binhHoa": "Có thể phát triển năng lực tự chủ và tổ chức đời sống, đồng thời cần lưu ý dễ đặt chuẩn quá cao cho bản thân.",
+        "hamDia": "Dễ đặt chuẩn quá cao cho bản thân.",
+        "loiKhuyen": "Chọn một mục tiêu có thể kiểm chứng, dành thời gian phản hồi và điều chỉnh đều đặn."
+      },
+      "Quan Lộc": {
+        "mieuVuong": "Khả năng điều phối đội ngũ và nhận trách nhiệm quản trị.",
+        "binhHoa": "Có thể phát triển khả năng điều phối đội ngũ và nhận trách nhiệm quản trị, đồng thời cần lưu ý dễ ôm quyền và thiếu người phản biện.",
+        "hamDia": "Dễ ôm quyền và thiếu người phản biện.",
+        "loiKhuyen": "Thử bằng dự án nhỏ, đo chất lượng công việc và xin phản hồi từ người có chuyên môn."
+      },
+      "Tài Bạch": {
+        "mieuVuong": "Khả năng phân bổ vốn theo kế hoạch lớn.",
+        "binhHoa": "Có thể phát triển khả năng phân bổ vốn theo kế hoạch lớn, đồng thời cần lưu ý dễ chi vượt nguồn lực để giữ vị thế.",
+        "hamDia": "Dễ chi vượt nguồn lực để giữ vị thế.",
+        "loiKhuyen": "Tách tiền sinh hoạt, quỹ dự phòng và vốn rủi ro, rà soát dòng tiền hằng tháng."
+      },
+      "Phu Thê": {
+        "mieuVuong": "Sự coi trọng phẩm giá và trách nhiệm của bạn đời.",
+        "binhHoa": "Có thể phát triển sự coi trọng phẩm giá và trách nhiệm của bạn đời, đồng thời cần lưu ý dễ biến kỳ vọng hôn nhân thành áp lực thành tích.",
+        "hamDia": "Dễ biến kỳ vọng hôn nhân thành áp lực thành tích.",
+        "loiKhuyen": "Nói rõ nhu cầu, thống nhất việc tiền bạc và duy trì thời gian trò chuyện riêng."
+      },
+      "Phụ Mẫu": {
+        "mieuVuong": "Khả năng tiếp nhận nền nếp và định hướng từ trưởng bối.",
+        "binhHoa": "Có thể phát triển khả năng tiếp nhận nền nếp và định hướng từ trưởng bối, đồng thời cần lưu ý dễ chịu sức ép phải làm đúng kỳ vọng gia đình.",
+        "hamDia": "Dễ chịu sức ép phải làm đúng kỳ vọng gia đình.",
+        "loiKhuyen": "Trao đổi từng việc cụ thể với cha mẹ, phân biệt hỗ trợ thực tế và kỳ vọng cá nhân."
+      },
+      "Huynh Đệ": {
+        "mieuVuong": "Vai trò kết nối và đứng ra sắp xếp việc chung.",
+        "binhHoa": "Có thể phát triển vai trò kết nối và đứng ra sắp xếp việc chung, đồng thời cần lưu ý dễ quyết thay anh chị em.",
+        "hamDia": "Dễ quyết thay anh chị em.",
+        "loiKhuyen": "Thống nhất trách nhiệm và khoản đóng góp trước khi cùng giải quyết việc gia đình."
+      },
+      "Tử Nữ": {
+        "mieuVuong": "Khả năng hướng dẫn con cái xây nền nếp.",
+        "binhHoa": "Có thể phát triển khả năng hướng dẫn con cái xây nền nếp, đồng thời cần lưu ý dễ kiểm soát quá chặt việc học và lựa chọn của con.",
+        "hamDia": "Dễ kiểm soát quá chặt việc học và lựa chọn của con.",
+        "loiKhuyen": "Ưu tiên an toàn cảm xúc, quan sát năng lực thực tế và giao trách nhiệm phù hợp độ tuổi."
+      },
+      "Tật Ách": {
+        "mieuVuong": "Ý thức chủ động tổ chức lịch chăm sóc sức khỏe.",
+        "binhHoa": "Có thể phát triển ý thức chủ động tổ chức lịch chăm sóc sức khỏe, đồng thời cần lưu ý dễ bỏ qua giới hạn sức lực khi gánh nhiều trách nhiệm.",
+        "hamDia": "Dễ bỏ qua giới hạn sức lực khi gánh nhiều trách nhiệm.",
+        "loiKhuyen": "Giữ lịch ngủ, vận động vừa sức và trao đổi với nhân viên y tế khi có triệu chứng kéo dài."
+      },
+      "Điền Trạch": {
+        "mieuVuong": "Khả năng lập kế hoạch sở hữu và quản lý bất động sản.",
+        "binhHoa": "Có thể phát triển khả năng lập kế hoạch sở hữu và quản lý bất động sản, đồng thời cần lưu ý dễ coi quy mô nhà cửa là thước đo giá trị.",
+        "hamDia": "Dễ coi quy mô nhà cửa là thước đo giá trị.",
+        "loiKhuyen": "Kiểm tra quyền sở hữu, chi phí sử dụng và khả năng thanh khoản trước khi quyết định."
+      },
+      "Nô Bộc": {
+        "mieuVuong": "Năng lực tập hợp cộng sự và phân công vai trò.",
+        "binhHoa": "Có thể phát triển năng lực tập hợp cộng sự và phân công vai trò, đồng thời cần lưu ý dễ có đội ngũ phụ thuộc vào một người quyết định.",
+        "hamDia": "Dễ có đội ngũ phụ thuộc vào một người quyết định.",
+        "loiKhuyen": "Làm rõ vai trò, quyền quyết định và điều khoản hợp tác bằng văn bản."
+      },
+      "Phúc Đức": {
+        "mieuVuong": "Ý thức giữ gia phong và trách nhiệm với dòng họ.",
+        "binhHoa": "Có thể phát triển ý thức giữ gia phong và trách nhiệm với dòng họ, đồng thời cần lưu ý dễ gánh việc họ hàng quá sức.",
+        "hamDia": "Dễ gánh việc họ hàng quá sức.",
+        "loiKhuyen": "Duy trì kết nối gia đình có giới hạn lành mạnh và một thói quen phục hồi tinh thần."
+      },
+      "Thiên Di": {
+        "mieuVuong": "Phong thái chững chạc khi làm việc với tổ chức lớn.",
+        "binhHoa": "Có thể phát triển phong thái chững chạc khi làm việc với tổ chức lớn, đồng thời cần lưu ý dễ bị áp lực phải giữ hình ảnh ngoài xã hội.",
+        "hamDia": "Dễ bị áp lực phải giữ hình ảnh ngoài xã hội.",
+        "loiKhuyen": "Chuẩn bị ngân sách, kỹ năng và người hỗ trợ trước mỗi lần thay đổi môi trường."
+      }
+    },
+    "nganhNghe": [
+      "Quản trị doanh nghiệp",
+      "Quản lý dự án",
+      "Điều hành công",
+      "Chiến lược tổ chức"
+    ]
   },
   "Thiên Cơ": {
     "ten": "Thiên Cơ",
@@ -18,10 +104,96 @@
     "amDuong": "Âm Mộc",
     "nhomSao": "Nam Đẩu Tinh",
     "banChat": "Chủ về mưu lược, trí tuệ, sự linh hoạt, tham mưu và biến hóa không ngừng.",
-    "tuKhoa": ["Trí tuệ", "Mưu lược", "Linh hoạt", "Kỹ nghệ", "Biến động"],
+    "tuKhoa": [
+      "Trí tuệ",
+      "Mưu lược",
+      "Linh hoạt",
+      "Kỹ nghệ",
+      "Biến động"
+    ],
     "luanGiaiMieuVuong": "Tại Tý, Ngọ, Mão, Dậu, Thìn, Tuất: Đầu óc cực kỳ nhạy bén, giỏi phân tích chiến lược, học nhanh hiểu rộng, nhân hậu; rất hợp công nghệ, cố vấn, giáo dục, nghiên cứu.",
     "luanGiaiHamDia": "Tại Tỵ, Hợi, Sửu, Mùi: Suy nghĩ quá nhiều dẫn đến do dự, thiếu kiên định, hay thay đổi kế hoạch giữa chừng, dễ lo âu mất ngủ.",
-    "loiKhuyen": "Biến sự nhạy bén thành hành động cụ thể theo từng bước, tránh suy nghĩ quá mức gây hao tổn tinh thần."
+    "loiKhuyen": "Biến sự nhạy bén thành hành động cụ thể theo từng bước, tránh suy nghĩ quá mức gây hao tổn tinh thần.",
+    "cung": {
+      "Mệnh": {
+        "mieuVuong": "Tư duy phân tích và khả năng học cách mới.",
+        "binhHoa": "Có thể phát triển tư duy phân tích và khả năng học cách mới, đồng thời cần lưu ý dễ suy tính kéo dài và đổi mục tiêu liên tục.",
+        "hamDia": "Dễ suy tính kéo dài và đổi mục tiêu liên tục.",
+        "loiKhuyen": "Chọn một mục tiêu có thể kiểm chứng, dành thời gian phản hồi và điều chỉnh đều đặn."
+      },
+      "Quan Lộc": {
+        "mieuVuong": "Năng lực thiết kế hệ thống, công nghệ và tư vấn.",
+        "binhHoa": "Có thể phát triển năng lực thiết kế hệ thống, công nghệ và tư vấn, đồng thời cần lưu ý dễ thay chiến lược trước khi kiểm chứng kết quả.",
+        "hamDia": "Dễ thay chiến lược trước khi kiểm chứng kết quả.",
+        "loiKhuyen": "Thử bằng dự án nhỏ, đo chất lượng công việc và xin phản hồi từ người có chuyên môn."
+      },
+      "Tài Bạch": {
+        "mieuVuong": "Thu nhập từ giải quyết vấn đề và chuyên môn linh hoạt.",
+        "binhHoa": "Có thể phát triển thu nhập từ giải quyết vấn đề và chuyên môn linh hoạt, đồng thời cần lưu ý dễ phân tán nguồn thu hoặc giao dịch quá thường xuyên.",
+        "hamDia": "Dễ phân tán nguồn thu hoặc giao dịch quá thường xuyên.",
+        "loiKhuyen": "Tách tiền sinh hoạt, quỹ dự phòng và vốn rủi ro, rà soát dòng tiền hằng tháng."
+      },
+      "Phu Thê": {
+        "mieuVuong": "Sự nhạy bén và khả năng trao đổi ý tưởng của bạn đời.",
+        "binhHoa": "Có thể phát triển sự nhạy bén và khả năng trao đổi ý tưởng của bạn đời, đồng thời cần lưu ý dễ suy diễn lời nói khi thiếu thông tin.",
+        "hamDia": "Dễ suy diễn lời nói khi thiếu thông tin.",
+        "loiKhuyen": "Nói rõ nhu cầu, thống nhất việc tiền bạc và duy trì thời gian trò chuyện riêng."
+      },
+      "Phụ Mẫu": {
+        "mieuVuong": "Khả năng học kinh nghiệm và trao đổi kế hoạch với cha mẹ.",
+        "binhHoa": "Có thể phát triển khả năng học kinh nghiệm và trao đổi kế hoạch với cha mẹ, đồng thời cần lưu ý dễ bất đồng vì thay đổi định hướng nhanh.",
+        "hamDia": "Dễ bất đồng vì thay đổi định hướng nhanh.",
+        "loiKhuyen": "Trao đổi từng việc cụ thể với cha mẹ, phân biệt hỗ trợ thực tế và kỳ vọng cá nhân."
+      },
+      "Huynh Đệ": {
+        "mieuVuong": "Khả năng cùng anh chị em tìm giải pháp thực tế.",
+        "binhHoa": "Có thể phát triển khả năng cùng anh chị em tìm giải pháp thực tế, đồng thời cần lưu ý dễ tranh luận về cách làm hơn mục tiêu chung.",
+        "hamDia": "Dễ tranh luận về cách làm hơn mục tiêu chung.",
+        "loiKhuyen": "Thống nhất trách nhiệm và khoản đóng góp trước khi cùng giải quyết việc gia đình."
+      },
+      "Tử Nữ": {
+        "mieuVuong": "Khả năng kích thích sự tò mò và tư duy của trẻ.",
+        "binhHoa": "Có thể phát triển khả năng kích thích sự tò mò và tư duy của trẻ, đồng thời cần lưu ý dễ đổi phương pháp dạy quá nhanh.",
+        "hamDia": "Dễ đổi phương pháp dạy quá nhanh.",
+        "loiKhuyen": "Ưu tiên an toàn cảm xúc, quan sát năng lực thực tế và giao trách nhiệm phù hợp độ tuổi."
+      },
+      "Tật Ách": {
+        "mieuVuong": "Sự nhạy với nhịp ngủ, căng thẳng và vận động.",
+        "binhHoa": "Có thể phát triển sự nhạy với nhịp ngủ, căng thẳng và vận động, đồng thời cần lưu ý dễ làm việc trí óc kéo dài thiếu nghỉ ngơi.",
+        "hamDia": "Dễ làm việc trí óc kéo dài thiếu nghỉ ngơi.",
+        "loiKhuyen": "Giữ lịch ngủ, vận động vừa sức và trao đổi với nhân viên y tế khi có triệu chứng kéo dài."
+      },
+      "Điền Trạch": {
+        "mieuVuong": "Khả năng cải tạo không gian theo nhu cầu sử dụng.",
+        "binhHoa": "Có thể phát triển khả năng cải tạo không gian theo nhu cầu sử dụng, đồng thời cần lưu ý dễ sửa nhà hoặc chuyển chỗ ở quá thường xuyên.",
+        "hamDia": "Dễ sửa nhà hoặc chuyển chỗ ở quá thường xuyên.",
+        "loiKhuyen": "Kiểm tra quyền sở hữu, chi phí sử dụng và khả năng thanh khoản trước khi quyết định."
+      },
+      "Nô Bộc": {
+        "mieuVuong": "Khả năng hợp tác với chuyên gia và nhóm kỹ thuật.",
+        "binhHoa": "Có thể phát triển khả năng hợp tác với chuyên gia và nhóm kỹ thuật, đồng thời cần lưu ý dễ đổi cộng sự khi kế hoạch chưa ổn định.",
+        "hamDia": "Dễ đổi cộng sự khi kế hoạch chưa ổn định.",
+        "loiKhuyen": "Làm rõ vai trò, quyền quyết định và điều khoản hợp tác bằng văn bản."
+      },
+      "Phúc Đức": {
+        "mieuVuong": "Khả năng tự quan sát và tìm ý nghĩa qua học hỏi.",
+        "binhHoa": "Có thể phát triển khả năng tự quan sát và tìm ý nghĩa qua học hỏi, đồng thời cần lưu ý dễ lo xa cho những việc chưa xảy ra.",
+        "hamDia": "Dễ lo xa cho những việc chưa xảy ra.",
+        "loiKhuyen": "Duy trì kết nối gia đình có giới hạn lành mạnh và một thói quen phục hồi tinh thần."
+      },
+      "Thiên Di": {
+        "mieuVuong": "Sự thích nghi khi làm việc xa nhà và học môi trường mới.",
+        "binhHoa": "Có thể phát triển sự thích nghi khi làm việc xa nhà và học môi trường mới, đồng thời cần lưu ý dễ dịch chuyển liên tục mà thiếu nền tảng ổn định.",
+        "hamDia": "Dễ dịch chuyển liên tục mà thiếu nền tảng ổn định.",
+        "loiKhuyen": "Chuẩn bị ngân sách, kỹ năng và người hỗ trợ trước mỗi lần thay đổi môi trường."
+      }
+    },
+    "nganhNghe": [
+      "Phát triển phần mềm",
+      "Phân tích dữ liệu",
+      "Tư vấn giải pháp",
+      "Thiết kế hệ thống"
+    ]
   },
   "Thái Dương": {
     "ten": "Thái Dương",
@@ -30,10 +202,96 @@
     "amDuong": "Dương Hỏa",
     "nhomSao": "Trung Thiên Tinh",
     "banChat": "Biểu tượng mặt trời, ánh sáng công minh, danh dự, phụ thân, nam giới và tinh thần phụng sự.",
-    "tuKhoa": ["Quang minh", "Hào phóng", "Danh vọng", "Nhiệt huyết", "Quan lộc chủ"],
+    "tuKhoa": [
+      "Quang minh",
+      "Hào phóng",
+      "Danh vọng",
+      "Nhiệt huyết",
+      "Quan lộc chủ"
+    ],
     "luanGiaiMieuVuong": "Tại Dần, Mão, Thìn, Tỵ, Ngọ: Nhật lệ trung thiên — tỏa sáng rực rỡ, nhiệt huyết, hào sảng, có sức ảnh hưởng xã hội lớn và công danh hiển đạt.",
     "luanGiaiHamDia": "Tại Thân, Dậu, Tuất, Hợi, Tý, Sửu: Ánh sáng yếu khiến đương số vất vả, làm nhiều hưởng ít, dễ mỏi mắt hoặc đau đầu; rất cần Tuần/Triệt hoặc Hóa Lộc, Hóa Quyền để phản vi kỳ cách.",
-    "loiKhuyen": "Giữ ngọn lửa nhiệt huyết nhưng biết lượng sức, tránh ôm đồm việc người khác thành gánh nặng."
+    "loiKhuyen": "Giữ ngọn lửa nhiệt huyết nhưng biết lượng sức, tránh ôm đồm việc người khác thành gánh nặng.",
+    "cung": {
+      "Mệnh": {
+        "mieuVuong": "Khí chất cởi mở và tinh thần nhận trách nhiệm.",
+        "binhHoa": "Có thể phát triển khí chất cởi mở và tinh thần nhận trách nhiệm, đồng thời cần lưu ý dễ hao sức vì muốn đáp ứng kỳ vọng xã hội.",
+        "hamDia": "Dễ hao sức vì muốn đáp ứng kỳ vọng xã hội.",
+        "loiKhuyen": "Chọn một mục tiêu có thể kiểm chứng, dành thời gian phản hồi và điều chỉnh đều đặn."
+      },
+      "Quan Lộc": {
+        "mieuVuong": "Khả năng giảng dạy, truyền thông và dẫn dắt công chúng.",
+        "binhHoa": "Có thể phát triển khả năng giảng dạy, truyền thông và dẫn dắt công chúng, đồng thời cần lưu ý dễ làm nhiều nhưng được ghi nhận chậm.",
+        "hamDia": "Dễ làm nhiều nhưng được ghi nhận chậm.",
+        "loiKhuyen": "Thử bằng dự án nhỏ, đo chất lượng công việc và xin phản hồi từ người có chuyên môn."
+      },
+      "Tài Bạch": {
+        "mieuVuong": "Khả năng kiếm tiền bằng uy tín và dịch vụ có ích.",
+        "binhHoa": "Có thể phát triển khả năng kiếm tiền bằng uy tín và dịch vụ có ích, đồng thời cần lưu ý dễ chi rộng tay hoặc nhận việc ít lợi nhuận.",
+        "hamDia": "Dễ chi rộng tay hoặc nhận việc ít lợi nhuận.",
+        "loiKhuyen": "Tách tiền sinh hoạt, quỹ dự phòng và vốn rủi ro, rà soát dòng tiền hằng tháng."
+      },
+      "Phu Thê": {
+        "mieuVuong": "Sự thẳng thắn và tinh thần che chở của bạn đời.",
+        "binhHoa": "Có thể phát triển sự thẳng thắn và tinh thần che chở của bạn đời, đồng thời cần lưu ý dễ thiếu thời gian cho đời sống riêng.",
+        "hamDia": "Dễ thiếu thời gian cho đời sống riêng.",
+        "loiKhuyen": "Nói rõ nhu cầu, thống nhất việc tiền bạc và duy trì thời gian trò chuyện riêng."
+      },
+      "Phụ Mẫu": {
+        "mieuVuong": "Khả năng trao đổi trách nhiệm với cha hoặc trưởng bối.",
+        "binhHoa": "Có thể phát triển khả năng trao đổi trách nhiệm với cha hoặc trưởng bối, đồng thời cần lưu ý dễ có khoảng cách vì kỳ vọng khác nhau.",
+        "hamDia": "Dễ có khoảng cách vì kỳ vọng khác nhau.",
+        "loiKhuyen": "Trao đổi từng việc cụ thể với cha mẹ, phân biệt hỗ trợ thực tế và kỳ vọng cá nhân."
+      },
+      "Huynh Đệ": {
+        "mieuVuong": "Tinh thần nâng đỡ và chia sẻ cơ hội với anh chị em.",
+        "binhHoa": "Có thể phát triển tinh thần nâng đỡ và chia sẻ cơ hội với anh chị em, đồng thời cần lưu ý dễ nhận phần việc chung vượt khả năng.",
+        "hamDia": "Dễ nhận phần việc chung vượt khả năng.",
+        "loiKhuyen": "Thống nhất trách nhiệm và khoản đóng góp trước khi cùng giải quyết việc gia đình."
+      },
+      "Tử Nữ": {
+        "mieuVuong": "Khả năng truyền động lực và làm gương cho con.",
+        "binhHoa": "Có thể phát triển khả năng truyền động lực và làm gương cho con, đồng thời cần lưu ý dễ đặt nặng thành tích thể hiện ra ngoài.",
+        "hamDia": "Dễ đặt nặng thành tích thể hiện ra ngoài.",
+        "loiKhuyen": "Ưu tiên an toàn cảm xúc, quan sát năng lực thực tế và giao trách nhiệm phù hợp độ tuổi."
+      },
+      "Tật Ách": {
+        "mieuVuong": "Ý thức giữ nhịp vận động và chăm sóc mắt.",
+        "binhHoa": "Có thể phát triển ý thức giữ nhịp vận động và chăm sóc mắt, đồng thời cần lưu ý dễ thức khuya hoặc quá tải vì công việc xã hội.",
+        "hamDia": "Dễ thức khuya hoặc quá tải vì công việc xã hội.",
+        "loiKhuyen": "Giữ lịch ngủ, vận động vừa sức và trao đổi với nhân viên y tế khi có triệu chứng kéo dài."
+      },
+      "Điền Trạch": {
+        "mieuVuong": "Khả năng chọn nơi ở thuận tiện và minh bạch.",
+        "binhHoa": "Có thể phát triển khả năng chọn nơi ở thuận tiện và minh bạch, đồng thời cần lưu ý dễ chi nhiều cho tiện ích và thể diện nhà cửa.",
+        "hamDia": "Dễ chi nhiều cho tiện ích và thể diện nhà cửa.",
+        "loiKhuyen": "Kiểm tra quyền sở hữu, chi phí sử dụng và khả năng thanh khoản trước khi quyết định."
+      },
+      "Nô Bộc": {
+        "mieuVuong": "Khả năng kết nối người cởi mở, có vị thế chuyên môn.",
+        "binhHoa": "Có thể phát triển khả năng kết nối người cởi mở, có vị thế chuyên môn, đồng thời cần lưu ý dễ cả nể và giúp người thiếu giới hạn.",
+        "hamDia": "Dễ cả nể và giúp người thiếu giới hạn.",
+        "loiKhuyen": "Làm rõ vai trò, quyền quyết định và điều khoản hợp tác bằng văn bản."
+      },
+      "Phúc Đức": {
+        "mieuVuong": "Tinh thần đóng góp cho cộng đồng và gia đình.",
+        "binhHoa": "Có thể phát triển tinh thần đóng góp cho cộng đồng và gia đình, đồng thời cần lưu ý dễ gắn giá trị bản thân với sự công nhận.",
+        "hamDia": "Dễ gắn giá trị bản thân với sự công nhận.",
+        "loiKhuyen": "Duy trì kết nối gia đình có giới hạn lành mạnh và một thói quen phục hồi tinh thần."
+      },
+      "Thiên Di": {
+        "mieuVuong": "Khả năng xây uy tín trong môi trường công khai.",
+        "binhHoa": "Có thể phát triển khả năng xây uy tín trong môi trường công khai, đồng thời cần lưu ý dễ hao tâm vì hình ảnh và đánh giá của người ngoài.",
+        "hamDia": "Dễ hao tâm vì hình ảnh và đánh giá của người ngoài.",
+        "loiKhuyen": "Chuẩn bị ngân sách, kỹ năng và người hỗ trợ trước mỗi lần thay đổi môi trường."
+      }
+    },
+    "nganhNghe": [
+      "Giáo dục và đào tạo",
+      "Truyền thông công chúng",
+      "Quản lý cộng đồng",
+      "Quan hệ quốc tế"
+    ]
   },
   "Vũ Khúc": {
     "ten": "Vũ Khúc",
@@ -42,10 +300,96 @@
     "amDuong": "Âm Kim",
     "nhomSao": "Bắc Đẩu Tinh",
     "banChat": "Chính tài tinh bậc nhất, chủ về tài chính, thực thi, kỷ luật và ý chí sắt đá.",
-    "tuKhoa": ["Tài tinh", "Quả quyết", "Thực tế", "Kỷ luật", "Cô khắc"],
+    "tuKhoa": [
+      "Tài tinh",
+      "Quả quyết",
+      "Thực tế",
+      "Kỷ luật",
+      "Cô khắc"
+    ],
     "luanGiaiMieuVuong": "Tại Thìn, Tuất, Sửu, Mùi, Tý, Ngọ: Giỏi kiếm tiền, quản lý tài sản sắc bén, nói được làm được; rất hợp kinh doanh, tài chính, kỹ thuật, quân đội.",
     "luanGiaiHamDia": "Tại Mão, Dậu, Tỵ, Hợi: Dễ rơi vào trạng thái cô độc ('Quả tú chi tinh'), cứng nhắc trong giao tiếp, tiền bạc thăng trầm nếu gặp thêm Kình Đà, Kiếp Sát.",
-    "loiKhuyen": "Kết hợp kỷ luật tài chính với sự mềm dẻo trong đối nhân xử thế để tài lộc và nhân hòa song hành."
+    "loiKhuyen": "Kết hợp kỷ luật tài chính với sự mềm dẻo trong đối nhân xử thế để tài lộc và nhân hòa song hành.",
+    "cung": {
+      "Mệnh": {
+        "mieuVuong": "Tính kỷ luật, quyết đoán và coi trọng kết quả.",
+        "binhHoa": "Có thể phát triển tính kỷ luật, quyết đoán và coi trọng kết quả, đồng thời cần lưu ý dễ cứng lời hoặc tự cô lập khi chịu áp lực.",
+        "hamDia": "Dễ cứng lời hoặc tự cô lập khi chịu áp lực.",
+        "loiKhuyen": "Chọn một mục tiêu có thể kiểm chứng, dành thời gian phản hồi và điều chỉnh đều đặn."
+      },
+      "Quan Lộc": {
+        "mieuVuong": "Năng lực tài chính, kỹ thuật và quản lý hiệu suất.",
+        "binhHoa": "Có thể phát triển năng lực tài chính, kỹ thuật và quản lý hiệu suất, đồng thời cần lưu ý dễ ưu tiên chỉ tiêu hơn quan hệ đồng đội.",
+        "hamDia": "Dễ ưu tiên chỉ tiêu hơn quan hệ đồng đội.",
+        "loiKhuyen": "Thử bằng dự án nhỏ, đo chất lượng công việc và xin phản hồi từ người có chuyên môn."
+      },
+      "Tài Bạch": {
+        "mieuVuong": "Khả năng tạo thu nhập, kiểm soát chi phí và tích lũy.",
+        "binhHoa": "Có thể phát triển khả năng tạo thu nhập, kiểm soát chi phí và tích lũy, đồng thời cần lưu ý dễ tập trung tài sản hoặc đòn bẩy quá mức.",
+        "hamDia": "Dễ tập trung tài sản hoặc đòn bẩy quá mức.",
+        "loiKhuyen": "Tách tiền sinh hoạt, quỹ dự phòng và vốn rủi ro, rà soát dòng tiền hằng tháng."
+      },
+      "Phu Thê": {
+        "mieuVuong": "Sự thực tế và khả năng gánh vác vật chất của bạn đời.",
+        "binhHoa": "Có thể phát triển sự thực tế và khả năng gánh vác vật chất của bạn đời, đồng thời cần lưu ý dễ thay chia sẻ cảm xúc bằng trách nhiệm tiền bạc.",
+        "hamDia": "Dễ thay chia sẻ cảm xúc bằng trách nhiệm tiền bạc.",
+        "loiKhuyen": "Nói rõ nhu cầu, thống nhất việc tiền bạc và duy trì thời gian trò chuyện riêng."
+      },
+      "Phụ Mẫu": {
+        "mieuVuong": "Khả năng cùng cha mẹ giải quyết việc vật chất rõ ràng.",
+        "binhHoa": "Có thể phát triển khả năng cùng cha mẹ giải quyết việc vật chất rõ ràng, đồng thời cần lưu ý dễ ít bày tỏ tình cảm bằng lời.",
+        "hamDia": "Dễ ít bày tỏ tình cảm bằng lời.",
+        "loiKhuyen": "Trao đổi từng việc cụ thể với cha mẹ, phân biệt hỗ trợ thực tế và kỳ vọng cá nhân."
+      },
+      "Huynh Đệ": {
+        "mieuVuong": "Khả năng minh bạch tiền chung giữa anh chị em.",
+        "binhHoa": "Có thể phát triển khả năng minh bạch tiền chung giữa anh chị em, đồng thời cần lưu ý dễ có khoảng cách khi so sánh đóng góp.",
+        "hamDia": "Dễ có khoảng cách khi so sánh đóng góp.",
+        "loiKhuyen": "Thống nhất trách nhiệm và khoản đóng góp trước khi cùng giải quyết việc gia đình."
+      },
+      "Tử Nữ": {
+        "mieuVuong": "Khả năng dạy con kỹ năng tự lập và quản lý tiền.",
+        "binhHoa": "Có thể phát triển khả năng dạy con kỹ năng tự lập và quản lý tiền, đồng thời cần lưu ý dễ khắt khe với sai sót nhỏ.",
+        "hamDia": "Dễ khắt khe với sai sót nhỏ.",
+        "loiKhuyen": "Ưu tiên an toàn cảm xúc, quan sát năng lực thực tế và giao trách nhiệm phù hợp độ tuổi."
+      },
+      "Tật Ách": {
+        "mieuVuong": "Ý thức rèn thể lực và giữ kỷ luật sinh hoạt.",
+        "binhHoa": "Có thể phát triển ý thức rèn thể lực và giữ kỷ luật sinh hoạt, đồng thời cần lưu ý dễ tập quá sức hoặc bỏ qua căng cơ kéo dài.",
+        "hamDia": "Dễ tập quá sức hoặc bỏ qua căng cơ kéo dài.",
+        "loiKhuyen": "Giữ lịch ngủ, vận động vừa sức và trao đổi với nhân viên y tế khi có triệu chứng kéo dài."
+      },
+      "Điền Trạch": {
+        "mieuVuong": "Khả năng tích lũy nhà đất bằng ngân sách chặt chẽ.",
+        "binhHoa": "Có thể phát triển khả năng tích lũy nhà đất bằng ngân sách chặt chẽ, đồng thời cần lưu ý dễ thiếu thanh khoản khi dồn hết vốn vào tài sản cố định.",
+        "hamDia": "Dễ thiếu thanh khoản khi dồn hết vốn vào tài sản cố định.",
+        "loiKhuyen": "Kiểm tra quyền sở hữu, chi phí sử dụng và khả năng thanh khoản trước khi quyết định."
+      },
+      "Nô Bộc": {
+        "mieuVuong": "Khả năng chọn đối tác có năng lực thực thi.",
+        "binhHoa": "Có thể phát triển khả năng chọn đối tác có năng lực thực thi, đồng thời cần lưu ý dễ đánh giá con người chỉ qua lợi ích kinh tế.",
+        "hamDia": "Dễ đánh giá con người chỉ qua lợi ích kinh tế.",
+        "loiKhuyen": "Làm rõ vai trò, quyền quyết định và điều khoản hợp tác bằng văn bản."
+      },
+      "Phúc Đức": {
+        "mieuVuong": "Tinh thần tự lực và giữ tài sản gia đình.",
+        "binhHoa": "Có thể phát triển tinh thần tự lực và giữ tài sản gia đình, đồng thời cần lưu ý dễ giữ mọi lo lắng trong lòng.",
+        "hamDia": "Dễ giữ mọi lo lắng trong lòng.",
+        "loiKhuyen": "Duy trì kết nối gia đình có giới hạn lành mạnh và một thói quen phục hồi tinh thần."
+      },
+      "Thiên Di": {
+        "mieuVuong": "Khả năng cạnh tranh bằng tay nghề ở thị trường mới.",
+        "binhHoa": "Có thể phát triển khả năng cạnh tranh bằng tay nghề ở thị trường mới, đồng thời cần lưu ý dễ căng thẳng khi phải tự giải quyết mọi việc.",
+        "hamDia": "Dễ căng thẳng khi phải tự giải quyết mọi việc.",
+        "loiKhuyen": "Chuẩn bị ngân sách, kỹ năng và người hỗ trợ trước mỗi lần thay đổi môi trường."
+      }
+    },
+    "nganhNghe": [
+      "Kế toán và kiểm toán",
+      "Tài chính doanh nghiệp",
+      "Kỹ thuật sản xuất",
+      "Quản lý vận hành"
+    ]
   },
   "Thiên Đồng": {
     "ten": "Thiên Đồng",
@@ -54,10 +398,96 @@
     "amDuong": "Dương Thủy",
     "nhomSao": "Nam Đẩu Tinh",
     "banChat": "Ngôi sao chủ về phúc hậu, an vui, tuổi thọ, nghệ thuật và khả năng thích nghi ôn hòa.",
-    "tuKhoa": ["Phúc tinh", "Hòa hợp", "An vui", "Nghệ thuật", "Thích nghi"],
+    "tuKhoa": [
+      "Phúc tinh",
+      "Hòa hợp",
+      "An vui",
+      "Nghệ thuật",
+      "Thích nghi"
+    ],
     "luanGiaiMieuVuong": "Tại Dần, Thân, Tý, Ngọ, Mão, Dậu: Tính tình phóng khoáng, nhân hậu, biết tận hưởng cuộc sống, thường gặp may mắn qua cơn hoạn nạn.",
     "luanGiaiHamDia": "Tại Thìn, Tuất, Sửu, Mùi: Dễ thiếu ý chí phấn đấu, cả thèm chóng chán hoặc hay thay đổi chỗ ở/công việc; tuy nhiên gặp Hóa Kỵ hoặc Kình Dương lại kích phát ý chí phản vi kỳ cách.",
-    "loiKhuyen": "Trân trọng phúc khí trời ban nhưng vẫn cần chủ động đặt mục tiêu dài hạn, tránh trì hoãn."
+    "loiKhuyen": "Trân trọng phúc khí trời ban nhưng vẫn cần chủ động đặt mục tiêu dài hạn, tránh trì hoãn.",
+    "cung": {
+      "Mệnh": {
+        "mieuVuong": "Sự hòa nhã, linh hoạt và khả năng phục hồi tinh thần.",
+        "binhHoa": "Có thể phát triển sự hòa nhã, linh hoạt và khả năng phục hồi tinh thần, đồng thời cần lưu ý dễ trì hoãn việc khó để giữ cảm giác dễ chịu.",
+        "hamDia": "Dễ trì hoãn việc khó để giữ cảm giác dễ chịu.",
+        "loiKhuyen": "Chọn một mục tiêu có thể kiểm chứng, dành thời gian phản hồi và điều chỉnh đều đặn."
+      },
+      "Quan Lộc": {
+        "mieuVuong": "Duyên với dịch vụ, giáo dục, chăm sóc và sáng tạo.",
+        "binhHoa": "Có thể phát triển duyên với dịch vụ, giáo dục, chăm sóc và sáng tạo, đồng thời cần lưu ý dễ thiếu nhịp làm việc ổn định khi hứng thú giảm.",
+        "hamDia": "Dễ thiếu nhịp làm việc ổn định khi hứng thú giảm.",
+        "loiKhuyen": "Thử bằng dự án nhỏ, đo chất lượng công việc và xin phản hồi từ người có chuyên môn."
+      },
+      "Tài Bạch": {
+        "mieuVuong": "Nguồn thu từ trải nghiệm, dịch vụ và chăm sóc khách hàng.",
+        "binhHoa": "Có thể phát triển nguồn thu từ trải nghiệm, dịch vụ và chăm sóc khách hàng, đồng thời cần lưu ý dễ chi cho hưởng thụ trước khi lập quỹ dự phòng.",
+        "hamDia": "Dễ chi cho hưởng thụ trước khi lập quỹ dự phòng.",
+        "loiKhuyen": "Tách tiền sinh hoạt, quỹ dự phòng và vốn rủi ro, rà soát dòng tiền hằng tháng."
+      },
+      "Phu Thê": {
+        "mieuVuong": "Sự gần gũi, trẻ trung và biết chăm sóc của bạn đời.",
+        "binhHoa": "Có thể phát triển sự gần gũi, trẻ trung và biết chăm sóc của bạn đời, đồng thời cần lưu ý dễ né tránh trao đổi vấn đề khó.",
+        "hamDia": "Dễ né tránh trao đổi vấn đề khó.",
+        "loiKhuyen": "Nói rõ nhu cầu, thống nhất việc tiền bạc và duy trì thời gian trò chuyện riêng."
+      },
+      "Phụ Mẫu": {
+        "mieuVuong": "Khả năng tạo không khí gia đình mềm mại.",
+        "binhHoa": "Có thể phát triển khả năng tạo không khí gia đình mềm mại, đồng thời cần lưu ý dễ phụ thuộc vào sự đồng thuận của cha mẹ.",
+        "hamDia": "Dễ phụ thuộc vào sự đồng thuận của cha mẹ.",
+        "loiKhuyen": "Trao đổi từng việc cụ thể với cha mẹ, phân biệt hỗ trợ thực tế và kỳ vọng cá nhân."
+      },
+      "Huynh Đệ": {
+        "mieuVuong": "Sự thân thiện và chia sẻ niềm vui với anh chị em.",
+        "binhHoa": "Có thể phát triển sự thân thiện và chia sẻ niềm vui với anh chị em, đồng thời cần lưu ý dễ ngại phân định trách nhiệm chung.",
+        "hamDia": "Dễ ngại phân định trách nhiệm chung.",
+        "loiKhuyen": "Thống nhất trách nhiệm và khoản đóng góp trước khi cùng giải quyết việc gia đình."
+      },
+      "Tử Nữ": {
+        "mieuVuong": "Khả năng gần gũi và nuôi dưỡng cảm xúc của con.",
+        "binhHoa": "Có thể phát triển khả năng gần gũi và nuôi dưỡng cảm xúc của con, đồng thời cần lưu ý dễ nuông chiều làm thiếu giới hạn.",
+        "hamDia": "Dễ nuông chiều làm thiếu giới hạn.",
+        "loiKhuyen": "Ưu tiên an toàn cảm xúc, quan sát năng lực thực tế và giao trách nhiệm phù hợp độ tuổi."
+      },
+      "Tật Ách": {
+        "mieuVuong": "Khả năng duy trì hoạt động nhẹ nhàng và hồi phục.",
+        "binhHoa": "Có thể phát triển khả năng duy trì hoạt động nhẹ nhàng và hồi phục, đồng thời cần lưu ý dễ ăn uống, nghỉ ngơi theo cảm xúc.",
+        "hamDia": "Dễ ăn uống, nghỉ ngơi theo cảm xúc.",
+        "loiKhuyen": "Giữ lịch ngủ, vận động vừa sức và trao đổi với nhân viên y tế khi có triệu chứng kéo dài."
+      },
+      "Điền Trạch": {
+        "mieuVuong": "Khả năng tạo nơi ở thoải mái, hợp nhu cầu gia đình.",
+        "binhHoa": "Có thể phát triển khả năng tạo nơi ở thoải mái, hợp nhu cầu gia đình, đồng thời cần lưu ý dễ thay đổi chỗ ở vì cảm xúc nhất thời.",
+        "hamDia": "Dễ thay đổi chỗ ở vì cảm xúc nhất thời.",
+        "loiKhuyen": "Kiểm tra quyền sở hữu, chi phí sử dụng và khả năng thanh khoản trước khi quyết định."
+      },
+      "Nô Bộc": {
+        "mieuVuong": "Khả năng hòa nhập nhóm và chăm sóc quan hệ.",
+        "binhHoa": "Có thể phát triển khả năng hòa nhập nhóm và chăm sóc quan hệ, đồng thời cần lưu ý dễ nhận lời vì ngại làm mất lòng.",
+        "hamDia": "Dễ nhận lời vì ngại làm mất lòng.",
+        "loiKhuyen": "Làm rõ vai trò, quyền quyết định và điều khoản hợp tác bằng văn bản."
+      },
+      "Phúc Đức": {
+        "mieuVuong": "Khả năng tìm niềm vui từ gia đình và sinh hoạt thường ngày.",
+        "binhHoa": "Có thể phát triển khả năng tìm niềm vui từ gia đình và sinh hoạt thường ngày, đồng thời cần lưu ý dễ né tránh vấn đề tồn đọng trong dòng họ.",
+        "hamDia": "Dễ né tránh vấn đề tồn đọng trong dòng họ.",
+        "loiKhuyen": "Duy trì kết nối gia đình có giới hạn lành mạnh và một thói quen phục hồi tinh thần."
+      },
+      "Thiên Di": {
+        "mieuVuong": "Sự cởi mở khi tiếp xúc văn hóa và khách hàng mới.",
+        "binhHoa": "Có thể phát triển sự cởi mở khi tiếp xúc văn hóa và khách hàng mới, đồng thời cần lưu ý dễ đổi môi trường vì thiếu động lực dài hạn.",
+        "hamDia": "Dễ đổi môi trường vì thiếu động lực dài hạn.",
+        "loiKhuyen": "Chuẩn bị ngân sách, kỹ năng và người hỗ trợ trước mỗi lần thay đổi môi trường."
+      }
+    },
+    "nganhNghe": [
+      "Dịch vụ khách hàng",
+      "Giáo dục và chăm sóc trẻ",
+      "Ẩm thực và du lịch",
+      "Sáng tạo nội dung"
+    ]
   },
   "Liêm Trinh": {
     "ten": "Liêm Trinh",
@@ -66,10 +496,96 @@
     "amDuong": "Âm Hỏa",
     "nhomSao": "Bắc Đẩu Tinh",
     "banChat": "Ngôi sao giàu nội lực, chủ về pháp độ, chính trị, liêm chính và sức hút đào hoa.",
-    "tuKhoa": ["Liêm khiết", "Pháp độ", "Đào hoa", "Quyền biến", "Nội lực"],
+    "tuKhoa": [
+      "Liêm khiết",
+      "Pháp độ",
+      "Đào hoa",
+      "Quyền biến",
+      "Nội lực"
+    ],
     "luanGiaiMieuVuong": "Tại Dần, Thân, Tý, Ngọ, Thìn, Tuất: Thông minh, ngoại giao và quản trị sắc sảo, có gu thẩm mỹ cao; đi cùng Thiên Phủ hoặc Thiên Tướng thì kỷ luật và thành đạt lớn.",
     "luanGiaiHamDia": "Tại Tỵ, Hợi, Mão, Dậu: Dễ nóng nảy, đa nghi, vướng thị phi pháp lý hoặc rắc rối tình cảm nếu đi cùng Sát tinh (Kình, Đà, Không, Kiếp, Hóa Kỵ).",
-    "loiKhuyen": "Giữ tâm sáng và chuẩn mực pháp lý rõ ràng trước mọi cám dỗ, biến nội lực thành động lực sáng tạo."
+    "loiKhuyen": "Giữ tâm sáng và chuẩn mực pháp lý rõ ràng trước mọi cám dỗ, biến nội lực thành động lực sáng tạo.",
+    "cung": {
+      "Mệnh": {
+        "mieuVuong": "Nguyên tắc, cảm xúc sâu và năng lực tự điều chỉnh.",
+        "binhHoa": "Có thể phát triển nguyên tắc, cảm xúc sâu và năng lực tự điều chỉnh, đồng thời cần lưu ý dễ giằng co giữa lý trí và cảm xúc.",
+        "hamDia": "Dễ giằng co giữa lý trí và cảm xúc.",
+        "loiKhuyen": "Chọn một mục tiêu có thể kiểm chứng, dành thời gian phản hồi và điều chỉnh đều đặn."
+      },
+      "Quan Lộc": {
+        "mieuVuong": "Năng lực pháp chế, kiểm soát, quản trị và thẩm mỹ.",
+        "binhHoa": "Có thể phát triển năng lực pháp chế, kiểm soát, quản trị và thẩm mỹ, đồng thời cần lưu ý dễ va chạm vì tranh luận quy trình hoặc quyền hạn.",
+        "hamDia": "Dễ va chạm vì tranh luận quy trình hoặc quyền hạn.",
+        "loiKhuyen": "Thử bằng dự án nhỏ, đo chất lượng công việc và xin phản hồi từ người có chuyên môn."
+      },
+      "Tài Bạch": {
+        "mieuVuong": "Khả năng kiếm tiền qua quản lý, thương hiệu và hợp đồng.",
+        "binhHoa": "Có thể phát triển khả năng kiếm tiền qua quản lý, thương hiệu và hợp đồng, đồng thời cần lưu ý dễ vướng điều khoản thiếu rõ ràng khi nôn nóng.",
+        "hamDia": "Dễ vướng điều khoản thiếu rõ ràng khi nôn nóng.",
+        "loiKhuyen": "Tách tiền sinh hoạt, quỹ dự phòng và vốn rủi ro, rà soát dòng tiền hằng tháng."
+      },
+      "Phu Thê": {
+        "mieuVuong": "Sự cuốn hút và coi trọng cam kết của bạn đời.",
+        "binhHoa": "Có thể phát triển sự cuốn hút và coi trọng cam kết của bạn đời, đồng thời cần lưu ý dễ nhạy cảm hoặc kiểm soát quan hệ quá mức.",
+        "hamDia": "Dễ nhạy cảm hoặc kiểm soát quan hệ quá mức.",
+        "loiKhuyen": "Nói rõ nhu cầu, thống nhất việc tiền bạc và duy trì thời gian trò chuyện riêng."
+      },
+      "Phụ Mẫu": {
+        "mieuVuong": "Khả năng giữ ranh giới và đối thoại về nguyên tắc gia đình.",
+        "binhHoa": "Có thể phát triển khả năng giữ ranh giới và đối thoại về nguyên tắc gia đình, đồng thời cần lưu ý dễ căng thẳng vì chuyện đúng sai.",
+        "hamDia": "Dễ căng thẳng vì chuyện đúng sai.",
+        "loiKhuyen": "Trao đổi từng việc cụ thể với cha mẹ, phân biệt hỗ trợ thực tế và kỳ vọng cá nhân."
+      },
+      "Huynh Đệ": {
+        "mieuVuong": "Khả năng xác lập quyền lợi chung công bằng.",
+        "binhHoa": "Có thể phát triển khả năng xác lập quyền lợi chung công bằng, đồng thời cần lưu ý dễ tích tụ bất mãn khi thiếu nói rõ nhu cầu.",
+        "hamDia": "Dễ tích tụ bất mãn khi thiếu nói rõ nhu cầu.",
+        "loiKhuyen": "Thống nhất trách nhiệm và khoản đóng góp trước khi cùng giải quyết việc gia đình."
+      },
+      "Tử Nữ": {
+        "mieuVuong": "Khả năng dạy con trách nhiệm và giữ lời.",
+        "binhHoa": "Có thể phát triển khả năng dạy con trách nhiệm và giữ lời, đồng thời cần lưu ý dễ xử lý sai sót của trẻ quá nghiêm.",
+        "hamDia": "Dễ xử lý sai sót của trẻ quá nghiêm.",
+        "loiKhuyen": "Ưu tiên an toàn cảm xúc, quan sát năng lực thực tế và giao trách nhiệm phù hợp độ tuổi."
+      },
+      "Tật Ách": {
+        "mieuVuong": "Ý thức theo dõi căng thẳng và nhịp sinh hoạt.",
+        "binhHoa": "Có thể phát triển ý thức theo dõi căng thẳng và nhịp sinh hoạt, đồng thời cần lưu ý dễ dồn nén cảm xúc làm ảnh hưởng giấc ngủ.",
+        "hamDia": "Dễ dồn nén cảm xúc làm ảnh hưởng giấc ngủ.",
+        "loiKhuyen": "Giữ lịch ngủ, vận động vừa sức và trao đổi với nhân viên y tế khi có triệu chứng kéo dài."
+      },
+      "Điền Trạch": {
+        "mieuVuong": "Khả năng chú trọng pháp lý và thiết kế nơi ở.",
+        "binhHoa": "Có thể phát triển khả năng chú trọng pháp lý và thiết kế nơi ở, đồng thời cần lưu ý dễ tranh luận quyền sở hữu hoặc chi phí sửa chữa.",
+        "hamDia": "Dễ tranh luận quyền sở hữu hoặc chi phí sửa chữa.",
+        "loiKhuyen": "Kiểm tra quyền sở hữu, chi phí sử dụng và khả năng thanh khoản trước khi quyết định."
+      },
+      "Nô Bộc": {
+        "mieuVuong": "Khả năng chọn cộng sự có cam kết và nguyên tắc.",
+        "binhHoa": "Có thể phát triển khả năng chọn cộng sự có cam kết và nguyên tắc, đồng thời cần lưu ý dễ nghi ngờ khi giao việc không rõ quyền hạn.",
+        "hamDia": "Dễ nghi ngờ khi giao việc không rõ quyền hạn.",
+        "loiKhuyen": "Làm rõ vai trò, quyền quyết định và điều khoản hợp tác bằng văn bản."
+      },
+      "Phúc Đức": {
+        "mieuVuong": "Khả năng nhìn lại quan hệ gia đình và giữ giá trị chung.",
+        "binhHoa": "Có thể phát triển khả năng nhìn lại quan hệ gia đình và giữ giá trị chung, đồng thời cần lưu ý dễ tự trách vì những điều khó kiểm soát.",
+        "hamDia": "Dễ tự trách vì những điều khó kiểm soát.",
+        "loiKhuyen": "Duy trì kết nối gia đình có giới hạn lành mạnh và một thói quen phục hồi tinh thần."
+      },
+      "Thiên Di": {
+        "mieuVuong": "Khả năng làm việc trong môi trường cần chuẩn mực và giao tiếp.",
+        "binhHoa": "Có thể phát triển khả năng làm việc trong môi trường cần chuẩn mực và giao tiếp, đồng thời cần lưu ý dễ gặp hiểu lầm nếu phản ứng cảm xúc quá nhanh.",
+        "hamDia": "Dễ gặp hiểu lầm nếu phản ứng cảm xúc quá nhanh.",
+        "loiKhuyen": "Chuẩn bị ngân sách, kỹ năng và người hỗ trợ trước mỗi lần thay đổi môi trường."
+      }
+    },
+    "nganhNghe": [
+      "Pháp chế và tuân thủ",
+      "Quản trị nhân sự",
+      "Thiết kế thương hiệu",
+      "Kiểm soát nội bộ"
+    ]
   },
   "Thiên Phủ": {
     "ten": "Thiên Phủ",
@@ -78,10 +594,96 @@
     "amDuong": "Dương Thổ",
     "nhomSao": "Nam Đẩu Tinh",
     "banChat": "Nam Đẩu Đế Tinh, tượng trưng cho ngân khố, sự bảo toàn, điền sản và phong thái ung dung.",
-    "tuKhoa": ["Tài khố", "Ổn định", "Bảo toàn", "Điềm đạm", "Bao dung"],
+    "tuKhoa": [
+      "Tài khố",
+      "Ổn định",
+      "Bảo toàn",
+      "Điềm đạm",
+      "Bao dung"
+    ],
     "luanGiaiMieuVuong": "Tại Tý, Ngọ, Dần, Thân, Thìn, Tuất, Tỵ, Hợi: Phong thái đĩnh đạc, đáng tin cậy, giỏi quản trị hậu cần và tích lũy tài sản bền vững.",
     "luanGiaiHamDia": "Thiên Phủ tuy ít hãm địa nhưng rất sợ Tuần, Triệt, Địa Không, Địa Kiếp tạo thế 'Kho rỗng' (Lộ khố), dễ hao hụt tài sản vì chủ quan hoặc tin nhầm người.",
-    "loiKhuyen": "Phát huy khả năng quản trị và tích lũy bền vững, kiểm tra kỹ tính thanh khoản khi đầu tư."
+    "loiKhuyen": "Phát huy khả năng quản trị và tích lũy bền vững, kiểm tra kỹ tính thanh khoản khi đầu tư.",
+    "cung": {
+      "Mệnh": {
+        "mieuVuong": "Sự điềm đạm và khả năng giữ nền tảng ổn định.",
+        "binhHoa": "Có thể phát triển sự điềm đạm và khả năng giữ nền tảng ổn định, đồng thời cần lưu ý dễ bảo thủ trước nhu cầu thay đổi.",
+        "hamDia": "Dễ bảo thủ trước nhu cầu thay đổi.",
+        "loiKhuyen": "Chọn một mục tiêu có thể kiểm chứng, dành thời gian phản hồi và điều chỉnh đều đặn."
+      },
+      "Quan Lộc": {
+        "mieuVuong": "Năng lực vận hành, hậu cần và quản trị nguồn lực.",
+        "binhHoa": "Có thể phát triển năng lực vận hành, hậu cần và quản trị nguồn lực, đồng thời cần lưu ý dễ giữ quy trình cũ khi hoàn cảnh đã khác.",
+        "hamDia": "Dễ giữ quy trình cũ khi hoàn cảnh đã khác.",
+        "loiKhuyen": "Thử bằng dự án nhỏ, đo chất lượng công việc và xin phản hồi từ người có chuyên môn."
+      },
+      "Tài Bạch": {
+        "mieuVuong": "Khả năng giữ tiền, tích sản và phân bổ dự phòng.",
+        "binhHoa": "Có thể phát triển khả năng giữ tiền, tích sản và phân bổ dự phòng, đồng thời cần lưu ý dễ chủ quan về tính an toàn của tài sản.",
+        "hamDia": "Dễ chủ quan về tính an toàn của tài sản.",
+        "loiKhuyen": "Tách tiền sinh hoạt, quỹ dự phòng và vốn rủi ro, rà soát dòng tiền hằng tháng."
+      },
+      "Phu Thê": {
+        "mieuVuong": "Sự chín chắn, thực tế và biết lo gia đình của bạn đời.",
+        "binhHoa": "Có thể phát triển sự chín chắn, thực tế và biết lo gia đình của bạn đời, đồng thời cần lưu ý dễ hạn chế đổi mới trong đời sống chung.",
+        "hamDia": "Dễ hạn chế đổi mới trong đời sống chung.",
+        "loiKhuyen": "Nói rõ nhu cầu, thống nhất việc tiền bạc và duy trì thời gian trò chuyện riêng."
+      },
+      "Phụ Mẫu": {
+        "mieuVuong": "Khả năng tiếp nhận và gìn giữ nguồn lực gia đình.",
+        "binhHoa": "Có thể phát triển khả năng tiếp nhận và gìn giữ nguồn lực gia đình, đồng thời cần lưu ý dễ khó nói rõ quyền sử dụng tài sản chung.",
+        "hamDia": "Dễ khó nói rõ quyền sử dụng tài sản chung.",
+        "loiKhuyen": "Trao đổi từng việc cụ thể với cha mẹ, phân biệt hỗ trợ thực tế và kỳ vọng cá nhân."
+      },
+      "Huynh Đệ": {
+        "mieuVuong": "Khả năng giữ nhịp hỗ trợ lâu dài giữa anh chị em.",
+        "binhHoa": "Có thể phát triển khả năng giữ nhịp hỗ trợ lâu dài giữa anh chị em, đồng thời cần lưu ý dễ gánh phần tài chính thay người khác.",
+        "hamDia": "Dễ gánh phần tài chính thay người khác.",
+        "loiKhuyen": "Thống nhất trách nhiệm và khoản đóng góp trước khi cùng giải quyết việc gia đình."
+      },
+      "Tử Nữ": {
+        "mieuVuong": "Khả năng xây môi trường nuôi dạy có nề nếp.",
+        "binhHoa": "Có thể phát triển khả năng xây môi trường nuôi dạy có nề nếp, đồng thời cần lưu ý dễ bảo bọc quá mức trước trải nghiệm mới.",
+        "hamDia": "Dễ bảo bọc quá mức trước trải nghiệm mới.",
+        "loiKhuyen": "Ưu tiên an toàn cảm xúc, quan sát năng lực thực tế và giao trách nhiệm phù hợp độ tuổi."
+      },
+      "Tật Ách": {
+        "mieuVuong": "Ý thức duy trì ăn ngủ và khám định kỳ.",
+        "binhHoa": "Có thể phát triển ý thức duy trì ăn ngủ và khám định kỳ, đồng thời cần lưu ý dễ đồng nhất thể trạng ổn với việc có thể trì hoãn chăm sóc.",
+        "hamDia": "Dễ đồng nhất thể trạng ổn với việc có thể trì hoãn chăm sóc.",
+        "loiKhuyen": "Giữ lịch ngủ, vận động vừa sức và trao đổi với nhân viên y tế khi có triệu chứng kéo dài."
+      },
+      "Điền Trạch": {
+        "mieuVuong": "Khả năng quản lý nhà đất và hồ sơ tài sản.",
+        "binhHoa": "Có thể phát triển khả năng quản lý nhà đất và hồ sơ tài sản, đồng thời cần lưu ý dễ thiếu dự phòng khi kho tài gặp Tuần, Triệt hoặc Không Kiếp.",
+        "hamDia": "Dễ thiếu dự phòng khi kho tài gặp Tuần, Triệt hoặc Không Kiếp.",
+        "loiKhuyen": "Kiểm tra quyền sở hữu, chi phí sử dụng và khả năng thanh khoản trước khi quyết định."
+      },
+      "Nô Bộc": {
+        "mieuVuong": "Khả năng xây đội ngũ ổn định và đáng tin.",
+        "binhHoa": "Có thể phát triển khả năng xây đội ngũ ổn định và đáng tin, đồng thời cần lưu ý dễ nể người quen mà thiếu kiểm soát chéo.",
+        "hamDia": "Dễ nể người quen mà thiếu kiểm soát chéo.",
+        "loiKhuyen": "Làm rõ vai trò, quyền quyết định và điều khoản hợp tác bằng văn bản."
+      },
+      "Phúc Đức": {
+        "mieuVuong": "Khả năng duy trì sinh hoạt, tài sản và ký ức gia đình.",
+        "binhHoa": "Có thể phát triển khả năng duy trì sinh hoạt, tài sản và ký ức gia đình, đồng thời cần lưu ý dễ mang trách nhiệm gìn giữ quá nặng.",
+        "hamDia": "Dễ mang trách nhiệm gìn giữ quá nặng.",
+        "loiKhuyen": "Duy trì kết nối gia đình có giới hạn lành mạnh và một thói quen phục hồi tinh thần."
+      },
+      "Thiên Di": {
+        "mieuVuong": "Phong thái đáng tin khi giao dịch và làm việc xa nhà.",
+        "binhHoa": "Có thể phát triển phong thái đáng tin khi giao dịch và làm việc xa nhà, đồng thời cần lưu ý dễ chậm thích nghi với thị trường mới.",
+        "hamDia": "Dễ chậm thích nghi với thị trường mới.",
+        "loiKhuyen": "Chuẩn bị ngân sách, kỹ năng và người hỗ trợ trước mỗi lần thay đổi môi trường."
+      }
+    },
+    "nganhNghe": [
+      "Quản trị tài sản",
+      "Logistics và hậu cần",
+      "Quản lý ngân sách",
+      "Vận hành doanh nghiệp"
+    ]
   },
   "Thái Âm": {
     "ten": "Thái Âm",
@@ -90,10 +692,96 @@
     "amDuong": "Âm Thủy",
     "nhomSao": "Trung Thiên Tinh",
     "banChat": "Biểu tượng mặt trăng, điền trạch, tài sản ngầm, mẫu thân, nữ giới và chiều sâu nội tâm.",
-    "tuKhoa": ["Phú tinh", "Điền sản", "Tinh tế", "Trực giác", "Nhu thuận"],
+    "tuKhoa": [
+      "Phú tinh",
+      "Điền sản",
+      "Tinh tế",
+      "Trực giác",
+      "Nhu thuận"
+    ],
     "luanGiaiMieuVuong": "Tại Dậu, Tuất, Hợi, Tý, Sửu: Nguyệt lãng thiên môn — tâm hồn sâu sắc, khéo léo, giỏi tích lũy tài chính và bất động sản; người sinh ban đêm hưởng phúc rất mạnh.",
     "luanGiaiHamDia": "Tại Dần, Mão, Thìn, Tỵ, Ngọ, Mùi: Dễ đa sầu đa cảm, thiếu thực tế, sức khỏe mắt/nội tiết kém, tài lộc khó tụ lúc trẻ.",
-    "loiKhuyen": "Tin vào trực giác tinh tế nhưng đừng để cảm xúc chi phối quyết định tài chính và tình cảm."
+    "loiKhuyen": "Tin vào trực giác tinh tế nhưng đừng để cảm xúc chi phối quyết định tài chính và tình cảm.",
+    "cung": {
+      "Mệnh": {
+        "mieuVuong": "Sự tinh tế, trực giác và chiều sâu cảm xúc.",
+        "binhHoa": "Có thể phát triển sự tinh tế, trực giác và chiều sâu cảm xúc, đồng thời cần lưu ý dễ suy nghĩ kín đáo và thiếu chia sẻ.",
+        "hamDia": "Dễ suy nghĩ kín đáo và thiếu chia sẻ.",
+        "loiKhuyen": "Chọn một mục tiêu có thể kiểm chứng, dành thời gian phản hồi và điều chỉnh đều đặn."
+      },
+      "Quan Lộc": {
+        "mieuVuong": "Năng lực phân tích, thiết kế, tài chính và nghiên cứu.",
+        "binhHoa": "Có thể phát triển năng lực phân tích, thiết kế, tài chính và nghiên cứu, đồng thời cần lưu ý dễ ít thể hiện thành quả nên được ghi nhận chậm.",
+        "hamDia": "Dễ ít thể hiện thành quả nên được ghi nhận chậm.",
+        "loiKhuyen": "Thử bằng dự án nhỏ, đo chất lượng công việc và xin phản hồi từ người có chuyên môn."
+      },
+      "Tài Bạch": {
+        "mieuVuong": "Khả năng tích lũy đều đặn và quản lý tài sản dài hạn.",
+        "binhHoa": "Có thể phát triển khả năng tích lũy đều đặn và quản lý tài sản dài hạn, đồng thời cần lưu ý dễ ra quyết định tiền bạc theo lo âu.",
+        "hamDia": "Dễ ra quyết định tiền bạc theo lo âu.",
+        "loiKhuyen": "Tách tiền sinh hoạt, quỹ dự phòng và vốn rủi ro, rà soát dòng tiền hằng tháng."
+      },
+      "Phu Thê": {
+        "mieuVuong": "Sự dịu dàng và quan tâm chi tiết của bạn đời.",
+        "binhHoa": "Có thể phát triển sự dịu dàng và quan tâm chi tiết của bạn đời, đồng thời cần lưu ý dễ mong đối phương tự hiểu điều chưa nói.",
+        "hamDia": "Dễ mong đối phương tự hiểu điều chưa nói.",
+        "loiKhuyen": "Nói rõ nhu cầu, thống nhất việc tiền bạc và duy trì thời gian trò chuyện riêng."
+      },
+      "Phụ Mẫu": {
+        "mieuVuong": "Khả năng gắn kết với mẹ hoặc người chăm sóc chính.",
+        "binhHoa": "Có thể phát triển khả năng gắn kết với mẹ hoặc người chăm sóc chính, đồng thời cần lưu ý dễ lo nghĩ nhiều về cảm xúc của gia đình.",
+        "hamDia": "Dễ lo nghĩ nhiều về cảm xúc của gia đình.",
+        "loiKhuyen": "Trao đổi từng việc cụ thể với cha mẹ, phân biệt hỗ trợ thực tế và kỳ vọng cá nhân."
+      },
+      "Huynh Đệ": {
+        "mieuVuong": "Sự quan tâm âm thầm và hỗ trợ lúc khó khăn.",
+        "binhHoa": "Có thể phát triển sự quan tâm âm thầm và hỗ trợ lúc khó khăn, đồng thời cần lưu ý dễ giữ khoảng cách khi chuyện tiền chưa rõ.",
+        "hamDia": "Dễ giữ khoảng cách khi chuyện tiền chưa rõ.",
+        "loiKhuyen": "Thống nhất trách nhiệm và khoản đóng góp trước khi cùng giải quyết việc gia đình."
+      },
+      "Tử Nữ": {
+        "mieuVuong": "Khả năng lắng nghe và hiểu cảm xúc của con.",
+        "binhHoa": "Có thể phát triển khả năng lắng nghe và hiểu cảm xúc của con, đồng thời cần lưu ý dễ bao bọc hoặc lo lắng quá mức.",
+        "hamDia": "Dễ bao bọc hoặc lo lắng quá mức.",
+        "loiKhuyen": "Ưu tiên an toàn cảm xúc, quan sát năng lực thực tế và giao trách nhiệm phù hợp độ tuổi."
+      },
+      "Tật Ách": {
+        "mieuVuong": "Ý thức chăm sóc giấc ngủ và nhịp sinh hoạt.",
+        "binhHoa": "Có thể phát triển ý thức chăm sóc giấc ngủ và nhịp sinh hoạt, đồng thời cần lưu ý dễ bỏ qua căng thẳng kéo dài hoặc rối nhịp nghỉ ngơi.",
+        "hamDia": "Dễ bỏ qua căng thẳng kéo dài hoặc rối nhịp nghỉ ngơi.",
+        "loiKhuyen": "Giữ lịch ngủ, vận động vừa sức và trao đổi với nhân viên y tế khi có triệu chứng kéo dài."
+      },
+      "Điền Trạch": {
+        "mieuVuong": "Duyên tích lũy không gian sống và tài sản ổn định.",
+        "binhHoa": "Có thể phát triển duyên tích lũy không gian sống và tài sản ổn định, đồng thời cần lưu ý dễ chậm quyết định vì lo giá trị tài sản biến động.",
+        "hamDia": "Dễ chậm quyết định vì lo giá trị tài sản biến động.",
+        "loiKhuyen": "Kiểm tra quyền sở hữu, chi phí sử dụng và khả năng thanh khoản trước khi quyết định."
+      },
+      "Nô Bộc": {
+        "mieuVuong": "Khả năng hợp tác kín đáo với người có chuyên môn.",
+        "binhHoa": "Có thể phát triển khả năng hợp tác kín đáo với người có chuyên môn, đồng thời cần lưu ý dễ khó nói thẳng bất đồng trong nhóm.",
+        "hamDia": "Dễ khó nói thẳng bất đồng trong nhóm.",
+        "loiKhuyen": "Làm rõ vai trò, quyền quyết định và điều khoản hợp tác bằng văn bản."
+      },
+      "Phúc Đức": {
+        "mieuVuong": "Đời sống nội tâm sâu và khả năng nuôi dưỡng tình thân.",
+        "binhHoa": "Có thể phát triển đời sống nội tâm sâu và khả năng nuôi dưỡng tình thân, đồng thời cần lưu ý dễ ôm lo âu của nhiều thế hệ.",
+        "hamDia": "Dễ ôm lo âu của nhiều thế hệ.",
+        "loiKhuyen": "Duy trì kết nối gia đình có giới hạn lành mạnh và một thói quen phục hồi tinh thần."
+      },
+      "Thiên Di": {
+        "mieuVuong": "Sự tinh tế khi thích nghi văn hóa và môi trường mới.",
+        "binhHoa": "Có thể phát triển sự tinh tế khi thích nghi văn hóa và môi trường mới, đồng thời cần lưu ý dễ nhớ nhà hoặc thiếu tự tin khi phải xuất hiện công khai.",
+        "hamDia": "Dễ nhớ nhà hoặc thiếu tự tin khi phải xuất hiện công khai.",
+        "loiKhuyen": "Chuẩn bị ngân sách, kỹ năng và người hỗ trợ trước mỗi lần thay đổi môi trường."
+      }
+    },
+    "nganhNghe": [
+      "Phân tích tài chính",
+      "Thiết kế không gian",
+      "Nghiên cứu thị trường",
+      "Quản lý bất động sản"
+    ]
   },
   "Tham Lang": {
     "ten": "Tham Lang",
@@ -102,10 +790,96 @@
     "amDuong": "Dương Thủy (đới Mộc)",
     "nhomSao": "Bắc Đẩu Tinh",
     "banChat": "Ngôi sao của khát vọng, giao tiếp xã hội, nghệ thuật, huyền học và sức sống mãnh liệt.",
-    "tuKhoa": ["Đào hoa", "Đa tài", "Khát vọng", "Giao tế", "Huyền học"],
+    "tuKhoa": [
+      "Đào hoa",
+      "Đa tài",
+      "Khát vọng",
+      "Giao tế",
+      "Huyền học"
+    ],
     "luanGiaiMieuVuong": "Tại Thìn, Tuất, Sửu, Mùi: Năng động, giỏi kinh doanh, quan hệ rộng; đi cùng Hỏa Tinh/Linh Tinh thành cách Hỏa Tham/Linh Tham bộc phát tài lộc.",
     "luanGiaiHamDia": "Tại Tý, Ngọ, Tỵ, Hợi: Dễ sa đà thú vui, tình cảm phức tạp (nhất là Phiếm Thủy Đào Hoa ở Tý/Hợi), tham vọng dàn trải dẫn đến hao tán.",
-    "loiKhuyen": "Tập trung đam mê vào một lĩnh vực mũi nhọn và giữ ranh giới lành mạnh trong các mối quan hệ."
+    "loiKhuyen": "Tập trung đam mê vào một lĩnh vực mũi nhọn và giữ ranh giới lành mạnh trong các mối quan hệ.",
+    "cung": {
+      "Mệnh": {
+        "mieuVuong": "Sự đa tài, giao tiếp và động lực khám phá.",
+        "binhHoa": "Có thể phát triển sự đa tài, giao tiếp và động lực khám phá, đồng thời cần lưu ý dễ phân tán vì theo đuổi quá nhiều mong muốn.",
+        "hamDia": "Dễ phân tán vì theo đuổi quá nhiều mong muốn.",
+        "loiKhuyen": "Chọn một mục tiêu có thể kiểm chứng, dành thời gian phản hồi và điều chỉnh đều đặn."
+      },
+      "Quan Lộc": {
+        "mieuVuong": "Năng lực kinh doanh, truyền thông, nghệ thuật và thị trường.",
+        "binhHoa": "Có thể phát triển năng lực kinh doanh, truyền thông, nghệ thuật và thị trường, đồng thời cần lưu ý dễ đổi hướng theo cơ hội ngắn hạn.",
+        "hamDia": "Dễ đổi hướng theo cơ hội ngắn hạn.",
+        "loiKhuyen": "Thử bằng dự án nhỏ, đo chất lượng công việc và xin phản hồi từ người có chuyên môn."
+      },
+      "Tài Bạch": {
+        "mieuVuong": "Khả năng tạo nhiều nguồn thu và nắm nhu cầu khách hàng.",
+        "binhHoa": "Có thể phát triển khả năng tạo nhiều nguồn thu và nắm nhu cầu khách hàng, đồng thời cần lưu ý dễ tiêu dùng, đầu tư theo hưng phấn.",
+        "hamDia": "Dễ tiêu dùng, đầu tư theo hưng phấn.",
+        "loiKhuyen": "Tách tiền sinh hoạt, quỹ dự phòng và vốn rủi ro, rà soát dòng tiền hằng tháng."
+      },
+      "Phu Thê": {
+        "mieuVuong": "Sự duyên dáng và đời sống cảm xúc phong phú của bạn đời.",
+        "binhHoa": "Có thể phát triển sự duyên dáng và đời sống cảm xúc phong phú của bạn đời, đồng thời cần lưu ý dễ cần nhiều chú ý hoặc thiếu ranh giới giao tiếp.",
+        "hamDia": "Dễ cần nhiều chú ý hoặc thiếu ranh giới giao tiếp.",
+        "loiKhuyen": "Nói rõ nhu cầu, thống nhất việc tiền bạc và duy trì thời gian trò chuyện riêng."
+      },
+      "Phụ Mẫu": {
+        "mieuVuong": "Khả năng tạo không khí gia đình sinh động.",
+        "binhHoa": "Có thể phát triển khả năng tạo không khí gia đình sinh động, đồng thời cần lưu ý dễ khác biệt về lối sống và mức hưởng thụ.",
+        "hamDia": "Dễ khác biệt về lối sống và mức hưởng thụ.",
+        "loiKhuyen": "Trao đổi từng việc cụ thể với cha mẹ, phân biệt hỗ trợ thực tế và kỳ vọng cá nhân."
+      },
+      "Huynh Đệ": {
+        "mieuVuong": "Khả năng kết nối anh chị em qua hoạt động chung.",
+        "binhHoa": "Có thể phát triển khả năng kết nối anh chị em qua hoạt động chung, đồng thời cần lưu ý dễ so sánh cơ hội hoặc tài sản.",
+        "hamDia": "Dễ so sánh cơ hội hoặc tài sản.",
+        "loiKhuyen": "Thống nhất trách nhiệm và khoản đóng góp trước khi cùng giải quyết việc gia đình."
+      },
+      "Tử Nữ": {
+        "mieuVuong": "Khả năng phát hiện năng khiếu nghệ thuật của con.",
+        "binhHoa": "Có thể phát triển khả năng phát hiện năng khiếu nghệ thuật của con, đồng thời cần lưu ý dễ cho trẻ quá nhiều lựa chọn cùng lúc.",
+        "hamDia": "Dễ cho trẻ quá nhiều lựa chọn cùng lúc.",
+        "loiKhuyen": "Ưu tiên an toàn cảm xúc, quan sát năng lực thực tế và giao trách nhiệm phù hợp độ tuổi."
+      },
+      "Tật Ách": {
+        "mieuVuong": "Ý thức vận động đa dạng và tìm niềm vui lành mạnh.",
+        "binhHoa": "Có thể phát triển ý thức vận động đa dạng và tìm niềm vui lành mạnh, đồng thời cần lưu ý dễ ăn uống, thức khuya hoặc dùng chất kích thích theo giao tế.",
+        "hamDia": "Dễ ăn uống, thức khuya hoặc dùng chất kích thích theo giao tế.",
+        "loiKhuyen": "Giữ lịch ngủ, vận động vừa sức và trao đổi với nhân viên y tế khi có triệu chứng kéo dài."
+      },
+      "Điền Trạch": {
+        "mieuVuong": "Khả năng tạo không gian đẹp và có tính thương mại.",
+        "binhHoa": "Có thể phát triển khả năng tạo không gian đẹp và có tính thương mại, đồng thời cần lưu ý dễ mua sắm hoặc nâng cấp nội thất quá tay.",
+        "hamDia": "Dễ mua sắm hoặc nâng cấp nội thất quá tay.",
+        "loiKhuyen": "Kiểm tra quyền sở hữu, chi phí sử dụng và khả năng thanh khoản trước khi quyết định."
+      },
+      "Nô Bộc": {
+        "mieuVuong": "Mạng lưới khách hàng và đối tác rộng.",
+        "binhHoa": "Có thể phát triển mạng lưới khách hàng và đối tác rộng, đồng thời cần lưu ý dễ lẫn quan hệ xã giao với người thật sự đáng tin.",
+        "hamDia": "Dễ lẫn quan hệ xã giao với người thật sự đáng tin.",
+        "loiKhuyen": "Làm rõ vai trò, quyền quyết định và điều khoản hợp tác bằng văn bản."
+      },
+      "Phúc Đức": {
+        "mieuVuong": "Sự quan tâm nghệ thuật, văn hóa và sinh hoạt cộng đồng.",
+        "binhHoa": "Có thể phát triển sự quan tâm nghệ thuật, văn hóa và sinh hoạt cộng đồng, đồng thời cần lưu ý dễ dùng giải trí để né cảm xúc khó.",
+        "hamDia": "Dễ dùng giải trí để né cảm xúc khó.",
+        "loiKhuyen": "Duy trì kết nối gia đình có giới hạn lành mạnh và một thói quen phục hồi tinh thần."
+      },
+      "Thiên Di": {
+        "mieuVuong": "Khả năng phát triển khách hàng và giao thương phương xa.",
+        "binhHoa": "Có thể phát triển khả năng phát triển khách hàng và giao thương phương xa, đồng thời cần lưu ý dễ cuốn vào giao tế quá sức.",
+        "hamDia": "Dễ cuốn vào giao tế quá sức.",
+        "loiKhuyen": "Chuẩn bị ngân sách, kỹ năng và người hỗ trợ trước mỗi lần thay đổi môi trường."
+      }
+    },
+    "nganhNghe": [
+      "Phát triển kinh doanh",
+      "Tiếp thị và thương hiệu",
+      "Nghệ thuật biểu diễn",
+      "Thương mại và bán hàng"
+    ]
   },
   "Cự Môn": {
     "ten": "Cự Môn",
@@ -114,10 +888,96 @@
     "amDuong": "Âm Thủy",
     "nhomSao": "Bắc Đẩu Tinh",
     "banChat": "Chủ về ngôn ngữ, biện luận, nghiên cứu chiều sâu, sự hoài nghi và thử thách thị phi.",
-    "tuKhoa": ["Ngôn ngữ", "Biện luận", "Nghiên cứu", "Hoài nghi", "Thị phi"],
+    "tuKhoa": [
+      "Ngôn ngữ",
+      "Biện luận",
+      "Nghiên cứu",
+      "Hoài nghi",
+      "Thị phi"
+    ],
     "luanGiaiMieuVuong": "Tại Tý, Ngọ, Mão, Dậu, Dần, Thân: Thạch trung ẩn ngọc — ăn nói sắc bén, tư duy phản biện xuất sắc; cực hợp nghề luật, giảng dạy, truyền thông, ngoại giao.",
     "luanGiaiHamDia": "Tại Thìn, Tuất, Sửu, Mùi, Tỵ, Hợi: Dễ vướng thị phi, hiểu lầm, hay nghi ngờ người khác, lời nói dễ làm mất lòng dù tâm không xấu.",
-    "loiKhuyen": "Dùng lời nói để khai mở và kết nối thay vì tranh thắng; sự minh bạch sẽ hóa giải mọi nghi kỵ."
+    "loiKhuyen": "Dùng lời nói để khai mở và kết nối thay vì tranh thắng; sự minh bạch sẽ hóa giải mọi nghi kỵ.",
+    "cung": {
+      "Mệnh": {
+        "mieuVuong": "Năng lực ngôn từ, phản biện và tìm nguyên nhân.",
+        "binhHoa": "Có thể phát triển năng lực ngôn từ, phản biện và tìm nguyên nhân, đồng thời cần lưu ý dễ nghi ngờ hoặc tự tranh luận trong đầu.",
+        "hamDia": "Dễ nghi ngờ hoặc tự tranh luận trong đầu.",
+        "loiKhuyen": "Chọn một mục tiêu có thể kiểm chứng, dành thời gian phản hồi và điều chỉnh đều đặn."
+      },
+      "Quan Lộc": {
+        "mieuVuong": "Năng lực luật, giảng dạy, tư vấn và truyền thông.",
+        "binhHoa": "Có thể phát triển năng lực luật, giảng dạy, tư vấn và truyền thông, đồng thời cần lưu ý dễ vướng hiểu lầm nếu lời nói thiếu bằng chứng.",
+        "hamDia": "Dễ vướng hiểu lầm nếu lời nói thiếu bằng chứng.",
+        "loiKhuyen": "Thử bằng dự án nhỏ, đo chất lượng công việc và xin phản hồi từ người có chuyên môn."
+      },
+      "Tài Bạch": {
+        "mieuVuong": "Thu nhập từ tư vấn, thương lượng và giải thích chuyên môn.",
+        "binhHoa": "Có thể phát triển thu nhập từ tư vấn, thương lượng và giải thích chuyên môn, đồng thời cần lưu ý dễ tranh luận giá cả hoặc điều khoản thanh toán.",
+        "hamDia": "Dễ tranh luận giá cả hoặc điều khoản thanh toán.",
+        "loiKhuyen": "Tách tiền sinh hoạt, quỹ dự phòng và vốn rủi ro, rà soát dòng tiền hằng tháng."
+      },
+      "Phu Thê": {
+        "mieuVuong": "Sự sắc sảo và nhu cầu đối thoại của bạn đời.",
+        "binhHoa": "Có thể phát triển sự sắc sảo và nhu cầu đối thoại của bạn đời, đồng thời cần lưu ý dễ biến trao đổi thành tranh đúng sai.",
+        "hamDia": "Dễ biến trao đổi thành tranh đúng sai.",
+        "loiKhuyen": "Nói rõ nhu cầu, thống nhất việc tiền bạc và duy trì thời gian trò chuyện riêng."
+      },
+      "Phụ Mẫu": {
+        "mieuVuong": "Khả năng nói rõ mong muốn với cha mẹ.",
+        "binhHoa": "Có thể phát triển khả năng nói rõ mong muốn với cha mẹ, đồng thời cần lưu ý dễ hiểu nhầm giọng điệu giữa các thế hệ.",
+        "hamDia": "Dễ hiểu nhầm giọng điệu giữa các thế hệ.",
+        "loiKhuyen": "Trao đổi từng việc cụ thể với cha mẹ, phân biệt hỗ trợ thực tế và kỳ vọng cá nhân."
+      },
+      "Huynh Đệ": {
+        "mieuVuong": "Khả năng thương lượng và giải quyết việc chung.",
+        "binhHoa": "Có thể phát triển khả năng thương lượng và giải quyết việc chung, đồng thời cần lưu ý dễ khơi lại chuyện cũ khi bất đồng.",
+        "hamDia": "Dễ khơi lại chuyện cũ khi bất đồng.",
+        "loiKhuyen": "Thống nhất trách nhiệm và khoản đóng góp trước khi cùng giải quyết việc gia đình."
+      },
+      "Tử Nữ": {
+        "mieuVuong": "Khả năng hướng dẫn con diễn đạt và đặt câu hỏi.",
+        "binhHoa": "Có thể phát triển khả năng hướng dẫn con diễn đạt và đặt câu hỏi, đồng thời cần lưu ý dễ phản bác khiến con ngại chia sẻ.",
+        "hamDia": "Dễ phản bác khiến con ngại chia sẻ.",
+        "loiKhuyen": "Ưu tiên an toàn cảm xúc, quan sát năng lực thực tế và giao trách nhiệm phù hợp độ tuổi."
+      },
+      "Tật Ách": {
+        "mieuVuong": "Ý thức theo dõi hơi thở, giọng nói và mức căng thẳng.",
+        "binhHoa": "Có thể phát triển ý thức theo dõi hơi thở, giọng nói và mức căng thẳng, đồng thời cần lưu ý dễ nói nhiều, thức khuya hoặc căng thẳng kéo dài.",
+        "hamDia": "Dễ nói nhiều, thức khuya hoặc căng thẳng kéo dài.",
+        "loiKhuyen": "Giữ lịch ngủ, vận động vừa sức và trao đổi với nhân viên y tế khi có triệu chứng kéo dài."
+      },
+      "Điền Trạch": {
+        "mieuVuong": "Khả năng thương lượng hợp đồng và quyền sử dụng nhà đất.",
+        "binhHoa": "Có thể phát triển khả năng thương lượng hợp đồng và quyền sử dụng nhà đất, đồng thời cần lưu ý dễ vướng tranh luận hồ sơ hoặc ranh giới sở hữu.",
+        "hamDia": "Dễ vướng tranh luận hồ sơ hoặc ranh giới sở hữu.",
+        "loiKhuyen": "Kiểm tra quyền sở hữu, chi phí sử dụng và khả năng thanh khoản trước khi quyết định."
+      },
+      "Nô Bộc": {
+        "mieuVuong": "Khả năng chọn cộng sự biết tranh luận và phản biện.",
+        "binhHoa": "Có thể phát triển khả năng chọn cộng sự biết tranh luận và phản biện, đồng thời cần lưu ý dễ có thị phi khi thông tin truyền qua nhiều người.",
+        "hamDia": "Dễ có thị phi khi thông tin truyền qua nhiều người.",
+        "loiKhuyen": "Làm rõ vai trò, quyền quyết định và điều khoản hợp tác bằng văn bản."
+      },
+      "Phúc Đức": {
+        "mieuVuong": "Khả năng tìm hiểu câu chuyện và quy tắc gia đình.",
+        "binhHoa": "Có thể phát triển khả năng tìm hiểu câu chuyện và quy tắc gia đình, đồng thời cần lưu ý dễ day dứt vì bất đồng chưa được giải thích.",
+        "hamDia": "Dễ day dứt vì bất đồng chưa được giải thích.",
+        "loiKhuyen": "Duy trì kết nối gia đình có giới hạn lành mạnh và một thói quen phục hồi tinh thần."
+      },
+      "Thiên Di": {
+        "mieuVuong": "Năng lực làm việc với khách hàng, luật lệ và ngoại ngữ.",
+        "binhHoa": "Có thể phát triển năng lực làm việc với khách hàng, luật lệ và ngoại ngữ, đồng thời cần lưu ý dễ hiểu lầm khác biệt văn hóa hoặc cách diễn đạt.",
+        "hamDia": "Dễ hiểu lầm khác biệt văn hóa hoặc cách diễn đạt.",
+        "loiKhuyen": "Chuẩn bị ngân sách, kỹ năng và người hỗ trợ trước mỗi lần thay đổi môi trường."
+      }
+    },
+    "nganhNghe": [
+      "Tư vấn pháp lý",
+      "Giảng dạy và đào tạo",
+      "Truyền thông và biên tập",
+      "Đàm phán thương mại"
+    ]
   },
   "Thiên Tướng": {
     "ten": "Thiên Tướng",
@@ -126,10 +986,96 @@
     "amDuong": "Dương Thủy",
     "nhomSao": "Nam Đẩu Tinh",
     "banChat": "Biểu tượng ấn tín, công bằng, trung thành, lịch thiệp, chủ về điều hành và giấy tờ.",
-    "tuKhoa": ["Ấn tinh", "Công minh", "Nghĩa khí", "Điều hành", "Lịch thiệp"],
+    "tuKhoa": [
+      "Ấn tinh",
+      "Công minh",
+      "Nghĩa khí",
+      "Điều hành",
+      "Lịch thiệp"
+    ],
     "luanGiaiMieuVuong": "Tại Tý, Ngọ, Dần, Thân, Thìn, Tuất: Cẩn trọng, giữ chữ tín, năng lực quản trị và hòa giải xuất sắc, ngoại hình sáng sủa chỉn chu.",
     "luanGiaiHamDia": "Ở thế Bình/Hãm hoặc gặp Tuần Triệt, Kình Đà, Hình Kỵ (Hình Kỵ Giáp Ấn): Dễ bị cấp trên chèn ép, mất quyền chủ động hoặc vướng rắc rối giấy tờ pháp lý.",
-    "loiKhuyen": "Giữ vững nguyên tắc công minh nhưng tránh đứng tên bảo lãnh hay ký kết văn bản thiếu kiểm tra."
+    "loiKhuyen": "Giữ vững nguyên tắc công minh nhưng tránh đứng tên bảo lãnh hay ký kết văn bản thiếu kiểm tra.",
+    "cung": {
+      "Mệnh": {
+        "mieuVuong": "Sự công bằng, lịch thiệp và khả năng điều hòa.",
+        "binhHoa": "Có thể phát triển sự công bằng, lịch thiệp và khả năng điều hòa, đồng thời cần lưu ý dễ chiều ý người khác mà thiếu ranh giới.",
+        "hamDia": "Dễ chiều ý người khác mà thiếu ranh giới.",
+        "loiKhuyen": "Chọn một mục tiêu có thể kiểm chứng, dành thời gian phản hồi và điều chỉnh đều đặn."
+      },
+      "Quan Lộc": {
+        "mieuVuong": "Năng lực điều phối, nhân sự và quản lý chất lượng.",
+        "binhHoa": "Có thể phát triển năng lực điều phối, nhân sự và quản lý chất lượng, đồng thời cần lưu ý dễ chịu trách nhiệm khi quyền hạn không tương xứng.",
+        "hamDia": "Dễ chịu trách nhiệm khi quyền hạn không tương xứng.",
+        "loiKhuyen": "Thử bằng dự án nhỏ, đo chất lượng công việc và xin phản hồi từ người có chuyên môn."
+      },
+      "Tài Bạch": {
+        "mieuVuong": "Khả năng quản lý tiền theo hợp đồng và nguyên tắc.",
+        "binhHoa": "Có thể phát triển khả năng quản lý tiền theo hợp đồng và nguyên tắc, đồng thời cần lưu ý dễ bảo lãnh hoặc chi hộ vì nể nang.",
+        "hamDia": "Dễ bảo lãnh hoặc chi hộ vì nể nang.",
+        "loiKhuyen": "Tách tiền sinh hoạt, quỹ dự phòng và vốn rủi ro, rà soát dòng tiền hằng tháng."
+      },
+      "Phu Thê": {
+        "mieuVuong": "Sự biết điều và tinh thần đồng hành của bạn đời.",
+        "binhHoa": "Có thể phát triển sự biết điều và tinh thần đồng hành của bạn đời, đồng thời cần lưu ý dễ giấu bất mãn để giữ hòa khí.",
+        "hamDia": "Dễ giấu bất mãn để giữ hòa khí.",
+        "loiKhuyen": "Nói rõ nhu cầu, thống nhất việc tiền bạc và duy trì thời gian trò chuyện riêng."
+      },
+      "Phụ Mẫu": {
+        "mieuVuong": "Khả năng hỗ trợ cha mẹ qua thủ tục và việc thực tế.",
+        "binhHoa": "Có thể phát triển khả năng hỗ trợ cha mẹ qua thủ tục và việc thực tế, đồng thời cần lưu ý dễ nhận vai trò hòa giải mọi bất đồng.",
+        "hamDia": "Dễ nhận vai trò hòa giải mọi bất đồng.",
+        "loiKhuyen": "Trao đổi từng việc cụ thể với cha mẹ, phân biệt hỗ trợ thực tế và kỳ vọng cá nhân."
+      },
+      "Huynh Đệ": {
+        "mieuVuong": "Khả năng giữ công bằng trong việc chung.",
+        "binhHoa": "Có thể phát triển khả năng giữ công bằng trong việc chung, đồng thời cần lưu ý dễ thành người đứng giữa các phe.",
+        "hamDia": "Dễ thành người đứng giữa các phe.",
+        "loiKhuyen": "Thống nhất trách nhiệm và khoản đóng góp trước khi cùng giải quyết việc gia đình."
+      },
+      "Tử Nữ": {
+        "mieuVuong": "Khả năng nuôi dưỡng tinh thần hợp tác ở con.",
+        "binhHoa": "Có thể phát triển khả năng nuôi dưỡng tinh thần hợp tác ở con, đồng thời cần lưu ý dễ bỏ qua nhu cầu khác biệt của trẻ.",
+        "hamDia": "Dễ bỏ qua nhu cầu khác biệt của trẻ.",
+        "loiKhuyen": "Ưu tiên an toàn cảm xúc, quan sát năng lực thực tế và giao trách nhiệm phù hợp độ tuổi."
+      },
+      "Tật Ách": {
+        "mieuVuong": "Ý thức sắp xếp chăm sóc và tuân thủ hướng dẫn y khoa.",
+        "binhHoa": "Có thể phát triển ý thức sắp xếp chăm sóc và tuân thủ hướng dẫn y khoa, đồng thời cần lưu ý dễ gắng giữ vẻ ổn thỏa khi thực sự mệt.",
+        "hamDia": "Dễ gắng giữ vẻ ổn thỏa khi thực sự mệt.",
+        "loiKhuyen": "Giữ lịch ngủ, vận động vừa sức và trao đổi với nhân viên y tế khi có triệu chứng kéo dài."
+      },
+      "Điền Trạch": {
+        "mieuVuong": "Khả năng coi trọng hồ sơ và phân chia quyền sở hữu.",
+        "binhHoa": "Có thể phát triển khả năng coi trọng hồ sơ và phân chia quyền sở hữu, đồng thời cần lưu ý dễ chịu thiệt nếu chỉ tin thỏa thuận miệng.",
+        "hamDia": "Dễ chịu thiệt nếu chỉ tin thỏa thuận miệng.",
+        "loiKhuyen": "Kiểm tra quyền sở hữu, chi phí sử dụng và khả năng thanh khoản trước khi quyết định."
+      },
+      "Nô Bộc": {
+        "mieuVuong": "Khả năng làm cầu nối giữa chuyên gia và tổ chức.",
+        "binhHoa": "Có thể phát triển khả năng làm cầu nối giữa chuyên gia và tổ chức, đồng thời cần lưu ý dễ bị quy trách nhiệm khi phân công mơ hồ.",
+        "hamDia": "Dễ bị quy trách nhiệm khi phân công mơ hồ.",
+        "loiKhuyen": "Làm rõ vai trò, quyền quyết định và điều khoản hợp tác bằng văn bản."
+      },
+      "Phúc Đức": {
+        "mieuVuong": "Khả năng gìn giữ hòa khí và truyền thống tương trợ.",
+        "binhHoa": "Có thể phát triển khả năng gìn giữ hòa khí và truyền thống tương trợ, đồng thời cần lưu ý dễ nhường quá nhiều lợi ích cá nhân.",
+        "hamDia": "Dễ nhường quá nhiều lợi ích cá nhân.",
+        "loiKhuyen": "Duy trì kết nối gia đình có giới hạn lành mạnh và một thói quen phục hồi tinh thần."
+      },
+      "Thiên Di": {
+        "mieuVuong": "Sự chỉnh chu và uy tín khi đại diện tổ chức.",
+        "binhHoa": "Có thể phát triển sự chỉnh chu và uy tín khi đại diện tổ chức, đồng thời cần lưu ý dễ gặp áp lực thủ tục nếu thiếu quyền quyết định.",
+        "hamDia": "Dễ gặp áp lực thủ tục nếu thiếu quyền quyết định.",
+        "loiKhuyen": "Chuẩn bị ngân sách, kỹ năng và người hỗ trợ trước mỗi lần thay đổi môi trường."
+      }
+    },
+    "nganhNghe": [
+      "Quản trị nhân sự",
+      "Quản lý chất lượng",
+      "Điều phối dự án",
+      "Dịch vụ pháp lý"
+    ]
   },
   "Thiên Lương": {
     "ten": "Thiên Lương",
@@ -138,10 +1084,96 @@
     "amDuong": "Dương Mộc (đới Thổ)",
     "nhomSao": "Nam Đẩu Tinh",
     "banChat": "Ngôi sao che chở, giải ách, chủ về đạo đức, y dược, giáo dục và sự trường thọ.",
-    "tuKhoa": ["Ấm tinh", "Thọ tinh", "Che chở", "Đạo đức", "Giải ách"],
+    "tuKhoa": [
+      "Ấm tinh",
+      "Thọ tinh",
+      "Che chở",
+      "Đạo đức",
+      "Giải ách"
+    ],
     "luanGiaiMieuVuong": "Tại Tý, Ngọ, Dần, Thân, Mão, Dậu: Sống đạo đức, uy tín cao, hay làm chỗ dựa cho người khác, gặp hung hóa cát; rất hợp y dược, giáo dục, tư vấn.",
     "luanGiaiHamDia": "Tại Tỵ, Hợi, Sửu, Mùi: Dễ rơi vào cảnh phiêu bạt (nhất là ở Tỵ/Hợi), đôi khi quá lý thuyết hoặc thích dạy bảo người khác nên khó hòa hợp.",
-    "loiKhuyen": "Mang lòng từ ái giúp đời bằng trí tuệ tỉnh táo, tránh biến sự quan tâm thành áp đặt."
+    "loiKhuyen": "Mang lòng từ ái giúp đời bằng trí tuệ tỉnh táo, tránh biến sự quan tâm thành áp đặt.",
+    "cung": {
+      "Mệnh": {
+        "mieuVuong": "Sự nguyên tắc, lòng trắc ẩn và xu hướng che chở.",
+        "binhHoa": "Có thể phát triển sự nguyên tắc, lòng trắc ẩn và xu hướng che chở, đồng thời cần lưu ý dễ nghiêm nghị hoặc thích chỉ bảo quá mức.",
+        "hamDia": "Dễ nghiêm nghị hoặc thích chỉ bảo quá mức.",
+        "loiKhuyen": "Chọn một mục tiêu có thể kiểm chứng, dành thời gian phản hồi và điều chỉnh đều đặn."
+      },
+      "Quan Lộc": {
+        "mieuVuong": "Năng lực y tế, giáo dục, cố vấn và kiểm soát rủi ro.",
+        "binhHoa": "Có thể phát triển năng lực y tế, giáo dục, cố vấn và kiểm soát rủi ro, đồng thời cần lưu ý dễ áp dụng lý tưởng cứng nhắc vào môi trường thực tế.",
+        "hamDia": "Dễ áp dụng lý tưởng cứng nhắc vào môi trường thực tế.",
+        "loiKhuyen": "Thử bằng dự án nhỏ, đo chất lượng công việc và xin phản hồi từ người có chuyên môn."
+      },
+      "Tài Bạch": {
+        "mieuVuong": "Thu nhập từ uy tín chuyên môn và dịch vụ bền vững.",
+        "binhHoa": "Có thể phát triển thu nhập từ uy tín chuyên môn và dịch vụ bền vững, đồng thời cần lưu ý dễ ngại định giá công sức hoặc cho đi quá mức.",
+        "hamDia": "Dễ ngại định giá công sức hoặc cho đi quá mức.",
+        "loiKhuyen": "Tách tiền sinh hoạt, quỹ dự phòng và vốn rủi ro, rà soát dòng tiền hằng tháng."
+      },
+      "Phu Thê": {
+        "mieuVuong": "Sự chín chắn và tinh thần bảo vệ của bạn đời.",
+        "binhHoa": "Có thể phát triển sự chín chắn và tinh thần bảo vệ của bạn đời, đồng thời cần lưu ý dễ xuất hiện quan hệ dạy bảo hơn đối thoại ngang hàng.",
+        "hamDia": "Dễ xuất hiện quan hệ dạy bảo hơn đối thoại ngang hàng.",
+        "loiKhuyen": "Nói rõ nhu cầu, thống nhất việc tiền bạc và duy trì thời gian trò chuyện riêng."
+      },
+      "Phụ Mẫu": {
+        "mieuVuong": "Khả năng tiếp nhận lời khuyên và chăm sóc trưởng bối.",
+        "binhHoa": "Có thể phát triển khả năng tiếp nhận lời khuyên và chăm sóc trưởng bối, đồng thời cần lưu ý dễ gánh trách nhiệm gia đình quá sớm.",
+        "hamDia": "Dễ gánh trách nhiệm gia đình quá sớm.",
+        "loiKhuyen": "Trao đổi từng việc cụ thể với cha mẹ, phân biệt hỗ trợ thực tế và kỳ vọng cá nhân."
+      },
+      "Huynh Đệ": {
+        "mieuVuong": "Khả năng hỗ trợ anh chị em bằng kinh nghiệm.",
+        "binhHoa": "Có thể phát triển khả năng hỗ trợ anh chị em bằng kinh nghiệm, đồng thời cần lưu ý dễ làm người khác cảm thấy bị phán xét.",
+        "hamDia": "Dễ làm người khác cảm thấy bị phán xét.",
+        "loiKhuyen": "Thống nhất trách nhiệm và khoản đóng góp trước khi cùng giải quyết việc gia đình."
+      },
+      "Tử Nữ": {
+        "mieuVuong": "Khả năng dạy con lòng nhân hậu và chuẩn mực.",
+        "binhHoa": "Có thể phát triển khả năng dạy con lòng nhân hậu và chuẩn mực, đồng thời cần lưu ý dễ đặt yêu cầu đạo đức thiếu linh hoạt theo tuổi.",
+        "hamDia": "Dễ đặt yêu cầu đạo đức thiếu linh hoạt theo tuổi.",
+        "loiKhuyen": "Ưu tiên an toàn cảm xúc, quan sát năng lực thực tế và giao trách nhiệm phù hợp độ tuổi."
+      },
+      "Tật Ách": {
+        "mieuVuong": "Ý thức phòng ngừa và tìm hỗ trợ chuyên môn.",
+        "binhHoa": "Có thể phát triển ý thức phòng ngừa và tìm hỗ trợ chuyên môn, đồng thời cần lưu ý dễ trì hoãn chăm sóc bản thân vì lo người khác.",
+        "hamDia": "Dễ trì hoãn chăm sóc bản thân vì lo người khác.",
+        "loiKhuyen": "Giữ lịch ngủ, vận động vừa sức và trao đổi với nhân viên y tế khi có triệu chứng kéo dài."
+      },
+      "Điền Trạch": {
+        "mieuVuong": "Khả năng chọn nơi ở bền vững và giữ tài sản gia đình.",
+        "binhHoa": "Có thể phát triển khả năng chọn nơi ở bền vững và giữ tài sản gia đình, đồng thời cần lưu ý dễ giữ căn nhà không còn hợp nhu cầu vì tình cảm.",
+        "hamDia": "Dễ giữ căn nhà không còn hợp nhu cầu vì tình cảm.",
+        "loiKhuyen": "Kiểm tra quyền sở hữu, chi phí sử dụng và khả năng thanh khoản trước khi quyết định."
+      },
+      "Nô Bộc": {
+        "mieuVuong": "Khả năng xây quan hệ cố vấn và cộng sự tin cậy.",
+        "binhHoa": "Có thể phát triển khả năng xây quan hệ cố vấn và cộng sự tin cậy, đồng thời cần lưu ý dễ nhận phần giải quyết rắc rối của người khác.",
+        "hamDia": "Dễ nhận phần giải quyết rắc rối của người khác.",
+        "loiKhuyen": "Làm rõ vai trò, quyền quyết định và điều khoản hợp tác bằng văn bản."
+      },
+      "Phúc Đức": {
+        "mieuVuong": "Đời sống tinh thần hướng thiện và quan tâm gia tộc.",
+        "binhHoa": "Có thể phát triển đời sống tinh thần hướng thiện và quan tâm gia tộc, đồng thời cần lưu ý dễ cảm thấy có lỗi khi đặt giới hạn.",
+        "hamDia": "Dễ cảm thấy có lỗi khi đặt giới hạn.",
+        "loiKhuyen": "Duy trì kết nối gia đình có giới hạn lành mạnh và một thói quen phục hồi tinh thần."
+      },
+      "Thiên Di": {
+        "mieuVuong": "Uy tín chuyên môn khi làm việc xa nhà.",
+        "binhHoa": "Có thể phát triển uy tín chuyên môn khi làm việc xa nhà, đồng thời cần lưu ý dễ cô đơn nếu quá nguyên tắc trong môi trường mới.",
+        "hamDia": "Dễ cô đơn nếu quá nguyên tắc trong môi trường mới.",
+        "loiKhuyen": "Chuẩn bị ngân sách, kỹ năng và người hỗ trợ trước mỗi lần thay đổi môi trường."
+      }
+    },
+    "nganhNghe": [
+      "Y tế và chăm sóc",
+      "Giáo dục và đào tạo",
+      "Quản trị rủi ro",
+      "Tư vấn cộng đồng"
+    ]
   },
   "Thất Sát": {
     "ten": "Thất Sát",
@@ -150,10 +1182,96 @@
     "amDuong": "Dương Kim (đới Hỏa)",
     "nhomSao": "Nam Đẩu Tinh",
     "banChat": "Đại tướng nơi sa trường, chủ về bản lĩnh tiên phong, quyết liệt, độc lập và biến động lớn.",
-    "tuKhoa": ["Tướng tinh", "Quyết liệt", "Đột phá", "Độc lập", "Bản lĩnh"],
+    "tuKhoa": [
+      "Tướng tinh",
+      "Quyết liệt",
+      "Đột phá",
+      "Độc lập",
+      "Bản lĩnh"
+    ],
     "luanGiaiMieuVuong": "Tại Dần, Thân, Tý, Ngọ, Thìn, Tuất: Bản lĩnh phi thường, dám nghĩ dám làm, chịu áp lực cực tốt, thường tự tay lập nên sự nghiệp lớn.",
     "luanGiaiHamDia": "Tại Mão, Dậu, Tỵ, Hợi: Nóng nảy, cực đoan, cuộc đời thăng trầm dữ dội, dễ gặp va chạm hoặc thương tích nếu hội thêm Sát tinh.",
-    "loiKhuyen": "Lấy sự điềm tĩnh làm vỏ bọc cho thanh gươm sắc bén, biết chọn trận đánh đáng giá."
+    "loiKhuyen": "Lấy sự điềm tĩnh làm vỏ bọc cho thanh gươm sắc bén, biết chọn trận đánh đáng giá.",
+    "cung": {
+      "Mệnh": {
+        "mieuVuong": "Sự độc lập, chịu áp lực và tinh thần quyết liệt.",
+        "binhHoa": "Có thể phát triển sự độc lập, chịu áp lực và tinh thần quyết liệt, đồng thời cần lưu ý dễ phản ứng mạnh hoặc tự gánh mọi việc.",
+        "hamDia": "Dễ phản ứng mạnh hoặc tự gánh mọi việc.",
+        "loiKhuyen": "Chọn một mục tiêu có thể kiểm chứng, dành thời gian phản hồi và điều chỉnh đều đặn."
+      },
+      "Quan Lộc": {
+        "mieuVuong": "Năng lực kỹ thuật, an ninh, vận hành và xử lý khủng hoảng.",
+        "binhHoa": "Có thể phát triển năng lực kỹ thuật, an ninh, vận hành và xử lý khủng hoảng, đồng thời cần lưu ý dễ thiếu trao đổi khi quyết định dưới áp lực.",
+        "hamDia": "Dễ thiếu trao đổi khi quyết định dưới áp lực.",
+        "loiKhuyen": "Thử bằng dự án nhỏ, đo chất lượng công việc và xin phản hồi từ người có chuyên môn."
+      },
+      "Tài Bạch": {
+        "mieuVuong": "Khả năng kiếm tiền qua hiệu suất và nhiệm vụ khó.",
+        "binhHoa": "Có thể phát triển khả năng kiếm tiền qua hiệu suất và nhiệm vụ khó, đồng thời cần lưu ý dễ chấp nhận rủi ro vốn quá lớn.",
+        "hamDia": "Dễ chấp nhận rủi ro vốn quá lớn.",
+        "loiKhuyen": "Tách tiền sinh hoạt, quỹ dự phòng và vốn rủi ro, rà soát dòng tiền hằng tháng."
+      },
+      "Phu Thê": {
+        "mieuVuong": "Cá tính mạnh và tinh thần tự lập của bạn đời.",
+        "binhHoa": "Có thể phát triển cá tính mạnh và tinh thần tự lập của bạn đời, đồng thời cần lưu ý dễ cạnh tranh quyền chủ động trong quan hệ.",
+        "hamDia": "Dễ cạnh tranh quyền chủ động trong quan hệ.",
+        "loiKhuyen": "Nói rõ nhu cầu, thống nhất việc tiền bạc và duy trì thời gian trò chuyện riêng."
+      },
+      "Phụ Mẫu": {
+        "mieuVuong": "Khả năng sớm tự lập và gánh trách nhiệm gia đình.",
+        "binhHoa": "Có thể phát triển khả năng sớm tự lập và gánh trách nhiệm gia đình, đồng thời cần lưu ý dễ có khoảng cách vì ít bộc lộ nhu cầu.",
+        "hamDia": "Dễ có khoảng cách vì ít bộc lộ nhu cầu.",
+        "loiKhuyen": "Trao đổi từng việc cụ thể với cha mẹ, phân biệt hỗ trợ thực tế và kỳ vọng cá nhân."
+      },
+      "Huynh Đệ": {
+        "mieuVuong": "Khả năng hỗ trợ anh chị em lúc khó khăn.",
+        "binhHoa": "Có thể phát triển khả năng hỗ trợ anh chị em lúc khó khăn, đồng thời cần lưu ý dễ quyết liệt khi phân chia trách nhiệm.",
+        "hamDia": "Dễ quyết liệt khi phân chia trách nhiệm.",
+        "loiKhuyen": "Thống nhất trách nhiệm và khoản đóng góp trước khi cùng giải quyết việc gia đình."
+      },
+      "Tử Nữ": {
+        "mieuVuong": "Khả năng dạy con bản lĩnh và kỹ năng thực tế.",
+        "binhHoa": "Có thể phát triển khả năng dạy con bản lĩnh và kỹ năng thực tế, đồng thời cần lưu ý dễ rèn kỷ luật vượt sức chịu đựng của trẻ.",
+        "hamDia": "Dễ rèn kỷ luật vượt sức chịu đựng của trẻ.",
+        "loiKhuyen": "Ưu tiên an toàn cảm xúc, quan sát năng lực thực tế và giao trách nhiệm phù hợp độ tuổi."
+      },
+      "Tật Ách": {
+        "mieuVuong": "Ý thức rèn thể lực và phản xạ an toàn.",
+        "binhHoa": "Có thể phát triển ý thức rèn thể lực và phản xạ an toàn, đồng thời cần lưu ý dễ tập luyện, làm việc hoặc di chuyển quá sức.",
+        "hamDia": "Dễ tập luyện, làm việc hoặc di chuyển quá sức.",
+        "loiKhuyen": "Giữ lịch ngủ, vận động vừa sức và trao đổi với nhân viên y tế khi có triệu chứng kéo dài."
+      },
+      "Điền Trạch": {
+        "mieuVuong": "Khả năng quyết đoán trong tái cấu trúc tài sản.",
+        "binhHoa": "Có thể phát triển khả năng quyết đoán trong tái cấu trúc tài sản, đồng thời cần lưu ý dễ mua bán gấp khi chịu áp lực.",
+        "hamDia": "Dễ mua bán gấp khi chịu áp lực.",
+        "loiKhuyen": "Kiểm tra quyền sở hữu, chi phí sử dụng và khả năng thanh khoản trước khi quyết định."
+      },
+      "Nô Bộc": {
+        "mieuVuong": "Khả năng hợp tác với người bản lĩnh và chuyên môn vững.",
+        "binhHoa": "Có thể phát triển khả năng hợp tác với người bản lĩnh và chuyên môn vững, đồng thời cần lưu ý dễ thay cộng sự sau xung đột ngắn hạn.",
+        "hamDia": "Dễ thay cộng sự sau xung đột ngắn hạn.",
+        "loiKhuyen": "Làm rõ vai trò, quyền quyết định và điều khoản hợp tác bằng văn bản."
+      },
+      "Phúc Đức": {
+        "mieuVuong": "Khả năng đối diện và xử lý việc khó của gia đình.",
+        "binhHoa": "Có thể phát triển khả năng đối diện và xử lý việc khó của gia đình, đồng thời cần lưu ý dễ khép kín khi phải tự chịu áp lực.",
+        "hamDia": "Dễ khép kín khi phải tự chịu áp lực.",
+        "loiKhuyen": "Duy trì kết nối gia đình có giới hạn lành mạnh và một thói quen phục hồi tinh thần."
+      },
+      "Thiên Di": {
+        "mieuVuong": "Khả năng lập nghiệp trong môi trường cạnh tranh cao.",
+        "binhHoa": "Có thể phát triển khả năng lập nghiệp trong môi trường cạnh tranh cao, đồng thời cần lưu ý dễ thiếu mạng lưới hỗ trợ khi đi xa.",
+        "hamDia": "Dễ thiếu mạng lưới hỗ trợ khi đi xa.",
+        "loiKhuyen": "Chuẩn bị ngân sách, kỹ năng và người hỗ trợ trước mỗi lần thay đổi môi trường."
+      }
+    },
+    "nganhNghe": [
+      "An toàn và an ninh",
+      "Kỹ thuật hệ thống",
+      "Vận hành công nghiệp",
+      "Xử lý sự cố"
+    ]
   },
   "Phá Quân": {
     "ten": "Phá Quân",
@@ -162,9 +1280,95 @@
     "amDuong": "Âm Thủy",
     "nhomSao": "Bắc Đẩu Tinh",
     "banChat": "Chủ về sự phá cũ lập mới, táo bạo, tiêu hao, cải cách và đột phá sáng tạo.",
-    "tuKhoa": ["Cải cách", "Tiên phong", "Sáng tạo", "Tiêu hao", "Đột biến"],
+    "tuKhoa": [
+      "Cải cách",
+      "Tiên phong",
+      "Sáng tạo",
+      "Tiêu hao",
+      "Đột biến"
+    ],
     "luanGiaiMieuVuong": "Tại Tý, Ngọ, Thìn, Tuất, Sửu, Mùi: Tư duy sáng tạo không gò bó, năng lực tái cấu trúc mạnh mẽ; thường trải qua giai đoạn phá bỏ thử thách rồi mới thành công rực rỡ.",
     "luanGiaiHamDia": "Tại Dần, Thân, Tỵ, Hợi, Mão, Dậu: Dễ hao tán tiền bạc, thiếu kiên nhẫn, hay phá bỏ thành quả của chính mình, tình cảm và sự nghiệp biến động mạnh.",
-    "loiKhuyen": "Cải cách có lộ trình và xây đội ngũ giữ thành quả, đừng phá bỏ khi chưa có phương án thay thế."
+    "loiKhuyen": "Cải cách có lộ trình và xây đội ngũ giữ thành quả, đừng phá bỏ khi chưa có phương án thay thế.",
+    "cung": {
+      "Mệnh": {
+        "mieuVuong": "Tư duy cải cách và nhu cầu làm mới bản thân.",
+        "binhHoa": "Có thể phát triển tư duy cải cách và nhu cầu làm mới bản thân, đồng thời cần lưu ý dễ bỏ kế hoạch trước khi đủ thời gian đánh giá.",
+        "hamDia": "Dễ bỏ kế hoạch trước khi đủ thời gian đánh giá.",
+        "loiKhuyen": "Chọn một mục tiêu có thể kiểm chứng, dành thời gian phản hồi và điều chỉnh đều đặn."
+      },
+      "Quan Lộc": {
+        "mieuVuong": "Năng lực tái cấu trúc, khởi nghiệp và phát triển sản phẩm.",
+        "binhHoa": "Có thể phát triển năng lực tái cấu trúc, khởi nghiệp và phát triển sản phẩm, đồng thời cần lưu ý dễ thay đổi quy trình khi chưa chuẩn bị nguồn lực.",
+        "hamDia": "Dễ thay đổi quy trình khi chưa chuẩn bị nguồn lực.",
+        "loiKhuyen": "Thử bằng dự án nhỏ, đo chất lượng công việc và xin phản hồi từ người có chuyên môn."
+      },
+      "Tài Bạch": {
+        "mieuVuong": "Thu nhập từ đổi mới, dự án và thị trường mới.",
+        "binhHoa": "Có thể phát triển thu nhập từ đổi mới, dự án và thị trường mới, đồng thời cần lưu ý dễ hao vốn trong giai đoạn chuyển đổi.",
+        "hamDia": "Dễ hao vốn trong giai đoạn chuyển đổi.",
+        "loiKhuyen": "Tách tiền sinh hoạt, quỹ dự phòng và vốn rủi ro, rà soát dòng tiền hằng tháng."
+      },
+      "Phu Thê": {
+        "mieuVuong": "Sự độc lập và nhu cầu tự do của bạn đời.",
+        "binhHoa": "Có thể phát triển sự độc lập và nhu cầu tự do của bạn đời, đồng thời cần lưu ý dễ đứt quãng giao tiếp khi cả hai cần khoảng riêng.",
+        "hamDia": "Dễ đứt quãng giao tiếp khi cả hai cần khoảng riêng.",
+        "loiKhuyen": "Nói rõ nhu cầu, thống nhất việc tiền bạc và duy trì thời gian trò chuyện riêng."
+      },
+      "Phụ Mẫu": {
+        "mieuVuong": "Khả năng xây lối sống mới từ nền tảng gia đình.",
+        "binhHoa": "Có thể phát triển khả năng xây lối sống mới từ nền tảng gia đình, đồng thời cần lưu ý dễ bất đồng khi thay đổi truyền thống quá nhanh.",
+        "hamDia": "Dễ bất đồng khi thay đổi truyền thống quá nhanh.",
+        "loiKhuyen": "Trao đổi từng việc cụ thể với cha mẹ, phân biệt hỗ trợ thực tế và kỳ vọng cá nhân."
+      },
+      "Huynh Đệ": {
+        "mieuVuong": "Khả năng mở cách hợp tác mới với anh chị em.",
+        "binhHoa": "Có thể phát triển khả năng mở cách hợp tác mới với anh chị em, đồng thời cần lưu ý dễ làm khác thỏa thuận khi gặp cơ hội mới.",
+        "hamDia": "Dễ làm khác thỏa thuận khi gặp cơ hội mới.",
+        "loiKhuyen": "Thống nhất trách nhiệm và khoản đóng góp trước khi cùng giải quyết việc gia đình."
+      },
+      "Tử Nữ": {
+        "mieuVuong": "Khả năng khuyến khích sự sáng tạo và độc lập ở con.",
+        "binhHoa": "Có thể phát triển khả năng khuyến khích sự sáng tạo và độc lập ở con, đồng thời cần lưu ý dễ thiếu nếp sinh hoạt nhất quán.",
+        "hamDia": "Dễ thiếu nếp sinh hoạt nhất quán.",
+        "loiKhuyen": "Ưu tiên an toàn cảm xúc, quan sát năng lực thực tế và giao trách nhiệm phù hợp độ tuổi."
+      },
+      "Tật Ách": {
+        "mieuVuong": "Ý thức thay đổi thói quen và thử hoạt động mới.",
+        "binhHoa": "Có thể phát triển ý thức thay đổi thói quen và thử hoạt động mới, đồng thời cần lưu ý dễ tăng cường độ vận động đột ngột.",
+        "hamDia": "Dễ tăng cường độ vận động đột ngột.",
+        "loiKhuyen": "Giữ lịch ngủ, vận động vừa sức và trao đổi với nhân viên y tế khi có triệu chứng kéo dài."
+      },
+      "Điền Trạch": {
+        "mieuVuong": "Khả năng cải tạo nhà và chuyển đổi công năng tài sản.",
+        "binhHoa": "Có thể phát triển khả năng cải tạo nhà và chuyển đổi công năng tài sản, đồng thời cần lưu ý dễ phát sinh chi phí khi sửa đổi liên tục.",
+        "hamDia": "Dễ phát sinh chi phí khi sửa đổi liên tục.",
+        "loiKhuyen": "Kiểm tra quyền sở hữu, chi phí sử dụng và khả năng thanh khoản trước khi quyết định."
+      },
+      "Nô Bộc": {
+        "mieuVuong": "Khả năng tạo nhóm dự án linh hoạt và sáng tạo.",
+        "binhHoa": "Có thể phát triển khả năng tạo nhóm dự án linh hoạt và sáng tạo, đồng thời cần lưu ý dễ giải tán hợp tác trước khi xử lý bất đồng.",
+        "hamDia": "Dễ giải tán hợp tác trước khi xử lý bất đồng.",
+        "loiKhuyen": "Làm rõ vai trò, quyền quyết định và điều khoản hợp tác bằng văn bản."
+      },
+      "Phúc Đức": {
+        "mieuVuong": "Khả năng điều chỉnh nếp sống gia đình theo hoàn cảnh.",
+        "binhHoa": "Có thể phát triển khả năng điều chỉnh nếp sống gia đình theo hoàn cảnh, đồng thời cần lưu ý dễ mất kết nối nếu cắt bỏ quá nhiều thói quen chung.",
+        "hamDia": "Dễ mất kết nối nếu cắt bỏ quá nhiều thói quen chung.",
+        "loiKhuyen": "Duy trì kết nối gia đình có giới hạn lành mạnh và một thói quen phục hồi tinh thần."
+      },
+      "Thiên Di": {
+        "mieuVuong": "Khả năng khai phá thị trường và lập nghiệp nơi mới.",
+        "binhHoa": "Có thể phát triển khả năng khai phá thị trường và lập nghiệp nơi mới, đồng thời cần lưu ý dễ di chuyển khi phương án tài chính chưa vững.",
+        "hamDia": "Dễ di chuyển khi phương án tài chính chưa vững.",
+        "loiKhuyen": "Chuẩn bị ngân sách, kỹ năng và người hỗ trợ trước mỗi lần thay đổi môi trường."
+      }
+    },
+    "nganhNghe": [
+      "Phát triển sản phẩm",
+      "Khởi nghiệp công nghệ",
+      "Tái cấu trúc vận hành",
+      "Thiết kế và đổi mới"
+    ]
   }
 }

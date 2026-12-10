@@ -2,871 +2,259 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Activity,
-  AlertTriangle,
-  BookOpen,
-  Bot,
-  Briefcase,
-  CheckCircle2,
-  Coins,
-  Compass,
-  Grid2x2,
-  Layers,
-  Lightbulb,
-  Loader2,
-  Sparkles,
-  Star,
+  Activity, ArrowUpRight, Baby, BriefcaseBusiness, Check, CircleAlert, Coins,
+  Compass, Heart, House, Landmark, Lightbulb, Map, Network, Sparkles, Users, Waypoints,
 } from 'lucide-react';
-import type {
-  FortuneReport,
-  OverviewReport,
-  StructuredNarrative,
-  TuViChartData,
-} from '@/lib/tuviTypes';
-import {
-  getAllMajorStarsDict,
-  getAllMinorStarsDict,
-  getElementColorClass,
-  getMutagenBadgeStyle,
-  interpretPalace,
-} from '@/lib/tuviInterpreter';
+import type { ChartTheme, FortuneReport, LifeAspectScore, OverviewReport, StarView, TuViChartData } from '@/lib/tuviTypes';
+import { describeStar, generateReadingReport, READING_TOPICS, type ReadingPalace } from '@/lib/tuvi-interpreter';
+import { NGU_HANH_COLORS } from '@/lib/tuvi-mapper';
+import MutagenBadge from './MutagenBadge';
+import LifeAspectsRadar from './LifeAspectsRadar';
+import ReadingTools from './ReadingTools';
 
+export type TabId = 'overview' | 'palaces' | 'fortune' | 'dictionary';
 interface InterpretationPanelProps {
   chart: TuViChartData;
+  theme: ChartTheme;
   overview: OverviewReport;
   fortune: FortuneReport;
+  aspects: LifeAspectScore[];
   selectedPalaceIndex: number;
   onSelectPalace: (index: number) => void;
+  onJumpToPalace: (palaceName: string) => void;
   requestedTab?: { tab: TabId; seq: number } | null;
 }
 
-export type TabId = 'overview' | 'palaces' | 'fortune' | 'dictionary';
+const TOPIC_ICONS = {
+  menh: Compass, career: BriefcaseBusiness, wealth: Coins, love: Heart,
+  parents: Users, siblings: Network, children: Baby, health: Activity,
+  home: House, network: Waypoints, roots: Landmark, travel: Map,
+};
+const CONTENTS = [
+  { id: 'overview', title: 'Tổng quan lá số', subtitle: 'Bản Mệnh · Cục · Cách cục', icon: Sparkles },
+  ...READING_TOPICS.map(topic => ({ ...topic, icon: TOPIC_ICONS[topic.id as keyof typeof TOPIC_ICONS] })),
+  { id: 'fortune', title: 'Vận hạn', subtitle: 'Đại vận & Năm xem hạn', icon: Waypoints },
+];
 
-function renderInlineBold(text: string): React.ReactNode {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
-  return parts.map((part, i) => {
-    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
-      return (
-        <strong key={i} className="font-semibold text-amber-100">
-          {part.slice(2, -2)}
-        </strong>
-      );
-    }
-    return <React.Fragment key={i}>{part}</React.Fragment>;
-  });
+function StarTag({ star, origin }: { star: StarView; origin?: string }) {
+  return <span className="reading-star-tag" title={origin}>
+    <span style={{ color: `var(--tuvi-${star.element})` }}>{describeStar(star)}</span>
+    <MutagenBadge mutagen={star.mutagen} />
+    {origin && <span className="text-[10px] text-slate-400">{origin}</span>}
+  </span>;
 }
 
-function StreamedInsightView({ content }: { content: string }) {
-  const lines = content.split('\n');
-  return (
-    <div className="rounded-lg border border-slate-800 bg-[#070b14]/90 p-4 text-xs sm:text-sm text-slate-200 space-y-1.5 leading-relaxed">
-      {lines.map((line, idx) => {
-        const trimmed = line.trim();
-        if (!trimmed) return <div key={idx} className="h-1" />;
-        if (trimmed.startsWith('### ')) {
-          return (
-            <h4 key={idx} className="font-serif text-base sm:text-lg font-bold text-amber-300 pt-1">
-              {trimmed.slice(4)}
-            </h4>
-          );
-        }
-        if (trimmed.startsWith('- ')) {
-          return (
-            <div key={idx} className="flex gap-2 pl-2">
-              <span className="text-amber-400">•</span>
-              <span>{renderInlineBold(trimmed.slice(2))}</span>
-            </div>
-          );
-        }
-        if (trimmed.startsWith('_') && trimmed.endsWith('_') && trimmed.length > 2) {
-          return (
-            <p key={idx} className="text-[11px] italic text-slate-400 pt-1">
-              {trimmed.slice(1, -1)}
-            </p>
-          );
-        }
-        return <p key={idx}>{renderInlineBold(trimmed)}</p>;
+function EvidenceStrip({ insight }: { insight: ReadingPalace }) {
+  const { palace } = insight;
+  const supporting = insight.supports.filter(item => item.star.type !== 'major');
+  return <div className="reading-context space-y-4">
+    <div>
+      <p className="reading-label">Chính tinh tọa thủ</p>
+      {insight.isVoChinhDieu
+        ? <div className="mt-2 space-y-2">
+            <p className="text-sm font-medium">Vô Chính Diệu — mượn chính tinh cung xung chiếu {insight.borrowedStars.map(describeStar).join(' · ') || 'chưa có chính tinh'}.</p>
+            <div className="flex flex-wrap gap-2">{insight.borrowedStars.map(star => <StarTag key={star.name} star={star} origin={`Cung ${insight.surroundedPalaces[0].name}`} />)}</div>
+          </div>
+        : <div className="mt-2 flex flex-wrap gap-2">{palace.majorStars.map(star => <StarTag key={star.name} star={star} />)}</div>}
+    </div>
+    <div>
+      <p className="reading-label">Tứ Hóa & Tuần/Triệt tại cung</p>
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        {insight.transformations.map(({ star }) => <span key={star.name} className="reading-star-tag">{star.name}<MutagenBadge mutagen={star.mutagen} /></span>)}
+        {palace.tuanTrietBadges.map(name => <span key={name} className="reading-void">{name.toUpperCase()}</span>)}
+        {!insight.transformations.length && !palace.tuanTrietBadges.length && <span className="text-xs text-slate-400">Cung này không có Tứ Hóa bản mệnh hoặc Tuần/Triệt trực thủ.</span>}
+      </div>
+    </div>
+    <div className="grid gap-4 xl:grid-cols-2">
+      {(['cat', 'hung'] as const).map(polarity => {
+        const stars = supporting.filter(item => item.star.polarity === polarity);
+        return <div key={polarity}>
+          <p className="reading-label">{polarity === 'cat' ? 'Cát tinh hội chiếu' : 'Sát tinh hội chiếu'}</p>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {stars.map(({ star, palace: host, relation }) => <StarTag key={`${host}-${star.name}`} star={star} origin={`${host} · ${relation}`} />)}
+            {!stars.length && <span className="text-xs text-slate-400">Chưa có sao nổi bật thuộc nhóm này hội về.</span>}
+          </div>
+        </div>;
       })}
     </div>
-  );
+  </div>;
 }
 
-function NarrativeCards({ narrative }: { narrative: StructuredNarrative }) {
-  return (
-    <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-      <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] p-4 space-y-2">
-        <div className="flex items-center gap-1.5 text-sm font-semibold text-emerald-300">
-          <CheckCircle2 className="h-4 w-4" />
-          <span>Điểm mạnh</span>
-        </div>
-        <ul className="space-y-1.5 text-xs text-slate-200 leading-relaxed list-disc pl-4">
-          {narrative.strengths.map((item, idx) => (
-            <li key={idx}>{item}</li>
-          ))}
-        </ul>
-      </div>
+function NarrativeList({ title, items, kind }: { title: string; items: string[]; kind: 'positive' | 'caution' | 'advice' }) {
+  const Icon = kind === 'positive' ? Check : kind === 'caution' ? CircleAlert : Lightbulb;
+  return <div className={`reading-narrative reading-narrative-${kind}`}>
+    <h4 className="flex items-center gap-2 text-sm font-semibold"><Icon className="h-4 w-4 shrink-0" />{title}</h4>
+    <ul className="mt-3 space-y-3 text-sm leading-7 text-slate-300">
+      {items.map(item => <li key={item} className="flex gap-2"><span aria-hidden="true" className="mt-3 h-1 w-1 shrink-0 rounded-full bg-current" /><span>{item}</span></li>)}
+    </ul>
+  </div>;
+}
 
-      <div className="rounded-xl border border-rose-500/25 bg-rose-500/[0.06] p-4 space-y-2">
-        <div className="flex items-center gap-1.5 text-sm font-semibold text-rose-300">
-          <AlertTriangle className="h-4 w-4" />
-          <span>Thách thức</span>
-        </div>
-        <ul className="space-y-1.5 text-xs text-slate-200 leading-relaxed list-disc pl-4">
-          {narrative.challenges.map((item, idx) => (
-            <li key={idx}>{item}</li>
-          ))}
-        </ul>
+function PalaceReading({ insight, selected }: { insight: ReadingPalace; selected: boolean }) {
+  const { palace, topic } = insight;
+  return <section id={`reading-${topic.id}`} data-reading-section data-palace={palace.name}
+    aria-labelledby={`heading-${topic.id}`} className="reading-section reading-card" data-selected={selected || undefined}>
+    <header className="reading-card-heading">
+      <div>
+        <h3 id={`heading-${topic.id}`} className=" font-serif text-2xl font-semibold leading-tight text-amber-50">
+          {topic.id === 'menh' ? topic.subtitle : topic.title} — Cung {palace.name === 'Tử Nữ' ? 'Tử Tức' : palace.name} tại {palace.canChi}
+        </h3>
+        {palace.isBodyPalace && <span className="reading-body-badge mt-3 inline-flex">{'<CƯ THÂN>'}</span>}
       </div>
-
-      <div className="rounded-xl border border-amber-500/25 bg-amber-500/[0.06] p-4 space-y-2">
-        <div className="flex items-center gap-1.5 text-sm font-semibold text-amber-300">
-          <Lightbulb className="h-4 w-4" />
-          <span>Lời khuyên</span>
+      <div className="reading-score">
+        <div className="flex items-baseline gap-1"><strong className="font-mono text-3xl">{insight.scoreLabel}</strong><span className="text-xs text-slate-400">/10</span></div>
+        <span className="mt-1 block text-xs text-slate-400">{insight.scoreLevel}</span>
+        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[var(--chart-inset)]" role="progressbar"
+          aria-label={`Điểm cung ${palace.name}`} aria-valuemin={0} aria-valuemax={10} aria-valuenow={Number(insight.scoreLabel)}>
+          <div className="h-full rounded-full bg-amber-500" style={{ width: `${insight.palaceScore}%` }} />
         </div>
-        <ul className="space-y-1.5 text-xs text-slate-200 leading-relaxed list-disc pl-4">
-          {narrative.advice.map((item, idx) => (
-            <li key={idx}>{item}</li>
-          ))}
-        </ul>
+      </div>
+    </header>
+    <EvidenceStrip insight={insight} />
+    <div className="reading-prose">
+      <h4 className="reading-subheading">Tổng quan & Cốt lõi</h4>
+      <div className="mt-3 space-y-3 text-sm leading-7 text-slate-300">{insight.core.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
+      {insight.interactions.length > 0 && <div className="mt-4 space-y-3">
+        {insight.interactions.map(hit => <div key={hit.id} data-interaction={hit.id} className="reading-inset rounded-xl p-3 text-xs leading-relaxed">
+          <strong className="text-amber-200">{hit.title}</strong>
+          <p className="mt-1 text-slate-400">{hit.evidence.map(({ star, palace: host, relation }) => `${describeStar(star)} tại ${host} (${relation.toLowerCase()})`).join(' · ')}{palace.tuanTrietBadges.length ? ` · ${palace.tuanTrietBadges.join(', ')} trực thủ` : ''}</p>
+        </div>)}
+      </div>}
+    </div>
+    <div className="reading-prose grid gap-4 xl:grid-cols-2">
+      <NarrativeList title="Điểm mạnh / Cát lợi" items={insight.strengths} kind="positive" />
+      <NarrativeList title="Thách thức / Điểm cần lưu ý" items={insight.challenges} kind="caution" />
+    </div>
+    <div className="reading-prose space-y-5">
+      <h4 className="reading-subheading">Định hướng & Lời khuyên thực tế</h4>
+      {palace.name === 'Quan Lộc' && <div className="grid gap-3 sm:grid-cols-2" data-career-groups>
+        {insight.careers.map(career => <div key={career.name} className="reading-inset rounded-xl p-4">
+          <h5 className="flex items-start gap-2 text-sm font-semibold"><ArrowUpRight className="h-4 w-4 shrink-0 text-amber-300" />{career.name}</h5>
+          <p className="mt-2 text-xs leading-6 text-slate-400">{career.evidence}. {career.reason}</p>
+        </div>)}
+      </div>}
+      {palace.name === 'Tài Bạch' && <div className="space-y-3" data-finance-modes>
+        {insight.financeModes.map(mode => <div key={mode.title} className="reading-inset rounded-xl p-4">
+          <h5 className="text-sm font-semibold">{mode.title}</h5><p className="mt-1 text-xs text-amber-200">Cơ sở sao — {mode.evidence}</p>
+          <p className="mt-2 text-sm leading-7 text-slate-300">{mode.action}</p>
+        </div>)}
+      </div>}
+      {palace.name === 'Tật Ách' && <div className="space-y-3" data-health-guidance>
+        <p className="text-xs leading-relaxed text-slate-400">Các liên hệ ngũ hành dưới đây là biểu tượng truyền thống để gợi ý thói quen chăm sóc. Triệu chứng thực tế cần được đánh giá y khoa.</p>
+        {insight.health.map(item => <div key={item.element} className="reading-inset rounded-xl p-4">
+          <h5 className="text-sm font-semibold">Hành {item.element} — {item.organs}</h5>
+          <p className="mt-1 text-xs text-amber-200">{item.evidence}</p><p className="mt-2 text-sm leading-7 text-slate-300">{item.action}</p>
+        </div>)}
+      </div>}
+      {palace.name === 'Phu Thê' && <div className="reading-inset space-y-3 rounded-xl p-4 text-sm leading-7" data-partner-guidance>
+        <h5 className="font-semibold">Khí chất người phối ngẫu & Cách giữ hòa khí</h5>
+        {insight.partner.map(text => <p key={text} className="text-slate-300">{text}</p>)}
+      </div>}
+      <NarrativeList title="Hành động nên ưu tiên" items={insight.advice} kind="advice" />
+    </div>
+  </section>;
+}
+
+export default function InterpretationPanel({ chart, theme, overview, fortune, aspects, selectedPalaceIndex, onSelectPalace, onJumpToPalace, requestedTab }: InterpretationPanelProps) {
+  const report = useMemo(() => generateReadingReport(chart), [chart]);
+  const [active, setActive] = useState('overview');
+  const rootRef = useRef<HTMLElement | null>(null);
+  const lastRequest = useRef<number | null>(null);
+  useEffect(() => {
+    const sections = rootRef.current?.querySelectorAll<HTMLElement>('[data-reading-section]') ?? [];
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible[0]) setActive(visible[0].target.id.replace('reading-', ''));
+    }, { rootMargin: '-100px 0px -60% 0px' });
+    sections.forEach(section => observer.observe(section));
+    return () => observer.disconnect();
+  }, [chart]);
+  useEffect(() => {
+    if (!requestedTab || requestedTab.seq === lastRequest.current) return;
+    lastRequest.current = requestedTab.seq;
+    const topic = READING_TOPICS.find(item => chart.palaces[selectedPalaceIndex]?.name === item.palace);
+    const id = requestedTab.tab === 'palaces' ? topic?.id : requestedTab.tab === 'fortune' ? 'fortune' : 'overview';
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(`reading-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (id) setActive(id);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [requestedTab, selectedPalaceIndex, chart]);
+  const matchedPatterns = report.overview.patternNames.filter(pattern => pattern.id);
+
+  return <section ref={rootRef} className="tuvi-theme reading-root" data-chart-theme={theme} aria-label="Luận giải lá số"
+    style={Object.fromEntries(Object.entries(NGU_HANH_COLORS).map(([element, colors]) => [`--tuvi-${element}`, theme === 'light' ? colors.hexLight : colors.hexDark])) as React.CSSProperties}>
+    <header className="reading-heading">
+      <div><p className="reading-label">Bản Mệnh · Cung chức · Vận hạn</p><h2 className="mt-2 font-serif text-3xl font-semibold text-amber-50 sm:text-4xl">Luận giải lá số</h2></div>
+      <p className="max-w-md text-sm leading-7 text-slate-400">{chart.thienBan.fullName} · {chart.thienBan.genderText} · {chart.thienBan.nominalAge} tuổi âm<br />Năm xem {chart.thienBan.viewYear} — {chart.thienBan.viewYearCanChi}</p>
+    </header>
+    <div className="reading-layout">
+      <aside className="reading-navigation">
+        <nav aria-label="Mục lục luận giải" className="reading-nav">
+          <h3 className="mb-3 hidden px-3 text-xs font-semibold uppercase tracking-widest text-slate-400 lg:block">Mục lục</h3>
+          <div className="reading-nav-links">
+            {CONTENTS.map(item => {
+              const Icon = item.icon;
+              return <a key={item.id} href={`#reading-${item.id}`} data-reading-link={item.id}
+                aria-current={active === item.id ? 'location' : undefined} className="reading-nav-link"
+                onClick={() => {
+                  setActive(item.id);
+                  const palace = chart.palaces.find(p => p.name === ('palace' in item ? item.palace : ''));
+                  if (palace) onSelectPalace(palace.index);
+                }}>
+                <Icon className="h-4 w-4 shrink-0" /><span><strong className="block font-medium">{item.title}</strong><small className="mt-1 block text-[11px] opacity-70">{item.subtitle}</small></span>
+              </a>;
+            })}
+          </div>
+        </nav>
+      </aside>
+      <div className="min-w-0 space-y-6">
+        <section id="reading-overview" data-reading-section aria-labelledby="heading-overview" className="reading-section reading-card">
+          <header className="reading-card-heading"><div><p className="reading-label">Nền tảng lá số</p><h3 id="heading-overview" className="mt-2 font-serif text-2xl font-semibold text-amber-50">Tổng quan lá số</h3></div><Compass className="h-7 w-7 text-amber-300" /></header>
+          <div className="reading-prose">
+            <dl className="grid gap-3 sm:grid-cols-3">
+              {[
+                ['Bản Mệnh', `${chart.thienBan.napAm} · ${chart.thienBan.napAmElement}`],
+                ['Cục', chart.thienBan.fiveElementsClass], ['Thân cư', chart.thienBan.bodyPalaceName],
+              ].map(([label,value]) => <div key={label} className="reading-inset rounded-xl p-4"><dt className="reading-label">{label}</dt><dd className="mt-2 text-sm font-semibold">{value}</dd></div>)}
+            </dl>
+            <p className="mt-5 text-sm leading-7 text-slate-300">{report.overview.elementAndHarmony}</p>
+            <p className="mt-3 text-sm leading-7 text-slate-300">{report.overview.bodyPalaceAnalysis}</p>
+          </div>
+          <div className="reading-prose">
+            <h4 className="reading-subheading">Cách cục nổi bật</h4>
+            <div className="mt-4 space-y-3">
+              {matchedPatterns.map(pattern => <div key={pattern.id} className="reading-inset rounded-xl p-4" data-pattern={pattern.id}>
+                <h5 className="text-sm font-semibold text-amber-200">{pattern.name}</h5>
+                <p className="mt-2 text-xs leading-6 text-slate-400">Điều kiện trên lá số — {pattern.conditionNote}</p>
+                <p className="mt-2 text-sm leading-7 text-slate-300">{pattern.description}</p>
+              </div>)}
+              {!matchedPatterns.length && <p className="text-sm leading-7 text-slate-400">Chưa hội đủ điều kiện của các cách cục trong bộ quy tắc. Các cung bên dưới được đọc theo tổ hợp sao thực tế tại từng vị trí.</p>}
+            </div>
+          </div>
+          <div className="reading-prose"><LifeAspectsRadar aspects={aspects} onJumpToPalace={onJumpToPalace} /></div>
+          <div className="reading-prose"><ReadingTools chart={chart} overview={overview} fortune={fortune} selectedPalaceIndex={selectedPalaceIndex} /></div>
+        </section>
+        {report.palaces.map(insight => <PalaceReading key={insight.palace.name} insight={insight} selected={insight.palace.index === selectedPalaceIndex} />)}
+        <section id="reading-fortune" data-reading-section aria-labelledby="heading-fortune" className="reading-section reading-card">
+          <header className="reading-card-heading"><div><p className="reading-label">Lá số gốc → Đại vận → Lưu niên</p><h3 id="heading-fortune" className="mt-2 font-serif text-2xl font-semibold text-amber-50">Vận hạn Đại vận & Năm {fortune.viewYear}</h3></div><Waypoints className="h-7 w-7 text-amber-300" /></header>
+          <div className="reading-prose space-y-4 text-sm leading-7 text-slate-300"><p>{fortune.decadalAnalysis}</p><p>{fortune.yearlyAnalysis}</p></div>
+          <div className="reading-prose"><h4 className="reading-subheading">Các chặng Đại vận</h4><div className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+            {fortune.decadalTimeline.map(item => <div key={item.range[0]} className="reading-inset rounded-xl border border-transparent p-3" data-current={item.isCurrent || undefined}>
+              <strong className="text-sm text-amber-200">{item.range[0]}–{item.range[1]} tuổi · {item.palaceName}</strong>
+              <p className="mt-1 text-xs leading-6 text-slate-400">{item.canChi} · {item.majorStarsText}</p>
+            </div>)}
+          </div></div>
+          <div className="reading-prose"><h4 className="reading-subheading">Lưu Tứ Hóa năm {fortune.viewYearCanChi}</h4><div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {fortune.mutagenImpacts.map(item => <div key={item.mutagen} className="reading-inset rounded-xl p-4"><div className="flex flex-wrap items-center gap-2"><strong className="text-sm">{item.star} · {item.palaceName}</strong><MutagenBadge mutagen={item.mutagen} yearly /></div><p className="mt-3 text-sm leading-7 text-slate-300">{item.effect}</p></div>)}
+          </div></div>
+          <div className="reading-prose grid gap-3 xl:grid-cols-3">
+            {[
+              ['Công việc', fortune.guidance.work], ['Tài chính', fortune.guidance.finance], ['Sức khỏe', fortune.guidance.health],
+            ].map(([label,text]) => <div key={label} className="reading-inset rounded-xl p-4"><h4 className="text-sm font-semibold">{label}</h4><p className="mt-2 text-sm leading-7 text-slate-300">{text}</p></div>)}
+          </div>
+        </section>
       </div>
     </div>
-  );
-}
-
-export default function InterpretationPanel({
-  chart,
-  overview,
-  fortune,
-  selectedPalaceIndex,
-  onSelectPalace,
-  requestedTab,
-}: InterpretationPanelProps) {
-  const [activeTab, setActiveTab] = useState<TabId>(requestedTab?.tab ?? 'overview');
-  const [palaceViewMode, setPalaceViewMode] = useState<'single' | 'all12'>('single');
-  const [dictSearch, setDictSearch] = useState('');
-
-  // Streaming AI interpretation state
-  const [aiStreamText, setAiStreamText] = useState('');
-  const [isStreamingAi, setIsStreamingAi] = useState(false);
-  const [aiError, setAiError] = useState<string | null>(null);
-
-  const [lastRequestedTab, setLastRequestedTab] = useState(requestedTab);
-  if (requestedTab !== lastRequestedTab) {
-    setLastRequestedTab(requestedTab);
-    if (requestedTab) setActiveTab(requestedTab.tab);
-  }
-  const streamController = useRef<AbortController | null>(null);
-  useEffect(() => () => streamController.current?.abort(), []);
-
-  const palaceInsight = useMemo(
-    () => interpretPalace(chart, selectedPalaceIndex),
-    [chart, selectedPalaceIndex]
-  );
-
-  const all12Insights = useMemo(
-    () =>
-      Array.from({ length: 12 }, (_, offset) => {
-        const idx = (chart.soulPalaceIndex + offset) % 12;
-        return interpretPalace(chart, idx);
-      }),
-    [chart]
-  );
-
-  const majorDict = useMemo(() => getAllMajorStarsDict(), []);
-  const minorDict = useMemo(() => getAllMinorStarsDict(), []);
-
-  const filteredMajor = useMemo(() => {
-    const q = dictSearch.trim().toLowerCase();
-    if (!q) return majorDict;
-    return majorDict.filter(
-      (s) =>
-        s.name.toLowerCase().includes(q) ||
-        s.hanViet.toLowerCase().includes(q) ||
-        s.summary.toLowerCase().includes(q)
-    );
-  }, [dictSearch, majorDict]);
-
-  const filteredMinor = useMemo(() => {
-    const q = dictSearch.trim().toLowerCase();
-    if (!q) return minorDict;
-    return minorDict.filter(
-      (s) =>
-        s.name.toLowerCase().includes(q) ||
-        s.category.toLowerCase().includes(q) ||
-        s.meaning.toLowerCase().includes(q)
-    );
-  }, [dictSearch, minorDict]);
-
-  const handleRunAiStream = async () => {
-    streamController.current?.abort();
-    const controller = new AbortController();
-    streamController.current = controller;
-    setIsStreamingAi(true);
-    setAiStreamText('');
-    setAiError(null);
-
-    try {
-      const selected = chart.palaces[selectedPalaceIndex] ?? chart.palaces[chart.soulPalaceIndex];
-      const res = await fetch('/api/interpret', {
-        signal: controller.signal,
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          fullName: chart.thienBan.fullName,
-          genderText: chart.thienBan.genderText,
-          solarDateText: chart.thienBan.solarDateText,
-          lunarDateText: chart.thienBan.lunarDateText,
-          yearlyCanChi: chart.thienBan.yearlyCanChi,
-          napAm: chart.thienBan.napAm,
-          fiveElementsClass: chart.thienBan.fiveElementsClass,
-          elementRelation: chart.thienBan.elementRelation,
-          yinYangHarmony: chart.thienBan.yinYangHarmony,
-          bodyPalaceName: chart.thienBan.bodyPalaceName,
-          viewYear: chart.thienBan.viewYear,
-          viewYearCanChi: chart.thienBan.viewYearCanChi,
-          nominalAge: chart.thienBan.nominalAge,
-          selectedPalace: {
-            name: selected.name,
-            canChi: selected.canChi,
-            majorStars: selected.majorStars.map((s) => `${s.name}${s.brightnessShort ? `(${s.brightnessShort})` : ''}`),
-            leftStars: selected.leftStars.map((s) => s.name),
-            rightStars: selected.rightStars.map((s) => s.name),
-            decadalRange: selected.decadalRange,
-          },
-          overview: {
-            patterns: overview.patternNames.map((p) => p.name),
-            strengths: overview.narrative.strengths,
-            challenges: overview.narrative.challenges,
-            advice: overview.narrative.advice,
-          },
-          fortune: {
-            decadalAnalysis: fortune.decadalAnalysis,
-            yearlyAnalysis: fortune.yearlyAnalysis,
-            guidance: fortune.guidance,
-          },
-        }),
-      });
-
-      if (!res.ok || !res.body) {
-        throw new Error(`Lỗi máy chủ (${res.status})`);
-      }
-
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        const chunk = decoder.decode(value, { stream: true });
-        setAiStreamText((prev) => prev + chunk);
-      }
-    } catch (err) {
-      if (controller.signal.aborted) return;
-      setAiError(err instanceof Error ? err.message : 'Không thể kết nối luồng luận giải.');
-    } finally {
-      setIsStreamingAi(false);
-    }
-  };
-
-  return (
-    <section className="rounded-2xl border border-amber-500/25 bg-[#0b1222]/90 p-5 sm:p-6 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)]">
-      {/* Multi-Tier Tabs Header */}
-      <div className="flex flex-col gap-3 border-b border-amber-500/15 pb-4 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-400">
-            Hệ Thống Luận Giải Đa Tầng
-          </span>
-          <h2 className="font-serif text-2xl font-semibold text-amber-50">
-            {activeTab === 'overview' && 'Tổng Quan Bản Mệnh & Cách Cục'}
-            {activeTab === 'palaces' &&
-              (palaceViewMode === 'all12'
-                ? 'Luận Giải Toàn Bộ 12 Cung Chức'
-                : `Chi Tiết ${palaceInsight.palaceMeta.name} (${palaceInsight.palace.canChi})`)}
-            {activeTab === 'fortune' && `Vận Hạn Đại Vận & Năm ${fortune.viewYear} (${fortune.viewYearCanChi})`}
-            {activeTab === 'dictionary' && 'Từ Điển 14 Chính Tinh & Phụ Tinh'}
-          </h2>
-        </div>
-
-        <div className="flex flex-wrap gap-1.5 rounded-xl border border-slate-800 bg-[#080d1a] p-1 text-xs">
-          <button
-            type="button"
-            onClick={() => setActiveTab('overview')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium transition cursor-pointer ${
-              activeTab === 'overview'
-                ? 'bg-amber-500/25 text-amber-200 border border-amber-400/40'
-                : 'text-slate-400 hover:text-slate-200 border border-transparent'
-            }`}
-          >
-            <Layers className="h-3.5 w-3.5" />
-            <span>Tổng quan Bản Mệnh</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('palaces')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium transition cursor-pointer ${
-              activeTab === 'palaces'
-                ? 'bg-amber-500/25 text-amber-200 border border-amber-400/40'
-                : 'text-slate-400 hover:text-slate-200 border border-transparent'
-            }`}
-          >
-            <Compass className="h-3.5 w-3.5" />
-            <span>Chi tiết 12 Cung</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('fortune')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium transition cursor-pointer ${
-              activeTab === 'fortune'
-                ? 'bg-amber-500/25 text-amber-200 border border-amber-400/40'
-                : 'text-slate-400 hover:text-slate-200 border border-transparent'
-            }`}
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Đại vận & Tiểu vận {fortune.viewYear}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('dictionary')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium transition cursor-pointer ${
-              activeTab === 'dictionary'
-                ? 'bg-amber-500/25 text-amber-200 border border-amber-400/40'
-                : 'text-slate-400 hover:text-slate-200 border border-transparent'
-            }`}
-          >
-            <BookOpen className="h-3.5 w-3.5" />
-            <span>Từ điển sao</span>
-          </button>
-        </div>
-      </div>
-
-      {/* TAB 1: Tổng quan Bản Mệnh & Cách Cục */}
-      {activeTab === 'overview' && (
-        <div className="mt-5 space-y-5">
-          {/* Cách cục nổi bật */}
-          <div className="space-y-2.5">
-            <h3 className="font-serif text-lg font-semibold text-amber-200">Cách Cục Nổi Bật Trên Lá Số</h3>
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              {overview.patternNames.map((pat) => {
-                const badgeStyle =
-                  pat.nhom === 'cat_cach'
-                    ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300'
-                    : pat.nhom === 'hung_cach'
-                    ? 'border-rose-400/40 bg-rose-500/15 text-rose-300'
-                    : 'border-amber-400/40 bg-amber-500/15 text-amber-300';
-                const badgeText =
-                  pat.nhom === 'cat_cach'
-                    ? 'Cát cách'
-                    : pat.nhom === 'hung_cach'
-                    ? 'Lưu ý'
-                    : 'Đặc biệt';
-                return (
-                  <div
-                    key={pat.name}
-                    className="rounded-xl border border-amber-500/25 bg-[#080d1a]/85 p-4 space-y-1.5"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="font-serif text-base font-bold text-amber-300">{pat.name}</div>
-                      {pat.nhom && (
-                        <span className={`rounded border px-2 py-0.5 text-[10px] font-semibold ${badgeStyle}`}>
-                          {badgeText}
-                        </span>
-                      )}
-                    </div>
-                    {pat.conditionNote && (
-                      <p className="text-[11px] text-slate-400 italic">{pat.conditionNote}</p>
-                    )}
-                    <p className="text-xs text-slate-300 leading-relaxed">{pat.description}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Tương quan Mệnh - Cục, Âm Dương & Tính cách */}
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <div className="rounded-xl border border-slate-800 bg-[#080d1a]/80 p-4 space-y-2">
-              <h3 className="font-serif text-lg font-semibold text-amber-100">Tương Quan Mệnh – Cục & Âm Dương</h3>
-              <p className="text-sm text-slate-200 leading-relaxed">{overview.elementAndHarmony}</p>
-              <p className="text-sm text-slate-300 leading-relaxed">{overview.bodyPalaceAnalysis}</p>
-            </div>
-
-            <div className="rounded-xl border border-slate-800 bg-[#080d1a]/80 p-4 space-y-2">
-              <h3 className="font-serif text-lg font-semibold text-amber-100">Tính Cách Cốt Lõi (Chính Tinh Thủ Mệnh)</h3>
-              <p className="text-sm text-slate-200 leading-relaxed">{overview.corePersonality}</p>
-            </div>
-          </div>
-
-          {/* Điểm mạnh - Thách thức - Lời khuyên */}
-          <NarrativeCards narrative={overview.narrative} />
-
-          {/* Streaming AI / Rule-Based Deep Insight Box */}
-          <div className="rounded-xl border border-amber-400/30 bg-gradient-to-br from-[#0d162c] to-[#080d1a] p-4 space-y-3">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <div className="flex items-center gap-2 text-sm font-semibold text-amber-200">
-                  <Bot className="h-4 w-4 text-amber-400" />
-                  <span>Tổng Hợp Luận Giải Chuyên Sâu (/api/interpret · Streaming)</span>
-                </div>
-                <p className="text-xs text-slate-400">
-                  Sẵn sàng kết nối Gemini API qua biến môi trường <code>GEMINI_API_KEY</code> hoặc chạy tổng hợp Rule-based trực tiếp.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={handleRunAiStream}
-                disabled={isStreamingAi}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-amber-500/20 border border-amber-400/50 px-4 py-2 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/30 disabled:opacity-60 cursor-pointer"
-              >
-                {isStreamingAi ? (
-                  <>
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    <span>Đang luận giải...</span>
-                  </>
-                ) : (
-                  <>
-                    <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-                    <span>Phân tích chuyên sâu (Streaming)</span>
-                  </>
-                )}
-              </button>
-            </div>
-
-            {aiError && <p className="text-xs text-rose-400">{aiError}</p>}
-
-            {aiStreamText && <StreamedInsightView content={aiStreamText} />}
-          </div>
-        </div>
-      )}
-
-      {/* TAB 2: Chi tiết 12 Cung chức */}
-      {activeTab === 'palaces' && (
-        <div className="mt-5 space-y-5">
-          {/* Sub-controls: Single vs All 12 + Palace Pills */}
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap gap-1.5">
-              {chart.palaces.map((p) => {
-                const active = palaceViewMode === 'single' && p.index === palaceInsight.palace.index;
-                return (
-                  <button
-                    key={p.index}
-                    type="button"
-                    onClick={() => {
-                      setPalaceViewMode('single');
-                      onSelectPalace(p.index);
-                    }}
-                    className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition cursor-pointer ${
-                      active
-                        ? 'border-amber-400 bg-amber-500/25 text-amber-100'
-                        : 'border-slate-800 bg-[#080d1a] text-slate-400 hover:border-amber-500/40 hover:text-slate-200'
-                    }`}
-                  >
-                    {p.name} ({p.earthlyBranch})
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex shrink-0 items-center rounded-lg border border-slate-800 bg-[#080d1a] p-0.5 text-xs">
-              <button
-                type="button"
-                onClick={() => setPalaceViewMode('single')}
-                className={`rounded-md px-2.5 py-1 cursor-pointer ${
-                  palaceViewMode === 'single' ? 'bg-amber-500/25 text-amber-200' : 'text-slate-400'
-                }`}
-              >
-                Cung đang chọn
-              </button>
-              <button
-                type="button"
-                onClick={() => setPalaceViewMode('all12')}
-                className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 cursor-pointer ${
-                  palaceViewMode === 'all12' ? 'bg-amber-500/25 text-amber-200' : 'text-slate-400'
-                }`}
-              >
-                <Grid2x2 className="h-3 w-3" />
-                <span>Tất cả 12 cung</span>
-              </button>
-            </div>
-          </div>
-
-          {palaceViewMode === 'single' ? (
-            <>
-              <div className="rounded-xl border border-amber-500/20 bg-[#080d1a]/80 p-4 space-y-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-md bg-amber-500/20 px-2 py-0.5 text-xs font-semibold text-amber-300">
-                      {palaceInsight.palaceMeta.role}
-                    </span>
-                    <span className="rounded-md border border-amber-400/35 bg-amber-500/10 px-2 py-0.5 text-xs font-semibold text-amber-200">
-                      Cát khí: {palaceInsight.palaceScore}/100
-                    </span>
-                    {palaceInsight.palace.isBodyPalace && (
-                      <span className="rounded-md border border-amber-400/50 bg-amber-500/15 px-2 py-0.5 text-xs font-semibold text-amber-200">
-                        Cung An Thân
-                      </span>
-                    )}
-                  </div>
-                  <span className="text-xs text-slate-400">
-                    Đại vận: <strong className="text-amber-300">{palaceInsight.palace.decadalRange[0]}–{palaceInsight.palace.decadalRange[1]} tuổi</strong> · Trường Sinh:{' '}
-                    <strong className="text-slate-200">{palaceInsight.palace.changsheng12}</strong>
-                  </span>
-                </div>
-                <p className="text-sm text-slate-300 leading-relaxed">{palaceInsight.palaceMeta.focus}</p>
-                <p className="text-sm text-amber-100/90 leading-relaxed border-t border-slate-800 pt-2">
-                  {palaceInsight.synthesis}
-                </p>
-              </div>
-
-              <NarrativeCards narrative={palaceInsight.narrative} />
-
-              {/* Tam Phương Tứ Chính */}
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-                {palaceInsight.surroundedPalaces.map((sp, idx) => (
-                  <button
-                    key={sp.index}
-                    type="button"
-                    onClick={() => onSelectPalace(sp.index)}
-                    className="rounded-xl border border-slate-800 bg-[#080d1a]/70 p-3 text-left transition hover:border-amber-500/40 cursor-pointer"
-                  >
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-amber-300">
-                        {idx === 0 ? 'Xung chiếu' : 'Tam hợp'} · {sp.name}
-                      </span>
-                      <span className="text-slate-400">{sp.canChi}</span>
-                    </div>
-                    <div className="mt-1.5 text-xs text-slate-300">
-                      {sp.majorStars.length > 0
-                        ? sp.majorStars
-                            .map((s) => `${s.name}${s.brightnessShort ? ` (${s.brightnessShort})` : ''}`)
-                            .join(', ')
-                        : 'Vô Chính Diệu'}
-                    </div>
-                  </button>
-                ))}
-              </div>
-
-              {/* Major Stars */}
-              <div className="space-y-3">
-                <h3 className="flex items-center gap-2 font-serif text-lg font-semibold text-amber-100">
-                  <Star className="h-4 w-4 text-amber-400" />
-                  <span>
-                    {palaceInsight.isVoChinhDieu
-                      ? 'Chính Tinh Mượn Từ Cung Xung Chiếu (Vô Chính Diệu)'
-                      : 'Luận Giải Chính Tinh Tọa Thủ'}
-                  </span>
-                </h3>
-
-                {palaceInsight.majorInterpretations.length > 0 ? (
-                  <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-                    {palaceInsight.majorInterpretations.map(({ star, entry, brightnessText }) => {
-                      const elColor = getElementColorClass(entry.element);
-                      return (
-                        <div
-                          key={star.name}
-                          className="rounded-xl border border-amber-500/20 bg-[#080d1a]/90 p-4 space-y-2"
-                        >
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <div className="flex items-center gap-2">
-                              <span className={`font-serif text-xl font-bold ${elColor.text}`}>{entry.name}</span>
-                              <span className="text-xs text-slate-400">({entry.hanViet})</span>
-                            </div>
-                            <div className="flex items-center gap-1.5 text-xs">
-                              <span className={`rounded border px-2 py-0.5 ${elColor.bg} ${elColor.border} ${elColor.text}`}>
-                                {entry.yinYang}
-                              </span>
-                              {star.brightness && (
-                                <span className="rounded border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 text-amber-200 font-medium">
-                                  {star.brightness} địa
-                                </span>
-                              )}
-                              {star.mutagen && (
-                                <span className={`rounded border px-2 py-0.5 font-semibold ${getMutagenBadgeStyle(star.mutagen)}`}>
-                                  Hóa {star.mutagen}
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                          <p className="text-xs text-slate-400">{entry.summary}</p>
-                          <p className="text-sm text-slate-200 leading-relaxed">{brightnessText}</p>
-                        </div>
-                      );
-                    })}
-                  </div>
-                ) : palaceInsight.oppositeMajorFallback.length > 0 ? (
-                  <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-                    {palaceInsight.oppositeMajorFallback.map(({ entry }) => {
-                      const elColor = getElementColorClass(entry.element);
-                      return (
-                        <div
-                          key={entry.name}
-                          className="rounded-xl border border-slate-800 bg-[#080d1a]/80 p-4 space-y-1.5"
-                        >
-                          <div className="flex items-center justify-between">
-                            <span className={`font-serif text-lg font-bold ${elColor.text}`}>
-                              {entry.name} <span className="text-xs font-normal text-slate-400">(Xung chiếu)</span>
-                            </span>
-                            <span className="text-xs text-slate-400">{entry.yinYang}</span>
-                          </div>
-                          <p className="text-sm text-slate-300 leading-relaxed">{entry.summary}</p>
-                          <p className="text-xs text-slate-400">{entry.personality}</p>
-                        </div>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <p className="text-sm text-slate-400">Không có chính tinh tọa thủ hay xung chiếu.</p>
-                )}
-              </div>
-
-              {palaceInsight.notableMinorInterpretations.length > 0 && (
-                <div className="space-y-2.5">
-                  <h3 className="font-serif text-lg font-semibold text-amber-100">Phụ Tinh Trong Cung</h3>
-                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-                    {palaceInsight.notableMinorInterpretations.map(({ entry }) => (
-                      <div
-                        key={entry.name}
-                        className="rounded-xl border border-slate-800/90 bg-[#080d1a]/75 p-3 space-y-1"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span
-                            className={`text-sm font-semibold ${
-                              entry.polarity === 'hung'
-                                ? 'text-rose-300'
-                                : entry.polarity === 'cat'
-                                ? 'text-emerald-300'
-                                : 'text-amber-200'
-                            }`}
-                          >
-                            {entry.name}
-                          </span>
-                          <span className="text-[10px] text-slate-400">{entry.category}</span>
-                        </div>
-                        <p className="text-xs text-slate-300 leading-relaxed">{entry.meaning}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </>
-          ) : (
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-              {all12Insights.map((item) => (
-                <div
-                  key={item.palace.index}
-                  className="rounded-xl border border-amber-500/20 bg-[#080d1a]/85 p-4 space-y-2.5"
-                >
-                  <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setPalaceViewMode('single');
-                        onSelectPalace(item.palace.index);
-                      }}
-                      className="font-serif text-lg font-bold text-amber-200 hover:text-amber-100 cursor-pointer"
-                    >
-                      {item.palaceMeta.name} ({item.palace.canChi})
-                    </button>
-                    <span className="rounded bg-amber-500/15 border border-amber-400/30 px-2 py-0.5 text-xs font-semibold text-amber-200">
-                      {item.palaceScore}/100
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-400">
-                    <strong>Chính tinh:</strong>{' '}
-                    {item.palace.majorStars.map((s) => `${s.name}${s.brightnessShort ? `(${s.brightnessShort})` : ''}`).join(', ') ||
-                      'Vô Chính Diệu'}
-                  </p>
-                  <p className="text-xs text-slate-200 leading-relaxed">{item.synthesis}</p>
-                  <div className="space-y-1 text-xs pt-1 border-t border-slate-800/80">
-                    <p className="text-emerald-300">
-                      <strong>Điểm mạnh:</strong> <span className="text-slate-300">{item.narrative.strengths[0]}</span>
-                    </p>
-                    <p className="text-rose-300">
-                      <strong>Thách thức:</strong> <span className="text-slate-300">{item.narrative.challenges[0]}</span>
-                    </p>
-                    <p className="text-amber-300">
-                      <strong>Lời khuyên:</strong> <span className="text-slate-300">{item.narrative.advice[0]}</span>
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* TAB 3: Vận hạn Đại vận 10 năm & Tiểu vận năm xem */}
-      {activeTab === 'fortune' && (
-        <div className="mt-5 space-y-5">
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <div className="rounded-xl border border-amber-500/20 bg-[#080d1a]/85 p-4 space-y-2">
-              <div className="flex items-center justify-between">
-                <h3 className="font-serif text-lg font-semibold text-amber-200">
-                  Đại Vận 10 Năm ({fortune.currentDecadalRange[0]}–{fortune.currentDecadalRange[1]} tuổi)
-                </h3>
-                <span className="rounded bg-amber-500/20 px-2 py-0.5 text-xs font-semibold text-amber-200">
-                  Cung {fortune.currentDecadalPalaceName}
-                </span>
-              </div>
-              <p className="text-sm text-slate-200 leading-relaxed">{fortune.decadalAnalysis}</p>
-            </div>
-
-            <div className="rounded-xl border border-amber-500/20 bg-[#080d1a]/85 p-4 space-y-2">
-              <div className="flex items-center justify-between">
-                <h3 className="font-serif text-lg font-semibold text-amber-200">
-                  Tiểu Vận Năm {fortune.viewYear} ({fortune.viewYearCanChi})
-                </h3>
-                <span className="rounded bg-emerald-500/20 px-2 py-0.5 text-xs font-semibold text-emerald-200">
-                  {fortune.nominalAge} tuổi âm
-                </span>
-              </div>
-              <p className="text-sm text-slate-200 leading-relaxed">{fortune.yearlyAnalysis}</p>
-            </div>
-          </div>
-
-          {/* Định hướng 3 trụ cột */}
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-            <div className="rounded-xl border border-amber-500/20 bg-[#080d1a]/80 p-4 space-y-1.5">
-              <div className="flex items-center gap-2 text-sm font-semibold text-amber-300">
-                <Briefcase className="h-4 w-4" />
-                <span>Định hướng Công việc</span>
-              </div>
-              <p className="text-xs text-slate-300 leading-relaxed">{fortune.guidance.work}</p>
-            </div>
-
-            <div className="rounded-xl border border-emerald-500/20 bg-[#080d1a]/80 p-4 space-y-1.5">
-              <div className="flex items-center gap-2 text-sm font-semibold text-emerald-300">
-                <Coins className="h-4 w-4" />
-                <span>Định hướng Tài chính</span>
-              </div>
-              <p className="text-xs text-slate-300 leading-relaxed">{fortune.guidance.finance}</p>
-            </div>
-
-            <div className="rounded-xl border border-sky-500/20 bg-[#080d1a]/80 p-4 space-y-1.5">
-              <div className="flex items-center gap-2 text-sm font-semibold text-sky-300">
-                <Activity className="h-4 w-4" />
-                <span>Định hướng Sức khỏe</span>
-              </div>
-              <p className="text-xs text-slate-300 leading-relaxed">{fortune.guidance.health}</p>
-            </div>
-          </div>
-
-          {/* Lưu Tứ Hóa năm xem */}
-          <div className="rounded-xl border border-slate-800 bg-[#080d1a]/80 p-4 space-y-2.5">
-            <h3 className="font-serif text-lg font-semibold text-amber-100">
-              Tác Động Lưu Tứ Hóa Năm {fortune.viewYear} ({fortune.viewYearCanChi})
-            </h3>
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              {fortune.mutagenImpacts.map((m) => (
-                <div key={`${m.mutagen}-${m.star}`} className="rounded-lg border border-slate-800 bg-[#0b1222] p-3 space-y-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className={`rounded border px-2 py-0.5 text-xs font-semibold ${getMutagenBadgeStyle(m.mutagen)}`}>
-                      {m.star} · Hóa {m.mutagen}
-                    </span>
-                    <span className="text-xs text-amber-300 font-medium">Tại cung {m.palaceName}</span>
-                  </div>
-                  <p className="text-xs text-slate-300 leading-relaxed">{m.effect}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <NarrativeCards narrative={fortune.narrative} />
-
-          {/* Lộ trình 12 Đại vận */}
-          <div className="space-y-2.5">
-            <h3 className="font-serif text-lg font-semibold text-amber-100">Lộ Trình 12 Đại Vận Cuộc Đời</h3>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-              {fortune.decadalTimeline.map((item) => (
-                <div
-                  key={`${item.range[0]}-${item.palaceName}`}
-                  className={`rounded-xl border p-2.5 text-xs space-y-1 ${
-                    item.isCurrent
-                      ? 'border-amber-400 bg-amber-500/15 shadow-[0_0_16px_rgba(251,191,36,0.15)]'
-                      : 'border-slate-800 bg-[#080d1a]/75'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono font-bold text-amber-300">
-                      {item.range[0]}–{item.range[1]}
-                    </span>
-                    {item.isCurrent && (
-                      <span className="rounded bg-amber-400 px-1 text-[9px] font-bold text-slate-950">Hiện tại</span>
-                    )}
-                  </div>
-                  <div className="font-semibold text-slate-100">{item.palaceName}</div>
-                  <div className="text-[10px] text-slate-400">{item.canChi} · {item.majorStarsText}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* TAB 4: Từ điển sao */}
-      {activeTab === 'dictionary' && (
-        <div className="mt-5 space-y-4">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <input
-              type="text"
-              value={dictSearch}
-              onChange={(e) => setDictSearch(e.target.value)}
-              placeholder="Tìm tên sao (ví dụ: Tử Vi, Thiên Phủ, Hóa Lộc, Địa Kiếp...)"
-              className="w-full sm:max-w-md rounded-xl border border-slate-700/80 bg-[#080d1a] px-3.5 py-2 text-sm text-slate-100 placeholder-slate-500 outline-none focus:border-amber-400/70"
-            />
-            <span className="text-xs text-slate-400">
-              Hiển thị {filteredMajor.length} chính tinh · {filteredMinor.length} phụ tinh
-            </span>
-          </div>
-
-          <div className="space-y-3">
-            <h3 className="font-serif text-lg font-semibold text-amber-200">14 Chính Tinh</h3>
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              {filteredMajor.map((s) => {
-                const elColor = getElementColorClass(s.element);
-                return (
-                  <div key={s.name} className="rounded-xl border border-slate-800 bg-[#080d1a]/80 p-3.5 space-y-1.5">
-                    <div className="flex items-center justify-between">
-                      <span className={`font-serif text-lg font-bold ${elColor.text}`}>
-                        {s.name} <span className="text-xs font-normal text-slate-400">· {s.hanViet}</span>
-                      </span>
-                      <span className="text-xs text-slate-400">{s.yinYang}</span>
-                    </div>
-                    <p className="text-xs text-slate-200 leading-relaxed">{s.summary}</p>
-                    <p className="text-xs text-slate-400 leading-relaxed">{s.personality}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="space-y-3 pt-2">
-            <h3 className="font-serif text-lg font-semibold text-amber-200">Phụ Tinh & Tứ Hóa Quan Trọng</h3>
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredMinor.map((s) => (
-                <div key={s.name} className="rounded-xl border border-slate-800 bg-[#080d1a]/75 p-3 space-y-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`text-sm font-semibold ${
-                        s.polarity === 'hung'
-                          ? 'text-rose-300'
-                          : s.polarity === 'cat'
-                          ? 'text-emerald-300'
-                          : 'text-amber-200'
-                      }`}
-                    >
-                      {s.name}
-                    </span>
-                    <span className="text-[10px] text-slate-400">{s.category}</span>
-                  </div>
-                  <p className="text-xs text-slate-300 leading-relaxed">{s.meaning}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-    </section>
-  );
+  </section>;
 }

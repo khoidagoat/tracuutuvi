@@ -31,7 +31,6 @@ import {
 import BirthChartForm, { VIEW_YEAR_CAN_CHI } from './BirthChartForm';
 import TuViGrid from './TuViGrid';
 import type { ChartTheme } from '@/lib/tuviTypes';
-import LifeAspectsRadar from './LifeAspectsRadar';
 import InterpretationPanel, { type TabId } from './InterpretationPanel';
 import PrintableReport from './PrintableReport';
 
@@ -356,12 +355,10 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
           isExportingPdf={isExportingPdf}
         />
 
-        <LifeAspectsRadar
+        <InterpretationPanel
+          theme={chartTheme}
           aspects={aspects}
           onJumpToPalace={handleJumpToPalaceByName}
-        />
-
-        <InterpretationPanel
           key={JSON.stringify(chart.thienBan)}
           chart={chart}
           overview={overview}

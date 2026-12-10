@@ -65,7 +65,7 @@ export default function LifeAspectsRadar({ aspects, onJumpToPalace }: LifeAspect
     .join(' ');
 
   return (
-    <section className="rounded-2xl border border-amber-500/25 bg-[#0b1222]/90 p-5 sm:p-6 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)]">
+    <section className="rounded-2xl border border-amber-500/25 bg-[var(--chart-panel)] p-5 sm:p-6 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)]">
       <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between border-b border-amber-500/15 pb-3.5">
         <div>
           <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-400">
@@ -82,7 +82,7 @@ export default function LifeAspectsRadar({ aspects, onJumpToPalace }: LifeAspect
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-center">
         {/* SVG Pentagon Radar Chart */}
-        <div className="lg:col-span-5 flex flex-col items-center justify-center rounded-xl border border-amber-500/15 bg-[#080d1a]/80 p-3">
+        <div className="lg:col-span-5 flex flex-col items-center justify-center rounded-xl border border-amber-500/15 bg-[var(--chart-center)] p-3">
           <svg viewBox="0 0 360 305" className="w-full max-w-[350px] h-auto overflow-visible" role="img" aria-label="Biểu đồ Radar 5 khía cạnh cuộc đời">
             <defs>
               <radialGradient id="radarFill" cx="50%" cy="50%" r="55%">
@@ -149,7 +149,8 @@ export default function LifeAspectsRadar({ aspects, onJumpToPalace }: LifeAspect
                     x={lx}
                     y={ly - 3}
                     textAnchor={textAnchor}
-                    fill="#fef3c7"
+                    fill="currentColor"
+                    className="text-amber-100"
                     fontSize="11.5"
                     fontWeight="600"
                   >
@@ -159,7 +160,8 @@ export default function LifeAspectsRadar({ aspects, onJumpToPalace }: LifeAspect
                     x={lx}
                     y={ly + 11}
                     textAnchor={textAnchor}
-                    fill="#fbbf24"
+                    fill="currentColor"
+                    className="text-amber-300"
                     fontSize="10.5"
                     fontWeight="700"
                   >
@@ -176,7 +178,7 @@ export default function LifeAspectsRadar({ aspects, onJumpToPalace }: LifeAspect
           {aspects.map((aspect) => (
             <div
               key={aspect.key}
-              className="rounded-xl border border-slate-800/90 bg-[#080d1a]/75 p-3.5 transition hover:border-amber-500/30"
+              className="rounded-xl border border-slate-800/90 bg-[var(--chart-center)] p-3.5 transition hover:border-amber-500/30"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -199,7 +201,7 @@ export default function LifeAspectsRadar({ aspects, onJumpToPalace }: LifeAspect
                           key={pName}
                           type="button"
                           onClick={() => onJumpToPalace(pName)}
-                          className="rounded bg-slate-800/80 px-1.5 py-0.5 text-[10px] text-slate-300 hover:bg-amber-500/20 hover:text-amber-200 transition cursor-pointer"
+                          className="rounded bg-[var(--chart-inset)] px-1.5 py-0.5 text-[10px] text-slate-300 hover:bg-amber-500/20 hover:text-amber-200 transition cursor-pointer"
                         >
                           {pName}
                         </button>

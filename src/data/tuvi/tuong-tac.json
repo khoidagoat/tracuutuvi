@@ -1,0 +1,222 @@
+{
+  "sources": [
+    "tuvi-knowledge/nguy_n_l_m_nh_c_c_c_c_v_ng_sao.md",
+    "tuvi-knowledge/t_i_n_14_ch_nh_tinh.md",
+    "tuvi-knowledge/h_th_ng_ph_tinh_s_t_tinh.md",
+    "tuvi-knowledge/tuy_n_t_p_c_ch_c_c_kinh_i_n.md",
+    "tuvi-knowledge/t_h_a_quy_t_c_lu_n_v_n_h_n.md"
+  ],
+  "rules": [
+    {
+      "id": "vcd-tuan-nhat-nguyet",
+      "ten": "Vô Chính Diệu có Tuần + Nhật Nguyệt xung chiếu",
+      "scope": "opposite",
+      "voChinhDieu": true,
+      "voidAny": [
+        "Tuần"
+      ],
+      "all": [
+        "Thái Dương",
+        "Thái Âm"
+      ],
+      "nhom": "balanced",
+      "noiDung": "Tuần án ngữ tạo điểm tựa cho cung Vô Chính Diệu tiếp nhận bộ Nhật Nguyệt từ cung đối diện. Cần đọc riêng độ sáng của từng sao trước khi đánh giá mức trợ lực.",
+      "diemManh": "Có thể kết hợp tư duy biểu đạt của Thái Dương với khả năng quan sát, tích lũy của Thái Âm.",
+      "thachThuc": "Hai sao có thể khác mức sáng, nên khả năng biểu hiện ra ngoài và cảm xúc bên trong phát triển với nhịp khác nhau.",
+      "loiKhuyen": "Đặt mục tiêu học tập rõ ràng, chọn người cố vấn và kiểm chứng quyết định bằng kết quả thực tế."
+    },
+    {
+      "id": "vcd-tuan-triet",
+      "ten": "Vô Chính Diệu được Tuần/Triệt định hình",
+      "scope": "local",
+      "voChinhDieu": true,
+      "voidAny": [
+        "Tuần",
+        "Triệt"
+      ],
+      "excludeIf": [
+        "vcd-tuan-nhat-nguyet"
+      ],
+      "nhom": "balanced",
+      "noiDung": "Cung thiếu chính tinh tọa thủ được Tuần/Triệt điều tiết, vì vậy phải phối hợp chính tinh xung chiếu và cát sát tinh hội về để xác định cách phát huy.",
+      "diemManh": "Tạo dư địa cho khả năng thích nghi và học hỏi từ môi trường.",
+      "thachThuc": "Tiến độ có thể chậm lúc mới bắt đầu, nhất là khi Triệt án ngữ.",
+      "loiKhuyen": "Giữ một hướng rèn luyện đủ lâu và tận dụng người có kinh nghiệm hỗ trợ."
+    },
+    {
+      "id": "loc-ma",
+      "ten": "Lộc Mã Giao Trì",
+      "scope": "field",
+      "locMa": true,
+      "nhom": "positive",
+      "noiDung": "Thiên Mã gặp Lộc Tồn hoặc sao Hóa Lộc ở thế đồng cung/xung chiếu, gắn cơ hội tài chính với di chuyển và trao đổi thị trường.",
+      "diemManh": "Có điều kiện phát triển khách hàng, nghề nghiệp hoặc nguồn thu ở môi trường mới.",
+      "thachThuc": "Dịch chuyển vẫn cần vốn lưu động, năng lực giao tiếp và kế hoạch thanh khoản.",
+      "loiKhuyen": "Thử thị trường bằng dự án nhỏ, theo dõi chi phí đi lại và tỷ suất thu nhập thực nhận."
+    },
+    {
+      "id": "ma-khon",
+      "ten": "Thiên Mã gặp Tuần/Triệt",
+      "scope": "field",
+      "voidOnStar": "Thiên Mã",
+      "nhom": "caution",
+      "noiDung": "Cung có Thiên Mã bị Tuần/Triệt án ngữ cho thấy nhu cầu dịch chuyển đi cùng các bước rà soát hoặc trì hoãn.",
+      "diemManh": "Có cơ hội chuẩn bị kỹ trước khi thay đổi môi trường.",
+      "thachThuc": "Lịch di chuyển và kế hoạch mở rộng dễ phải điều chỉnh.",
+      "loiKhuyen": "Dự phòng thời gian, kiểm tra giấy tờ và tránh đặt cọc lớn khi điều kiện chưa rõ."
+    },
+    {
+      "id": "khong-kiep",
+      "ten": "Không Kiếp hội chiếu",
+      "scope": "field",
+      "all": [
+        "Địa Không",
+        "Địa Kiếp"
+      ],
+      "nhom": "caution",
+      "noiDung": "Địa Không và Địa Kiếp cùng hiện diện trong vùng Tam Phương Tứ Chính, làm nổi bật tính đột biến và cách tiếp cận khác thường.",
+      "diemManh": "Phù hợp thử nghiệm sáng tạo, công nghệ hoặc bài toán cần góc nhìn mới.",
+      "thachThuc": "Nguồn lực dễ biến động nếu thiếu giới hạn rủi ro, đặc biệt khi các sao ở Hãm địa.",
+      "loiKhuyen": "Chia nhỏ vốn và nhiệm vụ, giữ quỹ dự phòng và tiêu chí dừng rõ ràng."
+    },
+    {
+      "id": "dao-hong",
+      "ten": "Đào Hồng Hỷ hội chiếu",
+      "scope": "field",
+      "any": [
+        "Đào Hoa",
+        "Hồng Loan",
+        "Thiên Hỷ"
+      ],
+      "minAny": 2,
+      "nhom": "positive",
+      "noiDung": "Các sao duyên lành cùng hội về tăng sắc thái giao tiếp, cảm xúc và thẩm mỹ cho cung đang xét.",
+      "diemManh": "Có thể phát huy trong kết nối con người, nghệ thuật và dịch vụ.",
+      "thachThuc": "Cảm xúc dễ phân tán khi giao tế thiếu ranh giới, nhất là nếu đồng thời hội sát tinh.",
+      "loiKhuyen": "Giữ cam kết rõ ràng, phân biệt thiện cảm xã giao với trách nhiệm lâu dài."
+    },
+    {
+      "id": "co-qua",
+      "ten": "Cô Quả và nhu cầu độc lập",
+      "scope": "local",
+      "any": [
+        "Cô Thần",
+        "Quả Tú"
+      ],
+      "nhom": "balanced",
+      "noiDung": "Sao Cô Thần hoặc Quả Tú tọa thủ làm rõ nhu cầu tự chủ và khoảng riêng trong lĩnh vực của cung.",
+      "diemManh": "Thuận cho làm việc sâu, tự lập và giữ gìn điều đã gây dựng.",
+      "thachThuc": "Sự kín đáo có thể bị hiểu là xa cách nếu không chủ động nói rõ nhu cầu.",
+      "loiKhuyen": "Duy trì lịch trao đổi đều đặn, tôn trọng khoảng riêng mà vẫn giữ kết nối."
+    },
+    {
+      "id": "kinh-da",
+      "ten": "Kình Đà hội chiếu",
+      "scope": "field",
+      "all": [
+        "Kình Dương",
+        "Đà La"
+      ],
+      "nhom": "caution",
+      "noiDung": "Kình Dương thiên về phản ứng trực diện, Đà La thiên về trở ngại kéo dài. Hai tác động cùng hội về đòi hỏi kết hợp quyết đoán và kiên nhẫn.",
+      "diemManh": "Có thể rèn sức bền, khả năng nghiên cứu và xử lý công việc khó.",
+      "thachThuc": "Dễ va chạm khi thúc ép tiến độ hoặc để bất đồng âm ỉ.",
+      "loiKhuyen": "Chia rõ giai đoạn xử lý, lưu bằng chứng thỏa thuận và dành thời gian phục hồi."
+    },
+    {
+      "id": "hoa-linh",
+      "ten": "Hỏa Linh đồng cung",
+      "scope": "local",
+      "all": [
+        "Hỏa Tinh",
+        "Linh Tinh"
+      ],
+      "nhom": "caution",
+      "noiDung": "Hỏa Tinh và Linh Tinh đồng cung kết hợp phản ứng nhanh với áp lực tích tụ. Cần xét sức chịu đựng của chính tinh đi cùng.",
+      "diemManh": "Tăng khả năng hành động nhanh và xử lý sự cố khi có quy trình.",
+      "thachThuc": "Dễ quyết định vội hoặc dồn nén cảm xúc quá lâu.",
+      "loiKhuyen": "Dùng danh sách kiểm tra, nghỉ trước quyết định lớn và tránh tăng cường độ làm việc đột ngột."
+    },
+    {
+      "id": "hoa-tham",
+      "ten": "Hỏa Tham / Linh Tham đồng cung",
+      "scope": "local",
+      "all": [
+        "Tham Lang"
+      ],
+      "any": [
+        "Hỏa Tinh",
+        "Linh Tinh"
+      ],
+      "nhom": "balanced",
+      "noiDung": "Tham Lang đi cùng Hỏa Tinh hoặc Linh Tinh có thể chuyển tham vọng và sức sáng tạo thành hành động mạnh. Độ sáng quyết định khả năng giữ nhịp.",
+      "diemManh": "Có động lực thử sản phẩm mới, phát triển thị trường hoặc làm nghệ thuật.",
+      "thachThuc": "Hưng phấn quá mức dễ khiến chi phí và rủi ro vượt khả năng kiểm soát.",
+      "loiKhuyen": "Đặt ngân sách thử nghiệm, chốt tiêu chí thành công và bảo vệ phần vốn cốt lõi."
+    },
+    {
+      "id": "tu-vi-co-quan",
+      "ten": "Tử Vi cần đội ngũ phò tá",
+      "scope": "field",
+      "localAll": [
+        "Tử Vi"
+      ],
+      "none": [
+        "Tả Phù",
+        "Hữu Bật",
+        "Văn Xương",
+        "Văn Khúc"
+      ],
+      "nhom": "caution",
+      "noiDung": "Tử Vi tọa thủ nhưng vùng hội chiếu thiếu Tả Hữu, Xương Khúc, nên vai trò lãnh đạo dễ tập trung vào một người.",
+      "diemManh": "Có khả năng tự quyết và chịu trách nhiệm.",
+      "thachThuc": "Dễ ôm việc hoặc thiếu người kiểm tra độc lập.",
+      "loiKhuyen": "Xây đội ngũ bổ trợ, phân quyền bằng mục tiêu và chủ động tìm phản biện."
+    },
+    {
+      "id": "phu-khong-kho",
+      "ten": "Thiên Phủ gặp Không Kiếp hoặc Tuần/Triệt",
+      "scope": "local",
+      "all": [
+        "Thiên Phủ"
+      ],
+      "voidOrKhongKiep": true,
+      "nhom": "caution",
+      "noiDung": "Tài khố Thiên Phủ chịu tác động điều tiết hoặc hao biến, cần đánh giá khả năng giữ nguồn lực thay vì chỉ nhìn tổng tài sản.",
+      "diemManh": "Có thể học cách tái tổ chức tài sản và phát hiện nguồn lực bị sử dụng kém.",
+      "thachThuc": "Dễ thiếu thanh khoản hoặc đánh giá quá cao mức an toàn của khoản tích lũy.",
+      "loiKhuyen": "Kiểm kê tài sản, kiểm tra pháp lý và giữ một phần dự phòng có thể sử dụng ngay."
+    },
+    {
+      "id": "dong-phan-vi",
+      "ten": "Thiên Đồng Hãm gặp lực thúc đẩy",
+      "scope": "local",
+      "localWeak": [
+        "Thiên Đồng"
+      ],
+      "any": [
+        "Kình Dương"
+      ],
+      "orMutagen": "Kỵ",
+      "nhom": "balanced",
+      "noiDung": "Thiên Đồng ở Hãm địa gặp Kình Dương hoặc Hóa Kỵ có thể chuyển sự cầu an thành động lực thay đổi khi biết đặt mục tiêu.",
+      "diemManh": "Khó khăn có thể thúc đẩy việc rèn kỹ năng và tăng tính tự chủ.",
+      "thachThuc": "Phản ứng cảm xúc vẫn dễ dẫn đến bỏ dở công việc.",
+      "loiKhuyen": "Dùng mục tiêu ngắn hạn, lịch đều đặn và người đồng hành để chuyển áp lực thành hành động."
+    },
+    {
+      "id": "co-cu",
+      "ten": "Cơ Cự đồng cung",
+      "scope": "local",
+      "all": [
+        "Thiên Cơ",
+        "Cự Môn"
+      ],
+      "nhom": "balanced",
+      "noiDung": "Thiên Cơ tạo năng lực tìm giải pháp, Cự Môn tạo khả năng phân tích và diễn đạt. Bộ đôi cần gắn lập luận với hành động kiểm chứng.",
+      "diemManh": "Có thể tạo giá trị từ tư vấn, nghiên cứu, kỹ thuật và thương lượng chuyên môn.",
+      "thachThuc": "Dễ suy tính quá kỹ hoặc tranh luận nhiều nếu thiếu tiêu chí quyết định.",
+      "loiKhuyen": "Viết giả thuyết rõ ràng, làm thử một phương án và kiểm tra phản hồi trước khi mở rộng."
+    }
+  ]
+}

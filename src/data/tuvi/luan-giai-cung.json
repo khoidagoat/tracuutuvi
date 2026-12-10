@@ -1,0 +1,146 @@
+[
+  {
+    "id": "menh",
+    "palace": "Mệnh",
+    "title": "Luận giải cung Mệnh",
+    "subtitle": "Cốt cách & Nội tâm",
+    "focus": "Cách hình thành bản sắc, giữ lập trường và ứng xử trước thay đổi.",
+    "risk": "Dễ đồng nhất giá trị bản thân với phản hồi của người khác.",
+    "advice": [
+      "Dành thời gian ghi nhận điểm mạnh qua việc đã làm được.",
+      "Giữ một thói quen học tập và tìm người phản hồi thẳng thắn."
+    ]
+  },
+  {
+    "id": "career",
+    "palace": "Quan Lộc",
+    "title": "Công danh & Sự nghiệp",
+    "subtitle": "Cung Quan Lộc",
+    "focus": "Cách làm việc, môi trường phát huy năng lực và con đường xây uy tín nghề nghiệp.",
+    "risk": "Kỳ vọng thăng tiến có thể vượt nhịp tích lũy kỹ năng.",
+    "advice": [
+      "Chọn một nhóm nghề để thử bằng dự án và phản hồi thực tế.",
+      "Làm rõ quyền hạn, tiêu chí chất lượng và nhịp phát triển dài hạn."
+    ]
+  },
+  {
+    "id": "wealth",
+    "palace": "Tài Bạch",
+    "title": "Tiền tài & Tài chính",
+    "subtitle": "Cung Tài Bạch",
+    "focus": "Nguồn thu, cách sử dụng tiền và khả năng duy trì thanh khoản.",
+    "risk": "Dòng tiền thực nhận có thể khác lợi nhuận kỳ vọng.",
+    "advice": [
+      "Tách ngân sách sinh hoạt, dự phòng và phần vốn chấp nhận rủi ro.",
+      "Ghi lại thu chi, công nợ và rà soát trước khi cam kết khoản lớn."
+    ]
+  },
+  {
+    "id": "love",
+    "palace": "Phu Thê",
+    "title": "Tình duyên & Hôn nhân",
+    "subtitle": "Cung Phu Thê",
+    "focus": "Nhu cầu gắn bó, nét khí chất của bạn đời và cách hai người thương lượng khác biệt.",
+    "risk": "Dễ để những nhu cầu chưa nói thành suy diễn về người kia.",
+    "advice": [
+      "Thống nhất cách nói về tiền bạc, thời gian và không gian riêng.",
+      "Khi bất đồng, mô tả sự việc và nhu cầu thay vì gán động cơ."
+    ]
+  },
+  {
+    "id": "parents",
+    "palace": "Phụ Mẫu",
+    "title": "Cha mẹ",
+    "subtitle": "Cung Phụ Mẫu",
+    "focus": "Mối liên hệ với cha mẹ, trưởng bối và nền nếp được tiếp nhận từ gia đình.",
+    "risk": "Khác biệt thế hệ có thể khiến sự quan tâm trở thành áp lực.",
+    "advice": [
+      "Chọn thời điểm yên tĩnh để nói rõ điều cần hỗ trợ.",
+      "Thống nhất từng trách nhiệm chăm sóc và giữ giới hạn phù hợp."
+    ]
+  },
+  {
+    "id": "siblings",
+    "palace": "Huynh Đệ",
+    "title": "Anh chị em",
+    "subtitle": "Cung Huynh Đệ",
+    "focus": "Cách chia sẻ nguồn lực, hỗ trợ tinh thần và giải quyết việc chung giữa người thân.",
+    "risk": "Kỳ vọng tương trợ dễ khác nhau nếu thiếu thỏa thuận trước.",
+    "advice": [
+      "Phân định khoản tiền chung, thời gian và trách nhiệm cụ thể.",
+      "Duy trì liên lạc ngay cả khi không có việc cần nhờ."
+    ]
+  },
+  {
+    "id": "children",
+    "palace": "Tử Nữ",
+    "title": "Con cái",
+    "subtitle": "Cung Tử Tức",
+    "focus": "Cách đồng hành với con, học trò hoặc thế hệ kế thừa qua chăm sóc và hướng dẫn.",
+    "risk": "Dễ dùng kỳ vọng của người lớn thay cho năng lực và nhu cầu thực tế của trẻ.",
+    "advice": [
+      "Quan sát nhịp phát triển riêng và giao trách nhiệm theo độ tuổi.",
+      "Ưu tiên an toàn cảm xúc và trao đổi với chuyên gia giáo dục khi cần."
+    ]
+  },
+  {
+    "id": "health",
+    "palace": "Tật Ách",
+    "title": "Sức khỏe",
+    "subtitle": "Cung Tật Ách",
+    "focus": "Thói quen chăm sóc cơ thể, nhịp nghỉ ngơi và cách phản ứng khi chịu áp lực.",
+    "risk": "Tín hiệu mệt mỏi dễ bị bỏ qua khi lịch sinh hoạt mất cân bằng.",
+    "advice": [
+      "Giữ lịch ngủ, vận động vừa sức và khám sức khỏe định kỳ.",
+      "Triệu chứng kéo dài cần được nhân viên y tế đánh giá trực tiếp."
+    ]
+  },
+  {
+    "id": "home",
+    "palace": "Điền Trạch",
+    "title": "Nhà cửa & Đất đai",
+    "subtitle": "Cung Điền Trạch",
+    "focus": "Cách xây nơi ở, sử dụng tài sản cố định và tổ chức hậu phương gia đình.",
+    "risk": "Một tài sản giá trị vẫn có thể gây áp lực thanh khoản hoặc chi phí duy trì.",
+    "advice": [
+      "Kiểm tra hồ sơ sở hữu, quyền sử dụng và chi phí vận hành.",
+      "Giữ dự phòng sửa chữa và so sánh nhu cầu ở thực với kỳ vọng đầu tư."
+    ]
+  },
+  {
+    "id": "network",
+    "palace": "Nô Bộc",
+    "title": "Bạn bè & Đối tác",
+    "subtitle": "Cung Nô Bộc",
+    "focus": "Khả năng xây đội ngũ, chọn cộng sự và duy trì trách nhiệm trong hợp tác.",
+    "risk": "Thiện cảm ban đầu dễ khiến vai trò và quyền lợi chưa được xác định.",
+    "advice": [
+      "Viết rõ phạm vi công việc, ngân sách và quyền quyết định.",
+      "Đánh giá cộng sự qua cam kết đã thực hiện và khả năng xử lý bất đồng."
+    ]
+  },
+  {
+    "id": "roots",
+    "palace": "Phúc Đức",
+    "title": "Dòng họ & Phúc đức",
+    "subtitle": "Cung Phúc Đức",
+    "focus": "Cách tiếp nhận nền nếp gia đình, nuôi dưỡng đời sống tinh thần và kết nối thế hệ.",
+    "risk": "Dễ mang thay trách nhiệm hoặc cảm xúc của nhiều người trong gia đình.",
+    "advice": [
+      "Giữ những sinh hoạt gia đình có ý nghĩa và đặt giới hạn lành mạnh.",
+      "Nuôi một hoạt động phục hồi tinh thần có thể duy trì đều đặn."
+    ]
+  },
+  {
+    "id": "travel",
+    "palace": "Thiên Di",
+    "title": "Di chuyển & Xuất ngoại",
+    "subtitle": "Cung Thiên Di",
+    "focus": "Cách thích nghi xã hội, làm việc xa nhà và mở rộng trải nghiệm ở môi trường mới.",
+    "risk": "Sự mới lạ có thể che khuất chi phí thích nghi, giấy tờ và nhu cầu hỗ trợ.",
+    "advice": [
+      "Chuẩn bị ngân sách, kỹ năng giao tiếp và hồ sơ trước khi di chuyển.",
+      "Thử môi trường mới từng bước và duy trì một mạng lưới hỗ trợ."
+    ]
+  }
+]

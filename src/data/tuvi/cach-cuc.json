@@ -4,8 +4,22 @@
     "ten": "Tử Phủ Vũ Tướng (Liêm)",
     "nhom": "cat_cach",
     "dieuKien": {
-      "tamPhuongStarsMatchAtLeast": { "stars": ["Tử Vi", "Thiên Phủ", "Vũ Khúc", "Thiên Tướng"], "minCount": 3 },
-      "menhStarsAny": ["Tử Vi", "Thiên Phủ", "Vũ Khúc", "Thiên Tướng", "Liêm Trinh"],
+      "tamPhuongStarsMatchAtLeast": {
+        "stars": [
+          "Tử Vi",
+          "Thiên Phủ",
+          "Vũ Khúc",
+          "Thiên Tướng"
+        ],
+        "minCount": 4
+      },
+      "menhStarsAny": [
+        "Tử Vi",
+        "Thiên Phủ",
+        "Vũ Khúc",
+        "Thiên Tướng",
+        "Liêm Trinh"
+      ],
       "motaDieuKien": "Cung Mệnh có Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng hoặc Liêm Trinh tọa thủ; Tam Phương Tứ Chính hội đủ bộ Tử - Phủ - Vũ - Tướng."
     },
     "luanGiai": "Cách cục điển hình của bậc quản trị, lãnh đạo, tài chính và công vụ. Chủ về phong thái đĩnh đạc, trọng nguyên tắc, có năng lực tổ chức nguồn lực và xây dựng cơ nghiệp bền vững.",
@@ -18,9 +32,21 @@
     "ten": "Sát Phá Tham",
     "nhom": "cat_cach",
     "dieuKien": {
-      "tamPhuongStarsMatchAtLeast": { "stars": ["Thất Sát", "Phá Quân", "Tham Lang"], "minCount": 3 },
-      "menhStarsAny": ["Thất Sát", "Phá Quân", "Tham Lang"],
-      "motaDieuKien": "Tam hợp Mệnh - Tài - Quan hội đủ bộ Thất Sát, Phá Quân, Tham Lang."
+      "tamPhuongStarsMatchAtLeast": {
+        "stars": [
+          "Thất Sát",
+          "Phá Quân",
+          "Tham Lang"
+        ],
+        "minCount": 3
+      },
+      "menhStarsAny": [
+        "Thất Sát",
+        "Phá Quân",
+        "Tham Lang"
+      ],
+      "motaDieuKien": "Tam hợp Mệnh - Tài - Quan hội đủ bộ Thất Sát, Phá Quân, Tham Lang.",
+      "tamHopOnly": true
     },
     "luanGiai": "Cách cục của người khai phá, kinh doanh, khởi nghiệp và đột phá trong môi trường cạnh tranh cao. Cuộc đời gắn với những bước ngoặt lớn và tinh thần không chịu an phận.",
     "diemManh": "Bản lĩnh tiên phong, dám nghĩ dám làm, khả năng xoay chuyển nghịch cảnh và bứt phá mạnh mẽ.",
@@ -32,8 +58,21 @@
     "ten": "Cơ Nguyệt Đồng Lương",
     "nhom": "cat_cach",
     "dieuKien": {
-      "tamPhuongStarsMatchAtLeast": { "stars": ["Thiên Cơ", "Thái Âm", "Thiên Đồng", "Thiên Lương"], "minCount": 3 },
-      "menhStarsAny": ["Thiên Cơ", "Thái Âm", "Thiên Đồng", "Thiên Lương"],
+      "tamPhuongStarsMatchAtLeast": {
+        "stars": [
+          "Thiên Cơ",
+          "Thái Âm",
+          "Thiên Đồng",
+          "Thiên Lương"
+        ],
+        "minCount": 4
+      },
+      "menhStarsAny": [
+        "Thiên Cơ",
+        "Thái Âm",
+        "Thiên Đồng",
+        "Thiên Lương"
+      ],
       "motaDieuKien": "Mệnh - Tài - Quan hội tụ bộ Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương."
     },
     "luanGiai": "Cách cục của giới trí thức, chuyên gia, cố vấn, giáo dục, y tế, công nghệ hoặc hành chính chuyên sâu. Thành công đến từ trí tuệ, sự điềm đạm và tích lũy bền bỉ.",
@@ -46,9 +85,19 @@
     "ten": "Cự Nhật Đồng Chiếu",
     "nhom": "cat_cach",
     "dieuKien": {
-      "tamPhuongStarsMatchAtLeast": { "stars": ["Cự Môn", "Thái Dương"], "minCount": 2 },
-      "menhStarsAny": ["Cự Môn", "Thái Dương"],
-      "motaDieuKien": "Cự Môn và Thái Dương đồng cung tại Dần/Thân hoặc hội chiếu Mệnh - Di."
+      "tamPhuongStarsMatchAtLeast": {
+        "stars": [
+          "Cự Môn",
+          "Thái Dương"
+        ],
+        "minCount": 2
+      },
+      "menhStarsAny": [
+        "Cự Môn",
+        "Thái Dương"
+      ],
+      "motaDieuKien": "Cự Môn và Thái Dương đồng cung tại Dần/Thân hoặc hội chiếu Mệnh - Di.",
+      "requireCuNhatAlignment": true
     },
     "luanGiai": "Ánh sáng Thái Dương xua tan ám khí của Cự Môn, tạo nên tài hùng biện, tư duy phản biện sắc bén và uy tín lớn trong truyền thông, luật pháp, giảng dạy hoặc ngoại giao.",
     "diemManh": "Ngôn ngữ có trọng lượng, thuyết phục tốt, có duyên với môi trường quốc tế hoặc công việc trí tuệ.",
@@ -73,8 +122,21 @@
     "ten": "Quân Thần Khánh Hội",
     "nhom": "cat_cach",
     "dieuKien": {
-      "menhStarsAny": ["Tử Vi"],
-      "tamPhuongStarsMatchAtLeast": { "stars": ["Tả Phù", "Hữu Bật", "Văn Xương", "Văn Khúc", "Thiên Khôi", "Thiên Việt", "Lộc Tồn"], "minCount": 3 },
+      "menhStarsAny": [
+        "Tử Vi"
+      ],
+      "tamPhuongStarsMatchAtLeast": {
+        "stars": [
+          "Tả Phù",
+          "Hữu Bật",
+          "Văn Xương",
+          "Văn Khúc",
+          "Thiên Khôi",
+          "Thiên Việt",
+          "Lộc Tồn"
+        ],
+        "minCount": 7
+      },
       "motaDieuKien": "Tử Vi thủ Mệnh hội tụ nhiều cát tinh phò tá (Tả Hữu, Xương Khúc, Khôi Việt, Lộc Tồn) trong Tam Phương Tứ Chính."
     },
     "luanGiai": "Vua có bầy tôi hiền phò tá — cách cục đại quý trong Tử Vi. Đương số có khí chất lãnh đạo, đi đâu cũng gặp cộng sự giỏi và quý nhân trợ lực.",
@@ -87,8 +149,8 @@
     "ten": "Lộc Mã Giao Trì",
     "nhom": "cat_cach",
     "dieuKien": {
-      "tamPhuongStarsMatchAtLeast": { "stars": ["Lộc Tồn", "Thiên Mã"], "minCount": 2 },
-      "motaDieuKien": "Lộc Tồn (hoặc Hóa Lộc) hội cùng Thiên Mã trong Tam Phương Tứ Chính Mệnh - Tài - Quan - Di."
+      "motaDieuKien": "Lộc Tồn (hoặc Hóa Lộc) hội cùng Thiên Mã trong Tam Phương Tứ Chính Mệnh - Tài - Quan - Di.",
+      "requireLocMa": true
     },
     "luanGiai": "Tài lộc gắn liền với sự năng động, giao thương, dịch chuyển hoặc lập nghiệp phương xa. Càng dấn thân và mở rộng thị trường thì dòng tiền càng dồi dào.",
     "diemManh": "Nhạy bén cơ hội kinh doanh, dễ sinh tài khi di chuyển, hợp tác liên vùng hoặc xuất ngoại.",
@@ -113,9 +175,17 @@
     "ten": "Hỏa Tham / Linh Tham",
     "nhom": "cat_cach",
     "dieuKien": {
-      "tamPhuongStarsMatchAtLeast": { "stars": ["Tham Lang"], "minCount": 1 },
-      "tamPhuongAnyPair": [["Tham Lang", "Hỏa Tinh"], ["Tham Lang", "Linh Tinh"]],
-      "motaDieuKien": "Tham Lang hội cùng Hỏa Tinh hoặc Linh Tinh trong Tam Phương Tứ Chính Mệnh - Tài - Quan."
+      "motaDieuKien": "Tham Lang hội cùng Hỏa Tinh hoặc Linh Tinh trong Tam Phương Tứ Chính Mệnh - Tài - Quan.",
+      "samePalaceAnyPair": [
+        [
+          "Tham Lang",
+          "Hỏa Tinh"
+        ],
+        [
+          "Tham Lang",
+          "Linh Tinh"
+        ]
+      ]
     },
     "luanGiai": "Cách cục bộc phát bất ngờ về tài lộc, kinh doanh hoặc danh tiếng. Hỏa/Linh kích thích tham vọng và năng lực hành động của Tham Lang thành thành quả đột biến.",
     "diemManh": "Nhạy bén nắm bắt thời cơ lớn, dám quyết nhanh khi thị trường mở cửa.",
@@ -142,7 +212,8 @@
     "dieuKien": {
       "requireVoChinhDieu": true,
       "requireTuanTrietOrKhong": true,
-      "motaDieuKien": "Cung Mệnh Vô Chính Diệu nhưng có Tuần, Triệt, Địa Không hoặc Thiên Không tọa thủ giúp định hình cục diện."
+      "motaDieuKien": "Cung Mệnh Vô Chính Diệu nhưng có Tuần, Triệt, Địa Không hoặc Thiên Không tọa thủ giúp định hình cục diện.",
+      "requireBrightOpposite": true
     },
     "luanGiai": "Tư duy linh hoạt, không bị rập khuôn, thích ứng nhanh với biến đổi thời cuộc. Dù khởi đầu có thể tự lực và nhiều thử thách, khi gặp thời vận lại bứt phá rất mạnh.",
     "diemManh": "Khả năng học hỏi, ứng biến và sáng tạo phi truyền thống xuất sắc.",
@@ -154,8 +225,13 @@
     "ten": "Nhật Xuất Phù Tang (Dương Lương Cư Mão)",
     "nhom": "cat_cach",
     "dieuKien": {
-      "menhBranches": ["Mão"],
-      "menhStarsAll": ["Thái Dương", "Thiên Lương"],
+      "menhBranches": [
+        "Mão"
+      ],
+      "menhStarsAll": [
+        "Thái Dương",
+        "Thiên Lương"
+      ],
       "motaDieuKien": "Thái Dương và Thiên Lương đồng cung thủ Mệnh tại Mão."
     },
     "luanGiai": "Mặt trời mọc trên đỉnh Phù Tang — khí chất quang minh, học rộng tài cao, trọng đạo lý và rất có uy tín trong lĩnh vực chuyên môn, giáo dục, luật pháp hoặc quản lý.",
@@ -168,8 +244,12 @@
     "ten": "Nguyệt Lãng Thiên Môn (Thái Âm Cư Hợi)",
     "nhom": "cat_cach",
     "dieuKien": {
-      "menhBranches": ["Hợi"],
-      "menhStarsAll": ["Thái Âm"],
+      "menhBranches": [
+        "Hợi"
+      ],
+      "menhStarsAll": [
+        "Thái Âm"
+      ],
       "motaDieuKien": "Thái Âm thủ Mệnh tại Hợi."
     },
     "luanGiai": "Trăng sáng giữa cửa trời — tâm hồn thanh tao, trực giác nhạy bén, giỏi quản lý tài chính và bất động sản, hậu vận sung túc an nhàn.",
@@ -182,8 +262,15 @@
     "ten": "Thất Sát Triều Đẩu / Ngưỡng Đẩu",
     "nhom": "cat_cach",
     "dieuKien": {
-      "menhBranches": ["Dần", "Thân", "Tý", "Ngọ"],
-      "menhStarsAll": ["Thất Sát"],
+      "menhBranches": [
+        "Dần",
+        "Thân",
+        "Tý",
+        "Ngọ"
+      ],
+      "menhStarsAll": [
+        "Thất Sát"
+      ],
       "motaDieuKien": "Thất Sát thủ Mệnh tại Dần, Thân, Tý hoặc Ngọ."
     },
     "luanGiai": "Đại tướng triều đẩu — bản lĩnh kiên cường, khí phách uy nghiêm, tự lập nghiệp lớn bằng ý chí và năng lực thực chiến.",
@@ -196,8 +283,15 @@
     "ten": "Tử Phá Đồng Cung (Tử Vi - Phá Quân)",
     "nhom": "dac_biet",
     "dieuKien": {
-      "menhStarsAll": ["Tử Vi", "Phá Quân"],
-      "motaDieuKien": "Tử Vi và Phá Quân đồng cung thủ Mệnh tại Sửu hoặc Mùi."
+      "menhStarsAll": [
+        "Tử Vi",
+        "Phá Quân"
+      ],
+      "motaDieuKien": "Tử Vi và Phá Quân đồng cung thủ Mệnh tại Sửu hoặc Mùi.",
+      "menhBranches": [
+        "Sửu",
+        "Mùi"
+      ]
     },
     "luanGiai": "Kết hợp uy quyền của Đế tinh với tinh thần cải cách của Phá Quân — vừa có tầm bao quát vừa dám tái cấu trúc đột phá.",
     "diemManh": "Năng lực lãnh đạo đổi mới, không ngại phá vỡ lối mòn để tạo giá trị mới.",
@@ -209,8 +303,15 @@
     "ten": "Tham Vũ Đồng Hành",
     "nhom": "cat_cach",
     "dieuKien": {
-      "menhStarsAll": ["Vũ Khúc", "Tham Lang"],
-      "motaDieuKien": "Vũ Khúc và Tham Lang đồng cung tại Sửu hoặc Mùi (hoặc đối chiếu Thìn Tuất)."
+      "menhStarsAll": [
+        "Vũ Khúc",
+        "Tham Lang"
+      ],
+      "motaDieuKien": "Vũ Khúc và Tham Lang đồng cung tại Sửu hoặc Mùi (hoặc đối chiếu Thìn Tuất).",
+      "menhBranches": [
+        "Sửu",
+        "Mùi"
+      ]
     },
     "luanGiai": "Tài tinh gặp Đào Hoa/Đa tài — kết hợp năng lực thực thi tài chính với sự khéo léo ngoại giao. Thường phát đạt vững chắc từ trung vận (sau tuổi 30).",
     "diemManh": "Giỏi kiếm tiền, năng động, càng trưởng thành kinh nghiệm và tài lộc càng vượng.",
@@ -222,8 +323,17 @@
     "ten": "Cơ Lương Gia Hội (Thiện Ấm Triều Cương)",
     "nhom": "cat_cach",
     "dieuKien": {
-      "tamPhuongStarsMatchAtLeast": { "stars": ["Thiên Cơ", "Thiên Lương"], "minCount": 2 },
-      "menhStarsAny": ["Thiên Cơ", "Thiên Lương"],
+      "tamPhuongStarsMatchAtLeast": {
+        "stars": [
+          "Thiên Cơ",
+          "Thiên Lương"
+        ],
+        "minCount": 2
+      },
+      "menhStarsAny": [
+        "Thiên Cơ",
+        "Thiên Lương"
+      ],
       "motaDieuKien": "Thiên Cơ và Thiên Lương đồng cung tại Thìn/Tuất hoặc hội chiếu Mệnh."
     },
     "luanGiai": "Trí tuệ kết hợp đạo đức che chở — rất hợp làm cố vấn chiến lược, y dược, giáo dục, luật hoặc quản trị rủi ro.",
@@ -236,8 +346,13 @@
     "ten": "Thủy Trừng Quế Ngạc (Đồng Âm Cư Tý)",
     "nhom": "cat_cach",
     "dieuKien": {
-      "menhBranches": ["Tý"],
-      "menhStarsAll": ["Thiên Đồng", "Thái Âm"],
+      "menhBranches": [
+        "Tý"
+      ],
+      "menhStarsAll": [
+        "Thiên Đồng",
+        "Thái Âm"
+      ],
       "motaDieuKien": "Thiên Đồng và Thái Âm đồng cung thủ Mệnh tại Tý."
     },
     "luanGiai": "Nước trong soi bóng quế — tâm hồn thanh nhã, phúc lộc dồi dào, thông minh tinh tế và có duyên với nghệ thuật, tài chính, bất động sản.",
@@ -251,7 +366,8 @@
     "nhom": "hung_cach",
     "dieuKien": {
       "requireMenhThanKhongKiep": true,
-      "motaDieuKien": "Địa Không và Địa Kiếp đồng thủ Mệnh hoặc chia đóng tại Mệnh và Thân."
+      "motaDieuKien": "Địa Không và Địa Kiếp đồng thủ Mệnh hoặc chia đóng tại Mệnh và Thân.",
+      "requireWeakKhongKiep": true
     },
     "luanGiai": "Tư duy khác biệt, trực giác mạnh và sức sáng tạo táo bạo, nhưng vận trình dễ thăng trầm bất ngờ theo kiểu lên nhanh xuống nhanh.",
     "diemManh": "Dám đi con đường riêng, rất hợp lĩnh vực sáng tạo, công nghệ mới, nghệ thuật hoặc nghiên cứu độc lập.",
@@ -276,8 +392,12 @@
     "ten": "Mã Đầu Đới Kiếm",
     "nhom": "hung_cach",
     "dieuKien": {
-      "menhBranches": ["Ngọ"],
-      "menhStarsAll": ["Kình Dương"],
+      "menhBranches": [
+        "Ngọ"
+      ],
+      "menhStarsAll": [
+        "Kình Dương"
+      ],
       "motaDieuKien": "Kình Dương thủ Mệnh tại cung Ngọ."
     },
     "luanGiai": "Cá tính cực mạnh, quyết liệt và dám đương đầu thử thách lớn. Nếu hội cát tinh sẽ tạo thành tựu khai phá vang dội phương xa; nếu thiếu cát tinh dễ va chạm gay gắt.",
@@ -290,9 +410,21 @@
     "ten": "Phiếm Thủy Đào Hoa",
     "nhom": "hung_cach",
     "dieuKien": {
-      "menhBranches": ["Tý", "Hợi"],
-      "menhStarsAll": ["Tham Lang"],
-      "tamPhuongStarsAny": ["Đào Hoa", "Hồng Loan", "Hàm Trì", "Thiên Diêu", "Văn Xương", "Văn Khúc"],
+      "menhBranches": [
+        "Tý",
+        "Hợi"
+      ],
+      "menhStarsAll": [
+        "Tham Lang"
+      ],
+      "tamPhuongStarsAny": [
+        "Đào Hoa",
+        "Hồng Loan",
+        "Đào Hoa",
+        "Thiên Riêu",
+        "Văn Xương",
+        "Văn Khúc"
+      ],
       "motaDieuKien": "Tham Lang thủ Mệnh tại Tý hoặc Hợi hội thêm các sao Đào Hoa, Văn tinh."
     },
     "luanGiai": "Sức hút cá nhân mạnh, đa tài, giàu cảm xúc nghệ thuật nhưng dễ vướng vào các mối quan hệ tình cảm phức tạp.",
@@ -331,7 +463,17 @@
     "ten": "Tứ Sát Hội Chiếu",
     "nhom": "hung_cach",
     "dieuKien": {
-      "tamPhuongStarsMatchAtLeast": { "stars": ["Kình Dương", "Đà La", "Hỏa Tinh", "Linh Tinh", "Địa Không", "Địa Kiếp"], "minCount": 3 },
+      "tamPhuongStarsMatchAtLeast": {
+        "stars": [
+          "Kình Dương",
+          "Đà La",
+          "Hỏa Tinh",
+          "Linh Tinh",
+          "Địa Không",
+          "Địa Kiếp"
+        ],
+        "minCount": 3
+      },
       "motaDieuKien": "Tam Phương Tứ Chính cung Mệnh hội từ 3 Sát tinh trở lên trong Lục Sát."
     },
     "luanGiai": "Bản mệnh đối diện nhiều thử thách và áp lực cạnh tranh, cuộc đời đòi hỏi bản lĩnh thép và khả năng xoay xở liên tục.",
@@ -344,7 +486,14 @@
     "ten": "Đào Hồng Hỷ Hội",
     "nhom": "cat_cach",
     "dieuKien": {
-      "tamPhuongStarsMatchAtLeast": { "stars": ["Đào Hoa", "Hồng Loan", "Thiên Hỷ"], "minCount": 2 },
+      "tamPhuongStarsMatchAtLeast": {
+        "stars": [
+          "Đào Hoa",
+          "Hồng Loan",
+          "Thiên Hỷ"
+        ],
+        "minCount": 2
+      },
       "motaDieuKien": "Hội tụ từ 2 sao trở lên trong bộ Đào Hoa, Hồng Loan, Thiên Hỷ tại Tam Phương Tứ Chính cung Mệnh."
     },
     "luanGiai": "Nhân duyên tốt đẹp, phong thái duyên dáng, có gu thẩm mỹ và thường gặp tin vui trong giao tế, nghệ thuật, hôn nhân.",
@@ -357,7 +506,10 @@
     "ten": "Cô Quả Nhập Phu Thê",
     "nhom": "hung_cach",
     "dieuKien": {
-      "phuTheStarsAny": ["Cô Thần", "Quả Tú"],
+      "phuTheStarsAny": [
+        "Cô Thần",
+        "Quả Tú"
+      ],
       "motaDieuKien": "Cung Phu Thê có Cô Thần hoặc Quả Tú tọa thủ."
     },
     "luanGiai": "Đời sống hôn nhân có xu hướng kết hôn muộn, hoặc hai vợ chồng giữ khoảng cách tâm lý nhất định và đề cao tính độc lập.",
