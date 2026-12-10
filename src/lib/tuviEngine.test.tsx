@@ -329,3 +329,79 @@ test('Lưới xuất đủ thông tin và điều khiển nền sáng/tối', ()
     assert.ok(html.includes('data-chart-canvas'));
   }
 });
+
+test('Nữ 16/11/2007 giờ Thìn, năm 2026 — đủ Hoa Cái, Kiếp Sát, Lưu Khốc và Lưu Hư', () => {
+  const chart = generateTuViChart(femaleInput);
+  const expected = [
+    { name: 'Hoa Cái', branch: 'Mùi', column: 'leftStars', element: 'Kim', polarity: 'cat', yearly: false },
+    { name: 'Kiếp Sát', branch: 'Thân', column: 'rightStars', element: 'Hỏa', polarity: 'hung', yearly: false },
+    { name: 'L. Thiên Khốc', branch: 'Tý', column: 'rightStars', element: 'Kim', polarity: 'hung', yearly: true },
+    { name: 'L. Thiên Hư', branch: 'Tý', column: 'rightStars', element: 'Thủy', polarity: 'hung', yearly: true },
+  ] as const;
+
+  for (const { name, branch, column, element, polarity, yearly } of expected) {
+    const palace = chart.palaces.find(p => p.earthlyBranch === branch)!;
+    const star = palace[column].find(s => s.name === name);
+    assert.ok(star, `${name} phải ở ${branch}, ${column}`);
+    assert.equal(star.element, element, name);
+    assert.equal(star.polarity, polarity, name);
+    assert.equal(star.isYearly, yearly, name);
+    assert.equal(chart.palaces.flatMap(allStars).filter(s => s.name === name).length, 1, `${name} bị trùng`);
+
+    // Each star must reach the actual palace renderer, including when natal and
+    // annual versions share a palace or when the library also supplies Hoa Cái.
+    const html = renderToStaticMarkup(<PalaceCard palace={palace} relationRole={null}
+      isPinned={false} onSelect={() => {}} onHover={() => {}} />);
+    assert.ok(html.includes(name), `${name} phải xuất hiện trên lá số`);
+  }
+
+  const raw = astro.bySolar('2007-11-16', 4, 'female', true, 'vi-VN');
+  assert.ok(raw.palaces.some(p => p.adjectiveStars.some(s => s.name === 'Hoa Cái')));
+});
+
+test('Hoa Cái và Kiếp Sát đúng tam hợp của cả 12 chi, mỗi sao an một lần', () => {
+  const positions = [
+    ['Tý', 'Thìn', 'Tỵ'], ['Sửu', 'Sửu', 'Dần'],
+    ['Dần', 'Tuất', 'Hợi'], ['Mão', 'Mùi', 'Thân'],
+    ['Thìn', 'Thìn', 'Tỵ'], ['Tỵ', 'Sửu', 'Dần'],
+    ['Ngọ', 'Tuất', 'Hợi'], ['Mùi', 'Mùi', 'Thân'],
+    ['Thân', 'Thìn', 'Tỵ'], ['Dậu', 'Sửu', 'Dần'],
+    ['Tuất', 'Tuất', 'Hợi'], ['Hợi', 'Mùi', 'Thân'],
+  ];
+
+  positions.forEach(([birthBranch, hoaCaiBranch, kiepSatBranch], offset) => {
+    const chart = generateTuViChart({ ...femaleInput, calendarType: 'lunar', year: 2008 + offset, month: 10, day: 7 });
+    assert.equal(chart.thienBan.yearlyCanChi.split(' ')[1], birthBranch);
+    for (const [name, column, branch] of [
+      ['Hoa Cái', 'leftStars', hoaCaiBranch],
+      ['Kiếp Sát', 'rightStars', kiepSatBranch],
+    ] as const) {
+      const placements = chart.palaces.filter(p => p[column].some(star => star.name === name));
+      assert.deepEqual(placements.map(p => p.earthlyBranch), [branch], `${birthBranch}: ${name}`);
+      assert.equal(chart.palaces.flatMap(allStars).filter(star => star.name === name).length, 1);
+    }
+  });
+});
+
+test('Lưu Thiên Khốc nghịch và Lưu Thiên Hư thuận từ Ngọ, đủ 12 chi năm xem', () => {
+  const positions = [
+    ['Tý', 'Ngọ', 'Ngọ'], ['Sửu', 'Tỵ', 'Mùi'],
+    ['Dần', 'Thìn', 'Thân'], ['Mão', 'Mão', 'Dậu'],
+    ['Thìn', 'Dần', 'Tuất'], ['Tỵ', 'Sửu', 'Hợi'],
+    ['Ngọ', 'Tý', 'Tý'], ['Mùi', 'Hợi', 'Sửu'],
+    ['Thân', 'Tuất', 'Dần'], ['Dậu', 'Dậu', 'Mão'],
+    ['Tuất', 'Thân', 'Thìn'], ['Hợi', 'Mùi', 'Tỵ'],
+  ];
+
+  positions.forEach(([viewBranch, khocBranch, huBranch], offset) => {
+    const chart = generateTuViChart({ ...femaleInput, viewYear: 2020 + offset });
+    assert.equal(chart.thienBan.viewYearCanChi.split(' ')[1], viewBranch);
+    for (const [name, branch] of [['L. Thiên Khốc', khocBranch], ['L. Thiên Hư', huBranch]]) {
+      const placements = chart.palaces.filter(p => p.rightStars.some(star => star.name === name));
+      assert.deepEqual(placements.map(p => p.earthlyBranch), [branch], `${viewBranch}: ${name}`);
+      assert.equal(chart.palaces.flatMap(allStars).filter(star => star.name === name).length, 1);
+      assert.ok(placements[0].rightStars.find(star => star.name === name)?.isYearly);
+      assert.ok(placements[0].yearlyStars.includes(name.slice(3)));
+    }
+  });
+});
