@@ -109,18 +109,18 @@ export interface PalaceInterpretation {
   narrative: StructuredNarrative;
 }
 
+function getNatalStars(palace: PalaceView): StarView[] {
+  return [...palace.majorStars, ...palace.leftStars, ...palace.rightStars].filter(star => !star.isYearly);
+}
+
 function getAllStarNamesInPalace(p: PalaceView): Set<string> {
-  return new Set([
-    ...p.majorStars.map((s) => s.name),
-    ...p.leftStars.map((s) => s.name),
-    ...p.rightStars.map((s) => s.name),
-  ]);
+  return new Set(getNatalStars(p).map(star => star.name));
 }
 
 function getAllMutagensInPalaces(palaces: PalaceView[]): Set<string> {
   const res = new Set<string>();
   for (const p of palaces) {
-    for (const s of [...p.majorStars, ...p.leftStars, ...p.rightStars]) {
+    for (const s of getNatalStars(p)) {
       if (s.mutagen) res.add(s.mutagen);
     }
   }
@@ -231,7 +231,7 @@ function detectCachCuc(chart: TuViChartData): Array<CachCucRule> {
     }
 
     if (ok && c.requireDuongDaGiapKy) {
-      const menhHasKy = [...menh.majorStars, ...menh.leftStars, ...menh.rightStars].some((s) => s.mutagen === 'Kỵ');
+      const menhHasKy = getNatalStars(menh).some((s) => s.mutagen === 'Kỵ');
       const prev = chart.palaces[(menh.index + 11) % 12];
       const next = chart.palaces[(menh.index + 1) % 12];
       const flanking = new Set([...getAllStarNamesInPalace(prev), ...getAllStarNamesInPalace(next)]);
@@ -260,7 +260,7 @@ function rawPalaceDelta(palace: PalaceView): number {
     }
   }
 
-  for (const s of [...palace.leftStars, ...palace.rightStars]) {
+  for (const s of [...palace.leftStars, ...palace.rightStars].filter(star => !star.isYearly)) {
     const coef = s.brightnessShort ? s.heSo : 1;
     delta += s.diemCatHung * coef * 1.6;
     if (s.mutagen) {
@@ -292,7 +292,7 @@ function computePalaceScore(chart: TuViChartData, palace: PalaceView): number {
 
 function extractTuHoaForPalace(palace: PalaceView) {
   const impacts: Array<{ starName: string; mutagen: string; text: string }> = [];
-  for (const s of [...palace.majorStars, ...palace.leftStars, ...palace.rightStars]) {
+  for (const s of getNatalStars(palace)) {
     if (!s.mutagen) continue;
     const entry = tuHoaDict[s.mutagen];
     const palaceText = entry?.cung[palace.name];
@@ -491,7 +491,7 @@ export function interpretPalace(chart: TuViChartData, palaceIndex: number): Pala
         .filter((item): item is NonNullable<typeof item> => item !== null)
     : [];
 
-  const allAux = [...palace.leftStars, ...palace.rightStars];
+  const allAux = [...palace.leftStars, ...palace.rightStars].filter(star => !star.isYearly);
   const notableMinorInterpretations = allAux
     .map((star) => {
       const entry = minorStarsDict[star.name];
@@ -500,8 +500,8 @@ export function interpretPalace(chart: TuViChartData, palaceIndex: number): Pala
     .filter((item): item is NonNullable<typeof item> => item !== null);
 
   const tuHoaImpacts = extractTuHoaForPalace(palace);
-  const catCount = palace.leftStars.length + palace.majorStars.filter((s) => s.mutagen && s.mutagen !== 'Kỵ').length;
-  const hungCount = palace.rightStars.length + palace.majorStars.filter((s) => s.mutagen === 'Kỵ').length;
+  const catCount = palace.leftStars.filter(star => !star.isYearly && star.polarity === 'cat').length + palace.majorStars.filter((s) => s.mutagen && s.mutagen !== 'Kỵ').length;
+  const hungCount = palace.rightStars.filter(star => !star.isYearly).length + palace.majorStars.filter((s) => s.mutagen === 'Kỵ').length;
 
   let synthesis = '';
   if (isVoChinhDieu) {
@@ -731,7 +731,7 @@ export function generateFortuneReport(chart: TuViChartData): FortuneReport {
   const mutagenImpacts = chart.thienBan.yearlyMutagen.map((m) => {
     const hostPalace =
       chart.palaces.find((p) =>
-        [...p.majorStars, ...p.leftStars, ...p.rightStars].some((s) => s.name === m.star)
+        getNatalStars(p).some((s) => s.name === m.star)
       ) ?? yearlyPalace;
 
     const tuHoaInfo = tuHoaDict[m.mutagen];

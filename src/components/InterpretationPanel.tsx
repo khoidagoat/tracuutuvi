@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
   AlertTriangle,
@@ -141,7 +141,7 @@ export default function InterpretationPanel({
   onSelectPalace,
   requestedTab,
 }: InterpretationPanelProps) {
-  const [activeTab, setActiveTab] = useState<TabId>('overview');
+  const [activeTab, setActiveTab] = useState<TabId>(requestedTab?.tab ?? 'overview');
   const [palaceViewMode, setPalaceViewMode] = useState<'single' | 'all12'>('single');
   const [dictSearch, setDictSearch] = useState('');
 
@@ -150,17 +150,13 @@ export default function InterpretationPanel({
   const [isStreamingAi, setIsStreamingAi] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (requestedTab) {
-      setActiveTab(requestedTab.tab);
-    }
-  }, [requestedTab]);
-
-  // Reset AI stream output when switching person chart
-  useEffect(() => {
-    setAiStreamText('');
-    setAiError(null);
-  }, [chart]);
+  const [lastRequestedTab, setLastRequestedTab] = useState(requestedTab);
+  if (requestedTab !== lastRequestedTab) {
+    setLastRequestedTab(requestedTab);
+    if (requestedTab) setActiveTab(requestedTab.tab);
+  }
+  const streamController = useRef<AbortController | null>(null);
+  useEffect(() => () => streamController.current?.abort(), []);
 
   const palaceInsight = useMemo(
     () => interpretPalace(chart, selectedPalaceIndex),
@@ -202,6 +198,9 @@ export default function InterpretationPanel({
   }, [dictSearch, minorDict]);
 
   const handleRunAiStream = async () => {
+    streamController.current?.abort();
+    const controller = new AbortController();
+    streamController.current = controller;
     setIsStreamingAi(true);
     setAiStreamText('');
     setAiError(null);
@@ -209,6 +208,7 @@ export default function InterpretationPanel({
     try {
       const selected = chart.palaces[selectedPalaceIndex] ?? chart.palaces[chart.soulPalaceIndex];
       const res = await fetch('/api/interpret', {
+        signal: controller.signal,
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -260,6 +260,7 @@ export default function InterpretationPanel({
         setAiStreamText((prev) => prev + chunk);
       }
     } catch (err) {
+      if (controller.signal.aborted) return;
       setAiError(err instanceof Error ? err.message : 'Không thể kết nối luồng luận giải.');
     } finally {
       setIsStreamingAi(false);

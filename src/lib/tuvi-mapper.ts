@@ -82,11 +82,16 @@ const ALL_STARS: RawMappingStar[] = [
 ];
 
 const ALIAS_INDEX = new Map<string, RawMappingStar>();
+// Keep canonical Vietnamese names authoritative, even when aliases collide across cycles.
+for (const star of ALL_STARS) {
+  for (const alias of star.iztroAliases ?? []) {
+    if (!ALIAS_INDEX.has(alias.trim().toLowerCase())) {
+      ALIAS_INDEX.set(alias.trim().toLowerCase(), star);
+    }
+  }
+}
 for (const star of ALL_STARS) {
   ALIAS_INDEX.set(star.tenVN.trim().toLowerCase(), star);
-  for (const alias of star.iztroAliases ?? []) {
-    ALIAS_INDEX.set(alias.trim().toLowerCase(), star);
-  }
 }
 
 const FALLBACK_BRIGHTNESS_TO_CODE: Record<string, DacHamCode> = {
@@ -99,7 +104,7 @@ const FALLBACK_BRIGHTNESS_TO_CODE: Record<string, DacHamCode> = {
   Hãm: 'H',
 };
 
-const TUAN_TRIET_IDS = new Set(['tuan_khong', 'triet_lo']);
+const TUAN_TRIET_IDS = new Set(['tuan', 'triet', 'tuan_khong', 'triet_lo']);
 
 /**
  * Look up a star from `iztro-vn-mapping.json` by any iztro alias or Vietnamese name,
@@ -127,14 +132,14 @@ export function mapIztroStar(
       hexDark: colors.hexDark,
       hexLight: colors.hexLight,
       tailwindColor: colors.tailwind,
-      loaiSao: isHung ? 'sat_tinh' : 'cat_tinh',
+      loaiSao: isHung ? 'sat_tinh' : 'trung_tinh',
       diemCoBan: 0,
-      diemCatHung: isHung ? -1 : 1,
+      diemCatHung: isHung ? -1 : 0,
       dacHamCode: code,
       dacHamLabel: dacMeta?.label ?? '',
       heSo: dacMeta?.heSo ?? 1,
       tuKhoa: [],
-      isCat: !isHung,
+      isCat: false,
       isHung,
       isTuanTriet: false,
     };

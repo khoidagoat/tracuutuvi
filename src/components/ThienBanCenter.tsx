@@ -7,9 +7,10 @@ import { getElementColorClass, getMutagenBadgeStyle } from '@/lib/tuviInterprete
 
 interface ThienBanCenterProps {
   thienBan: ThienBanSummary;
+  connections?: React.ReactNode;
 }
 
-export default function ThienBanCenter({ thienBan }: ThienBanCenterProps) {
+export default function ThienBanCenter({ thienBan, connections }: ThienBanCenterProps) {
   const menhEl = getElementColorClass(thienBan.napAmElement);
   const cucEl = getElementColorClass(thienBan.cucElement);
 
@@ -20,8 +21,10 @@ export default function ThienBanCenter({ thienBan }: ThienBanCenterProps) {
       <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-amber-500/5 blur-2xl" />
       <div className="pointer-events-none absolute -left-10 -bottom-10 h-36 w-36 rounded-full bg-indigo-500/10 blur-2xl" />
 
+      {connections}
+
       {/* Header */}
-      <div className="relative text-center border-b border-amber-500/20 pb-3">
+      <div className="relative z-10 text-center border-b border-amber-500/20 pb-3">
         <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-500/10 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-amber-300">
           <Compass className="h-3 w-3" />
           <span>Thiên Bàn Tử Vi</span>
@@ -42,7 +45,7 @@ export default function ThienBanCenter({ thienBan }: ThienBanCenterProps) {
       </div>
 
       {/* Body rows */}
-      <div className="relative my-3 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-xs">
+      <div className="relative z-10 my-3 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-xs">
         <div className="space-y-1.5">
           <div className="flex justify-between gap-2 border-b border-slate-800/70 pb-1">
             <span className="text-slate-400">Dương lịch:</span>
@@ -61,10 +64,17 @@ export default function ThienBanCenter({ thienBan }: ThienBanCenterProps) {
               {thienBan.timeLabel} ({thienBan.timeRange})
             </span>
           </div>
-          <div className="flex justify-between gap-2 border-b border-slate-800/70 pb-1">
-            <span className="text-slate-400">Can Chi:</span>
-            <span className="font-medium text-emerald-300 text-right">{thienBan.yearlyCanChi}</span>
-          </div>
+          <dl className="grid grid-cols-2 gap-1 rounded border border-amber-500/20 bg-[#080e1c]/85 p-2" aria-label="Tứ Trụ Can Chi">
+            {([
+              ['Năm', thienBan.fourPillars.year], ['Tháng', thienBan.fourPillars.month],
+              ['Ngày', thienBan.fourPillars.day], ['Giờ', thienBan.fourPillars.hour],
+            ]).map(([label, value]) => (
+              <div key={label}>
+                <dt className="text-[10px] text-slate-400" title={label === 'Tháng' ? 'Can Chi tháng âm lịch' : undefined}>{label}</dt>
+                <dd className="font-semibold text-emerald-200">{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
         <div className="space-y-1.5">
@@ -92,7 +102,7 @@ export default function ThienBanCenter({ thienBan }: ThienBanCenterProps) {
       </div>
 
       {/* Footer: Quan hệ Mệnh Cục + Xem hạn năm */}
-      <div className="relative space-y-2 border-t border-amber-500/20 pt-2.5 text-[11px]">
+      <div className="relative z-10 space-y-2 border-t border-amber-500/20 pt-2.5 text-[11px]">
         <div className="flex flex-wrap items-center justify-between gap-1 text-slate-300">
           <span className="text-slate-400">{thienBan.yinYangNote}</span>
           <span className="text-amber-300 font-medium">{thienBan.elementRelation}</span>

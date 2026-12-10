@@ -42,6 +42,7 @@ export interface StarView {
   mutagen: MutagenLabel;
   polarity: 'cat' | 'hung' | 'neutral';
   isTuanTriet?: boolean;
+  isYearly?: boolean;
 }
 
 export interface PalaceView {
@@ -64,6 +65,8 @@ export interface PalaceView {
   decadalRange: [number, number];
   decadalStart: number;
   ages: number[];
+  minorFortuneBranch: string;
+  monthlyFortune: number;
   isCurrentDecadal: boolean;
   isYearlyPalace: boolean; // Lưu Niên (Thái Tuế năm xem)
   isAgePalace: boolean; // Tiểu Hạn năm xem
@@ -80,6 +83,8 @@ export interface ThienBanSummary {
   lunarDay: number;
   isLeapMonth: boolean;
   chineseDateText: string;
+  fourPillars: { year: string; month: string; day: string; hour: string };
+  decadalDirection: 1 | -1;
   yearlyCanChi: string;
   timeLabel: string;
   timeRange: string;

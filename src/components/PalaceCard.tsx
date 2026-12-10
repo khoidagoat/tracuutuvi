@@ -36,7 +36,7 @@ function StarRow({
         align === 'right' ? 'justify-end text-right' : 'justify-start text-left'
       }`}
     >
-      <span style={{ color: star.hexDark }} className="truncate hover:underline">
+      <span style={{ color: star.hexDark }} className={`hover:underline ${star.isYearly ? 'italic underline decoration-dotted underline-offset-2' : ''}`}>
         {star.name}
       </span>
       {star.brightnessShort && (
@@ -56,7 +56,6 @@ function StarRow({
 export default function PalaceCard({
   palace,
   relationRole,
-  isPinned,
   onSelect,
   onHover,
   onInspectStar,
@@ -90,7 +89,7 @@ export default function PalaceCard({
         }
       }}
       aria-label={`Cung ${palace.name} tại ${palace.canChi}`}
-      className={`group relative flex flex-col justify-between rounded-xl border p-2 sm:p-2.5 text-left transition-all duration-150 cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
+      className={`group relative h-full flex flex-col justify-between rounded-xl border p-2 sm:p-2.5 text-left transition-all duration-150 cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
         compact ? 'min-h-[210px]' : 'min-h-[205px] lg:min-h-[225px]'
       } ${borderClass}`}
     >
@@ -111,33 +110,17 @@ export default function PalaceCard({
             </span>
             {palace.isBodyPalace && (
               <span className="rounded bg-amber-500/25 border border-amber-400/50 px-1 py-0 text-[9px] font-semibold text-amber-200">
-                THÂN
+                {'<THÂN>'}
               </span>
             )}
           </div>
 
-          <div className="shrink-0 flex items-center gap-1">
-            {relationRole === 'target' && (
-              <span className="rounded bg-amber-400 px-1.5 py-0.5 text-[9px] font-bold text-slate-950">
-                {isPinned ? 'Đang chọn' : 'Bản cung'}
-              </span>
-            )}
-            {relationRole === 'opposite' && (
-              <span className="rounded bg-rose-500/25 border border-rose-400/50 px-1 py-0.5 text-[9px] font-semibold text-rose-200">
-                Xung chiếu
-              </span>
-            )}
-            {relationRole === 'triad' && (
-              <span className="rounded bg-amber-500/20 border border-amber-400/40 px-1 py-0.5 text-[9px] font-semibold text-amber-200">
-                Tam hợp
-              </span>
-            )}
-            {!relationRole && palace.isOriginalPalace && (
-              <span className="rounded bg-indigo-500/20 border border-indigo-400/40 px-1 py-0 text-[9px] text-indigo-200">
-                Lai Nhân
-              </span>
-            )}
-          </div>
+          <span
+            className={`shrink-0 font-mono text-sm font-bold ${palace.isCurrentDecadal ? 'rounded bg-amber-400 px-1 text-slate-950' : 'text-amber-200'}`}
+            title={`Đại vận ${palace.decadalStart}–${palace.decadalRange[1]} tuổi`}
+          >
+            {palace.decadalStart}
+          </span>
         </div>
 
         {/* Chính tinh */}
@@ -187,7 +170,7 @@ export default function PalaceCard({
         {/* 2 Cột: Cát tinh bên trái | Hung/Sát tinh bên phải */}
         <div className="mt-1.5 grid grid-cols-2 gap-1.5 border-t border-slate-800/80 pt-1.5">
           <div className="space-y-0.5">
-            {palace.leftStars.slice(0, 6).map((star) => (
+            {palace.leftStars.map((star) => (
               <StarRow
                 key={star.name}
                 star={star}
@@ -195,13 +178,11 @@ export default function PalaceCard({
                 onClick={(e) => handleStarClick(e, star)}
               />
             ))}
-            {palace.leftStars.length > 6 && (
-              <div className="text-[10px] text-emerald-300/70">+{palace.leftStars.length - 6} cát tinh</div>
-            )}
+
           </div>
 
           <div className="space-y-0.5">
-            {palace.rightStars.slice(0, 6).map((star) => (
+            {palace.rightStars.map((star) => (
               <StarRow
                 key={star.name}
                 star={star}
@@ -209,50 +190,21 @@ export default function PalaceCard({
                 onClick={(e) => handleStarClick(e, star)}
               />
             ))}
-            {palace.rightStars.length > 6 && (
-              <div className="text-[10px] text-rose-300/70 text-right">
-                +{palace.rightStars.length - 6} sát tinh
-              </div>
-            )}
+
           </div>
         </div>
       </div>
 
-      {/* Footer: Tuần/Triệt, Vòng Trường Sinh, Lưu Niên/Đại Hạn */}
-      <div className="mt-2 pt-1.5 border-t border-amber-500/15 flex items-center justify-between gap-1 text-[10px]">
-        <div className="flex items-center gap-1 flex-wrap">
-          <span className="text-slate-400 font-medium">{palace.changsheng12}</span>
-          {palace.tuanTrietBadges.map((b) => (
-            <span
-              key={b}
-              className="rounded bg-slate-950 border border-amber-400/50 px-1 py-0 text-[9px] font-bold text-amber-300"
-            >
-              {b}
-            </span>
-          ))}
-          {palace.isYearlyPalace && (
-            <span className="rounded bg-emerald-500/20 border border-emerald-400/50 px-1 py-0 text-[9px] font-semibold text-emerald-300">
-              Lưu Niên
-            </span>
-          )}
-          {palace.isAgePalace && (
-            <span className="rounded bg-sky-500/20 border border-sky-400/50 px-1 py-0 text-[9px] font-semibold text-sky-300">
-              Tiểu Hạn
-            </span>
-          )}
-        </div>
-
-        <div
-          className={`shrink-0 font-mono font-semibold px-1.5 py-0.5 rounded ${
-            palace.isCurrentDecadal
-              ? 'bg-amber-400/25 text-amber-200 border border-amber-400/50'
-              : 'text-amber-300/80'
-          }`}
-          title={`Đại vận từ ${palace.decadalRange[0]} đến ${palace.decadalRange[1]} tuổi`}
-        >
-          {palace.decadalRange[0]}–{palace.decadalRange[1]}
-        </div>
+      <div className="mt-2 grid grid-cols-3 items-center gap-1 border-t border-amber-500/20 pt-1.5 text-[11px]">
+        <span title="Chi năm ứng với Tiểu Hạn tại cung này" className={palace.isAgePalace ? 'font-bold text-sky-300' : 'text-slate-400'}>
+          {palace.minorFortuneBranch}
+        </span>
+        <strong className="text-center text-amber-100">{palace.changsheng12}</strong>
+        <span className="text-right text-slate-300" title="Nguyệt Hạn">Th.{palace.monthlyFortune}</span>
       </div>
+      {compact && palace.tuanTrietBadges.length > 0 && (
+        <div className="mt-1 text-center text-xs font-bold text-amber-200">{palace.tuanTrietBadges.join(' - ').toUpperCase()}</div>
+      )}
     </div>
   );
 }

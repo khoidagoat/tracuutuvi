@@ -202,8 +202,8 @@ const PrintableReport = forwardRef<HTMLDivElement, PrintableReportProps>(functio
                 <p className="text-[11px] text-slate-600">
                   <strong>Chính tinh:</strong>{' '}
                   {item.palace.majorStars.map((s) => `${s.name}${s.brightnessShort ? `(${s.brightnessShort})` : ''}${s.mutagen ? ` Hóa ${s.mutagen}` : ''}`).join(', ') || 'Vô Chính Diệu'}{' '}
-                  | <strong>Cát tinh:</strong> {item.palace.leftStars.slice(0, 6).map((s) => s.name).join(', ') || 'Ít'}{' '}
-                  | <strong>Sát tinh:</strong> {item.palace.rightStars.slice(0, 6).map((s) => s.name).join(', ') || 'Ít'}
+                  | <strong>Cát tinh:</strong> {item.palace.leftStars.map((s) => s.name).join(', ') || 'Ít'}{' '}
+                  | <strong>Sát tinh:</strong> {item.palace.rightStars.map((s) => s.name).join(', ') || 'Ít'}
                 </p>
                 <p className="text-xs text-slate-800 leading-relaxed">{item.synthesis}</p>
                 <div className="grid grid-cols-3 gap-2 text-[11px] pt-1">

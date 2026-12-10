@@ -58,22 +58,24 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
   const printableRef = useRef<HTMLDivElement | null>(null);
   const historyMenuRef = useRef<HTMLDivElement | null>(null);
 
-  // Hydrate URL query params & localStorage saved history on client mount
+  // Read browser storage after hydration and cancel the pending read on unmount.
   useEffect(() => {
-    setSavedCharts(loadSavedCharts());
-
-    const parsedFromUrl = parseInputFromSearch(window.location.search);
-    if (parsedFromUrl) {
-      try {
-        const nextChart = generateTuViChart(parsedFromUrl);
-        setFormInput(parsedFromUrl);
-        setChart(nextChart);
-        setSelectedPalaceIndex(nextChart.soulPalaceIndex);
-        setIsFormCollapsed(true);
-      } catch {
-        // Keep initial sample chart if URL params were malformed
+    const frame = requestAnimationFrame(() => {
+      setSavedCharts(loadSavedCharts());
+      const parsedFromUrl = parseInputFromSearch(window.location.search);
+      if (parsedFromUrl) {
+        try {
+          const nextChart = generateTuViChart(parsedFromUrl);
+          setFormInput(parsedFromUrl);
+          setChart(nextChart);
+          setSelectedPalaceIndex(nextChart.soulPalaceIndex);
+          setIsFormCollapsed(true);
+        } catch {
+          // Keep the sample chart when shared input cannot be calculated.
+        }
       }
-    }
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   // Close history dropdown on outside click
@@ -356,6 +358,7 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
         />
 
         <InterpretationPanel
+          key={JSON.stringify(chart.thienBan)}
           chart={chart}
           overview={overview}
           fortune={fortune}

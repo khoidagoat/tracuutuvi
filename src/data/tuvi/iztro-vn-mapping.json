@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "standard": "Tử Vi Việt Nam (Tử Vi Đẩu Số Tân Biên - Thái Thứ Lang & hệ thống lasotuvi)",
     "description": "Bảng ánh xạ tên sao từ thư viện iztro sang chuẩn Tử Vi Việt Nam, kèm Ngũ hành, phân loại Cát/Hung, điểm định lượng cho biểu đồ Radar và ma trận Miếu/Vượng/Đắc/Bình/Hãm theo 12 Địa Chi.",
     "kyHieuDacHam": {
@@ -669,7 +669,7 @@
     },
     {
       "id": "ta_phu",
-      "tenVN": "Tả Phụ",
+      "tenVN": "Tả Phù",
       "iztroAliases": [
         "Tả Phụ",
         "Tả Phù",
@@ -1259,7 +1259,8 @@
       "iztroAliases": [
         "Phượng Các",
         "鳳閣",
-        "凤阁"
+        "凤阁",
+        "Phụng Các"
       ],
       "nguHanh": "Thổ",
       "loaiSao": "cat_tinh",
@@ -1388,7 +1389,8 @@
       "iztroAliases": [
         "Thai Phụ",
         "台輔",
-        "台辅"
+        "台辅",
+        "Đài Phụ"
       ],
       "nguHanh": "Kim",
       "loaiSao": "cat_tinh",
@@ -1735,7 +1737,9 @@
         "Tuần",
         "Tuần Không",
         "Tuần Trung Không Vong",
-        "旬空"
+        "旬空",
+        "Tuần Trung",
+        "Không Vong"
       ],
       "nguHanh": "Hỏa",
       "loaiSao": "dac_biet",
@@ -1764,6 +1768,215 @@
         "Chuyển biến mạnh trước 30 tuổi",
         "Hóa giải Sát tinh"
       ]
+    },
+    {
+      "tenVN": "Thiên La",
+      "iztroAliases": [
+        "Thiên La",
+        "天羅"
+      ],
+      "nguHanh": "Thổ",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1,
+      "tuKhoa": []
+    },
+    {
+      "tenVN": "Địa Võng",
+      "iztroAliases": [
+        "Địa Võng",
+        "地網"
+      ],
+      "nguHanh": "Thổ",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1,
+      "tuKhoa": []
+    },
+    {
+      "tenVN": "Thiên Thương",
+      "iztroAliases": [
+        "Thiên Thương",
+        "天傷"
+      ],
+      "nguHanh": "Thổ",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1.5,
+      "tuKhoa": []
+    },
+    {
+      "tenVN": "Thiên Sứ",
+      "iztroAliases": [
+        "Thiên Sứ",
+        "天使"
+      ],
+      "nguHanh": "Thủy",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1.5,
+      "tuKhoa": []
+    },
+    {
+      "tenVN": "Thiên Vu",
+      "iztroAliases": [
+        "Thiên Vu",
+        "天巫"
+      ],
+      "nguHanh": "Thủy",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 1,
+      "tuKhoa": []
+    },
+    {
+      "tenVN": "Thiên Nguyệt",
+      "iztroAliases": [
+        "Thiên Nguyệt",
+        "天月"
+      ],
+      "nguHanh": "Thủy",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1,
+      "tuKhoa": []
+    },
+    {
+      "tenVN": "Âm Sát",
+      "iztroAliases": [
+        "Âm Sát",
+        "陰煞"
+      ],
+      "nguHanh": "Thổ",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1,
+      "tuKhoa": []
+    },
+    {
+      "tenVN": "Phá Toái",
+      "iztroAliases": [
+        "Phá Toái",
+        "破碎"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1.5,
+      "tuKhoa": []
+    },
+    {
+      "tenVN": "Niên Giải",
+      "iztroAliases": [
+        "Niên Giải",
+        "年解"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 1.5,
+      "tuKhoa": []
+    },
+    {
+      "tenVN": "Tướng Tinh",
+      "iztroAliases": [
+        "Tướng Tinh",
+        "將星"
+      ],
+      "nguHanh": "Mộc",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 1,
+      "tuKhoa": []
+    },
+    {
+      "tenVN": "Phan Án",
+      "iztroAliases": [
+        "Phan Án",
+        "攀鞍"
+      ],
+      "nguHanh": "Mộc",
+      "loaiSao": "cat_tinh",
+      "diemCatHung": 1,
+      "tuKhoa": []
+    },
+    {
+      "tenVN": "Tuế Dịch",
+      "iztroAliases": [
+        "Tuế Dịch",
+        "歲驛"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "trung_tinh",
+      "diemCatHung": 0,
+      "tuKhoa": []
+    },
+    {
+      "tenVN": "Tức Thần",
+      "iztroAliases": [
+        "Tức Thần",
+        "息神"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1,
+      "tuKhoa": []
+    },
+    {
+      "tenVN": "Tai Sát",
+      "iztroAliases": [
+        "Tai Sát",
+        "災煞"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1,
+      "tuKhoa": []
+    },
+    {
+      "tenVN": "Thiên Sát",
+      "iztroAliases": [
+        "Thiên Sát",
+        "天煞"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1,
+      "tuKhoa": []
+    },
+    {
+      "tenVN": "Chỉ Bối",
+      "iztroAliases": [
+        "Chỉ Bối",
+        "指背"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1,
+      "tuKhoa": []
+    },
+    {
+      "tenVN": "Hàm Trì",
+      "iztroAliases": [
+        "Hàm Trì",
+        "咸池"
+      ],
+      "nguHanh": "Thủy",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1,
+      "tuKhoa": []
+    },
+    {
+      "tenVN": "Nguyệt Sát",
+      "iztroAliases": [
+        "Nguyệt Sát",
+        "月煞"
+      ],
+      "nguHanh": "Thổ",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1,
+      "tuKhoa": []
+    },
+    {
+      "tenVN": "Vong Thần",
+      "iztroAliases": [
+        "Vong Thần",
+        "亡神"
+      ],
+      "nguHanh": "Hỏa",
+      "loaiSao": "sat_tinh",
+      "diemCatHung": -1,
+      "tuKhoa": []
     }
   ],
   "vongThaiTue": [
@@ -1772,7 +1985,8 @@
       "iztroAliases": [
         "Thái Tuế",
         "歲建",
-        "太歲"
+        "太歲",
+        "Tuế Kiện"
       ],
       "nguHanh": "Hỏa",
       "diemCatHung": 1
@@ -1801,7 +2015,8 @@
       "iztroAliases": [
         "Thiếu Âm",
         "Quán Sách",
-        "貫索"
+        "貫索",
+        "Quán Tác"
       ],
       "nguHanh": "Thủy",
       "diemCatHung": 1
@@ -1819,7 +2034,6 @@
       "tenVN": "Tử Phù",
       "iztroAliases": [
         "Tử Phù",
-        "Tiểu Hao",
         "死符"
       ],
       "nguHanh": "Hỏa",
@@ -1856,7 +2070,6 @@
       "tenVN": "Phúc Đức",
       "iztroAliases": [
         "Phúc Đức",
-        "Thiên Đức",
         "福德"
       ],
       "nguHanh": "Thổ",
@@ -1875,7 +2088,6 @@
       "tenVN": "Trực Phù",
       "iztroAliases": [
         "Trực Phù",
-        "Bệnh Phù",
         "病符"
       ],
       "nguHanh": "Hỏa",

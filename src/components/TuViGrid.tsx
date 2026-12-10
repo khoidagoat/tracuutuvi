@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Download, FileText, Grid, LayoutList, Loader2, Sparkles, X } from 'lucide-react';
 import type { PalaceView, StarView, TuViChartData } from '@/lib/tuviTypes';
 import { getSurroundedIndices } from '@/lib/tuviEngine';
+import { PALACE_GRID } from '@/lib/tuviRules';
 import { NGU_HANH_COLORS } from '@/lib/tuvi-mapper';
 import minorStarsRaw from '@/data/tuvi/minorStars.json';
 import PalaceCard, { type RelationRole } from './PalaceCard';
@@ -21,31 +22,13 @@ interface TuViGridProps {
   isExportingPdf?: boolean;
 }
 
-const GRID_PLACEMENT: Array<{
-  palaceIndex: number;
-  gridClass: string;
-  anchor: [number, number];
-}> = [
-  { palaceIndex: 3, gridClass: 'col-start-1 row-start-1', anchor: [100, 100] },
-  { palaceIndex: 4, gridClass: 'col-start-2 row-start-1', anchor: [150, 100] },
-  { palaceIndex: 5, gridClass: 'col-start-3 row-start-1', anchor: [250, 100] },
-  { palaceIndex: 6, gridClass: 'col-start-4 row-start-1', anchor: [300, 100] },
-
-  { palaceIndex: 2, gridClass: 'col-start-1 row-start-2', anchor: [100, 150] },
-  { palaceIndex: 7, gridClass: 'col-start-4 row-start-2', anchor: [300, 150] },
-
-  { palaceIndex: 1, gridClass: 'col-start-1 row-start-3', anchor: [100, 250] },
-  { palaceIndex: 8, gridClass: 'col-start-4 row-start-3', anchor: [300, 250] },
-
-  { palaceIndex: 0, gridClass: 'col-start-1 row-start-4', anchor: [100, 300] },
-  { palaceIndex: 11, gridClass: 'col-start-2 row-start-4', anchor: [150, 300] },
-  { palaceIndex: 10, gridClass: 'col-start-3 row-start-4', anchor: [250, 300] },
-  { palaceIndex: 9, gridClass: 'col-start-4 row-start-4', anchor: [300, 300] },
-];
-
-const ANCHOR_BY_INDEX: Record<number, [number, number]> = Object.fromEntries(
-  GRID_PLACEMENT.map((item) => [item.palaceIndex, item.anchor])
-);
+const GRID_PLACEMENT = PALACE_GRID.map(({ index, row, col }) => ({
+  palaceIndex: index,
+  style: { gridColumnStart: col + 1, gridRowStart: row + 1 },
+  // Anchors lie on the inner border of the twelve palaces.
+  anchor: [Math.max(100, Math.min(300, col * 100 + 50)), Math.max(100, Math.min(300, row * 100 + 50))],
+}));
+const ANCHOR_BY_INDEX = Object.fromEntries(GRID_PLACEMENT.map(item => [item.palaceIndex, item.anchor]));
 
 const ELEMENT_LEGEND: Array<{ name: keyof typeof NGU_HANH_COLORS }> = [
   { name: 'Kim' },
@@ -94,13 +77,21 @@ export default function TuViGrid({
   };
 
   const pTarget = ANCHOR_BY_INDEX[surrounded.target];
-  const pOpposite = ANCHOR_BY_INDEX[surrounded.opposite];
-  const pTriadA = ANCHOR_BY_INDEX[surrounded.triadA];
-  const pTriadB = ANCHOR_BY_INDEX[surrounded.triadB];
+  const connectionTargets = [surrounded.triadA, surrounded.triadB, surrounded.opposite];
+  const boundaryBadges = new Map<string, { x: number; y: number; labels: string[] }>();
+  for (const label of ['Tuần', 'Triệt']) {
+    const cells = PALACE_GRID.filter(cell => chart.palaces[cell.index].tuanTrietBadges.includes(label));
+    if (cells.length !== 2) continue;
+    const x = ((cells[0].col + cells[1].col) / 2 + 0.5) * 25;
+    const y = ((cells[0].row + cells[1].row) / 2 + 0.5) * 25;
+    const key = `${x}-${y}`;
+    const badge = boundaryBadges.get(key) ?? { x, y, labels: [] };
+    badge.labels.push(label.toUpperCase());
+    boundaryBadges.set(key, badge);
+  }
 
   const mobileOrderedPalaces = useMemo(() => {
-    const start = chart.soulPalaceIndex;
-    return Array.from({ length: 12 }, (_, offset) => chart.palaces[(start + offset) % 12]);
+    return [...chart.palaces].sort((a, b) => a.decadalStart - b.decadalStart);
   }, [chart]);
 
   const handleInspectStar = (star: StarView, palace: PalaceView) => {
@@ -240,12 +231,12 @@ export default function TuViGrid({
       <div className={`${mobileMode === 'grid' ? 'block overflow-x-auto pb-2' : 'hidden md:block'}`}>
         <div
           ref={gridCaptureRef}
-          className="relative min-w-[760px] md:min-w-0 grid grid-cols-4 grid-rows-4 gap-2 sm:gap-2.5 rounded-2xl bg-[#070b14] p-2"
+          className="relative min-w-[760px] md:min-w-0 grid grid-cols-4 grid-rows-[repeat(4,minmax(300px,1fr))] gap-2 sm:gap-2.5 rounded-2xl bg-[#070b14] p-2"
         >
-          {GRID_PLACEMENT.map(({ palaceIndex, gridClass }) => {
+          {GRID_PLACEMENT.map(({ palaceIndex, style }) => {
             const palace = chart.palaces[palaceIndex];
             return (
-              <div key={palace.index} className={gridClass}>
+              <div key={palace.index} style={style}>
                 <PalaceCard
                   palace={palace}
                   relationRole={getRelationRole(palace.index)}
@@ -259,46 +250,24 @@ export default function TuViGrid({
           })}
 
           <div className="col-start-2 col-span-2 row-start-2 row-span-2">
-            <ThienBanCenter thienBan={chart.thienBan} />
+            <ThienBanCenter thienBan={chart.thienBan} connections={
+              <svg viewBox="100 100 200 200" preserveAspectRatio="none" aria-hidden="true"
+                className="pointer-events-none absolute inset-0 h-full w-full opacity-35">
+                {connectionTargets.map((index, position) => (
+                  <line key={index} x1={pTarget[0]} y1={pTarget[1]}
+                    x2={ANCHOR_BY_INDEX[index][0]} y2={ANCHOR_BY_INDEX[index][1]}
+                    stroke="#c7a35c" strokeWidth="1" strokeDasharray={position === 2 ? '5 4' : undefined}
+                    vectorEffect="non-scaling-stroke" />
+                ))}
+              </svg>
+            } />
           </div>
-
-          <svg
-            viewBox="0 0 400 400"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full z-20"
-          >
-            <defs>
-              <linearGradient id="tamHopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#fbbf24" stopOpacity="0.65" />
-                <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.45" />
-              </linearGradient>
-            </defs>
-
-            <polygon
-              points={`${pTarget[0]},${pTarget[1]} ${pTriadA[0]},${pTriadA[1]} ${pTriadB[0]},${pTriadB[1]}`}
-              fill="rgba(251, 191, 36, 0.04)"
-              stroke="url(#tamHopGrad)"
-              strokeWidth="1.75"
-              vectorEffect="non-scaling-stroke"
-            />
-
-            <line
-              x1={pTarget[0]}
-              y1={pTarget[1]}
-              x2={pOpposite[0]}
-              y2={pOpposite[1]}
-              stroke="rgba(251, 113, 133, 0.68)"
-              strokeWidth="1.75"
-              strokeDasharray="6 4"
-              vectorEffect="non-scaling-stroke"
-            />
-
-            <circle cx={pTarget[0]} cy={pTarget[1]} r="4" fill="#fbbf24" />
-            <circle cx={pOpposite[0]} cy={pOpposite[1]} r="3.5" fill="#fb7185" />
-            <circle cx={pTriadA[0]} cy={pTriadA[1]} r="3" fill="#f59e0b" />
-            <circle cx={pTriadB[0]} cy={pTriadB[1]} r="3" fill="#f59e0b" />
-          </svg>
+          {[...boundaryBadges.entries()].map(([key, badge]) => (
+            <span key={key} style={{ left: `${badge.x}%`, top: `${badge.y}%` }}
+              className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded border-2 border-amber-200 bg-slate-950 px-2 py-1 text-xs font-extrabold text-amber-100 shadow-lg">
+              {badge.labels.join(' - ')}
+            </span>
+          ))}
         </div>
       </div>
 
