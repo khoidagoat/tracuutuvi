@@ -5,11 +5,17 @@
     "title": "Luận giải cung Mệnh",
     "subtitle": "Cốt cách & Nội tâm",
     "focus": "Cách hình thành bản sắc, giữ lập trường và ứng xử trước thay đổi.",
-    "risk": "Dễ đồng nhất giá trị bản thân với phản hồi của người khác.",
+    "risk": "Bạn có thể đồng nhất giá trị bản thân với phản hồi của người khác.",
     "advice": [
       "Dành thời gian ghi nhận điểm mạnh qua việc đã làm được.",
       "Giữ một thói quen học tập và tìm người phản hồi thẳng thắn."
-    ]
+    ],
+    "opening": "Ở phương diện tính cách, điều đáng chú ý là cách bạn chọn điều gì để tin và cách phản ứng khi hoàn cảnh đổi khác.",
+    "bridge": "Những nét này thường lộ rõ qua cách bạn đặt mục tiêu, giữ ranh giới và xử lý phản hồi từ người khác.",
+    "fieldSupport": "Khi có điểm tựa rõ, bạn dễ giữ được nhịp của mình mà vẫn học hỏi từ trải nghiệm mới.",
+    "fieldPressure": "Khi nhiều sức ép cùng xuất hiện, bạn có thể phải dành thêm thời gian để xác định điều mình thực sự muốn.",
+    "opportunity": "Bạn có thêm điều kiện rèn sự tự tin qua những việc nhỏ làm được đều đặn, thay vì phụ thuộc một lần thể hiện.",
+    "integration": "Cảm giác tự tin thường rõ dần khi bạn hiểu cách mình phản ứng và có dịp kiểm chứng lựa chọn qua trải nghiệm."
   },
   {
     "id": "career",
@@ -21,7 +27,13 @@
     "advice": [
       "Chọn một nhóm nghề để thử bằng dự án và phản hồi thực tế.",
       "Làm rõ quyền hạn, tiêu chí chất lượng và nhịp phát triển dài hạn."
-    ]
+    ],
+    "opening": "Ở phương diện nghề nghiệp, cung này gợi cách bạn tạo giá trị và kiểu môi trường giúp năng lực được phát huy.",
+    "bridge": "Trong thực tế, xu hướng ấy thể hiện qua cách bạn nhận việc, phối hợp với đồng nghiệp và xây uy tín qua kết quả.",
+    "fieldSupport": "Sự hỗ trợ đúng lúc có thể giúp bạn chuyển năng lực thành một vai trò rõ ràng hơn trong tổ chức.",
+    "fieldPressure": "Nếu nhiều sức ép hội về, việc phân định quyền hạn, tiến độ và tiêu chí chất lượng sẽ quan trọng hơn chạy theo chức danh.",
+    "opportunity": "Bạn có thêm điều kiện xây một hồ sơ năng lực đáng tin bằng kết quả có thể kiểm chứng và những cam kết được giữ đúng.",
+    "integration": "Một môi trường phù hợp cần cho phép bạn vừa tạo kết quả vừa học được cách phối hợp có thể duy trì lâu dài."
   },
   {
     "id": "wealth",
@@ -33,7 +45,13 @@
     "advice": [
       "Tách ngân sách sinh hoạt, dự phòng và phần vốn chấp nhận rủi ro.",
       "Ghi lại thu chi, công nợ và rà soát trước khi cam kết khoản lớn."
-    ]
+    ],
+    "opening": "Ở phương diện tiền bạc, trọng tâm là cách bạn tạo nguồn thu và giữ đủ nguồn lực cho những giai đoạn chưa thuận.",
+    "bridge": "Xu hướng này thường bộc lộ qua cách định giá công sức, chọn khoản chi và phản ứng trước một cơ hội đầu tư.",
+    "fieldSupport": "Những nguồn hỗ trợ phù hợp có thể giúp dòng thu đều hơn và giảm sự phụ thuộc vào một khoản tiền kỳ vọng.",
+    "fieldPressure": "Nếu sức ép tăng, điều cần nhìn trước là tiền thực nhận và nghĩa vụ phải trả, thay vì chỉ nhìn lợi nhuận trên giấy.",
+    "opportunity": "Bạn có thêm điều kiện tạo một khoản dự phòng và duy trì kỷ luật thu chi trước khi mở rộng quy mô kiếm tiền.",
+    "integration": "Cách giữ tiền chỉ thực sự phù hợp khi nó đáp ứng được nhu cầu sống và mức rủi ro bạn có thể chịu."
   },
   {
     "id": "love",
@@ -41,11 +59,17 @@
     "title": "Tình duyên & Hôn nhân",
     "subtitle": "Cung Phu Thê",
     "focus": "Nhu cầu gắn bó, nét khí chất của bạn đời và cách hai người thương lượng khác biệt.",
-    "risk": "Dễ để những nhu cầu chưa nói thành suy diễn về người kia.",
+    "risk": "Bạn có thể để những nhu cầu chưa nói thành suy diễn về người kia.",
     "advice": [
       "Thống nhất cách nói về tiền bạc, thời gian và không gian riêng.",
       "Khi bất đồng, mô tả sự việc và nhu cầu thay vì gán động cơ."
-    ]
+    ],
+    "opening": "Ở phương diện hôn nhân, cung này gợi nhu cầu gắn bó và kiểu tương tác bạn thường mong đợi ở người bạn đời.",
+    "bridge": "Điều quan trọng nằm ở cách hai người nói về nhu cầu, chia trách nhiệm và xử lý khác biệt trong sinh hoạt hằng ngày.",
+    "fieldSupport": "Sự hỗ trợ từ những cung liên quan có thể giúp hai người giữ thiện chí và tìm được cách chia sẻ phù hợp.",
+    "fieldPressure": "Nếu nhiều sức ép cùng hội về, những điều chưa nói dễ biến thành suy diễn hơn là được giải quyết bằng đối thoại.",
+    "opportunity": "Bạn có thêm điều kiện xây một quan hệ vững bằng sự quan tâm đều đặn và những thỏa thuận cả hai tự nguyện thực hiện.",
+    "integration": "Sự phù hợp giữa hai người cần được nhìn qua cách sống cùng nhau, chứ không chỉ qua ấn tượng hoặc kỳ vọng ban đầu."
   },
   {
     "id": "parents",
@@ -57,7 +81,13 @@
     "advice": [
       "Chọn thời điểm yên tĩnh để nói rõ điều cần hỗ trợ.",
       "Thống nhất từng trách nhiệm chăm sóc và giữ giới hạn phù hợp."
-    ]
+    ],
+    "opening": "Ở phương diện cha mẹ, cung này gợi cách bạn tiếp nhận sự chăm sóc, kỳ vọng và những nề nếp từ gia đình.",
+    "bridge": "Những ảnh hưởng ấy thường thể hiện qua cách bạn xin hỗ trợ, bày tỏ quan điểm và giữ quyền tự quyết khi trưởng thành.",
+    "fieldSupport": "Các nguồn hỗ trợ có thể giúp cuộc trò chuyện giữa hai thế hệ đi vào điều thiết thực thay vì chỉ dừng ở mong đợi.",
+    "fieldPressure": "Khi sức ép tăng, bạn dễ đứng giữa việc làm người thân yên lòng và việc sống phù hợp với khả năng của mình.",
+    "opportunity": "Bạn có thêm điều kiện giữ sự gần gũi bằng những cuộc trao đổi cụ thể về việc mỗi người có thể giúp nhau đến đâu.",
+    "integration": "Quan hệ với cha mẹ có thể thay đổi khi mỗi bên hiểu rõ hơn giới hạn và hoàn cảnh hiện tại của nhau."
   },
   {
     "id": "siblings",
@@ -69,7 +99,13 @@
     "advice": [
       "Phân định khoản tiền chung, thời gian và trách nhiệm cụ thể.",
       "Duy trì liên lạc ngay cả khi không có việc cần nhờ."
-    ]
+    ],
+    "opening": "Ở phương diện anh chị em, cung này gợi cách người thân trao đổi nguồn lực và cùng giải quyết trách nhiệm gia đình.",
+    "bridge": "Xu hướng này thường thấy rõ khi phải chia khoản đóng góp, thu xếp việc chăm sóc hoặc hỗ trợ một lựa chọn riêng.",
+    "fieldSupport": "Các nguồn hỗ trợ có thể giúp người thân thống nhất một cách làm vừa sức thay vì trông chờ một người lo hết.",
+    "fieldPressure": "Khi nhiều sức ép hội về, sự khác nhau về hoàn cảnh và mức đóng góp dễ bị hiểu thành thiếu quan tâm.",
+    "opportunity": "Bạn có thêm điều kiện giữ kết nối bền khi phân chia việc chung rõ ràng và ghi nhận điều mỗi người đã làm được.",
+    "integration": "Sự gắn bó giữa người thân cần chỗ cho cả trách nhiệm chung lẫn lựa chọn riêng của mỗi người."
   },
   {
     "id": "children",
@@ -77,11 +113,17 @@
     "title": "Con cái",
     "subtitle": "Cung Tử Tức",
     "focus": "Cách đồng hành với con, học trò hoặc thế hệ kế thừa qua chăm sóc và hướng dẫn.",
-    "risk": "Dễ dùng kỳ vọng của người lớn thay cho năng lực và nhu cầu thực tế của trẻ.",
+    "risk": "Bạn có thể dùng kỳ vọng của người lớn thay cho năng lực và nhu cầu thực tế của trẻ.",
     "advice": [
       "Quan sát nhịp phát triển riêng và giao trách nhiệm theo độ tuổi.",
       "Ưu tiên an toàn cảm xúc và trao đổi với chuyên gia giáo dục khi cần."
-    ]
+    ],
+    "opening": "Ở phương diện con cái, cung này gợi cách bạn đồng hành, đặt kỳ vọng và tạo điều kiện để thế hệ sau trưởng thành.",
+    "bridge": "Những xu hướng này cần được đặt cạnh độ tuổi, tính cách và nhu cầu thực tế của từng trẻ, thay vì coi là kết quả đã định.",
+    "fieldSupport": "Các nguồn hỗ trợ có thể giúp việc nuôi dạy có thêm góc nhìn và bớt phụ thuộc vào nỗ lực của riêng bạn.",
+    "fieldPressure": "Khi sức ép tăng, việc giữ an toàn cảm xúc và điều chỉnh kỳ vọng theo khả năng thực tế của trẻ trở nên cần thiết.",
+    "opportunity": "Bạn có thêm điều kiện tạo một nhịp đồng hành ổn định, nơi con được lắng nghe và có trách nhiệm phù hợp với tuổi.",
+    "integration": "Chất lượng đồng hành với con cần được nhìn qua mức an toàn, sự tin cậy và khả năng trẻ dần tự chủ."
   },
   {
     "id": "health",
@@ -93,7 +135,13 @@
     "advice": [
       "Giữ lịch ngủ, vận động vừa sức và khám sức khỏe định kỳ.",
       "Triệu chứng kéo dài cần được nhân viên y tế đánh giá trực tiếp."
-    ]
+    ],
+    "opening": "Ở phương diện sức khỏe, cung này được đọc như một gợi ý nhìn lại nhịp sống và cách bạn phản ứng khi chịu áp lực.",
+    "bridge": "Những liên hệ truyền thống chỉ giúp đặt câu hỏi về thói quen chăm sóc, không dùng để xác định bệnh hoặc thay thế thăm khám.",
+    "fieldSupport": "Các nguồn hỗ trợ có thể giúp bạn duy trì lịch nghỉ ngơi và tìm đúng người để trao đổi khi cần.",
+    "fieldPressure": "Nếu nhiều sức ép hội về, bạn càng cần theo dõi sinh hoạt thực tế thay vì bỏ qua mệt mỏi hoặc tự kết luận từ lá số.",
+    "opportunity": "Bạn có thêm điều kiện giữ việc chăm sóc bản thân đều đặn khi lịch ngủ, vận động và những lần kiểm tra cần thiết được ưu tiên.",
+    "integration": "Việc chăm sóc sức khỏe cần dựa vào sinh hoạt và dấu hiệu thực tế của cơ thể ở từng giai đoạn."
   },
   {
     "id": "home",
@@ -105,7 +153,13 @@
     "advice": [
       "Kiểm tra hồ sơ sở hữu, quyền sử dụng và chi phí vận hành.",
       "Giữ dự phòng sửa chữa và so sánh nhu cầu ở thực với kỳ vọng đầu tư."
-    ]
+    ],
+    "opening": "Ở phương diện nhà cửa, cung này gợi cách bạn xây hậu phương và cân nhắc tài sản gắn với nhu cầu sống lâu dài.",
+    "bridge": "Xu hướng ấy thường bộc lộ qua quyết định mua, thuê, sửa chữa và cách chia sẻ không gian với người cùng ở.",
+    "fieldSupport": "Các nguồn hỗ trợ có thể giúp bạn tìm thông tin và tổ chức nơi ở phù hợp hơn với nguồn lực thực tế.",
+    "fieldPressure": "Khi nhiều sức ép hội về, pháp lý, chi phí duy trì và khả năng dùng tiền ngay cần được xem kỹ trước khi cam kết.",
+    "opportunity": "Bạn có thêm điều kiện giữ giá trị sử dụng của nơi ở bằng kế hoạch bảo trì và những quyết định vừa với ngân sách.",
+    "integration": "Một nơi ở phù hợp cần cân bằng giữa sự thoải mái, công năng và khả năng duy trì bằng nguồn lực hiện có."
   },
   {
     "id": "network",
@@ -117,7 +171,13 @@
     "advice": [
       "Viết rõ phạm vi công việc, ngân sách và quyền quyết định.",
       "Đánh giá cộng sự qua cam kết đã thực hiện và khả năng xử lý bất đồng."
-    ]
+    ],
+    "opening": "Ở phương diện bạn bè và đối tác, cung này gợi cách bạn xây lòng tin và chia quyền lợi, trách nhiệm trong hợp tác.",
+    "bridge": "Những xu hướng này thường thể hiện qua việc chọn người cùng làm, giao việc và xử lý khi một cam kết không được thực hiện.",
+    "fieldSupport": "Các nguồn hỗ trợ có thể giúp bạn tìm người bổ sung đúng năng lực còn thiếu, thay vì chỉ hợp nhau về cảm tình.",
+    "fieldPressure": "Khi nhiều sức ép hội về, vai trò, quyền quyết định và điều kiện rút khỏi hợp tác cần được nói rõ từ đầu.",
+    "opportunity": "Bạn có thêm điều kiện giữ quan hệ bền bằng cách chọn cộng sự qua hành động đã được kiểm chứng và thỏa thuận minh bạch.",
+    "integration": "Lòng tin trong hợp tác thường bền hơn khi mọi người biết rõ cách ghi nhận kết quả và xử lý điều chưa làm được."
   },
   {
     "id": "roots",
@@ -125,11 +185,17 @@
     "title": "Dòng họ & Phúc đức",
     "subtitle": "Cung Phúc Đức",
     "focus": "Cách tiếp nhận nền nếp gia đình, nuôi dưỡng đời sống tinh thần và kết nối thế hệ.",
-    "risk": "Dễ mang thay trách nhiệm hoặc cảm xúc của nhiều người trong gia đình.",
+    "risk": "Bạn có thể mang thay trách nhiệm hoặc cảm xúc của nhiều người trong gia đình.",
     "advice": [
       "Giữ những sinh hoạt gia đình có ý nghĩa và đặt giới hạn lành mạnh.",
       "Nuôi một hoạt động phục hồi tinh thần có thể duy trì đều đặn."
-    ]
+    ],
+    "opening": "Ở phương diện phúc đức, cung này gợi những điều giúp bạn cảm thấy có gốc rễ, được kết nối và có chỗ nghỉ trong tinh thần.",
+    "bridge": "Xu hướng này thể hiện qua cách bạn giữ nếp gia đình, tiếp nhận câu chuyện của người trước và tự chăm sóc đời sống bên trong.",
+    "fieldSupport": "Những nguồn hỗ trợ phù hợp có thể giúp bạn giữ điều có ý nghĩa trong truyền thống mà vẫn sống vừa sức ở hiện tại.",
+    "fieldPressure": "Nếu nhiều sức ép hội về, bạn cần phân biệt sự quan tâm với việc mang thay toàn bộ cảm xúc và trách nhiệm của người thân.",
+    "opportunity": "Bạn có thêm điều kiện nuôi sự vững tâm qua những kết nối có giới hạn lành mạnh và một sinh hoạt phục hồi có thể duy trì.",
+    "integration": "Sự bình an có thể được nuôi từ những kết nối vừa sức, nơi bạn được quan tâm mà vẫn có quyền giữ giới hạn."
   },
   {
     "id": "travel",
@@ -141,6 +207,12 @@
     "advice": [
       "Chuẩn bị ngân sách, kỹ năng giao tiếp và hồ sơ trước khi di chuyển.",
       "Thử môi trường mới từng bước và duy trì một mạng lưới hỗ trợ."
-    ]
+    ],
+    "opening": "Ở phương diện đi xa, cung này gợi cách bạn thích nghi xã hội và tìm vị trí của mình ngoài môi trường quen thuộc.",
+    "bridge": "Những xu hướng ấy thể hiện qua việc học cách giao tiếp, xử lý thủ tục và xây mạng lưới hỗ trợ ở nơi mới.",
+    "fieldSupport": "Các nguồn hỗ trợ có thể giúp bạn rút ngắn thời gian làm quen và tiếp cận cơ hội phù hợp với kỹ năng của mình.",
+    "fieldPressure": "Nếu nhiều sức ép hội về, chi phí thích nghi và điều kiện thực hiện cần được tính kỹ trước một thay đổi lớn.",
+    "opportunity": "Bạn có thêm điều kiện mở rộng trải nghiệm khi chuẩn bị từng bước và giữ một phương án dự phòng khả thi.",
+    "integration": "Một thay đổi môi trường có ích khi đi cùng kỹ năng thích nghi và điều kiện sống bạn có thể thực hiện được."
   }
 ]

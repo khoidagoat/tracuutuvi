@@ -3,6 +3,7 @@ import chinhTinhRaw from '@/data/tuvi/chinh-tinh.json';
 import minorStarsRaw from '@/data/tuvi/minorStars.json';
 import palacesRaw from '@/data/tuvi/palaces.json';
 import cachCucRaw from '@/data/tuvi/cach-cuc.json';
+import overviewProse from '@/data/tuvi/tong-quan-dien-giai.json';
 import tuHoaRaw from '@/data/tuvi/tu-hoa.json';
 import type {
   FortuneReport,
@@ -64,6 +65,7 @@ interface CachCucRule {
     motaDieuKien: string;
   };
   luanGiai: string;
+  dienGiaiTheoCung: Record<string, string>;
   diemManh: string;
   thachThuc: string;
   loiKhuyen: string;
@@ -134,7 +136,7 @@ function getAllMutagensInPalaces(palaces: PalaceView[]): Set<string> {
   return res;
 }
 
-function detectCachCuc(chart: TuViChartData): Array<CachCucRule> {
+export function detectCachCuc(chart: TuViChartData): Array<CachCucRule> {
   const menh = chart.palaces[chart.soulPalaceIndex];
   const than = chart.palaces[chart.bodyPalaceIndex];
   const phuThe = chart.palaces.find((p) => p.name === 'Phu Thê');
@@ -470,7 +472,7 @@ export function interpretPalace(chart: TuViChartData, palaceIndex: number): Pala
         element: (ct.nguHanh as MajorStarDictEntry['element']) || 'Thổ',
         yinYang: ct.amDuong,
         group: ct.nhomSao,
-        huaQi: ct.tuKhoa.join(', '),
+        huaQi: ct.banChat,
         summary: ct.banChat,
         personality: ct.banChat,
         brightnessMeanings: {},
@@ -512,7 +514,7 @@ export function interpretPalace(chart: TuViChartData, palaceIndex: number): Pala
               element: (ct.nguHanh as MajorStarDictEntry['element']) || 'Thổ',
               yinYang: ct.amDuong,
               group: ct.nhomSao,
-              huaQi: ct.tuKhoa.join(', '),
+              huaQi: ct.banChat,
               summary: ct.banChat,
               personality: ct.banChat,
               brightnessMeanings: {},
@@ -712,9 +714,10 @@ export function generateOverviewReport(chart: TuViChartData): OverviewReport {
           chart.palaces[surroundedMenh.opposite]?.canChi
         }).`;
 
-  const elementAndHarmony = `${chart.thienBan.napAm} (${chart.thienBan.napAmElement}) phối hợp với ${chart.thienBan.fiveElementsClass} tạo nên thế ${chart.thienBan.elementRelation}. Lá số thuộc ${chart.thienBan.yinYangHarmony} (${chart.thienBan.yinYangNote}).`;
-
-  const bodyPalaceAnalysis = `Cung An Thân cư ${than.name} (${than.canChi}) với Thân chủ ${chart.thienBan.bodyStar}. Từ sau tuổi 30 (hậu vận), trọng tâm hành động và thành tựu của đương số gắn liền với phương diện ${than.name.toLowerCase()}.`;
+  const relationText = Object.entries(overviewProse.relations).find(([key]) => chart.thienBan.elementRelation.toLocaleLowerCase('vi').includes(key.toLocaleLowerCase('vi')))?.[1] ?? '';
+  const elementAndHarmony = `Bản mệnh ${chart.thienBan.napAm} (${chart.thienBan.napAmElement}) đi cùng ${chart.thienBan.fiveElementsClass}, tạo tương quan ${chart.thienBan.elementRelation.split(' (')[0].toLocaleLowerCase('vi')}. ${relationText} ${chart.thienBan.yinYangHarmony.includes('Nghịch') ? overviewProse.harmony.pressure : overviewProse.harmony.support}`;
+  const bodyMeaning = overviewProse.body[than.name as keyof typeof overviewProse.body];
+  const bodyPalaceAnalysis = `Thân cư ${than.name} tại ${than.canChi} gợi lĩnh vực bạn thường dồn nhiều hành động và trải nghiệm để trưởng thành. ${bodyMeaning} Trọng tâm này hình thành qua lựa chọn và hoàn cảnh thực tế, không phải một mốc thay đổi bắt buộc ở một tuổi cố định.`;
 
   // Bước 3 & 4: Tổng hợp Tam Phương Tứ Chính, Tứ Hóa & Lời khuyên thực tế
   const menhInterpretation = interpretPalace(chart, menh.index);

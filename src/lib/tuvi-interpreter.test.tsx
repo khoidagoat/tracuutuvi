@@ -38,8 +38,9 @@ test('Mệnh Mùi Vô Chính Diệu có Tuần, Nhật Nguyệt Sửu xung chi�
   assert.ok(combination);
   assert.deepEqual(combination.evidence.map(item => [item.star.name, item.canChi]), [['Thái Dương', 'Quý Sửu'], ['Thái Âm', 'Quý Sửu']]);
   assert.ok(reading.core.some(text => text.includes('Vô Chính Diệu có Tuần + Nhật Nguyệt xung chiếu')));
-  assert.ok(reading.challenges.some(text => text.includes('Thái Dương (Hãm)')));
-  assert.ok(reading.strengths.some(text => text.includes('Thái Âm (Miếu)')));
+  assert.ok(reading.core.some(text => text.includes('Thái Dương (Hãm)')));
+  assert.ok(reading.core.some(text => text.includes('Thái Âm (Miếu)')));
+  assert.equal(reading.factors.filter(item => item.id === 'interaction-vcd-tuan-nhat-nguyet').length, 1);
   assert.ok(!reading.interactions.some(hit => hit.id === 'vcd-tuan-triet'), 'Không lặp hai diễn giải Tuần/VCD');
 
   const noTuan = structuredClone(sample);
@@ -144,4 +145,88 @@ test('Lộc Mã cần đúng thế đồng/xung và Thiên Mã được thông, 
   related.rightStars = [];
   menh.rightStars.push(hoa);
   assert.ok(interpretReadingPalace(chart, menh.index).interactions.some(hit => hit.id === 'hoa-tham'));
+});
+
+test('Quan Lộc Thái Âm Miếu gặp Hóa Kỵ có văn xuôi liền mạch và chỉ một nhận định tổng hợp', () => {
+  const chart = structuredClone(sample);
+  const moon = structuredClone(chart.palaces.flatMap(p => p.majorStars).find(star => star.name === 'Thái Âm')!);
+  for (const palace of chart.palaces) palace.majorStars = palace.majorStars.filter(star => star.name !== 'Thái Âm');
+  Object.assign(moon, { brightness: 'Miếu', brightnessShort: 'M', mutagen: 'Kỵ' });
+  const quan = chart.palaces.find(p => p.name === 'Quan Lộc')!;
+  quan.majorStars = [moon];
+  const reading = interpretReadingPalace(chart, quan.index);
+  assert.match(reading.core.join(' '), /Thái Âm \(Miếu\) đi cùng Hóa Kỵ/);
+  for (const phrase of ['chỉn chu', 'tài chính', 'tự nâng tiêu chuẩn', 'tiến độ', 'tiêu chí bàn giao']) assert.ok(reading.core.join(' ').includes(phrase), phrase);
+  assert.equal(reading.factors.filter(item => item.evidenceKeys.includes('Thái Âm')).length, 1);
+  assert.equal(reading.factors.find(item => item.evidenceKeys.includes('Thái Âm'))?.tone, 'caution');
+  assert.ok(!reading.strengths.some(text => text.includes('Thái Âm')));
+  assert.ok(reading.challenges.some(text => text.includes('Thái Âm (Miếu)') && text.includes('Hóa Kỵ')));
+});
+
+test('Văn phong 12 cung: 2–3 đoạn, mỗi đoạn 3–4 câu; nhận định ngắn và không dùng chung bằng chứng', () => {
+  const sentenceCount = (text: string) => text.split(/(?<=[.!?])\s+/).filter(Boolean).length;
+  for (const birth of [input, ...SAMPLE_PRESETS.map(preset => preset.input)]) {
+    const report = generateReadingReport(generateTuViChart(birth));
+    for (const reading of report.palaces) {
+      assert.ok(reading.core.length >= 2 && reading.core.length <= 3, reading.palace.name);
+      for (const text of reading.core) {
+        assert.ok(sentenceCount(text) >= 3 && sentenceCount(text) <= 4, text);
+        const sentences = text.split(/(?<=[.!?])\s+/);
+        assert.equal(new Set(sentences).size, sentences.length, `Lặp câu trong đoạn: ${text}`);
+      }
+      for (const text of [...reading.strengths, ...reading.challenges]) assert.ok(sentenceCount(text) >= 1 && sentenceCount(text) <= 2, text);
+      assert.ok(reading.strengths.length <= 4 && reading.challenges.length <= 4);
+      assert.equal(reading.advice.length, 3);
+      const used = new Set<string>();
+      for (const factor of reading.factors) {
+        for (const key of factor.evidenceKeys) {
+          assert.ok(!used.has(key), `${reading.palace.name}: lặp ${key}`);
+          used.add(key);
+        }
+      }
+    }
+    assert.ok(report.overview.corePersonality.includes('Mệnh'));
+    assert.match(report.overview.elementAndHarmony, /Bạn|Nhịp cá nhân/);
+    assert.ok(report.overview.bodyPalaceAnalysis.split(/(?<=[.!?])\s+/).length >= 3);
+  }
+});
+
+test('Thay toàn bộ từ khóa sao không làm thay đổi văn xuôi và nhận định của 12 cung', () => {
+  const poisoned = structuredClone(sample);
+  for (const palace of poisoned.palaces) for (const star of [...palace.majorStars, ...palace.leftStars, ...palace.rightStars]) star.tuKhoa = ['KHÔNG ĐƯỢC GHÉP TỪ KHÓA', 'trợ lực, đồng đội, quý nhân'];
+  const clean = generateReadingReport(sample);
+  const actual = generateReadingReport(poisoned);
+  for (let i = 0; i < 12; i++) {
+    const pick = (reading: typeof actual.palaces[number]) => ({ core: reading.core, strengths: reading.strengths, challenges: reading.challenges, advice: reading.advice });
+    assert.deepEqual(pick(actual.palaces[i]), pick(clean.palaces[i]));
+  }
+  assert.deepEqual(actual.overview, clean.overview);
+});
+
+test('Cô Quả và Đào Hồng được phân loại một lần theo cung và mức áp lực thực tế', () => {
+  const chart = structuredClone(sample);
+  const all = sample.palaces.flatMap(p => [...p.leftStars, ...p.rightStars]);
+  const co = structuredClone(all.find(star => star.name === 'Cô Thần' || star.name === 'Quả Tú')!);
+  const dao = structuredClone(all.find(star => star.name === 'Đào Hoa')!);
+  const hong = structuredClone(all.find(star => star.name === 'Hồng Loan')!);
+  for (const palace of chart.palaces) {
+    palace.leftStars = [];
+    palace.rightStars = [];
+    palace.majorStars.forEach(star => { star.mutagen = ''; });
+  }
+  const home = chart.palaces.find(p => p.name === 'Điền Trạch')!;
+  const love = chart.palaces.find(p => p.name === 'Phu Thê')!;
+  home.rightStars = [co];
+  let reading = interpretReadingPalace(chart, home.index);
+  assert.equal(reading.factors.find(item => item.id === 'interaction-co-qua')?.tone, 'positive');
+  home.rightStars = [];
+  love.rightStars = [co];
+  love.leftStars = [dao, hong];
+  reading = interpretReadingPalace(chart, love.index);
+  assert.equal(reading.factors.find(item => item.id === 'interaction-co-qua')?.tone, 'caution');
+  assert.equal(reading.factors.find(item => item.id === 'interaction-dao-hong')?.tone, 'positive');
+  love.majorStars[0].mutagen = 'Kỵ';
+  reading = interpretReadingPalace(chart, love.index);
+  assert.equal(reading.factors.find(item => item.id === 'interaction-dao-hong')?.tone, 'caution');
+  for (const name of [co.name, dao.name, hong.name]) assert.equal(reading.factors.filter(item => item.evidenceKeys.includes(name)).length, 1);
 });

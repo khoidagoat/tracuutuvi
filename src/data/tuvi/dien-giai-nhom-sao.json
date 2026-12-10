@@ -1,0 +1,308 @@
+{
+  "ta-huu": {
+    "stars": [
+      "Tả Phù",
+      "Tả Phụ",
+      "Hữu Bật"
+    ],
+    "tone": "positive",
+    "cung": {
+      "Mệnh": "Bạn có người để trao đổi và cùng kiểm tra một quyết định quan trọng, nhờ đó không phải tự xoay xở mọi thứ.",
+      "Quan Lộc": "Bạn dễ làm tốt hơn khi có cộng sự chia việc và phản hồi, nhất là trong những nhiệm vụ cần phối hợp nhiều người.",
+      "Tài Bạch": "Bạn có thể tìm được người bổ trợ chuyên môn hoặc giới thiệu cơ hội thu nhập, giúp việc kiếm tiền bớt phụ thuộc vào một mình.",
+      "Phu Thê": "Hai người có điều kiện giúp nhau trong những việc cụ thể, từ sắp xếp sinh hoạt đến chia sẻ trách nhiệm gia đình.",
+      "Phụ Mẫu": "Sự quan tâm có thể được thể hiện qua việc cùng thu xếp chăm sóc, thủ tục hoặc giải quyết một khó khăn của gia đình.",
+      "Huynh Đệ": "Anh chị em có cơ hội cùng gánh việc chung thay vì để một người làm hết, nhất là khi vai trò được thống nhất sớm.",
+      "Tử Nữ": "Bạn có thể tìm được người cùng đồng hành trong việc chăm sóc và giáo dục con, giúp việc nuôi dạy bớt đơn độc.",
+      "Tật Ách": "Bạn có điều kiện nhờ người thân hỗ trợ lịch sinh hoạt hoặc đi khám, nhờ đó việc chăm sóc bản thân dễ duy trì hơn.",
+      "Điền Trạch": "Bạn có thể nhận hỗ trợ khi sắp xếp nơi ở, bảo trì nhà cửa hoặc xử lý việc chung của gia đình.",
+      "Nô Bộc": "Bạn dễ gặp cộng sự có khả năng thực hiện và bổ sung phần kỹ năng mình còn thiếu, tạo nền cho việc hợp tác lâu dài.",
+      "Phúc Đức": "Bạn có người cùng chia sẻ việc gia đình và những mối quan tâm tinh thần, giúp cảm giác trách nhiệm trở nên nhẹ hơn.",
+      "Thiên Di": "Bạn có thể thích nghi nhanh hơn nhờ người giới thiệu, hướng dẫn hoặc cùng giải quyết những việc ban đầu ở nơi mới."
+    }
+  },
+  "xuong-khuc": {
+    "stars": [
+      "Văn Xương",
+      "Văn Khúc"
+    ],
+    "tone": "positive",
+    "cung": {
+      "Mệnh": "Bạn có khả năng gọi tên suy nghĩ và cảm xúc rõ hơn, nên việc học hỏi hoặc tự nhìn lại bản thân dễ có chiều sâu.",
+      "Quan Lộc": "Bạn có lợi thế khi viết, trình bày hoặc biến kiến thức phức tạp thành nội dung người khác có thể hiểu và sử dụng.",
+      "Tài Bạch": "Bạn có thể nâng giá trị công sức bằng cách hệ thống hóa kiến thức, làm hồ sơ năng lực và truyền đạt rõ điều khách hàng nhận được.",
+      "Phu Thê": "Bạn có thêm khả năng diễn đạt điều mình mong muốn bằng lời dễ tiếp nhận, giúp hai người hiểu nhau qua đối thoại.",
+      "Phụ Mẫu": "Việc trò chuyện, viết ra kế hoạch hoặc cùng tìm thông tin có thể giúp bạn và cha mẹ hiểu rõ quan điểm của nhau hơn.",
+      "Huynh Đệ": "Anh chị em có thể hỗ trợ nhau qua học tập, chia sẻ thông tin hoặc góp ý cho những lựa chọn cần suy nghĩ kỹ.",
+      "Tử Nữ": "Bạn có thể tạo hứng thú học tập cho con bằng đọc sách, kể chuyện và cho trẻ nhiều cách diễn đạt điều mình nghĩ.",
+      "Tật Ách": "Bạn có xu hướng tìm hiểu có hệ thống và ghi lại thông tin cần thiết, giúp trao đổi với nhân viên y tế rõ ràng hơn.",
+      "Điền Trạch": "Bạn dễ quan tâm đến một không gian sống thuận tiện cho học tập, làm việc và những sinh hoạt có chiều sâu.",
+      "Nô Bộc": "Bạn có thể kết nối với người có chuyên môn và duy trì hợp tác bằng trao đổi rõ ràng, hồ sơ minh bạch.",
+      "Phúc Đức": "Bạn tìm được chỗ dựa tinh thần qua tri thức, nghệ thuật hoặc cách lưu giữ những câu chuyện có ý nghĩa của gia đình.",
+      "Thiên Di": "Bạn có thể mở thêm cơ hội qua học tập, ngôn ngữ và cách trình bày năng lực phù hợp với môi trường mới."
+    }
+  },
+  "khoi-viet": {
+    "stars": [
+      "Thiên Khôi",
+      "Thiên Việt"
+    ],
+    "tone": "positive",
+    "cung": {
+      "Mệnh": "Bạn có cơ hội gặp người chỉ ra một điểm mạnh mà mình chưa nhận thấy, từ đó chọn hướng rèn luyện thực tế hơn.",
+      "Quan Lộc": "Bạn có thể được người có kinh nghiệm giới thiệu nhiệm vụ hoặc góp ý đúng lúc, giúp năng lực được nhìn thấy rõ hơn.",
+      "Tài Bạch": "Bạn có cơ hội tiếp cận lời khuyên và thông tin hữu ích trước quyết định tiền bạc, nhất là khi chủ động hỏi người có chuyên môn.",
+      "Phu Thê": "Bạn có thể được người đáng tin góp ý về cách xây quan hệ, giúp hai người nhìn vấn đề bình tĩnh hơn.",
+      "Phụ Mẫu": "Gia đình có thể tìm được người có kinh nghiệm hỗ trợ khi cần định hướng học hành, công việc hoặc xử lý một việc khó.",
+      "Huynh Đệ": "Anh chị em có thể đem đến một kết nối đáng tin hoặc lời khuyên hữu ích khi bạn đứng trước lựa chọn mới.",
+      "Tử Nữ": "Bạn có cơ hội gặp thầy cô hoặc người hướng dẫn phù hợp với nhịp phát triển và thế mạnh của con.",
+      "Tật Ách": "Bạn có điều kiện tìm người có chuyên môn để hỏi và làm rõ thông tin sức khỏe thay vì phải tự suy đoán.",
+      "Điền Trạch": "Bạn có thể tìm được người am hiểu giúp rà soát hồ sơ, thiết kế hoặc điều kiện sử dụng trước khi quyết định về nhà cửa.",
+      "Nô Bộc": "Bạn có cơ hội xây quan hệ với người giàu kinh nghiệm và học được cách xử lý việc khó qua hợp tác thực tế.",
+      "Phúc Đức": "Bạn có thể tiếp nhận kinh nghiệm sống từ người lớn hoặc một người hướng dẫn tinh thần đáng tin, giúp nhìn vấn đề rộng hơn.",
+      "Thiên Di": "Bạn có thể được giới thiệu đầu mối hữu ích ở nơi mới, giúp bớt thời gian dò đường và tránh những sai sót ban đầu."
+    }
+  },
+  "loc-ton": {
+    "stars": [
+      "Lộc Tồn"
+    ],
+    "tone": "positive",
+    "cung": {
+      "Mệnh": "Bạn có xu hướng giữ lại những thói quen hữu ích và cân nhắc nguồn lực trước khi theo đuổi mục tiêu mới.",
+      "Quan Lộc": "Bạn có thể xây sự nghiệp qua việc giữ chất lượng ổn định và tích lũy một năng lực có thể được tin cậy lâu dài.",
+      "Tài Bạch": "Bạn có lợi thế ở việc giữ tiền và tích lũy từng bước, nhất là khi có nguyên tắc rõ cho khoản chi và khoản dành lại.",
+      "Phu Thê": "Hai người có thể tạo cảm giác an tâm bằng cách cùng lo nền tảng vật chất và giữ lời trong những cam kết nhỏ.",
+      "Phụ Mẫu": "Bạn có thể nhận được sự hỗ trợ thiết thực từ gia đình hoặc học được cách giữ nguồn lực qua kinh nghiệm của cha mẹ.",
+      "Huynh Đệ": "Anh chị em có khả năng hỗ trợ nhau bằng nguồn lực cụ thể khi kế hoạch sử dụng và hoàn trả được nói rõ.",
+      "Tử Nữ": "Bạn có ý thức dành nguồn lực cho việc nuôi dạy con và duy trì những điều kiện cần thiết một cách đều đặn.",
+      "Tật Ách": "Bạn có thể giữ một ngân sách và lịch chăm sóc bản thân ổn định, giúp việc phòng ngừa không bị bỏ quên lúc bận.",
+      "Điền Trạch": "Bạn có xu hướng giữ gìn nhà cửa và quan tâm đến giá trị sử dụng lâu dài, thay vì chỉ nhìn biến động giá ngắn hạn.",
+      "Nô Bộc": "Bạn có thể gặp cộng sự coi trọng tính ổn định và cùng duy trì nguồn lực cần thiết để công việc không bị gián đoạn.",
+      "Phúc Đức": "Bạn dễ tìm cảm giác vững tâm khi nề nếp gia đình và những nguồn hỗ trợ thiết thực được giữ gìn qua thời gian.",
+      "Thiên Di": "Bạn có thể tạo nền tảng khi đi xa bằng cách duy trì một nguồn thu hoặc mạng lưới hỗ trợ ổn định."
+    }
+  },
+  "dao-hong": {
+    "stars": [
+      "Đào Hoa",
+      "Hồng Loan",
+      "Thiên Hỷ"
+    ],
+    "tone": "positive",
+    "cung": {
+      "Mệnh": "Bạn dễ tạo thiện cảm bằng cách biểu lộ cảm xúc và sự quan tâm, giúp những cuộc gặp ban đầu trở nên tự nhiên hơn.",
+      "Quan Lộc": "Bạn có lợi thế khi công việc cần hiểu thị hiếu, chăm sóc trải nghiệm hoặc tạo kết nối với khách hàng.",
+      "Tài Bạch": "Bạn có thể nhận thêm cơ hội thu nhập qua quan hệ khách hàng, dịch vụ và những sản phẩm có yếu tố thẩm mỹ.",
+      "Phu Thê": "Hai người có điều kiện nuôi sự gần gũi qua những cử chỉ quan tâm và hoạt động chung đem lại niềm vui.",
+      "Phụ Mẫu": "Sự quan tâm có thể được nối lại qua những dịp gặp gỡ vui vẻ, giúp cuộc trò chuyện với cha mẹ bớt nặng tính trách nhiệm.",
+      "Huynh Đệ": "Anh chị em có thể giữ sự thân tình qua những dịp gặp gỡ và trải nghiệm chung, thay vì chỉ liên lạc khi có việc.",
+      "Tử Nữ": "Bạn có thể kết nối với con qua nghệ thuật, trò chơi và việc khuyến khích trẻ bộc lộ cảm xúc một cách an toàn.",
+      "Tật Ách": "Bạn dễ duy trì thói quen chăm sóc bản thân khi nó gắn với niềm vui, bạn đồng hành và môi trường dễ chịu.",
+      "Điền Trạch": "Bạn có thể tạo một không gian sống có gu và ấm áp, thuận lợi để mọi người muốn dành thời gian cùng nhau.",
+      "Nô Bộc": "Bạn có khả năng tạo thiện cảm và giữ kết nối với cộng sự, khách hàng qua cách giao tiếp có sự quan tâm.",
+      "Phúc Đức": "Những sinh hoạt gia đình vui vẻ và hoạt động nghệ thuật có thể giúp bạn phục hồi tinh thần, cảm thấy mình được kết nối.",
+      "Thiên Di": "Bạn dễ mở lời và tạo quan hệ ở nơi mới, nhất là qua hoạt động văn hóa, dịch vụ hoặc giao lưu cộng đồng."
+    },
+    "pressureText": "Khi đi cùng Hóa Kỵ hoặc nhiều sát tinh ở cung Phu Thê, sức hút và cảm xúc có thể khiến ranh giới trong quan hệ khó rõ ràng. Bạn cần phân biệt sự quan tâm nhất thời với trách nhiệm và cam kết đã có."
+  },
+  "co-qua": {
+    "stars": [
+      "Cô Thần",
+      "Quả Tú"
+    ],
+    "tone": "caution",
+    "cung": {
+      "Mệnh": "Bạn có thể quen tự giải quyết mọi chuyện nên ít để người khác biết lúc mình cần được lắng nghe.",
+      "Quan Lộc": "Bạn dễ làm việc một mình quá lâu, khiến kết quả tốt nhưng thiếu cơ hội nhận phản hồi hoặc được đội ngũ nhìn thấy.",
+      "Tài Bạch": "Bạn có thể giữ kế hoạch tiền bạc quá kín, làm người cùng chịu trách nhiệm khó phối hợp khi cần quyết định chung.",
+      "Phu Thê": "Bạn hoặc người bạn đời cần nhiều khoảng riêng, nên sự im lặng kéo dài dễ bị hiểu thành thiếu quan tâm.",
+      "Phụ Mẫu": "Bạn có thể thương cha mẹ nhưng ít nói ra, khiến hai bên khó biết lúc nào người kia cần gần gũi hơn.",
+      "Huynh Đệ": "Mỗi người có xu hướng tự lo đời mình, nên khoảng cách dễ tăng nếu chỉ liên hệ khi cần nhờ việc.",
+      "Tử Nữ": "Bạn có thể khó hiểu sự im lặng của con nếu mặc định trẻ cũng muốn tự giải quyết như mình.",
+      "Tật Ách": "Bạn dễ chịu mệt một mình hoặc ngại nhờ hỗ trợ, khiến việc nghỉ ngơi và chăm sóc bị lùi lại.",
+      "Điền Trạch": "Bạn có xu hướng tự chủ trong việc giữ gìn nhà cửa và thận trọng trước quyết định sử dụng tài sản chung.",
+      "Nô Bộc": "Bạn có thể giữ khoảng cách khi hợp tác, khiến cộng sự khó biết mức độ tin cậy và nhu cầu hỗ trợ thực sự của bạn.",
+      "Phúc Đức": "Bạn dễ mang những nỗi lo riêng trong gia đình mà không tìm được dịp giãi bày, nên nghỉ ngơi chưa hẳn đã nhẹ lòng.",
+      "Thiên Di": "Bạn có thể thích nghi bằng cách tự xoay xở, nhưng sẽ mất sức hơn nếu không tạo một mạng lưới hỗ trợ tại nơi mới."
+    },
+    "positivePalaces": [
+      "Điền Trạch"
+    ]
+  },
+  "kinh-da": {
+    "stars": [
+      "Kình Dương",
+      "Đà La"
+    ],
+    "tone": "caution",
+    "cung": {
+      "Mệnh": "Bạn có thể phản ứng nhanh với điều không hợp ý hoặc giữ một bất bình quá lâu, làm sự căng thẳng khó được giải tỏa.",
+      "Quan Lộc": "Tiến độ công việc có thể bị kéo giữa yêu cầu phải quyết nhanh và những vướng mắc chưa giải quyết xong.",
+      "Tài Bạch": "Bạn cần chú ý những khoản tiền bị kẹt vì tranh chấp, điều kiện thanh toán hoặc quyết định vội khi đang chịu sức ép.",
+      "Phu Thê": "Bất đồng dễ trở nên cứng khi một người thúc ép câu trả lời còn người kia thu mình hoặc kéo dài việc trao đổi.",
+      "Phụ Mẫu": "Sự quan tâm giữa các thế hệ có thể đi kèm lời nói thẳng hoặc những điều khó nói, khiến thiện ý bị che lấp.",
+      "Huynh Đệ": "Việc phân chia trách nhiệm dễ vướng căng thẳng nếu một người muốn giải quyết ngay còn người khác chưa đồng ý.",
+      "Tử Nữ": "Bạn cần tránh thúc ép trẻ bằng so sánh hoặc tranh luận lúc đang nóng, vì áp lực có thể làm trẻ khép lại.",
+      "Tật Ách": "Căng thẳng kéo dài dễ khiến bạn cố chịu hoặc tăng cường độ làm việc quá nhanh, nên cần theo dõi giới hạn sức lực.",
+      "Điền Trạch": "Việc sửa chữa, quyền sử dụng hoặc thủ tục nhà đất có thể cần nhiều thời gian tháo gỡ hơn dự tính.",
+      "Nô Bộc": "Sự khác biệt trong tốc độ và cách quyết định dễ tạo xung đột nếu quyền hạn cùng trách nhiệm chưa được nói rõ.",
+      "Phúc Đức": "Những chuyện chưa khép lại trong gia đình có thể khiến bạn tiếp tục căng dù công việc trước mắt đã xong.",
+      "Thiên Di": "Kế hoạch đi xa có thể vướng khâu thủ tục hoặc phối hợp, nên vội chốt khi chưa rõ điều kiện sẽ làm chi phí tăng."
+    }
+  },
+  "hoa-linh": {
+    "stars": [
+      "Hỏa Tinh",
+      "Linh Tinh"
+    ],
+    "tone": "caution",
+    "cung": {
+      "Mệnh": "Bạn có thể phản ứng rất nhanh bên ngoài nhưng giữ áp lực bên trong khá lâu, khiến cảm xúc khó trở lại nhịp bình thường.",
+      "Quan Lộc": "Bạn dễ tăng tốc để xử lý việc gấp rồi tiếp tục làm ở cường độ cao, dù đội ngũ và bản thân đã cần một khoảng nghỉ.",
+      "Tài Bạch": "Bạn cần tránh quyết định tiền bạc ngay khi hưng phấn hoặc bực bội, vì tốc độ có thể đi trước phần kiểm tra rủi ro.",
+      "Phu Thê": "Một bất đồng nhỏ có thể bùng lên sau thời gian dài nén lại, nên người kia khó hiểu vì sao phản ứng mạnh đến vậy.",
+      "Phụ Mẫu": "Cuộc trò chuyện với cha mẹ dễ căng khi nhiều cảm xúc cũ cùng dồn vào một vấn đề đang cần giải quyết.",
+      "Huynh Đệ": "Việc chung có thể thành tranh cãi nếu mọi người chỉ trao đổi lúc đã bực hoặc khi thời hạn quá gấp.",
+      "Tử Nữ": "Bạn cần tách việc hướng dẫn con khỏi lúc mình đang căng, để trẻ hiểu quy tắc thay vì chỉ nhớ phản ứng nóng.",
+      "Tật Ách": "Nhịp căng thẳng và gắng sức bất chợt có thể làm lịch ngủ, nghỉ và vận động thiếu ổn định.",
+      "Điền Trạch": "Các quyết định sửa chữa hoặc mua sắm vội dễ đội chi phí nếu chưa thống nhất nhu cầu và kiểm tra an toàn.",
+      "Nô Bộc": "Nhóm dễ bị cuốn vào xử lý sự cố liên tục nếu thiếu quy trình phản hồi và thời gian bàn giao rõ ràng.",
+      "Phúc Đức": "Bạn có thể thấy khó thả lỏng vì cảm xúc chưa được giải tỏa, dù bề ngoài vẫn tiếp tục sinh hoạt bình thường.",
+      "Thiên Di": "Lịch đi lại dồn dập và quyết định tức thời có thể khiến bạn thiếu thời gian nghỉ hoặc bỏ sót khâu chuẩn bị."
+    }
+  },
+  "khong-kiep": {
+    "stars": [
+      "Địa Không",
+      "Địa Kiếp"
+    ],
+    "tone": "caution",
+    "cung": {
+      "Mệnh": "Bạn có thể muốn đổi hướng mạnh khi nhận ra giới hạn của cách sống cũ, nhưng cần thời gian phân biệt đổi mới với phản ứng nhất thời.",
+      "Quan Lộc": "Công việc dễ có giai đoạn thay đổi đột ngột về nguồn lực hoặc cách vận hành, nên kế hoạch quá phụ thuộc một phương án sẽ dễ hụt.",
+      "Tài Bạch": "Bạn cần giới hạn phần vốn có thể mất và giữ tiền dùng ngay, vì một khoản thu kỳ vọng có thể không đến đúng lúc.",
+      "Phu Thê": "Quan hệ dễ chịu sức ép khi hoàn cảnh đổi nhanh mà hai người chưa kịp thống nhất cách cùng ứng phó.",
+      "Phụ Mẫu": "Một thay đổi trong gia đình có thể làm kế hoạch cũ không còn phù hợp, đòi hỏi điều chỉnh vai trò thay vì tự gánh tất cả.",
+      "Huynh Đệ": "Việc hỗ trợ người thân có thể thay đổi bất ngờ theo hoàn cảnh, nên lời hứa tài chính cần nằm trong khả năng thực hiện.",
+      "Tử Nữ": "Bạn cần dành chỗ cho những thay đổi ngoài kế hoạch nuôi dạy, thay vì cố giữ một lộ trình duy nhất cho con.",
+      "Tật Ách": "Khi sinh hoạt bị xáo trộn, bạn cần giữ những nếp cơ bản và tìm hỗ trợ chuyên môn nếu cơ thể xuất hiện dấu hiệu bất thường.",
+      "Điền Trạch": "Chi phí sửa chữa hoặc khả năng sử dụng tài sản có thể khác kỳ vọng, nên cần kiểm tra thực tế và giữ ngân sách dự phòng.",
+      "Nô Bộc": "Bạn cần tính đến việc cộng sự hoặc điều kiện hợp tác thay đổi, tránh để một đầu mối nắm toàn bộ nguồn lực quan trọng.",
+      "Phúc Đức": "Bạn có thể thấy các điểm tựa quen thuộc thay đổi, nên cần xây thêm thói quen và kết nối giúp mình phục hồi tinh thần.",
+      "Thiên Di": "Môi trường mới có thể đem tới cả cơ hội lẫn biến động khó lường, nên một phương án quay về hoặc chuyển tiếp sẽ giúp bạn chủ động hơn."
+    }
+  },
+  "loc-ma": {
+    "stars": [
+      "Thiên Mã",
+      "Lộc Tồn"
+    ],
+    "tone": "positive",
+    "cung": {
+      "Mệnh": "Bạn dễ phát triển khi chủ động bước ra khỏi nếp quen và biến trải nghiệm mới thành một kỹ năng có giá trị.",
+      "Quan Lộc": "Bạn có thể mở cơ hội nghề nghiệp qua dự án liên vùng, giao thương hoặc công việc cần tiếp xúc nhiều thị trường.",
+      "Tài Bạch": "Bạn có khả năng tăng thu khi kết nối dòng hàng, khách hàng hoặc dịch vụ giữa các thị trường khác nhau.",
+      "Phu Thê": "Hai người có thể cùng mở rộng trải nghiệm hoặc tạo nguồn lực mới khi thống nhất mục tiêu di chuyển và công việc.",
+      "Phụ Mẫu": "Việc đi lại và mở rộng quan hệ có thể giúp gia đình tiếp cận thêm thông tin hoặc nguồn hỗ trợ thiết thực.",
+      "Huynh Đệ": "Anh chị em có thể hỗ trợ nhau qua các kết nối ở xa hoặc cơ hội học tập, công việc ngoài nơi quen thuộc.",
+      "Tử Nữ": "Bạn có thể mở thêm lựa chọn học tập và trải nghiệm cho con thông qua những kết nối ngoài môi trường quen.",
+      "Tật Ách": "Bạn dễ giữ nhịp chăm sóc bản thân khi có thể chủ động sắp xếp lịch và tiếp cận nguồn hỗ trợ phù hợp ở nhiều nơi.",
+      "Điền Trạch": "Nhà cửa có thể gắn với nhu cầu đi lại hoặc khai thác linh hoạt, nhất là khi bạn đã tính rõ nhu cầu sử dụng thực.",
+      "Nô Bộc": "Bạn có thể phát triển hợp tác qua mạng lưới rộng, nơi mỗi người đem tới một nhóm khách hàng hoặc năng lực khác nhau.",
+      "Phúc Đức": "Trải nghiệm xa nhà có thể giúp bạn nhìn lại điều mình trân trọng và chủ động xây những kết nối gia đình có ý nghĩa.",
+      "Thiên Di": "Bạn có thể tìm thêm thu nhập hoặc cơ hội nghề nghiệp khi đi xa, nhất là trong giao thương và công việc có tính kết nối."
+    }
+  },
+  "quang-quy": {
+    "stars": [
+      "Ân Quang",
+      "Thiên Quý"
+    ],
+    "tone": "positive",
+    "cung": {
+      "Mệnh": "Bạn dễ nhớ đến điều tốt mình đã nhận và biết tìm sự hỗ trợ khi cần nhìn lại một lựa chọn.",
+      "Quan Lộc": "Bạn có thể gây dựng uy tín bằng thái độ biết ơn, giữ lời và sẵn sàng hỗ trợ đồng nghiệp đúng khả năng.",
+      "Tài Bạch": "Bạn có thể nhận lời chỉ dẫn hữu ích từ người từng được mình giúp hoặc người tin vào cách làm ăn của bạn.",
+      "Phu Thê": "Hai người có thể giữ sự trân trọng bằng cách ghi nhận những lần đã chăm lo và đứng về phía nhau.",
+      "Phụ Mẫu": "Bạn có thêm cơ hội nối lại sự gần gũi với cha mẹ qua việc quan tâm và ghi nhận công sức của nhau.",
+      "Huynh Đệ": "Những lần giúp nhau đúng lúc có thể tạo nền tin cậy để anh chị em tiếp tục chia sẻ khi hoàn cảnh thay đổi.",
+      "Tử Nữ": "Việc ghi nhận nỗ lực nhỏ của con có thể giúp trẻ tin rằng mình vẫn được đón nhận khi chưa làm tốt.",
+      "Tật Ách": "Bạn có thể nhận hỗ trợ thiết thực trong việc thu xếp chăm sóc hoặc tìm nơi tư vấn đáng tin.",
+      "Điền Trạch": "Sự hỗ trợ từ người thân có thể giúp bạn sắp xếp nơi ở và giải quyết những việc cần nhiều người cùng lo.",
+      "Nô Bộc": "Bạn có thể giữ được quan hệ hợp tác qua sự tử tế có đi có lại và cách ghi nhận đóng góp thật của cộng sự.",
+      "Phúc Đức": "Bạn có thêm chỗ dựa tinh thần từ những mối liên hệ gia đình coi trọng sự chăm sóc và biết ơn.",
+      "Thiên Di": "Bạn có thể gặp người sẵn lòng chỉ dẫn ở nơi mới khi giữ thái độ chân thành và biết tôn trọng sự giúp đỡ."
+    }
+  },
+  "long-phuong": {
+    "stars": [
+      "Long Trì",
+      "Phượng Các",
+      "Hoa Cái"
+    ],
+    "tone": "positive",
+    "cung": {
+      "Mệnh": "Bạn có thể phát triển một gu riêng và cách thể hiện có chiều sâu, tạo sự tự tin từ điều mình thật sự hiểu.",
+      "Quan Lộc": "Bạn có lợi thế khi kết quả công việc cần được trình bày chỉn chu hoặc đòi hỏi cảm nhận thẩm mỹ.",
+      "Tài Bạch": "Bạn có thể tăng giá trị dịch vụ khi chú ý chất lượng hoàn thiện và trải nghiệm người sử dụng.",
+      "Phu Thê": "Bạn có thể chăm chút những sinh hoạt chung để hai người cảm thấy được trân trọng trong đời sống thường ngày.",
+      "Phụ Mẫu": "Bạn có xu hướng quan tâm đến nề nếp gia đình và giữ những dịp gặp gỡ có ý nghĩa với người lớn.",
+      "Huynh Đệ": "Bạn có thể duy trì sự gần gũi giữa người thân qua những nghi thức và hoạt động chung mà mọi người cùng trân trọng.",
+      "Tử Nữ": "Bạn có điều kiện nuôi sở thích nghệ thuật và sự tự tin thể hiện ở con bằng những trải nghiệm phù hợp.",
+      "Tật Ách": "Bạn có thể cải thiện nhịp nghỉ ngơi qua một không gian dễ chịu và những hoạt động sáng tạo vừa sức.",
+      "Điền Trạch": "Bạn có gu tổ chức không gian và biết giữ các chi tiết làm nơi ở trở nên hài hòa, có bản sắc.",
+      "Nô Bộc": "Bạn có thể tạo ấn tượng chuyên nghiệp trong hợp tác nhờ cách chuẩn bị và trình bày có sự chăm chút.",
+      "Phúc Đức": "Bạn tìm được sự nuôi dưỡng qua nghệ thuật hoặc việc giữ lại những giá trị văn hóa có ý nghĩa trong gia đình.",
+      "Thiên Di": "Bạn có thể tạo thiện cảm bằng phong cách chỉn chu và sự hiểu biết về cách ứng xử ở môi trường mới."
+    }
+  },
+  "duc-giai": {
+    "stars": [
+      "Thiên Đức",
+      "Nguyệt Đức",
+      "Phúc Đức",
+      "Long Đức",
+      "Thiên Phúc",
+      "Giải Thần",
+      "Thiên Giải",
+      "Địa Giải"
+    ],
+    "tone": "positive",
+    "cung": {
+      "Mệnh": "Bạn có thêm khả năng nhìn lại một va vấp bằng thái độ mềm hơn và chọn cách ứng xử không làm căng thẳng tăng thêm.",
+      "Quan Lộc": "Bạn có thể giảm xung đột công việc bằng cách tìm giải pháp vừa giữ nguyên tắc vừa để các bên còn hợp tác được.",
+      "Tài Bạch": "Bạn có thể bảo vệ nguồn lực bằng thái độ thận trọng và sẵn lòng điều chỉnh một thỏa thuận chưa phù hợp.",
+      "Phu Thê": "Hai người có thêm điều kiện hạ giọng và sửa cách trao đổi sau bất đồng, thay vì chỉ giữ phần đúng về mình.",
+      "Phụ Mẫu": "Bạn có thể nhìn sự khác biệt với cha mẹ bằng nhiều cảm thông hơn, tạo cơ hội nói lại điều chưa hiểu nhau.",
+      "Huynh Đệ": "Anh chị em có thể tìm cách nhường nhau một phần hợp lý để việc chung được giải quyết mà quan hệ vẫn được giữ.",
+      "Tử Nữ": "Bạn có thể giúp con sửa lỗi bằng một hướng dẫn cụ thể, để trẻ hiểu sai sót không làm mất sự gắn bó.",
+      "Tật Ách": "Bạn có xu hướng coi trọng việc phòng ngừa và tìm hỗ trợ phù hợp thay vì để một dấu hiệu thực tế bị bỏ quên.",
+      "Điền Trạch": "Bạn có thể tháo gỡ việc chung về chỗ ở qua thương lượng và cách chia trách nhiệm có cân nhắc hoàn cảnh.",
+      "Nô Bộc": "Bạn có thể giữ quan hệ hợp tác bằng thái độ thiện chí và một quy trình xử lý bất đồng rõ ràng.",
+      "Phúc Đức": "Bạn có thêm khả năng buông bớt những chuyện không thể đổi và dành sức cho những kết nối còn có thể chăm sóc.",
+      "Thiên Di": "Bạn có thể giảm bỡ ngỡ bằng cách hỏi rõ quy tắc và tìm cách hợp tác thay vì đối đầu ngay khi có khác biệt."
+    }
+  },
+  "hao-tinh": {
+    "stars": [
+      "Đại Hao",
+      "Tiểu Hao"
+    ],
+    "tone": "caution",
+    "cung": {
+      "Mệnh": "Bạn có thể phân tán sức cho nhiều việc nhỏ, nên cảm giác bận không luôn đi cùng một bước tiến rõ.",
+      "Quan Lộc": "Những lần đổi cách làm hoặc phát sinh việc ngoài kế hoạch có thể làm thời gian và ngân sách bị chia nhỏ.",
+      "Tài Bạch": "Các khoản chi nhỏ lặp lại hoặc chi phí phát sinh dễ làm tiền còn lại thấp hơn dự tính dù nguồn thu không đổi.",
+      "Phu Thê": "Hai người có thể căng vì thời gian hoặc tiền bạc dành cho việc chung chưa được phân chia hợp lý.",
+      "Phụ Mẫu": "Việc chăm lo gia đình có thể phát sinh nhiều khoản nhỏ, nên cần nói rõ khả năng đóng góp thay vì tự bù hết.",
+      "Huynh Đệ": "Những lần hỗ trợ không được ghi nhận rõ dễ khiến việc chia sẻ nguồn lực giữa người thân mất cân bằng.",
+      "Tử Nữ": "Chi phí nuôi dạy và nhu cầu thay đổi theo tuổi của trẻ có thể làm ngân sách dễ vượt kế hoạch ban đầu.",
+      "Tật Ách": "Lịch quá dày có thể bào mòn thời gian nghỉ, dù từng việc riêng lẻ có vẻ không đáng kể.",
+      "Điền Trạch": "Chi phí bảo trì, sửa chữa và sử dụng nhà cửa có thể tích lại thành một khoản lớn nếu không theo dõi.",
+      "Nô Bộc": "Việc nhờ vả hoặc hỗ trợ ngoài thỏa thuận có thể làm công sức trong hợp tác tăng mà không được bù đắp tương xứng.",
+      "Phúc Đức": "Bạn có thể dành nhiều sức cho việc gia đình đến mức thời gian hồi phục riêng liên tục bị thu hẹp.",
+      "Thiên Di": "Chi phí đi lại và thích nghi có thể tăng từ những khoản nhỏ, nên cần theo dõi số tiền thực dùng thay vì chỉ dự toán ban đầu."
+    }
+  }
+}

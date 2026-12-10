@@ -1,0 +1,21 @@
+{
+  "relations": {
+    "Cục sinh Mệnh": "Bạn có thể cảm thấy năng lực của mình được môi trường nâng đỡ khi tìm được đúng nơi để phát huy. Sự thuận lợi đáng giữ là khả năng nhận hỗ trợ và dùng nó để xây một nền tảng của riêng mình.",
+    "Mệnh sinh Cục": "Bạn có xu hướng phải dành nhiều công sức để duy trì công việc hoặc chăm lo cho người xung quanh trước khi thấy phần nhận lại. Điều cần chú ý là giữ giới hạn và chọn việc đáng đầu tư, để sự tận tâm không trở thành gánh kéo dài.",
+    "Mệnh khắc Cục": "Bạn có thể phát triển bằng cách chủ động điều chỉnh hoàn cảnh và tìm một cách làm khác với nếp sẵn có. Khởi đầu thường cần nhiều sức tự lực, nên năng lực thương lượng và chọn đúng thời điểm sẽ giúp tiết kiệm công hơn chỉ cố đẩy nhanh.",
+    "Cục khắc Mệnh": "Bạn có thể cảm thấy những yêu cầu bên ngoài không vừa với nhịp hoặc thế mạnh của mình, nên phải điều chỉnh cách thích nghi nhiều hơn. Một môi trường phù hợp cùng lộ trình vừa sức sẽ hữu ích hơn việc xem mọi trở ngại là lý do phải gồng thêm.",
+    "Tỷ hòa": "Nhịp cá nhân và yêu cầu của môi trường có những điểm tương đồng, tạo điều kiện để bạn xây nền tảng theo cách đều đặn. Sự ổn định này phát huy tốt khi đi cùng mục tiêu rõ và khả năng nhận ra lúc cần thay đổi."
+  },
+  "body": {
+    "Mệnh": "Bạn thường quay về câu hỏi mình muốn sống như thế nào trước khi đưa ra lựa chọn lớn. Qua trải nghiệm, sự tự chủ có thể vững hơn nếu đi cùng khả năng nghe phản hồi và điều chỉnh điều đã không còn phù hợp.",
+    "Quan Lộc": "Bạn có xu hướng đặt nhiều tâm sức vào công việc và nhìn thấy giá trị bản thân qua đóng góp nghề nghiệp. Một vai trò có ý nghĩa, quyền hạn rõ và nhịp làm việc có thể duy trì sẽ quan trọng hơn chỉ có một chức danh đẹp.",
+    "Tài Bạch": "Bạn có xu hướng quan tâm nhiều hơn đến khả năng tự lo cuộc sống và cách tổ chức nguồn lực qua từng giai đoạn. Việc quản lý tiền bạc trở thành một kỹ năng sống trọng tâm, cần gắn với nhu cầu thật thay vì chỉ so sánh mức sở hữu.",
+    "Phu Thê": "Bạn có xu hướng trưởng thành qua việc xây quan hệ gần gũi và cùng một người khác đưa ra những quyết định chung. Chất lượng đối thoại và sự công bằng trong chia sẻ trách nhiệm sẽ có ảnh hưởng lớn đến cảm giác vững vàng của bạn.",
+    "Phúc Đức": "Bạn có xu hướng tìm ý nghĩa qua gia đình, những giá trị được tiếp nhận và đời sống tinh thần của mình. Giữ được nếp tốt đồng thời đặt giới hạn với điều quá sức sẽ giúp sự gắn bó trở thành một nguồn nuôi dưỡng.",
+    "Thiên Di": "Bạn có xu hướng trưởng thành qua những môi trường mới, các mối quan hệ xã hội và trải nghiệm ngoài nơi quen thuộc. Năng lực thích nghi sẽ bền hơn khi đi cùng kỹ năng thực tế, ngân sách và một mạng lưới có thể nhờ hỗ trợ."
+  },
+  "harmony": {
+    "support": "Sự thuận lý được hiểu như một mức tương thích về cách khởi động và phản ứng với hoàn cảnh, không phải lời bảo đảm mọi lựa chọn đều dễ dàng.",
+    "pressure": "Thế nghịch lý gợi sự khác nhau giữa nhịp bên trong và yêu cầu bên ngoài, nên việc tự hiểu mình và chọn cách thích nghi có ý thức sẽ đáng quan tâm."
+  }
+}

@@ -22,10 +22,24 @@
       ],
       "motaDieuKien": "Cung Mệnh có Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng hoặc Liêm Trinh tọa thủ; Tam Phương Tứ Chính hội đủ bộ Tử - Phủ - Vũ - Tướng."
     },
-    "luanGiai": "Cách cục điển hình của bậc quản trị, lãnh đạo, tài chính và công vụ. Chủ về phong thái đĩnh đạc, trọng nguyên tắc, có năng lực tổ chức nguồn lực và xây dựng cơ nghiệp bền vững.",
+    "luanGiai": "Bạn có xu hướng phát huy khi được tổ chức nguồn lực, giữ nguyên tắc và nhận trách nhiệm cho một mục tiêu chung. Những năng lực này có thể tạo nền cho quản trị, tài chính hoặc công việc trong tổ chức cần sự ổn định lâu dài.",
     "diemManh": "Tư duy hệ thống vững chắc, giữ chữ tín, càng về trung và hậu vận địa vị cùng tài sản càng ổn định.",
     "thachThuc": "Dễ cầu toàn, đôi khi bảo thủ hoặc tự tạo áp lực trách nhiệm quá lớn; cần tránh thiếu Tả Hữu khiến trở thành cô quân.",
-    "loiKhuyen": "Kết hợp nguyên tắc quản trị với sự linh hoạt dùng người; chú trọng bồi dưỡng đội ngũ cộng sự tin cậy."
+    "loiKhuyen": "Kết hợp nguyên tắc quản trị với sự linh hoạt dùng người; chú trọng bồi dưỡng đội ngũ cộng sự tin cậy.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có xu hướng phát huy khi được tổ chức nguồn lực, giữ nguyên tắc và nhận trách nhiệm cho một mục tiêu chung. Những năng lực này có thể tạo nền cho quản trị, tài chính hoặc công việc trong tổ chức cần sự ổn định lâu dài. Bạn có thêm điều kiện rèn sự tự tin qua những việc nhỏ làm được đều đặn, thay vì phụ thuộc một lần thể hiện.",
+      "Quan Lộc": "Bạn có xu hướng phát huy khi được tổ chức nguồn lực, giữ nguyên tắc và nhận trách nhiệm cho một mục tiêu chung. Những năng lực này có thể tạo nền cho quản trị, tài chính hoặc công việc trong tổ chức cần sự ổn định lâu dài. Bạn có thêm điều kiện xây một hồ sơ năng lực đáng tin bằng kết quả có thể kiểm chứng và những cam kết được giữ đúng.",
+      "Tài Bạch": "Bạn có xu hướng phát huy khi được tổ chức nguồn lực, giữ nguyên tắc và nhận trách nhiệm cho một mục tiêu chung. Những năng lực này có thể tạo nền cho quản trị, tài chính hoặc công việc trong tổ chức cần sự ổn định lâu dài. Bạn có thêm điều kiện tạo một khoản dự phòng và duy trì kỷ luật thu chi trước khi mở rộng quy mô kiếm tiền.",
+      "Phu Thê": "Bạn có xu hướng phát huy khi được tổ chức nguồn lực, giữ nguyên tắc và nhận trách nhiệm cho một mục tiêu chung. Những năng lực này có thể tạo nền cho quản trị, tài chính hoặc công việc trong tổ chức cần sự ổn định lâu dài. Bạn có thêm điều kiện xây một quan hệ vững bằng sự quan tâm đều đặn và những thỏa thuận cả hai tự nguyện thực hiện.",
+      "Phụ Mẫu": "Bạn có xu hướng phát huy khi được tổ chức nguồn lực, giữ nguyên tắc và nhận trách nhiệm cho một mục tiêu chung. Những năng lực này có thể tạo nền cho quản trị, tài chính hoặc công việc trong tổ chức cần sự ổn định lâu dài. Bạn có thêm điều kiện giữ sự gần gũi bằng những cuộc trao đổi cụ thể về việc mỗi người có thể giúp nhau đến đâu.",
+      "Huynh Đệ": "Bạn có xu hướng phát huy khi được tổ chức nguồn lực, giữ nguyên tắc và nhận trách nhiệm cho một mục tiêu chung. Những năng lực này có thể tạo nền cho quản trị, tài chính hoặc công việc trong tổ chức cần sự ổn định lâu dài. Bạn có thêm điều kiện giữ kết nối bền khi phân chia việc chung rõ ràng và ghi nhận điều mỗi người đã làm được.",
+      "Tử Nữ": "Bạn có xu hướng phát huy khi được tổ chức nguồn lực, giữ nguyên tắc và nhận trách nhiệm cho một mục tiêu chung. Những năng lực này có thể tạo nền cho quản trị, tài chính hoặc công việc trong tổ chức cần sự ổn định lâu dài. Bạn có thêm điều kiện tạo một nhịp đồng hành ổn định, nơi con được lắng nghe và có trách nhiệm phù hợp với tuổi.",
+      "Tật Ách": "Bạn có xu hướng phát huy khi được tổ chức nguồn lực, giữ nguyên tắc và nhận trách nhiệm cho một mục tiêu chung. Những năng lực này có thể tạo nền cho quản trị, tài chính hoặc công việc trong tổ chức cần sự ổn định lâu dài. Bạn có thêm điều kiện giữ việc chăm sóc bản thân đều đặn khi lịch ngủ, vận động và những lần kiểm tra cần thiết được ưu tiên.",
+      "Điền Trạch": "Bạn có xu hướng phát huy khi được tổ chức nguồn lực, giữ nguyên tắc và nhận trách nhiệm cho một mục tiêu chung. Những năng lực này có thể tạo nền cho quản trị, tài chính hoặc công việc trong tổ chức cần sự ổn định lâu dài. Bạn có thêm điều kiện giữ giá trị sử dụng của nơi ở bằng kế hoạch bảo trì và những quyết định vừa với ngân sách.",
+      "Nô Bộc": "Bạn có xu hướng phát huy khi được tổ chức nguồn lực, giữ nguyên tắc và nhận trách nhiệm cho một mục tiêu chung. Những năng lực này có thể tạo nền cho quản trị, tài chính hoặc công việc trong tổ chức cần sự ổn định lâu dài. Bạn có thêm điều kiện giữ quan hệ bền bằng cách chọn cộng sự qua hành động đã được kiểm chứng và thỏa thuận minh bạch.",
+      "Phúc Đức": "Bạn có xu hướng phát huy khi được tổ chức nguồn lực, giữ nguyên tắc và nhận trách nhiệm cho một mục tiêu chung. Những năng lực này có thể tạo nền cho quản trị, tài chính hoặc công việc trong tổ chức cần sự ổn định lâu dài. Bạn có thêm điều kiện nuôi sự vững tâm qua những kết nối có giới hạn lành mạnh và một sinh hoạt phục hồi có thể duy trì.",
+      "Thiên Di": "Bạn có xu hướng phát huy khi được tổ chức nguồn lực, giữ nguyên tắc và nhận trách nhiệm cho một mục tiêu chung. Những năng lực này có thể tạo nền cho quản trị, tài chính hoặc công việc trong tổ chức cần sự ổn định lâu dài. Bạn có thêm điều kiện mở rộng trải nghiệm khi chuẩn bị từng bước và giữ một phương án dự phòng khả thi."
+    }
   },
   {
     "id": "sat_pha_tham",
@@ -48,10 +62,24 @@
       "motaDieuKien": "Tam hợp Mệnh - Tài - Quan hội đủ bộ Thất Sát, Phá Quân, Tham Lang.",
       "tamHopOnly": true
     },
-    "luanGiai": "Cách cục của người khai phá, kinh doanh, khởi nghiệp và đột phá trong môi trường cạnh tranh cao. Cuộc đời gắn với những bước ngoặt lớn và tinh thần không chịu an phận.",
+    "luanGiai": "Bạn có động lực khai phá và thường học nhanh qua va chạm thực tế hơn là chỉ làm theo một lộ trình có sẵn. Môi trường kinh doanh, phát triển thị trường hoặc công việc có thử thách mới có thể tạo chỗ cho tinh thần ấy.",
     "diemManh": "Bản lĩnh tiên phong, dám nghĩ dám làm, khả năng xoay chuyển nghịch cảnh và bứt phá mạnh mẽ.",
     "thachThuc": "Tiền vận thường nhiều biến động, dễ nóng vội hoặc hao tán khi phá cũ lập mới thiếu lộ trình.",
-    "loiKhuyen": "Rèn sự kiên nhẫn chiến lược và quản trị rủi ro tài chính trước mỗi lần thay đổi lớn."
+    "loiKhuyen": "Rèn sự kiên nhẫn chiến lược và quản trị rủi ro tài chính trước mỗi lần thay đổi lớn.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có động lực khai phá và thường học nhanh qua va chạm thực tế hơn là chỉ làm theo một lộ trình có sẵn. Môi trường kinh doanh, phát triển thị trường hoặc công việc có thử thách mới có thể tạo chỗ cho tinh thần ấy. Bạn có thêm điều kiện rèn sự tự tin qua những việc nhỏ làm được đều đặn, thay vì phụ thuộc một lần thể hiện.",
+      "Quan Lộc": "Bạn có động lực khai phá và thường học nhanh qua va chạm thực tế hơn là chỉ làm theo một lộ trình có sẵn. Môi trường kinh doanh, phát triển thị trường hoặc công việc có thử thách mới có thể tạo chỗ cho tinh thần ấy. Bạn có thêm điều kiện xây một hồ sơ năng lực đáng tin bằng kết quả có thể kiểm chứng và những cam kết được giữ đúng.",
+      "Tài Bạch": "Bạn có động lực khai phá và thường học nhanh qua va chạm thực tế hơn là chỉ làm theo một lộ trình có sẵn. Môi trường kinh doanh, phát triển thị trường hoặc công việc có thử thách mới có thể tạo chỗ cho tinh thần ấy. Bạn có thêm điều kiện tạo một khoản dự phòng và duy trì kỷ luật thu chi trước khi mở rộng quy mô kiếm tiền.",
+      "Phu Thê": "Bạn có động lực khai phá và thường học nhanh qua va chạm thực tế hơn là chỉ làm theo một lộ trình có sẵn. Môi trường kinh doanh, phát triển thị trường hoặc công việc có thử thách mới có thể tạo chỗ cho tinh thần ấy. Bạn có thêm điều kiện xây một quan hệ vững bằng sự quan tâm đều đặn và những thỏa thuận cả hai tự nguyện thực hiện.",
+      "Phụ Mẫu": "Bạn có động lực khai phá và thường học nhanh qua va chạm thực tế hơn là chỉ làm theo một lộ trình có sẵn. Môi trường kinh doanh, phát triển thị trường hoặc công việc có thử thách mới có thể tạo chỗ cho tinh thần ấy. Bạn có thêm điều kiện giữ sự gần gũi bằng những cuộc trao đổi cụ thể về việc mỗi người có thể giúp nhau đến đâu.",
+      "Huynh Đệ": "Bạn có động lực khai phá và thường học nhanh qua va chạm thực tế hơn là chỉ làm theo một lộ trình có sẵn. Môi trường kinh doanh, phát triển thị trường hoặc công việc có thử thách mới có thể tạo chỗ cho tinh thần ấy. Bạn có thêm điều kiện giữ kết nối bền khi phân chia việc chung rõ ràng và ghi nhận điều mỗi người đã làm được.",
+      "Tử Nữ": "Bạn có động lực khai phá và thường học nhanh qua va chạm thực tế hơn là chỉ làm theo một lộ trình có sẵn. Môi trường kinh doanh, phát triển thị trường hoặc công việc có thử thách mới có thể tạo chỗ cho tinh thần ấy. Bạn có thêm điều kiện tạo một nhịp đồng hành ổn định, nơi con được lắng nghe và có trách nhiệm phù hợp với tuổi.",
+      "Tật Ách": "Bạn có động lực khai phá và thường học nhanh qua va chạm thực tế hơn là chỉ làm theo một lộ trình có sẵn. Môi trường kinh doanh, phát triển thị trường hoặc công việc có thử thách mới có thể tạo chỗ cho tinh thần ấy. Bạn có thêm điều kiện giữ việc chăm sóc bản thân đều đặn khi lịch ngủ, vận động và những lần kiểm tra cần thiết được ưu tiên.",
+      "Điền Trạch": "Bạn có động lực khai phá và thường học nhanh qua va chạm thực tế hơn là chỉ làm theo một lộ trình có sẵn. Môi trường kinh doanh, phát triển thị trường hoặc công việc có thử thách mới có thể tạo chỗ cho tinh thần ấy. Bạn có thêm điều kiện giữ giá trị sử dụng của nơi ở bằng kế hoạch bảo trì và những quyết định vừa với ngân sách.",
+      "Nô Bộc": "Bạn có động lực khai phá và thường học nhanh qua va chạm thực tế hơn là chỉ làm theo một lộ trình có sẵn. Môi trường kinh doanh, phát triển thị trường hoặc công việc có thử thách mới có thể tạo chỗ cho tinh thần ấy. Bạn có thêm điều kiện giữ quan hệ bền bằng cách chọn cộng sự qua hành động đã được kiểm chứng và thỏa thuận minh bạch.",
+      "Phúc Đức": "Bạn có động lực khai phá và thường học nhanh qua va chạm thực tế hơn là chỉ làm theo một lộ trình có sẵn. Môi trường kinh doanh, phát triển thị trường hoặc công việc có thử thách mới có thể tạo chỗ cho tinh thần ấy. Bạn có thêm điều kiện nuôi sự vững tâm qua những kết nối có giới hạn lành mạnh và một sinh hoạt phục hồi có thể duy trì.",
+      "Thiên Di": "Bạn có động lực khai phá và thường học nhanh qua va chạm thực tế hơn là chỉ làm theo một lộ trình có sẵn. Môi trường kinh doanh, phát triển thị trường hoặc công việc có thử thách mới có thể tạo chỗ cho tinh thần ấy. Bạn có thêm điều kiện mở rộng trải nghiệm khi chuẩn bị từng bước và giữ một phương án dự phòng khả thi."
+    }
   },
   {
     "id": "co_nguyet_dong_luong",
@@ -75,10 +103,24 @@
       ],
       "motaDieuKien": "Mệnh - Tài - Quan hội tụ bộ Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương."
     },
-    "luanGiai": "Cách cục của giới trí thức, chuyên gia, cố vấn, giáo dục, y tế, công nghệ hoặc hành chính chuyên sâu. Thành công đến từ trí tuệ, sự điềm đạm và tích lũy bền bỉ.",
+    "luanGiai": "Bạn có thể xây năng lực bằng việc học có chiều sâu, phân tích và tích lũy kinh nghiệm đều đặn. Các công việc chuyên gia, cố vấn, giáo dục hoặc chăm sóc thường có điều kiện để sự bền bỉ ấy tạo giá trị.",
     "diemManh": "Đầu óc phân tích tinh tế, hiền hòa, có chiều sâu chuyên môn và được tập thể tin cậy.",
     "thachThuc": "Dễ suy nghĩ nhiều, thiếu quyết đoán trong các quyết định mạo hiểm hoặc quá cầu an.",
-    "loiKhuyen": "Phát huy thế mạnh tham mưu và chuyên môn sâu, mạnh dạn nắm bắt cơ hội khi thời vận chín muồi."
+    "loiKhuyen": "Phát huy thế mạnh tham mưu và chuyên môn sâu, mạnh dạn nắm bắt cơ hội khi thời vận chín muồi.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có thể xây năng lực bằng việc học có chiều sâu, phân tích và tích lũy kinh nghiệm đều đặn. Các công việc chuyên gia, cố vấn, giáo dục hoặc chăm sóc thường có điều kiện để sự bền bỉ ấy tạo giá trị. Bạn có thêm điều kiện rèn sự tự tin qua những việc nhỏ làm được đều đặn, thay vì phụ thuộc một lần thể hiện.",
+      "Quan Lộc": "Bạn có thể xây năng lực bằng việc học có chiều sâu, phân tích và tích lũy kinh nghiệm đều đặn. Các công việc chuyên gia, cố vấn, giáo dục hoặc chăm sóc thường có điều kiện để sự bền bỉ ấy tạo giá trị. Bạn có thêm điều kiện xây một hồ sơ năng lực đáng tin bằng kết quả có thể kiểm chứng và những cam kết được giữ đúng.",
+      "Tài Bạch": "Bạn có thể xây năng lực bằng việc học có chiều sâu, phân tích và tích lũy kinh nghiệm đều đặn. Các công việc chuyên gia, cố vấn, giáo dục hoặc chăm sóc thường có điều kiện để sự bền bỉ ấy tạo giá trị. Bạn có thêm điều kiện tạo một khoản dự phòng và duy trì kỷ luật thu chi trước khi mở rộng quy mô kiếm tiền.",
+      "Phu Thê": "Bạn có thể xây năng lực bằng việc học có chiều sâu, phân tích và tích lũy kinh nghiệm đều đặn. Các công việc chuyên gia, cố vấn, giáo dục hoặc chăm sóc thường có điều kiện để sự bền bỉ ấy tạo giá trị. Bạn có thêm điều kiện xây một quan hệ vững bằng sự quan tâm đều đặn và những thỏa thuận cả hai tự nguyện thực hiện.",
+      "Phụ Mẫu": "Bạn có thể xây năng lực bằng việc học có chiều sâu, phân tích và tích lũy kinh nghiệm đều đặn. Các công việc chuyên gia, cố vấn, giáo dục hoặc chăm sóc thường có điều kiện để sự bền bỉ ấy tạo giá trị. Bạn có thêm điều kiện giữ sự gần gũi bằng những cuộc trao đổi cụ thể về việc mỗi người có thể giúp nhau đến đâu.",
+      "Huynh Đệ": "Bạn có thể xây năng lực bằng việc học có chiều sâu, phân tích và tích lũy kinh nghiệm đều đặn. Các công việc chuyên gia, cố vấn, giáo dục hoặc chăm sóc thường có điều kiện để sự bền bỉ ấy tạo giá trị. Bạn có thêm điều kiện giữ kết nối bền khi phân chia việc chung rõ ràng và ghi nhận điều mỗi người đã làm được.",
+      "Tử Nữ": "Bạn có thể xây năng lực bằng việc học có chiều sâu, phân tích và tích lũy kinh nghiệm đều đặn. Các công việc chuyên gia, cố vấn, giáo dục hoặc chăm sóc thường có điều kiện để sự bền bỉ ấy tạo giá trị. Bạn có thêm điều kiện tạo một nhịp đồng hành ổn định, nơi con được lắng nghe và có trách nhiệm phù hợp với tuổi.",
+      "Tật Ách": "Bạn có thể xây năng lực bằng việc học có chiều sâu, phân tích và tích lũy kinh nghiệm đều đặn. Các công việc chuyên gia, cố vấn, giáo dục hoặc chăm sóc thường có điều kiện để sự bền bỉ ấy tạo giá trị. Bạn có thêm điều kiện giữ việc chăm sóc bản thân đều đặn khi lịch ngủ, vận động và những lần kiểm tra cần thiết được ưu tiên.",
+      "Điền Trạch": "Bạn có thể xây năng lực bằng việc học có chiều sâu, phân tích và tích lũy kinh nghiệm đều đặn. Các công việc chuyên gia, cố vấn, giáo dục hoặc chăm sóc thường có điều kiện để sự bền bỉ ấy tạo giá trị. Bạn có thêm điều kiện giữ giá trị sử dụng của nơi ở bằng kế hoạch bảo trì và những quyết định vừa với ngân sách.",
+      "Nô Bộc": "Bạn có thể xây năng lực bằng việc học có chiều sâu, phân tích và tích lũy kinh nghiệm đều đặn. Các công việc chuyên gia, cố vấn, giáo dục hoặc chăm sóc thường có điều kiện để sự bền bỉ ấy tạo giá trị. Bạn có thêm điều kiện giữ quan hệ bền bằng cách chọn cộng sự qua hành động đã được kiểm chứng và thỏa thuận minh bạch.",
+      "Phúc Đức": "Bạn có thể xây năng lực bằng việc học có chiều sâu, phân tích và tích lũy kinh nghiệm đều đặn. Các công việc chuyên gia, cố vấn, giáo dục hoặc chăm sóc thường có điều kiện để sự bền bỉ ấy tạo giá trị. Bạn có thêm điều kiện nuôi sự vững tâm qua những kết nối có giới hạn lành mạnh và một sinh hoạt phục hồi có thể duy trì.",
+      "Thiên Di": "Bạn có thể xây năng lực bằng việc học có chiều sâu, phân tích và tích lũy kinh nghiệm đều đặn. Các công việc chuyên gia, cố vấn, giáo dục hoặc chăm sóc thường có điều kiện để sự bền bỉ ấy tạo giá trị. Bạn có thêm điều kiện mở rộng trải nghiệm khi chuẩn bị từng bước và giữ một phương án dự phòng khả thi."
+    }
   },
   {
     "id": "cu_nhat",
@@ -99,10 +141,24 @@
       "motaDieuKien": "Cự Môn và Thái Dương đồng cung tại Dần/Thân hoặc hội chiếu Mệnh - Di.",
       "requireCuNhatAlignment": true
     },
-    "luanGiai": "Ánh sáng Thái Dương xua tan ám khí của Cự Môn, tạo nên tài hùng biện, tư duy phản biện sắc bén và uy tín lớn trong truyền thông, luật pháp, giảng dạy hoặc ngoại giao.",
+    "luanGiai": "Bạn có thể kết hợp việc đặt câu hỏi sắc với cách giải thích rõ để giúp người khác hiểu một vấn đề. Năng lực này phù hợp với tư vấn, giảng dạy, pháp lý hoặc công việc cần tạo đồng thuận qua đối thoại.",
     "diemManh": "Ngôn ngữ có trọng lượng, thuyết phục tốt, có duyên với môi trường quốc tế hoặc công việc trí tuệ.",
     "thachThuc": "Nếu Thái Dương ở thế hãm hoặc gặp Hóa Kỵ dễ vướng tranh luận, khẩu thiệt.",
-    "loiKhuyen": "Dùng sự minh bạch và lời nói hòa ái để dẫn dắt, tránh tranh thắng hơn thua không cần thiết."
+    "loiKhuyen": "Dùng sự minh bạch và lời nói hòa ái để dẫn dắt, tránh tranh thắng hơn thua không cần thiết.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có thể kết hợp việc đặt câu hỏi sắc với cách giải thích rõ để giúp người khác hiểu một vấn đề. Năng lực này phù hợp với tư vấn, giảng dạy, pháp lý hoặc công việc cần tạo đồng thuận qua đối thoại. Bạn có thêm điều kiện rèn sự tự tin qua những việc nhỏ làm được đều đặn, thay vì phụ thuộc một lần thể hiện.",
+      "Quan Lộc": "Bạn có thể kết hợp việc đặt câu hỏi sắc với cách giải thích rõ để giúp người khác hiểu một vấn đề. Năng lực này phù hợp với tư vấn, giảng dạy, pháp lý hoặc công việc cần tạo đồng thuận qua đối thoại. Bạn có thêm điều kiện xây một hồ sơ năng lực đáng tin bằng kết quả có thể kiểm chứng và những cam kết được giữ đúng.",
+      "Tài Bạch": "Bạn có thể kết hợp việc đặt câu hỏi sắc với cách giải thích rõ để giúp người khác hiểu một vấn đề. Năng lực này phù hợp với tư vấn, giảng dạy, pháp lý hoặc công việc cần tạo đồng thuận qua đối thoại. Bạn có thêm điều kiện tạo một khoản dự phòng và duy trì kỷ luật thu chi trước khi mở rộng quy mô kiếm tiền.",
+      "Phu Thê": "Bạn có thể kết hợp việc đặt câu hỏi sắc với cách giải thích rõ để giúp người khác hiểu một vấn đề. Năng lực này phù hợp với tư vấn, giảng dạy, pháp lý hoặc công việc cần tạo đồng thuận qua đối thoại. Bạn có thêm điều kiện xây một quan hệ vững bằng sự quan tâm đều đặn và những thỏa thuận cả hai tự nguyện thực hiện.",
+      "Phụ Mẫu": "Bạn có thể kết hợp việc đặt câu hỏi sắc với cách giải thích rõ để giúp người khác hiểu một vấn đề. Năng lực này phù hợp với tư vấn, giảng dạy, pháp lý hoặc công việc cần tạo đồng thuận qua đối thoại. Bạn có thêm điều kiện giữ sự gần gũi bằng những cuộc trao đổi cụ thể về việc mỗi người có thể giúp nhau đến đâu.",
+      "Huynh Đệ": "Bạn có thể kết hợp việc đặt câu hỏi sắc với cách giải thích rõ để giúp người khác hiểu một vấn đề. Năng lực này phù hợp với tư vấn, giảng dạy, pháp lý hoặc công việc cần tạo đồng thuận qua đối thoại. Bạn có thêm điều kiện giữ kết nối bền khi phân chia việc chung rõ ràng và ghi nhận điều mỗi người đã làm được.",
+      "Tử Nữ": "Bạn có thể kết hợp việc đặt câu hỏi sắc với cách giải thích rõ để giúp người khác hiểu một vấn đề. Năng lực này phù hợp với tư vấn, giảng dạy, pháp lý hoặc công việc cần tạo đồng thuận qua đối thoại. Bạn có thêm điều kiện tạo một nhịp đồng hành ổn định, nơi con được lắng nghe và có trách nhiệm phù hợp với tuổi.",
+      "Tật Ách": "Bạn có thể kết hợp việc đặt câu hỏi sắc với cách giải thích rõ để giúp người khác hiểu một vấn đề. Năng lực này phù hợp với tư vấn, giảng dạy, pháp lý hoặc công việc cần tạo đồng thuận qua đối thoại. Bạn có thêm điều kiện giữ việc chăm sóc bản thân đều đặn khi lịch ngủ, vận động và những lần kiểm tra cần thiết được ưu tiên.",
+      "Điền Trạch": "Bạn có thể kết hợp việc đặt câu hỏi sắc với cách giải thích rõ để giúp người khác hiểu một vấn đề. Năng lực này phù hợp với tư vấn, giảng dạy, pháp lý hoặc công việc cần tạo đồng thuận qua đối thoại. Bạn có thêm điều kiện giữ giá trị sử dụng của nơi ở bằng kế hoạch bảo trì và những quyết định vừa với ngân sách.",
+      "Nô Bộc": "Bạn có thể kết hợp việc đặt câu hỏi sắc với cách giải thích rõ để giúp người khác hiểu một vấn đề. Năng lực này phù hợp với tư vấn, giảng dạy, pháp lý hoặc công việc cần tạo đồng thuận qua đối thoại. Bạn có thêm điều kiện giữ quan hệ bền bằng cách chọn cộng sự qua hành động đã được kiểm chứng và thỏa thuận minh bạch.",
+      "Phúc Đức": "Bạn có thể kết hợp việc đặt câu hỏi sắc với cách giải thích rõ để giúp người khác hiểu một vấn đề. Năng lực này phù hợp với tư vấn, giảng dạy, pháp lý hoặc công việc cần tạo đồng thuận qua đối thoại. Bạn có thêm điều kiện nuôi sự vững tâm qua những kết nối có giới hạn lành mạnh và một sinh hoạt phục hồi có thể duy trì.",
+      "Thiên Di": "Bạn có thể kết hợp việc đặt câu hỏi sắc với cách giải thích rõ để giúp người khác hiểu một vấn đề. Năng lực này phù hợp với tư vấn, giảng dạy, pháp lý hoặc công việc cần tạo đồng thuận qua đối thoại. Bạn có thêm điều kiện mở rộng trải nghiệm khi chuẩn bị từng bước và giữ một phương án dự phòng khả thi."
+    }
   },
   {
     "id": "nhat_nguyet_tinh_minh",
@@ -112,10 +168,24 @@
       "requireNhatNguyetBright": true,
       "motaDieuKien": "Thái Dương và Thái Âm cùng ở trạng thái Miếu/Vượng/Đắc hội chiếu về Mệnh hoặc Mệnh Sửu/Mùi Vô Chính Diệu được Nhật Nguyệt sáng chiếu."
     },
-    "luanGiai": "Tượng trưng cho mặt trời và mặt trăng cùng tỏa sáng rực rỡ. Chủ về trí tuệ thanh cao, công danh và tài lộc song toàn, sớm được quý nhân trọng dụng.",
+    "luanGiai": "Bạn có thêm điều kiện kết hợp sự quan sát bên trong với khả năng bộc lộ rõ ra ngoài khi cả Nhật và Nguyệt thực sự sáng. Lợi thế này cần được nuôi qua học tập và trải nghiệm, thay vì hiểu như một bảo đảm sẵn có về danh tiếng hay tài sản.",
     "diemManh": "Tầm nhìn sáng suốt, cân bằng tốt giữa danh tiếng và thực lực tài chính.",
     "thachThuc": "Kỳ vọng bản thân cao, dễ áp lực khi gặp vận có Sát tinh xâm phạm.",
-    "loiKhuyen": "Giữ sự khiêm nhường và chia sẻ ánh sáng thành công để nhân duyên bền lâu."
+    "loiKhuyen": "Giữ sự khiêm nhường và chia sẻ ánh sáng thành công để nhân duyên bền lâu.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có thêm điều kiện kết hợp sự quan sát bên trong với khả năng bộc lộ rõ ra ngoài khi cả Nhật và Nguyệt thực sự sáng. Lợi thế này cần được nuôi qua học tập và trải nghiệm, thay vì hiểu như một bảo đảm sẵn có về danh tiếng hay tài sản. Bạn có thêm điều kiện rèn sự tự tin qua những việc nhỏ làm được đều đặn, thay vì phụ thuộc một lần thể hiện.",
+      "Quan Lộc": "Bạn có thêm điều kiện kết hợp sự quan sát bên trong với khả năng bộc lộ rõ ra ngoài khi cả Nhật và Nguyệt thực sự sáng. Lợi thế này cần được nuôi qua học tập và trải nghiệm, thay vì hiểu như một bảo đảm sẵn có về danh tiếng hay tài sản. Bạn có thêm điều kiện xây một hồ sơ năng lực đáng tin bằng kết quả có thể kiểm chứng và những cam kết được giữ đúng.",
+      "Tài Bạch": "Bạn có thêm điều kiện kết hợp sự quan sát bên trong với khả năng bộc lộ rõ ra ngoài khi cả Nhật và Nguyệt thực sự sáng. Lợi thế này cần được nuôi qua học tập và trải nghiệm, thay vì hiểu như một bảo đảm sẵn có về danh tiếng hay tài sản. Bạn có thêm điều kiện tạo một khoản dự phòng và duy trì kỷ luật thu chi trước khi mở rộng quy mô kiếm tiền.",
+      "Phu Thê": "Bạn có thêm điều kiện kết hợp sự quan sát bên trong với khả năng bộc lộ rõ ra ngoài khi cả Nhật và Nguyệt thực sự sáng. Lợi thế này cần được nuôi qua học tập và trải nghiệm, thay vì hiểu như một bảo đảm sẵn có về danh tiếng hay tài sản. Bạn có thêm điều kiện xây một quan hệ vững bằng sự quan tâm đều đặn và những thỏa thuận cả hai tự nguyện thực hiện.",
+      "Phụ Mẫu": "Bạn có thêm điều kiện kết hợp sự quan sát bên trong với khả năng bộc lộ rõ ra ngoài khi cả Nhật và Nguyệt thực sự sáng. Lợi thế này cần được nuôi qua học tập và trải nghiệm, thay vì hiểu như một bảo đảm sẵn có về danh tiếng hay tài sản. Bạn có thêm điều kiện giữ sự gần gũi bằng những cuộc trao đổi cụ thể về việc mỗi người có thể giúp nhau đến đâu.",
+      "Huynh Đệ": "Bạn có thêm điều kiện kết hợp sự quan sát bên trong với khả năng bộc lộ rõ ra ngoài khi cả Nhật và Nguyệt thực sự sáng. Lợi thế này cần được nuôi qua học tập và trải nghiệm, thay vì hiểu như một bảo đảm sẵn có về danh tiếng hay tài sản. Bạn có thêm điều kiện giữ kết nối bền khi phân chia việc chung rõ ràng và ghi nhận điều mỗi người đã làm được.",
+      "Tử Nữ": "Bạn có thêm điều kiện kết hợp sự quan sát bên trong với khả năng bộc lộ rõ ra ngoài khi cả Nhật và Nguyệt thực sự sáng. Lợi thế này cần được nuôi qua học tập và trải nghiệm, thay vì hiểu như một bảo đảm sẵn có về danh tiếng hay tài sản. Bạn có thêm điều kiện tạo một nhịp đồng hành ổn định, nơi con được lắng nghe và có trách nhiệm phù hợp với tuổi.",
+      "Tật Ách": "Bạn có thêm điều kiện kết hợp sự quan sát bên trong với khả năng bộc lộ rõ ra ngoài khi cả Nhật và Nguyệt thực sự sáng. Lợi thế này cần được nuôi qua học tập và trải nghiệm, thay vì hiểu như một bảo đảm sẵn có về danh tiếng hay tài sản. Bạn có thêm điều kiện giữ việc chăm sóc bản thân đều đặn khi lịch ngủ, vận động và những lần kiểm tra cần thiết được ưu tiên.",
+      "Điền Trạch": "Bạn có thêm điều kiện kết hợp sự quan sát bên trong với khả năng bộc lộ rõ ra ngoài khi cả Nhật và Nguyệt thực sự sáng. Lợi thế này cần được nuôi qua học tập và trải nghiệm, thay vì hiểu như một bảo đảm sẵn có về danh tiếng hay tài sản. Bạn có thêm điều kiện giữ giá trị sử dụng của nơi ở bằng kế hoạch bảo trì và những quyết định vừa với ngân sách.",
+      "Nô Bộc": "Bạn có thêm điều kiện kết hợp sự quan sát bên trong với khả năng bộc lộ rõ ra ngoài khi cả Nhật và Nguyệt thực sự sáng. Lợi thế này cần được nuôi qua học tập và trải nghiệm, thay vì hiểu như một bảo đảm sẵn có về danh tiếng hay tài sản. Bạn có thêm điều kiện giữ quan hệ bền bằng cách chọn cộng sự qua hành động đã được kiểm chứng và thỏa thuận minh bạch.",
+      "Phúc Đức": "Bạn có thêm điều kiện kết hợp sự quan sát bên trong với khả năng bộc lộ rõ ra ngoài khi cả Nhật và Nguyệt thực sự sáng. Lợi thế này cần được nuôi qua học tập và trải nghiệm, thay vì hiểu như một bảo đảm sẵn có về danh tiếng hay tài sản. Bạn có thêm điều kiện nuôi sự vững tâm qua những kết nối có giới hạn lành mạnh và một sinh hoạt phục hồi có thể duy trì.",
+      "Thiên Di": "Bạn có thêm điều kiện kết hợp sự quan sát bên trong với khả năng bộc lộ rõ ra ngoài khi cả Nhật và Nguyệt thực sự sáng. Lợi thế này cần được nuôi qua học tập và trải nghiệm, thay vì hiểu như một bảo đảm sẵn có về danh tiếng hay tài sản. Bạn có thêm điều kiện mở rộng trải nghiệm khi chuẩn bị từng bước và giữ một phương án dự phòng khả thi."
+    }
   },
   {
     "id": "quan_than_khanh_hoi",
@@ -139,10 +209,24 @@
       },
       "motaDieuKien": "Tử Vi thủ Mệnh hội tụ nhiều cát tinh phò tá (Tả Hữu, Xương Khúc, Khôi Việt, Lộc Tồn) trong Tam Phương Tứ Chính."
     },
-    "luanGiai": "Vua có bầy tôi hiền phò tá — cách cục đại quý trong Tử Vi. Đương số có khí chất lãnh đạo, đi đâu cũng gặp cộng sự giỏi và quý nhân trợ lực.",
+    "luanGiai": "Bạn có thể phát huy vai trò dẫn dắt khi quanh mình có người bổ sung chuyên môn và cùng chịu trách nhiệm. Giá trị của tổ hợp nằm ở khả năng dùng đúng người và nhận phản biện, thay vì chỉ tự mình quyết mọi việc.",
     "diemManh": "Quyền uy đi đôi với nhân hòa, khả năng quy tụ nhân tâm và quản trị tổ chức lớn.",
     "thachThuc": "Trách nhiệm lớn đòi hỏi công tư phân minh, tránh nể nang hoặc độc đoán.",
-    "loiKhuyen": "Trọng dụng người tài và duy trì tâm thế cầu thị để sự nghiệp trường tồn."
+    "loiKhuyen": "Trọng dụng người tài và duy trì tâm thế cầu thị để sự nghiệp trường tồn.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có thể phát huy vai trò dẫn dắt khi quanh mình có người bổ sung chuyên môn và cùng chịu trách nhiệm. Giá trị của tổ hợp nằm ở khả năng dùng đúng người và nhận phản biện, thay vì chỉ tự mình quyết mọi việc. Bạn có thêm điều kiện rèn sự tự tin qua những việc nhỏ làm được đều đặn, thay vì phụ thuộc một lần thể hiện.",
+      "Quan Lộc": "Bạn có thể phát huy vai trò dẫn dắt khi quanh mình có người bổ sung chuyên môn và cùng chịu trách nhiệm. Giá trị của tổ hợp nằm ở khả năng dùng đúng người và nhận phản biện, thay vì chỉ tự mình quyết mọi việc. Bạn có thêm điều kiện xây một hồ sơ năng lực đáng tin bằng kết quả có thể kiểm chứng và những cam kết được giữ đúng.",
+      "Tài Bạch": "Bạn có thể phát huy vai trò dẫn dắt khi quanh mình có người bổ sung chuyên môn và cùng chịu trách nhiệm. Giá trị của tổ hợp nằm ở khả năng dùng đúng người và nhận phản biện, thay vì chỉ tự mình quyết mọi việc. Bạn có thêm điều kiện tạo một khoản dự phòng và duy trì kỷ luật thu chi trước khi mở rộng quy mô kiếm tiền.",
+      "Phu Thê": "Bạn có thể phát huy vai trò dẫn dắt khi quanh mình có người bổ sung chuyên môn và cùng chịu trách nhiệm. Giá trị của tổ hợp nằm ở khả năng dùng đúng người và nhận phản biện, thay vì chỉ tự mình quyết mọi việc. Bạn có thêm điều kiện xây một quan hệ vững bằng sự quan tâm đều đặn và những thỏa thuận cả hai tự nguyện thực hiện.",
+      "Phụ Mẫu": "Bạn có thể phát huy vai trò dẫn dắt khi quanh mình có người bổ sung chuyên môn và cùng chịu trách nhiệm. Giá trị của tổ hợp nằm ở khả năng dùng đúng người và nhận phản biện, thay vì chỉ tự mình quyết mọi việc. Bạn có thêm điều kiện giữ sự gần gũi bằng những cuộc trao đổi cụ thể về việc mỗi người có thể giúp nhau đến đâu.",
+      "Huynh Đệ": "Bạn có thể phát huy vai trò dẫn dắt khi quanh mình có người bổ sung chuyên môn và cùng chịu trách nhiệm. Giá trị của tổ hợp nằm ở khả năng dùng đúng người và nhận phản biện, thay vì chỉ tự mình quyết mọi việc. Bạn có thêm điều kiện giữ kết nối bền khi phân chia việc chung rõ ràng và ghi nhận điều mỗi người đã làm được.",
+      "Tử Nữ": "Bạn có thể phát huy vai trò dẫn dắt khi quanh mình có người bổ sung chuyên môn và cùng chịu trách nhiệm. Giá trị của tổ hợp nằm ở khả năng dùng đúng người và nhận phản biện, thay vì chỉ tự mình quyết mọi việc. Bạn có thêm điều kiện tạo một nhịp đồng hành ổn định, nơi con được lắng nghe và có trách nhiệm phù hợp với tuổi.",
+      "Tật Ách": "Bạn có thể phát huy vai trò dẫn dắt khi quanh mình có người bổ sung chuyên môn và cùng chịu trách nhiệm. Giá trị của tổ hợp nằm ở khả năng dùng đúng người và nhận phản biện, thay vì chỉ tự mình quyết mọi việc. Bạn có thêm điều kiện giữ việc chăm sóc bản thân đều đặn khi lịch ngủ, vận động và những lần kiểm tra cần thiết được ưu tiên.",
+      "Điền Trạch": "Bạn có thể phát huy vai trò dẫn dắt khi quanh mình có người bổ sung chuyên môn và cùng chịu trách nhiệm. Giá trị của tổ hợp nằm ở khả năng dùng đúng người và nhận phản biện, thay vì chỉ tự mình quyết mọi việc. Bạn có thêm điều kiện giữ giá trị sử dụng của nơi ở bằng kế hoạch bảo trì và những quyết định vừa với ngân sách.",
+      "Nô Bộc": "Bạn có thể phát huy vai trò dẫn dắt khi quanh mình có người bổ sung chuyên môn và cùng chịu trách nhiệm. Giá trị của tổ hợp nằm ở khả năng dùng đúng người và nhận phản biện, thay vì chỉ tự mình quyết mọi việc. Bạn có thêm điều kiện giữ quan hệ bền bằng cách chọn cộng sự qua hành động đã được kiểm chứng và thỏa thuận minh bạch.",
+      "Phúc Đức": "Bạn có thể phát huy vai trò dẫn dắt khi quanh mình có người bổ sung chuyên môn và cùng chịu trách nhiệm. Giá trị của tổ hợp nằm ở khả năng dùng đúng người và nhận phản biện, thay vì chỉ tự mình quyết mọi việc. Bạn có thêm điều kiện nuôi sự vững tâm qua những kết nối có giới hạn lành mạnh và một sinh hoạt phục hồi có thể duy trì.",
+      "Thiên Di": "Bạn có thể phát huy vai trò dẫn dắt khi quanh mình có người bổ sung chuyên môn và cùng chịu trách nhiệm. Giá trị của tổ hợp nằm ở khả năng dùng đúng người và nhận phản biện, thay vì chỉ tự mình quyết mọi việc. Bạn có thêm điều kiện mở rộng trải nghiệm khi chuẩn bị từng bước và giữ một phương án dự phòng khả thi."
+    }
   },
   {
     "id": "loc_ma_giao_tri",
@@ -152,10 +236,24 @@
       "motaDieuKien": "Lộc Tồn (hoặc Hóa Lộc) hội cùng Thiên Mã trong Tam Phương Tứ Chính Mệnh - Tài - Quan - Di.",
       "requireLocMa": true
     },
-    "luanGiai": "Tài lộc gắn liền với sự năng động, giao thương, dịch chuyển hoặc lập nghiệp phương xa. Càng dấn thân và mở rộng thị trường thì dòng tiền càng dồi dào.",
+    "luanGiai": "Bạn có thể tìm nguồn thu qua sự năng động, giao thương và kết nối những thị trường khác nhau. Cơ hội đi xa sẽ thực tế hơn khi chi phí vận hành và phần tiền giữ lại được tính rõ.",
     "diemManh": "Nhạy bén cơ hội kinh doanh, dễ sinh tài khi di chuyển, hợp tác liên vùng hoặc xuất ngoại.",
     "thachThuc": "Nếu gặp Tuần/Triệt hoặc Sát tinh dễ thành Mã Khốn, kế hoạch di chuyển hay bị trì hoãn.",
-    "loiKhuyen": "Chủ động nắm bắt các cơ hội giao thương mới nhưng cần kế hoạch dự phòng lộ trình."
+    "loiKhuyen": "Chủ động nắm bắt các cơ hội giao thương mới nhưng cần kế hoạch dự phòng lộ trình.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có thể tìm nguồn thu qua sự năng động, giao thương và kết nối những thị trường khác nhau. Cơ hội đi xa sẽ thực tế hơn khi chi phí vận hành và phần tiền giữ lại được tính rõ. Bạn có thêm điều kiện rèn sự tự tin qua những việc nhỏ làm được đều đặn, thay vì phụ thuộc một lần thể hiện.",
+      "Quan Lộc": "Bạn có thể tìm nguồn thu qua sự năng động, giao thương và kết nối những thị trường khác nhau. Cơ hội đi xa sẽ thực tế hơn khi chi phí vận hành và phần tiền giữ lại được tính rõ. Bạn có thêm điều kiện xây một hồ sơ năng lực đáng tin bằng kết quả có thể kiểm chứng và những cam kết được giữ đúng.",
+      "Tài Bạch": "Bạn có thể tìm nguồn thu qua sự năng động, giao thương và kết nối những thị trường khác nhau. Cơ hội đi xa sẽ thực tế hơn khi chi phí vận hành và phần tiền giữ lại được tính rõ. Bạn có thêm điều kiện tạo một khoản dự phòng và duy trì kỷ luật thu chi trước khi mở rộng quy mô kiếm tiền.",
+      "Phu Thê": "Bạn có thể tìm nguồn thu qua sự năng động, giao thương và kết nối những thị trường khác nhau. Cơ hội đi xa sẽ thực tế hơn khi chi phí vận hành và phần tiền giữ lại được tính rõ. Bạn có thêm điều kiện xây một quan hệ vững bằng sự quan tâm đều đặn và những thỏa thuận cả hai tự nguyện thực hiện.",
+      "Phụ Mẫu": "Bạn có thể tìm nguồn thu qua sự năng động, giao thương và kết nối những thị trường khác nhau. Cơ hội đi xa sẽ thực tế hơn khi chi phí vận hành và phần tiền giữ lại được tính rõ. Bạn có thêm điều kiện giữ sự gần gũi bằng những cuộc trao đổi cụ thể về việc mỗi người có thể giúp nhau đến đâu.",
+      "Huynh Đệ": "Bạn có thể tìm nguồn thu qua sự năng động, giao thương và kết nối những thị trường khác nhau. Cơ hội đi xa sẽ thực tế hơn khi chi phí vận hành và phần tiền giữ lại được tính rõ. Bạn có thêm điều kiện giữ kết nối bền khi phân chia việc chung rõ ràng và ghi nhận điều mỗi người đã làm được.",
+      "Tử Nữ": "Bạn có thể tìm nguồn thu qua sự năng động, giao thương và kết nối những thị trường khác nhau. Cơ hội đi xa sẽ thực tế hơn khi chi phí vận hành và phần tiền giữ lại được tính rõ. Bạn có thêm điều kiện tạo một nhịp đồng hành ổn định, nơi con được lắng nghe và có trách nhiệm phù hợp với tuổi.",
+      "Tật Ách": "Bạn có thể tìm nguồn thu qua sự năng động, giao thương và kết nối những thị trường khác nhau. Cơ hội đi xa sẽ thực tế hơn khi chi phí vận hành và phần tiền giữ lại được tính rõ. Bạn có thêm điều kiện giữ việc chăm sóc bản thân đều đặn khi lịch ngủ, vận động và những lần kiểm tra cần thiết được ưu tiên.",
+      "Điền Trạch": "Bạn có thể tìm nguồn thu qua sự năng động, giao thương và kết nối những thị trường khác nhau. Cơ hội đi xa sẽ thực tế hơn khi chi phí vận hành và phần tiền giữ lại được tính rõ. Bạn có thêm điều kiện giữ giá trị sử dụng của nơi ở bằng kế hoạch bảo trì và những quyết định vừa với ngân sách.",
+      "Nô Bộc": "Bạn có thể tìm nguồn thu qua sự năng động, giao thương và kết nối những thị trường khác nhau. Cơ hội đi xa sẽ thực tế hơn khi chi phí vận hành và phần tiền giữ lại được tính rõ. Bạn có thêm điều kiện giữ quan hệ bền bằng cách chọn cộng sự qua hành động đã được kiểm chứng và thỏa thuận minh bạch.",
+      "Phúc Đức": "Bạn có thể tìm nguồn thu qua sự năng động, giao thương và kết nối những thị trường khác nhau. Cơ hội đi xa sẽ thực tế hơn khi chi phí vận hành và phần tiền giữ lại được tính rõ. Bạn có thêm điều kiện nuôi sự vững tâm qua những kết nối có giới hạn lành mạnh và một sinh hoạt phục hồi có thể duy trì.",
+      "Thiên Di": "Bạn có thể tìm nguồn thu qua sự năng động, giao thương và kết nối những thị trường khác nhau. Cơ hội đi xa sẽ thực tế hơn khi chi phí vận hành và phần tiền giữ lại được tính rõ. Bạn có thêm điều kiện mở rộng trải nghiệm khi chuẩn bị từng bước và giữ một phương án dự phòng khả thi."
+    }
   },
   {
     "id": "song_loc_trieu_vien",
@@ -165,10 +263,24 @@
       "requireSongLoc": true,
       "motaDieuKien": "Lộc Tồn và Hóa Lộc cùng hội tụ trong Tam Phương Tứ Chính của cung Mệnh."
     },
-    "luanGiai": "Cách cục tài lộc hưng vượng, kết hợp giữa nguồn lộc tích lũy (Lộc Tồn) và dòng tiền sinh sôi linh hoạt (Hóa Lộc).",
+    "luanGiai": "Bạn có điều kiện kết hợp khả năng giữ nguồn lực với việc tạo thêm dòng thu mới. Sự tích lũy bền vững vẫn phụ thuộc vào kỷ luật sử dụng tiền và chất lượng từng quyết định.",
     "diemManh": "Tài vận dồi dào, nhiều nguồn thu và khả năng tích lũy tài sản đáng kể.",
     "thachThuc": "Cẩn trọng nếu có Không Kiếp hoặc Đại Hao xung phá khiến tiền vào nhanh mà ra cũng nhanh.",
-    "loiKhuyen": "Đa dạng hóa tài sản tích lũy và giữ thói quen đầu tư dài hạn."
+    "loiKhuyen": "Đa dạng hóa tài sản tích lũy và giữ thói quen đầu tư dài hạn.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có điều kiện kết hợp khả năng giữ nguồn lực với việc tạo thêm dòng thu mới. Sự tích lũy bền vững vẫn phụ thuộc vào kỷ luật sử dụng tiền và chất lượng từng quyết định. Bạn có thêm điều kiện rèn sự tự tin qua những việc nhỏ làm được đều đặn, thay vì phụ thuộc một lần thể hiện.",
+      "Quan Lộc": "Bạn có điều kiện kết hợp khả năng giữ nguồn lực với việc tạo thêm dòng thu mới. Sự tích lũy bền vững vẫn phụ thuộc vào kỷ luật sử dụng tiền và chất lượng từng quyết định. Bạn có thêm điều kiện xây một hồ sơ năng lực đáng tin bằng kết quả có thể kiểm chứng và những cam kết được giữ đúng.",
+      "Tài Bạch": "Bạn có điều kiện kết hợp khả năng giữ nguồn lực với việc tạo thêm dòng thu mới. Sự tích lũy bền vững vẫn phụ thuộc vào kỷ luật sử dụng tiền và chất lượng từng quyết định. Bạn có thêm điều kiện tạo một khoản dự phòng và duy trì kỷ luật thu chi trước khi mở rộng quy mô kiếm tiền.",
+      "Phu Thê": "Bạn có điều kiện kết hợp khả năng giữ nguồn lực với việc tạo thêm dòng thu mới. Sự tích lũy bền vững vẫn phụ thuộc vào kỷ luật sử dụng tiền và chất lượng từng quyết định. Bạn có thêm điều kiện xây một quan hệ vững bằng sự quan tâm đều đặn và những thỏa thuận cả hai tự nguyện thực hiện.",
+      "Phụ Mẫu": "Bạn có điều kiện kết hợp khả năng giữ nguồn lực với việc tạo thêm dòng thu mới. Sự tích lũy bền vững vẫn phụ thuộc vào kỷ luật sử dụng tiền và chất lượng từng quyết định. Bạn có thêm điều kiện giữ sự gần gũi bằng những cuộc trao đổi cụ thể về việc mỗi người có thể giúp nhau đến đâu.",
+      "Huynh Đệ": "Bạn có điều kiện kết hợp khả năng giữ nguồn lực với việc tạo thêm dòng thu mới. Sự tích lũy bền vững vẫn phụ thuộc vào kỷ luật sử dụng tiền và chất lượng từng quyết định. Bạn có thêm điều kiện giữ kết nối bền khi phân chia việc chung rõ ràng và ghi nhận điều mỗi người đã làm được.",
+      "Tử Nữ": "Bạn có điều kiện kết hợp khả năng giữ nguồn lực với việc tạo thêm dòng thu mới. Sự tích lũy bền vững vẫn phụ thuộc vào kỷ luật sử dụng tiền và chất lượng từng quyết định. Bạn có thêm điều kiện tạo một nhịp đồng hành ổn định, nơi con được lắng nghe và có trách nhiệm phù hợp với tuổi.",
+      "Tật Ách": "Bạn có điều kiện kết hợp khả năng giữ nguồn lực với việc tạo thêm dòng thu mới. Sự tích lũy bền vững vẫn phụ thuộc vào kỷ luật sử dụng tiền và chất lượng từng quyết định. Bạn có thêm điều kiện giữ việc chăm sóc bản thân đều đặn khi lịch ngủ, vận động và những lần kiểm tra cần thiết được ưu tiên.",
+      "Điền Trạch": "Bạn có điều kiện kết hợp khả năng giữ nguồn lực với việc tạo thêm dòng thu mới. Sự tích lũy bền vững vẫn phụ thuộc vào kỷ luật sử dụng tiền và chất lượng từng quyết định. Bạn có thêm điều kiện giữ giá trị sử dụng của nơi ở bằng kế hoạch bảo trì và những quyết định vừa với ngân sách.",
+      "Nô Bộc": "Bạn có điều kiện kết hợp khả năng giữ nguồn lực với việc tạo thêm dòng thu mới. Sự tích lũy bền vững vẫn phụ thuộc vào kỷ luật sử dụng tiền và chất lượng từng quyết định. Bạn có thêm điều kiện giữ quan hệ bền bằng cách chọn cộng sự qua hành động đã được kiểm chứng và thỏa thuận minh bạch.",
+      "Phúc Đức": "Bạn có điều kiện kết hợp khả năng giữ nguồn lực với việc tạo thêm dòng thu mới. Sự tích lũy bền vững vẫn phụ thuộc vào kỷ luật sử dụng tiền và chất lượng từng quyết định. Bạn có thêm điều kiện nuôi sự vững tâm qua những kết nối có giới hạn lành mạnh và một sinh hoạt phục hồi có thể duy trì.",
+      "Thiên Di": "Bạn có điều kiện kết hợp khả năng giữ nguồn lực với việc tạo thêm dòng thu mới. Sự tích lũy bền vững vẫn phụ thuộc vào kỷ luật sử dụng tiền và chất lượng từng quyết định. Bạn có thêm điều kiện mở rộng trải nghiệm khi chuẩn bị từng bước và giữ một phương án dự phòng khả thi."
+    }
   },
   {
     "id": "hoa_tham_linh_tham",
@@ -187,10 +299,24 @@
         ]
       ]
     },
-    "luanGiai": "Cách cục bộc phát bất ngờ về tài lộc, kinh doanh hoặc danh tiếng. Hỏa/Linh kích thích tham vọng và năng lực hành động của Tham Lang thành thành quả đột biến.",
+    "luanGiai": "Bạn có thể biến tham vọng và sức sáng tạo thành một giai đoạn hành động mạnh, nhất là khi nhìn đúng nhu cầu thị trường. Những cơ hội tăng tốc cần ngân sách thử nghiệm và tiêu chí dừng để kết quả không bị cuốn theo hưng phấn.",
     "diemManh": "Nhạy bén nắm bắt thời cơ lớn, dám quyết nhanh khi thị trường mở cửa.",
     "thachThuc": "Dễ nóng vội hoặc chạy theo lợi nhuận ngắn hạn; nếu Tham Lang Hãm địa cần tiết chế ham muốn.",
-    "loiKhuyen": "Chớp thời cơ quyết đoán nhưng phải khóa lợi nhuận an toàn, không đánh cược tất tay."
+    "loiKhuyen": "Chớp thời cơ quyết đoán nhưng phải khóa lợi nhuận an toàn, không đánh cược tất tay.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có thể biến tham vọng và sức sáng tạo thành một giai đoạn hành động mạnh, nhất là khi nhìn đúng nhu cầu thị trường. Những cơ hội tăng tốc cần ngân sách thử nghiệm và tiêu chí dừng để kết quả không bị cuốn theo hưng phấn. Bạn có thêm điều kiện rèn sự tự tin qua những việc nhỏ làm được đều đặn, thay vì phụ thuộc một lần thể hiện.",
+      "Quan Lộc": "Bạn có thể biến tham vọng và sức sáng tạo thành một giai đoạn hành động mạnh, nhất là khi nhìn đúng nhu cầu thị trường. Những cơ hội tăng tốc cần ngân sách thử nghiệm và tiêu chí dừng để kết quả không bị cuốn theo hưng phấn. Bạn có thêm điều kiện xây một hồ sơ năng lực đáng tin bằng kết quả có thể kiểm chứng và những cam kết được giữ đúng.",
+      "Tài Bạch": "Bạn có thể biến tham vọng và sức sáng tạo thành một giai đoạn hành động mạnh, nhất là khi nhìn đúng nhu cầu thị trường. Những cơ hội tăng tốc cần ngân sách thử nghiệm và tiêu chí dừng để kết quả không bị cuốn theo hưng phấn. Bạn có thêm điều kiện tạo một khoản dự phòng và duy trì kỷ luật thu chi trước khi mở rộng quy mô kiếm tiền.",
+      "Phu Thê": "Bạn có thể biến tham vọng và sức sáng tạo thành một giai đoạn hành động mạnh, nhất là khi nhìn đúng nhu cầu thị trường. Những cơ hội tăng tốc cần ngân sách thử nghiệm và tiêu chí dừng để kết quả không bị cuốn theo hưng phấn. Bạn có thêm điều kiện xây một quan hệ vững bằng sự quan tâm đều đặn và những thỏa thuận cả hai tự nguyện thực hiện.",
+      "Phụ Mẫu": "Bạn có thể biến tham vọng và sức sáng tạo thành một giai đoạn hành động mạnh, nhất là khi nhìn đúng nhu cầu thị trường. Những cơ hội tăng tốc cần ngân sách thử nghiệm và tiêu chí dừng để kết quả không bị cuốn theo hưng phấn. Bạn có thêm điều kiện giữ sự gần gũi bằng những cuộc trao đổi cụ thể về việc mỗi người có thể giúp nhau đến đâu.",
+      "Huynh Đệ": "Bạn có thể biến tham vọng và sức sáng tạo thành một giai đoạn hành động mạnh, nhất là khi nhìn đúng nhu cầu thị trường. Những cơ hội tăng tốc cần ngân sách thử nghiệm và tiêu chí dừng để kết quả không bị cuốn theo hưng phấn. Bạn có thêm điều kiện giữ kết nối bền khi phân chia việc chung rõ ràng và ghi nhận điều mỗi người đã làm được.",
+      "Tử Nữ": "Bạn có thể biến tham vọng và sức sáng tạo thành một giai đoạn hành động mạnh, nhất là khi nhìn đúng nhu cầu thị trường. Những cơ hội tăng tốc cần ngân sách thử nghiệm và tiêu chí dừng để kết quả không bị cuốn theo hưng phấn. Bạn có thêm điều kiện tạo một nhịp đồng hành ổn định, nơi con được lắng nghe và có trách nhiệm phù hợp với tuổi.",
+      "Tật Ách": "Bạn có thể biến tham vọng và sức sáng tạo thành một giai đoạn hành động mạnh, nhất là khi nhìn đúng nhu cầu thị trường. Những cơ hội tăng tốc cần ngân sách thử nghiệm và tiêu chí dừng để kết quả không bị cuốn theo hưng phấn. Bạn có thêm điều kiện giữ việc chăm sóc bản thân đều đặn khi lịch ngủ, vận động và những lần kiểm tra cần thiết được ưu tiên.",
+      "Điền Trạch": "Bạn có thể biến tham vọng và sức sáng tạo thành một giai đoạn hành động mạnh, nhất là khi nhìn đúng nhu cầu thị trường. Những cơ hội tăng tốc cần ngân sách thử nghiệm và tiêu chí dừng để kết quả không bị cuốn theo hưng phấn. Bạn có thêm điều kiện giữ giá trị sử dụng của nơi ở bằng kế hoạch bảo trì và những quyết định vừa với ngân sách.",
+      "Nô Bộc": "Bạn có thể biến tham vọng và sức sáng tạo thành một giai đoạn hành động mạnh, nhất là khi nhìn đúng nhu cầu thị trường. Những cơ hội tăng tốc cần ngân sách thử nghiệm và tiêu chí dừng để kết quả không bị cuốn theo hưng phấn. Bạn có thêm điều kiện giữ quan hệ bền bằng cách chọn cộng sự qua hành động đã được kiểm chứng và thỏa thuận minh bạch.",
+      "Phúc Đức": "Bạn có thể biến tham vọng và sức sáng tạo thành một giai đoạn hành động mạnh, nhất là khi nhìn đúng nhu cầu thị trường. Những cơ hội tăng tốc cần ngân sách thử nghiệm và tiêu chí dừng để kết quả không bị cuốn theo hưng phấn. Bạn có thêm điều kiện nuôi sự vững tâm qua những kết nối có giới hạn lành mạnh và một sinh hoạt phục hồi có thể duy trì.",
+      "Thiên Di": "Bạn có thể biến tham vọng và sức sáng tạo thành một giai đoạn hành động mạnh, nhất là khi nhìn đúng nhu cầu thị trường. Những cơ hội tăng tốc cần ngân sách thử nghiệm và tiêu chí dừng để kết quả không bị cuốn theo hưng phấn. Bạn có thêm điều kiện mở rộng trải nghiệm khi chuẩn bị từng bước và giữ một phương án dự phòng khả thi."
+    }
   },
   {
     "id": "tam_ky_gia_hoi",
@@ -200,10 +326,24 @@
       "requireTamKy": true,
       "motaDieuKien": "Sinh năm Tứ Hóa Khoa - Quyền - Lộc cùng hội chiếu về Tam Phương Tứ Chính cung Mệnh."
     },
-    "luanGiai": "Hội đủ cả danh tiếng tri thức (Khoa), quyền lực thực thi (Quyền) và tài lộc dồi dào (Lộc). Cuộc đời có nhiều cơ hội lớn để vươn lên vị thế nổi bật.",
+    "luanGiai": "Bạn có thêm điều kiện nối chuyên môn với khả năng thực hiện và cơ hội tạo thu nhập. Khi ba mặt này được dùng cho một mục tiêu rõ, công sức dễ tạo thành một kết quả có thể được nhìn nhận.",
     "diemManh": "Tài năng toàn diện, dễ được xã hội ghi nhận và thăng tiến vượt bậc.",
     "thachThuc": "Nếu kèm Hóa Kỵ hoặc Sát tinh nặng thì dễ gặp áp lực cạnh tranh tương xứng với vị thế.",
-    "loiKhuyen": "Phát triển đồng đều cả chuyên môn, uy tín và năng lực quản trị để giữ vững thành quả."
+    "loiKhuyen": "Phát triển đồng đều cả chuyên môn, uy tín và năng lực quản trị để giữ vững thành quả.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có thêm điều kiện nối chuyên môn với khả năng thực hiện và cơ hội tạo thu nhập. Khi ba mặt này được dùng cho một mục tiêu rõ, công sức dễ tạo thành một kết quả có thể được nhìn nhận. Bạn có thêm điều kiện rèn sự tự tin qua những việc nhỏ làm được đều đặn, thay vì phụ thuộc một lần thể hiện.",
+      "Quan Lộc": "Bạn có thêm điều kiện nối chuyên môn với khả năng thực hiện và cơ hội tạo thu nhập. Khi ba mặt này được dùng cho một mục tiêu rõ, công sức dễ tạo thành một kết quả có thể được nhìn nhận. Bạn có thêm điều kiện xây một hồ sơ năng lực đáng tin bằng kết quả có thể kiểm chứng và những cam kết được giữ đúng.",
+      "Tài Bạch": "Bạn có thêm điều kiện nối chuyên môn với khả năng thực hiện và cơ hội tạo thu nhập. Khi ba mặt này được dùng cho một mục tiêu rõ, công sức dễ tạo thành một kết quả có thể được nhìn nhận. Bạn có thêm điều kiện tạo một khoản dự phòng và duy trì kỷ luật thu chi trước khi mở rộng quy mô kiếm tiền.",
+      "Phu Thê": "Bạn có thêm điều kiện nối chuyên môn với khả năng thực hiện và cơ hội tạo thu nhập. Khi ba mặt này được dùng cho một mục tiêu rõ, công sức dễ tạo thành một kết quả có thể được nhìn nhận. Bạn có thêm điều kiện xây một quan hệ vững bằng sự quan tâm đều đặn và những thỏa thuận cả hai tự nguyện thực hiện.",
+      "Phụ Mẫu": "Bạn có thêm điều kiện nối chuyên môn với khả năng thực hiện và cơ hội tạo thu nhập. Khi ba mặt này được dùng cho một mục tiêu rõ, công sức dễ tạo thành một kết quả có thể được nhìn nhận. Bạn có thêm điều kiện giữ sự gần gũi bằng những cuộc trao đổi cụ thể về việc mỗi người có thể giúp nhau đến đâu.",
+      "Huynh Đệ": "Bạn có thêm điều kiện nối chuyên môn với khả năng thực hiện và cơ hội tạo thu nhập. Khi ba mặt này được dùng cho một mục tiêu rõ, công sức dễ tạo thành một kết quả có thể được nhìn nhận. Bạn có thêm điều kiện giữ kết nối bền khi phân chia việc chung rõ ràng và ghi nhận điều mỗi người đã làm được.",
+      "Tử Nữ": "Bạn có thêm điều kiện nối chuyên môn với khả năng thực hiện và cơ hội tạo thu nhập. Khi ba mặt này được dùng cho một mục tiêu rõ, công sức dễ tạo thành một kết quả có thể được nhìn nhận. Bạn có thêm điều kiện tạo một nhịp đồng hành ổn định, nơi con được lắng nghe và có trách nhiệm phù hợp với tuổi.",
+      "Tật Ách": "Bạn có thêm điều kiện nối chuyên môn với khả năng thực hiện và cơ hội tạo thu nhập. Khi ba mặt này được dùng cho một mục tiêu rõ, công sức dễ tạo thành một kết quả có thể được nhìn nhận. Bạn có thêm điều kiện giữ việc chăm sóc bản thân đều đặn khi lịch ngủ, vận động và những lần kiểm tra cần thiết được ưu tiên.",
+      "Điền Trạch": "Bạn có thêm điều kiện nối chuyên môn với khả năng thực hiện và cơ hội tạo thu nhập. Khi ba mặt này được dùng cho một mục tiêu rõ, công sức dễ tạo thành một kết quả có thể được nhìn nhận. Bạn có thêm điều kiện giữ giá trị sử dụng của nơi ở bằng kế hoạch bảo trì và những quyết định vừa với ngân sách.",
+      "Nô Bộc": "Bạn có thêm điều kiện nối chuyên môn với khả năng thực hiện và cơ hội tạo thu nhập. Khi ba mặt này được dùng cho một mục tiêu rõ, công sức dễ tạo thành một kết quả có thể được nhìn nhận. Bạn có thêm điều kiện giữ quan hệ bền bằng cách chọn cộng sự qua hành động đã được kiểm chứng và thỏa thuận minh bạch.",
+      "Phúc Đức": "Bạn có thêm điều kiện nối chuyên môn với khả năng thực hiện và cơ hội tạo thu nhập. Khi ba mặt này được dùng cho một mục tiêu rõ, công sức dễ tạo thành một kết quả có thể được nhìn nhận. Bạn có thêm điều kiện nuôi sự vững tâm qua những kết nối có giới hạn lành mạnh và một sinh hoạt phục hồi có thể duy trì.",
+      "Thiên Di": "Bạn có thêm điều kiện nối chuyên môn với khả năng thực hiện và cơ hội tạo thu nhập. Khi ba mặt này được dùng cho một mục tiêu rõ, công sức dễ tạo thành một kết quả có thể được nhìn nhận. Bạn có thêm điều kiện mở rộng trải nghiệm khi chuẩn bị từng bước và giữ một phương án dự phòng khả thi."
+    }
   },
   {
     "id": "vo_chinh_dieu_dac_tam_khong",
@@ -215,10 +355,24 @@
       "motaDieuKien": "Cung Mệnh Vô Chính Diệu nhưng có Tuần, Triệt, Địa Không hoặc Thiên Không tọa thủ giúp định hình cục diện.",
       "requireBrightOpposite": true
     },
-    "luanGiai": "Tư duy linh hoạt, không bị rập khuôn, thích ứng nhanh với biến đổi thời cuộc. Dù khởi đầu có thể tự lực và nhiều thử thách, khi gặp thời vận lại bứt phá rất mạnh.",
+    "luanGiai": "Bạn có thể thích nghi bằng cách quan sát và chọn lọc ảnh hưởng từ môi trường thay vì phải bám một khuôn tính cách cố định. Điểm tựa của Tuần, Triệt hoặc các sao Không chỉ được đánh giá cùng độ sáng của chính tinh đối diện và điều kiện thực tế.",
     "diemManh": "Khả năng học hỏi, ứng biến và sáng tạo phi truyền thống xuất sắc.",
     "thachThuc": "Dễ dao động mục tiêu nếu thiếu môi trường rèn giũa hoặc cộng sự vững vàng.",
-    "loiKhuyen": "Chọn môi trường minh bạch, gắn bó với người thầy/quý nhân tốt để phát huy tối đa sức bật."
+    "loiKhuyen": "Chọn môi trường minh bạch, gắn bó với người thầy/quý nhân tốt để phát huy tối đa sức bật.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có thể thích nghi bằng cách quan sát và chọn lọc ảnh hưởng từ môi trường thay vì phải bám một khuôn tính cách cố định. Điểm tựa của Tuần, Triệt hoặc các sao Không chỉ được đánh giá cùng độ sáng của chính tinh đối diện và điều kiện thực tế. Khi nhiều sức ép cùng xuất hiện, bạn có thể phải dành thêm thời gian để xác định điều mình thực sự muốn.",
+      "Quan Lộc": "Bạn có thể thích nghi bằng cách quan sát và chọn lọc ảnh hưởng từ môi trường thay vì phải bám một khuôn tính cách cố định. Điểm tựa của Tuần, Triệt hoặc các sao Không chỉ được đánh giá cùng độ sáng của chính tinh đối diện và điều kiện thực tế. Nếu nhiều sức ép hội về, việc phân định quyền hạn, tiến độ và tiêu chí chất lượng sẽ quan trọng hơn chạy theo chức danh.",
+      "Tài Bạch": "Bạn có thể thích nghi bằng cách quan sát và chọn lọc ảnh hưởng từ môi trường thay vì phải bám một khuôn tính cách cố định. Điểm tựa của Tuần, Triệt hoặc các sao Không chỉ được đánh giá cùng độ sáng của chính tinh đối diện và điều kiện thực tế. Nếu sức ép tăng, điều cần nhìn trước là tiền thực nhận và nghĩa vụ phải trả, thay vì chỉ nhìn lợi nhuận trên giấy.",
+      "Phu Thê": "Bạn có thể thích nghi bằng cách quan sát và chọn lọc ảnh hưởng từ môi trường thay vì phải bám một khuôn tính cách cố định. Điểm tựa của Tuần, Triệt hoặc các sao Không chỉ được đánh giá cùng độ sáng của chính tinh đối diện và điều kiện thực tế. Nếu nhiều sức ép cùng hội về, những điều chưa nói dễ biến thành suy diễn hơn là được giải quyết bằng đối thoại.",
+      "Phụ Mẫu": "Bạn có thể thích nghi bằng cách quan sát và chọn lọc ảnh hưởng từ môi trường thay vì phải bám một khuôn tính cách cố định. Điểm tựa của Tuần, Triệt hoặc các sao Không chỉ được đánh giá cùng độ sáng của chính tinh đối diện và điều kiện thực tế. Khi sức ép tăng, bạn dễ đứng giữa việc làm người thân yên lòng và việc sống phù hợp với khả năng của mình.",
+      "Huynh Đệ": "Bạn có thể thích nghi bằng cách quan sát và chọn lọc ảnh hưởng từ môi trường thay vì phải bám một khuôn tính cách cố định. Điểm tựa của Tuần, Triệt hoặc các sao Không chỉ được đánh giá cùng độ sáng của chính tinh đối diện và điều kiện thực tế. Khi nhiều sức ép hội về, sự khác nhau về hoàn cảnh và mức đóng góp dễ bị hiểu thành thiếu quan tâm.",
+      "Tử Nữ": "Bạn có thể thích nghi bằng cách quan sát và chọn lọc ảnh hưởng từ môi trường thay vì phải bám một khuôn tính cách cố định. Điểm tựa của Tuần, Triệt hoặc các sao Không chỉ được đánh giá cùng độ sáng của chính tinh đối diện và điều kiện thực tế. Khi sức ép tăng, việc giữ an toàn cảm xúc và điều chỉnh kỳ vọng theo khả năng thực tế của trẻ trở nên cần thiết.",
+      "Tật Ách": "Bạn có thể thích nghi bằng cách quan sát và chọn lọc ảnh hưởng từ môi trường thay vì phải bám một khuôn tính cách cố định. Điểm tựa của Tuần, Triệt hoặc các sao Không chỉ được đánh giá cùng độ sáng của chính tinh đối diện và điều kiện thực tế. Nếu nhiều sức ép hội về, bạn càng cần theo dõi sinh hoạt thực tế thay vì bỏ qua mệt mỏi hoặc tự kết luận từ lá số.",
+      "Điền Trạch": "Bạn có thể thích nghi bằng cách quan sát và chọn lọc ảnh hưởng từ môi trường thay vì phải bám một khuôn tính cách cố định. Điểm tựa của Tuần, Triệt hoặc các sao Không chỉ được đánh giá cùng độ sáng của chính tinh đối diện và điều kiện thực tế. Khi nhiều sức ép hội về, pháp lý, chi phí duy trì và khả năng dùng tiền ngay cần được xem kỹ trước khi cam kết.",
+      "Nô Bộc": "Bạn có thể thích nghi bằng cách quan sát và chọn lọc ảnh hưởng từ môi trường thay vì phải bám một khuôn tính cách cố định. Điểm tựa của Tuần, Triệt hoặc các sao Không chỉ được đánh giá cùng độ sáng của chính tinh đối diện và điều kiện thực tế. Khi nhiều sức ép hội về, vai trò, quyền quyết định và điều kiện rút khỏi hợp tác cần được nói rõ từ đầu.",
+      "Phúc Đức": "Bạn có thể thích nghi bằng cách quan sát và chọn lọc ảnh hưởng từ môi trường thay vì phải bám một khuôn tính cách cố định. Điểm tựa của Tuần, Triệt hoặc các sao Không chỉ được đánh giá cùng độ sáng của chính tinh đối diện và điều kiện thực tế. Nếu nhiều sức ép hội về, bạn cần phân biệt sự quan tâm với việc mang thay toàn bộ cảm xúc và trách nhiệm của người thân.",
+      "Thiên Di": "Bạn có thể thích nghi bằng cách quan sát và chọn lọc ảnh hưởng từ môi trường thay vì phải bám một khuôn tính cách cố định. Điểm tựa của Tuần, Triệt hoặc các sao Không chỉ được đánh giá cùng độ sáng của chính tinh đối diện và điều kiện thực tế. Nếu nhiều sức ép hội về, chi phí thích nghi và điều kiện thực hiện cần được tính kỹ trước một thay đổi lớn."
+    }
   },
   {
     "id": "nhat_xuat_phu_tang",
@@ -234,10 +388,24 @@
       ],
       "motaDieuKien": "Thái Dương và Thiên Lương đồng cung thủ Mệnh tại Mão."
     },
-    "luanGiai": "Mặt trời mọc trên đỉnh Phù Tang — khí chất quang minh, học rộng tài cao, trọng đạo lý và rất có uy tín trong lĩnh vực chuyên môn, giáo dục, luật pháp hoặc quản lý.",
+    "luanGiai": "Bạn có thể tạo uy tín bằng cách giải thích minh bạch và giữ trách nhiệm với điều mình hướng dẫn người khác. Học tập có chiều sâu giúp tinh thần thẳng thắn trở thành năng lực hữu ích trong giáo dục, cố vấn hoặc quản lý.",
     "diemManh": "Danh tiếng thanh cao, chính trực, có khả năng dẫn dắt và che chở người khác.",
     "thachThuc": "Đôi khi quá nguyên tắc hoặc ôm đồm lo cho người thân.",
-    "loiKhuyen": "Giữ lý tưởng sáng nhưng cần linh hoạt trong giao tiếp thực tế."
+    "loiKhuyen": "Giữ lý tưởng sáng nhưng cần linh hoạt trong giao tiếp thực tế.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có thể tạo uy tín bằng cách giải thích minh bạch và giữ trách nhiệm với điều mình hướng dẫn người khác. Học tập có chiều sâu giúp tinh thần thẳng thắn trở thành năng lực hữu ích trong giáo dục, cố vấn hoặc quản lý. Bạn có thêm điều kiện rèn sự tự tin qua những việc nhỏ làm được đều đặn, thay vì phụ thuộc một lần thể hiện.",
+      "Quan Lộc": "Bạn có thể tạo uy tín bằng cách giải thích minh bạch và giữ trách nhiệm với điều mình hướng dẫn người khác. Học tập có chiều sâu giúp tinh thần thẳng thắn trở thành năng lực hữu ích trong giáo dục, cố vấn hoặc quản lý. Bạn có thêm điều kiện xây một hồ sơ năng lực đáng tin bằng kết quả có thể kiểm chứng và những cam kết được giữ đúng.",
+      "Tài Bạch": "Bạn có thể tạo uy tín bằng cách giải thích minh bạch và giữ trách nhiệm với điều mình hướng dẫn người khác. Học tập có chiều sâu giúp tinh thần thẳng thắn trở thành năng lực hữu ích trong giáo dục, cố vấn hoặc quản lý. Bạn có thêm điều kiện tạo một khoản dự phòng và duy trì kỷ luật thu chi trước khi mở rộng quy mô kiếm tiền.",
+      "Phu Thê": "Bạn có thể tạo uy tín bằng cách giải thích minh bạch và giữ trách nhiệm với điều mình hướng dẫn người khác. Học tập có chiều sâu giúp tinh thần thẳng thắn trở thành năng lực hữu ích trong giáo dục, cố vấn hoặc quản lý. Bạn có thêm điều kiện xây một quan hệ vững bằng sự quan tâm đều đặn và những thỏa thuận cả hai tự nguyện thực hiện.",
+      "Phụ Mẫu": "Bạn có thể tạo uy tín bằng cách giải thích minh bạch và giữ trách nhiệm với điều mình hướng dẫn người khác. Học tập có chiều sâu giúp tinh thần thẳng thắn trở thành năng lực hữu ích trong giáo dục, cố vấn hoặc quản lý. Bạn có thêm điều kiện giữ sự gần gũi bằng những cuộc trao đổi cụ thể về việc mỗi người có thể giúp nhau đến đâu.",
+      "Huynh Đệ": "Bạn có thể tạo uy tín bằng cách giải thích minh bạch và giữ trách nhiệm với điều mình hướng dẫn người khác. Học tập có chiều sâu giúp tinh thần thẳng thắn trở thành năng lực hữu ích trong giáo dục, cố vấn hoặc quản lý. Bạn có thêm điều kiện giữ kết nối bền khi phân chia việc chung rõ ràng và ghi nhận điều mỗi người đã làm được.",
+      "Tử Nữ": "Bạn có thể tạo uy tín bằng cách giải thích minh bạch và giữ trách nhiệm với điều mình hướng dẫn người khác. Học tập có chiều sâu giúp tinh thần thẳng thắn trở thành năng lực hữu ích trong giáo dục, cố vấn hoặc quản lý. Bạn có thêm điều kiện tạo một nhịp đồng hành ổn định, nơi con được lắng nghe và có trách nhiệm phù hợp với tuổi.",
+      "Tật Ách": "Bạn có thể tạo uy tín bằng cách giải thích minh bạch và giữ trách nhiệm với điều mình hướng dẫn người khác. Học tập có chiều sâu giúp tinh thần thẳng thắn trở thành năng lực hữu ích trong giáo dục, cố vấn hoặc quản lý. Bạn có thêm điều kiện giữ việc chăm sóc bản thân đều đặn khi lịch ngủ, vận động và những lần kiểm tra cần thiết được ưu tiên.",
+      "Điền Trạch": "Bạn có thể tạo uy tín bằng cách giải thích minh bạch và giữ trách nhiệm với điều mình hướng dẫn người khác. Học tập có chiều sâu giúp tinh thần thẳng thắn trở thành năng lực hữu ích trong giáo dục, cố vấn hoặc quản lý. Bạn có thêm điều kiện giữ giá trị sử dụng của nơi ở bằng kế hoạch bảo trì và những quyết định vừa với ngân sách.",
+      "Nô Bộc": "Bạn có thể tạo uy tín bằng cách giải thích minh bạch và giữ trách nhiệm với điều mình hướng dẫn người khác. Học tập có chiều sâu giúp tinh thần thẳng thắn trở thành năng lực hữu ích trong giáo dục, cố vấn hoặc quản lý. Bạn có thêm điều kiện giữ quan hệ bền bằng cách chọn cộng sự qua hành động đã được kiểm chứng và thỏa thuận minh bạch.",
+      "Phúc Đức": "Bạn có thể tạo uy tín bằng cách giải thích minh bạch và giữ trách nhiệm với điều mình hướng dẫn người khác. Học tập có chiều sâu giúp tinh thần thẳng thắn trở thành năng lực hữu ích trong giáo dục, cố vấn hoặc quản lý. Bạn có thêm điều kiện nuôi sự vững tâm qua những kết nối có giới hạn lành mạnh và một sinh hoạt phục hồi có thể duy trì.",
+      "Thiên Di": "Bạn có thể tạo uy tín bằng cách giải thích minh bạch và giữ trách nhiệm với điều mình hướng dẫn người khác. Học tập có chiều sâu giúp tinh thần thẳng thắn trở thành năng lực hữu ích trong giáo dục, cố vấn hoặc quản lý. Bạn có thêm điều kiện mở rộng trải nghiệm khi chuẩn bị từng bước và giữ một phương án dự phòng khả thi."
+    }
   },
   {
     "id": "nguyet_lang_thien_mon",
@@ -252,10 +420,24 @@
       ],
       "motaDieuKien": "Thái Âm thủ Mệnh tại Hợi."
     },
-    "luanGiai": "Trăng sáng giữa cửa trời — tâm hồn thanh tao, trực giác nhạy bén, giỏi quản lý tài chính và bất động sản, hậu vận sung túc an nhàn.",
+    "luanGiai": "Bạn có khả năng quan sát kỹ và nuôi một kế hoạch tích lũy lâu dài thay vì chỉ nhìn kết quả ngắn hạn. Các lựa chọn về tài chính và nơi ở có thể được cân nhắc tốt hơn khi cảm nhận tinh tế đi cùng thông tin đã kiểm tra.",
     "diemManh": "Khả năng tích sản kín đáo, gu thẩm mỹ cao và đời sống tinh thần sâu sắc.",
     "thachThuc": "Tâm tư dễ nhạy cảm, suy nghĩ nội tâm khi gặp Sát tinh hoặc sinh ban ngày.",
-    "loiKhuyen": "Tin vào trực giác tinh tế và xây dựng nền tảng tài sản cố định từ sớm."
+    "loiKhuyen": "Tin vào trực giác tinh tế và xây dựng nền tảng tài sản cố định từ sớm.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có khả năng quan sát kỹ và nuôi một kế hoạch tích lũy lâu dài thay vì chỉ nhìn kết quả ngắn hạn. Các lựa chọn về tài chính và nơi ở có thể được cân nhắc tốt hơn khi cảm nhận tinh tế đi cùng thông tin đã kiểm tra. Bạn có thêm điều kiện rèn sự tự tin qua những việc nhỏ làm được đều đặn, thay vì phụ thuộc một lần thể hiện.",
+      "Quan Lộc": "Bạn có khả năng quan sát kỹ và nuôi một kế hoạch tích lũy lâu dài thay vì chỉ nhìn kết quả ngắn hạn. Các lựa chọn về tài chính và nơi ở có thể được cân nhắc tốt hơn khi cảm nhận tinh tế đi cùng thông tin đã kiểm tra. Bạn có thêm điều kiện xây một hồ sơ năng lực đáng tin bằng kết quả có thể kiểm chứng và những cam kết được giữ đúng.",
+      "Tài Bạch": "Bạn có khả năng quan sát kỹ và nuôi một kế hoạch tích lũy lâu dài thay vì chỉ nhìn kết quả ngắn hạn. Các lựa chọn về tài chính và nơi ở có thể được cân nhắc tốt hơn khi cảm nhận tinh tế đi cùng thông tin đã kiểm tra. Bạn có thêm điều kiện tạo một khoản dự phòng và duy trì kỷ luật thu chi trước khi mở rộng quy mô kiếm tiền.",
+      "Phu Thê": "Bạn có khả năng quan sát kỹ và nuôi một kế hoạch tích lũy lâu dài thay vì chỉ nhìn kết quả ngắn hạn. Các lựa chọn về tài chính và nơi ở có thể được cân nhắc tốt hơn khi cảm nhận tinh tế đi cùng thông tin đã kiểm tra. Bạn có thêm điều kiện xây một quan hệ vững bằng sự quan tâm đều đặn và những thỏa thuận cả hai tự nguyện thực hiện.",
+      "Phụ Mẫu": "Bạn có khả năng quan sát kỹ và nuôi một kế hoạch tích lũy lâu dài thay vì chỉ nhìn kết quả ngắn hạn. Các lựa chọn về tài chính và nơi ở có thể được cân nhắc tốt hơn khi cảm nhận tinh tế đi cùng thông tin đã kiểm tra. Bạn có thêm điều kiện giữ sự gần gũi bằng những cuộc trao đổi cụ thể về việc mỗi người có thể giúp nhau đến đâu.",
+      "Huynh Đệ": "Bạn có khả năng quan sát kỹ và nuôi một kế hoạch tích lũy lâu dài thay vì chỉ nhìn kết quả ngắn hạn. Các lựa chọn về tài chính và nơi ở có thể được cân nhắc tốt hơn khi cảm nhận tinh tế đi cùng thông tin đã kiểm tra. Bạn có thêm điều kiện giữ kết nối bền khi phân chia việc chung rõ ràng và ghi nhận điều mỗi người đã làm được.",
+      "Tử Nữ": "Bạn có khả năng quan sát kỹ và nuôi một kế hoạch tích lũy lâu dài thay vì chỉ nhìn kết quả ngắn hạn. Các lựa chọn về tài chính và nơi ở có thể được cân nhắc tốt hơn khi cảm nhận tinh tế đi cùng thông tin đã kiểm tra. Bạn có thêm điều kiện tạo một nhịp đồng hành ổn định, nơi con được lắng nghe và có trách nhiệm phù hợp với tuổi.",
+      "Tật Ách": "Bạn có khả năng quan sát kỹ và nuôi một kế hoạch tích lũy lâu dài thay vì chỉ nhìn kết quả ngắn hạn. Các lựa chọn về tài chính và nơi ở có thể được cân nhắc tốt hơn khi cảm nhận tinh tế đi cùng thông tin đã kiểm tra. Bạn có thêm điều kiện giữ việc chăm sóc bản thân đều đặn khi lịch ngủ, vận động và những lần kiểm tra cần thiết được ưu tiên.",
+      "Điền Trạch": "Bạn có khả năng quan sát kỹ và nuôi một kế hoạch tích lũy lâu dài thay vì chỉ nhìn kết quả ngắn hạn. Các lựa chọn về tài chính và nơi ở có thể được cân nhắc tốt hơn khi cảm nhận tinh tế đi cùng thông tin đã kiểm tra. Bạn có thêm điều kiện giữ giá trị sử dụng của nơi ở bằng kế hoạch bảo trì và những quyết định vừa với ngân sách.",
+      "Nô Bộc": "Bạn có khả năng quan sát kỹ và nuôi một kế hoạch tích lũy lâu dài thay vì chỉ nhìn kết quả ngắn hạn. Các lựa chọn về tài chính và nơi ở có thể được cân nhắc tốt hơn khi cảm nhận tinh tế đi cùng thông tin đã kiểm tra. Bạn có thêm điều kiện giữ quan hệ bền bằng cách chọn cộng sự qua hành động đã được kiểm chứng và thỏa thuận minh bạch.",
+      "Phúc Đức": "Bạn có khả năng quan sát kỹ và nuôi một kế hoạch tích lũy lâu dài thay vì chỉ nhìn kết quả ngắn hạn. Các lựa chọn về tài chính và nơi ở có thể được cân nhắc tốt hơn khi cảm nhận tinh tế đi cùng thông tin đã kiểm tra. Bạn có thêm điều kiện nuôi sự vững tâm qua những kết nối có giới hạn lành mạnh và một sinh hoạt phục hồi có thể duy trì.",
+      "Thiên Di": "Bạn có khả năng quan sát kỹ và nuôi một kế hoạch tích lũy lâu dài thay vì chỉ nhìn kết quả ngắn hạn. Các lựa chọn về tài chính và nơi ở có thể được cân nhắc tốt hơn khi cảm nhận tinh tế đi cùng thông tin đã kiểm tra. Bạn có thêm điều kiện mở rộng trải nghiệm khi chuẩn bị từng bước và giữ một phương án dự phòng khả thi."
+    }
   },
   {
     "id": "that_sat_trieu_dau",
@@ -273,10 +455,24 @@
       ],
       "motaDieuKien": "Thất Sát thủ Mệnh tại Dần, Thân, Tý hoặc Ngọ."
     },
-    "luanGiai": "Đại tướng triều đẩu — bản lĩnh kiên cường, khí phách uy nghiêm, tự lập nghiệp lớn bằng ý chí và năng lực thực chiến.",
+    "luanGiai": "Bạn có thể đứng vững trong nhiệm vụ khó và quyết định dứt khoát khi mục tiêu đã rõ. Bản lĩnh này tạo giá trị khi đi cùng quy trình an toàn, kỹ năng thực tế và khả năng chia việc.",
     "diemManh": "Quyết đoán, chịu áp lực tốt, khả năng xử lý khủng hoảng xuất sắc.",
     "thachThuc": "Tính cách thẳng thắn dễ gây va chạm; tiền vận thường trải qua thử thách khắc nghiệt.",
-    "loiKhuyen": "Lấy sự điềm tĩnh chế ngự nóng nảy, chọn đồng đội bổ trợ về sự mềm mỏng."
+    "loiKhuyen": "Lấy sự điềm tĩnh chế ngự nóng nảy, chọn đồng đội bổ trợ về sự mềm mỏng.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có thể đứng vững trong nhiệm vụ khó và quyết định dứt khoát khi mục tiêu đã rõ. Bản lĩnh này tạo giá trị khi đi cùng quy trình an toàn, kỹ năng thực tế và khả năng chia việc. Bạn có thêm điều kiện rèn sự tự tin qua những việc nhỏ làm được đều đặn, thay vì phụ thuộc một lần thể hiện.",
+      "Quan Lộc": "Bạn có thể đứng vững trong nhiệm vụ khó và quyết định dứt khoát khi mục tiêu đã rõ. Bản lĩnh này tạo giá trị khi đi cùng quy trình an toàn, kỹ năng thực tế và khả năng chia việc. Bạn có thêm điều kiện xây một hồ sơ năng lực đáng tin bằng kết quả có thể kiểm chứng và những cam kết được giữ đúng.",
+      "Tài Bạch": "Bạn có thể đứng vững trong nhiệm vụ khó và quyết định dứt khoát khi mục tiêu đã rõ. Bản lĩnh này tạo giá trị khi đi cùng quy trình an toàn, kỹ năng thực tế và khả năng chia việc. Bạn có thêm điều kiện tạo một khoản dự phòng và duy trì kỷ luật thu chi trước khi mở rộng quy mô kiếm tiền.",
+      "Phu Thê": "Bạn có thể đứng vững trong nhiệm vụ khó và quyết định dứt khoát khi mục tiêu đã rõ. Bản lĩnh này tạo giá trị khi đi cùng quy trình an toàn, kỹ năng thực tế và khả năng chia việc. Bạn có thêm điều kiện xây một quan hệ vững bằng sự quan tâm đều đặn và những thỏa thuận cả hai tự nguyện thực hiện.",
+      "Phụ Mẫu": "Bạn có thể đứng vững trong nhiệm vụ khó và quyết định dứt khoát khi mục tiêu đã rõ. Bản lĩnh này tạo giá trị khi đi cùng quy trình an toàn, kỹ năng thực tế và khả năng chia việc. Bạn có thêm điều kiện giữ sự gần gũi bằng những cuộc trao đổi cụ thể về việc mỗi người có thể giúp nhau đến đâu.",
+      "Huynh Đệ": "Bạn có thể đứng vững trong nhiệm vụ khó và quyết định dứt khoát khi mục tiêu đã rõ. Bản lĩnh này tạo giá trị khi đi cùng quy trình an toàn, kỹ năng thực tế và khả năng chia việc. Bạn có thêm điều kiện giữ kết nối bền khi phân chia việc chung rõ ràng và ghi nhận điều mỗi người đã làm được.",
+      "Tử Nữ": "Bạn có thể đứng vững trong nhiệm vụ khó và quyết định dứt khoát khi mục tiêu đã rõ. Bản lĩnh này tạo giá trị khi đi cùng quy trình an toàn, kỹ năng thực tế và khả năng chia việc. Bạn có thêm điều kiện tạo một nhịp đồng hành ổn định, nơi con được lắng nghe và có trách nhiệm phù hợp với tuổi.",
+      "Tật Ách": "Bạn có thể đứng vững trong nhiệm vụ khó và quyết định dứt khoát khi mục tiêu đã rõ. Bản lĩnh này tạo giá trị khi đi cùng quy trình an toàn, kỹ năng thực tế và khả năng chia việc. Bạn có thêm điều kiện giữ việc chăm sóc bản thân đều đặn khi lịch ngủ, vận động và những lần kiểm tra cần thiết được ưu tiên.",
+      "Điền Trạch": "Bạn có thể đứng vững trong nhiệm vụ khó và quyết định dứt khoát khi mục tiêu đã rõ. Bản lĩnh này tạo giá trị khi đi cùng quy trình an toàn, kỹ năng thực tế và khả năng chia việc. Bạn có thêm điều kiện giữ giá trị sử dụng của nơi ở bằng kế hoạch bảo trì và những quyết định vừa với ngân sách.",
+      "Nô Bộc": "Bạn có thể đứng vững trong nhiệm vụ khó và quyết định dứt khoát khi mục tiêu đã rõ. Bản lĩnh này tạo giá trị khi đi cùng quy trình an toàn, kỹ năng thực tế và khả năng chia việc. Bạn có thêm điều kiện giữ quan hệ bền bằng cách chọn cộng sự qua hành động đã được kiểm chứng và thỏa thuận minh bạch.",
+      "Phúc Đức": "Bạn có thể đứng vững trong nhiệm vụ khó và quyết định dứt khoát khi mục tiêu đã rõ. Bản lĩnh này tạo giá trị khi đi cùng quy trình an toàn, kỹ năng thực tế và khả năng chia việc. Bạn có thêm điều kiện nuôi sự vững tâm qua những kết nối có giới hạn lành mạnh và một sinh hoạt phục hồi có thể duy trì.",
+      "Thiên Di": "Bạn có thể đứng vững trong nhiệm vụ khó và quyết định dứt khoát khi mục tiêu đã rõ. Bản lĩnh này tạo giá trị khi đi cùng quy trình an toàn, kỹ năng thực tế và khả năng chia việc. Bạn có thêm điều kiện mở rộng trải nghiệm khi chuẩn bị từng bước và giữ một phương án dự phòng khả thi."
+    }
   },
   {
     "id": "tu_vi_pha_quan",
@@ -293,10 +489,24 @@
         "Mùi"
       ]
     },
-    "luanGiai": "Kết hợp uy quyền của Đế tinh với tinh thần cải cách của Phá Quân — vừa có tầm bao quát vừa dám tái cấu trúc đột phá.",
+    "luanGiai": "Bạn có thể vừa nhìn được mục tiêu chung vừa nhận ra phần hệ thống cần thay đổi. Năng lực cải tổ phát huy khi bạn giữ lại những nền tảng còn hữu ích và dự phòng đủ nguồn lực cho quá trình chuyển đổi.",
     "diemManh": "Năng lực lãnh đạo đổi mới, không ngại phá vỡ lối mòn để tạo giá trị mới.",
     "thachThuc": "Nội tâm giằng co giữa ổn định và thay đổi, dễ làm nhiều việc cùng lúc.",
-    "loiKhuyen": "Thiết lập nguyên tắc rõ ràng và có đội ngũ giữ thành quả sau khi cải cách."
+    "loiKhuyen": "Thiết lập nguyên tắc rõ ràng và có đội ngũ giữ thành quả sau khi cải cách.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có thể vừa nhìn được mục tiêu chung vừa nhận ra phần hệ thống cần thay đổi. Năng lực cải tổ phát huy khi bạn giữ lại những nền tảng còn hữu ích và dự phòng đủ nguồn lực cho quá trình chuyển đổi. Khi nhiều sức ép cùng xuất hiện, bạn có thể phải dành thêm thời gian để xác định điều mình thực sự muốn.",
+      "Quan Lộc": "Bạn có thể vừa nhìn được mục tiêu chung vừa nhận ra phần hệ thống cần thay đổi. Năng lực cải tổ phát huy khi bạn giữ lại những nền tảng còn hữu ích và dự phòng đủ nguồn lực cho quá trình chuyển đổi. Nếu nhiều sức ép hội về, việc phân định quyền hạn, tiến độ và tiêu chí chất lượng sẽ quan trọng hơn chạy theo chức danh.",
+      "Tài Bạch": "Bạn có thể vừa nhìn được mục tiêu chung vừa nhận ra phần hệ thống cần thay đổi. Năng lực cải tổ phát huy khi bạn giữ lại những nền tảng còn hữu ích và dự phòng đủ nguồn lực cho quá trình chuyển đổi. Nếu sức ép tăng, điều cần nhìn trước là tiền thực nhận và nghĩa vụ phải trả, thay vì chỉ nhìn lợi nhuận trên giấy.",
+      "Phu Thê": "Bạn có thể vừa nhìn được mục tiêu chung vừa nhận ra phần hệ thống cần thay đổi. Năng lực cải tổ phát huy khi bạn giữ lại những nền tảng còn hữu ích và dự phòng đủ nguồn lực cho quá trình chuyển đổi. Nếu nhiều sức ép cùng hội về, những điều chưa nói dễ biến thành suy diễn hơn là được giải quyết bằng đối thoại.",
+      "Phụ Mẫu": "Bạn có thể vừa nhìn được mục tiêu chung vừa nhận ra phần hệ thống cần thay đổi. Năng lực cải tổ phát huy khi bạn giữ lại những nền tảng còn hữu ích và dự phòng đủ nguồn lực cho quá trình chuyển đổi. Khi sức ép tăng, bạn dễ đứng giữa việc làm người thân yên lòng và việc sống phù hợp với khả năng của mình.",
+      "Huynh Đệ": "Bạn có thể vừa nhìn được mục tiêu chung vừa nhận ra phần hệ thống cần thay đổi. Năng lực cải tổ phát huy khi bạn giữ lại những nền tảng còn hữu ích và dự phòng đủ nguồn lực cho quá trình chuyển đổi. Khi nhiều sức ép hội về, sự khác nhau về hoàn cảnh và mức đóng góp dễ bị hiểu thành thiếu quan tâm.",
+      "Tử Nữ": "Bạn có thể vừa nhìn được mục tiêu chung vừa nhận ra phần hệ thống cần thay đổi. Năng lực cải tổ phát huy khi bạn giữ lại những nền tảng còn hữu ích và dự phòng đủ nguồn lực cho quá trình chuyển đổi. Khi sức ép tăng, việc giữ an toàn cảm xúc và điều chỉnh kỳ vọng theo khả năng thực tế của trẻ trở nên cần thiết.",
+      "Tật Ách": "Bạn có thể vừa nhìn được mục tiêu chung vừa nhận ra phần hệ thống cần thay đổi. Năng lực cải tổ phát huy khi bạn giữ lại những nền tảng còn hữu ích và dự phòng đủ nguồn lực cho quá trình chuyển đổi. Nếu nhiều sức ép hội về, bạn càng cần theo dõi sinh hoạt thực tế thay vì bỏ qua mệt mỏi hoặc tự kết luận từ lá số.",
+      "Điền Trạch": "Bạn có thể vừa nhìn được mục tiêu chung vừa nhận ra phần hệ thống cần thay đổi. Năng lực cải tổ phát huy khi bạn giữ lại những nền tảng còn hữu ích và dự phòng đủ nguồn lực cho quá trình chuyển đổi. Khi nhiều sức ép hội về, pháp lý, chi phí duy trì và khả năng dùng tiền ngay cần được xem kỹ trước khi cam kết.",
+      "Nô Bộc": "Bạn có thể vừa nhìn được mục tiêu chung vừa nhận ra phần hệ thống cần thay đổi. Năng lực cải tổ phát huy khi bạn giữ lại những nền tảng còn hữu ích và dự phòng đủ nguồn lực cho quá trình chuyển đổi. Khi nhiều sức ép hội về, vai trò, quyền quyết định và điều kiện rút khỏi hợp tác cần được nói rõ từ đầu.",
+      "Phúc Đức": "Bạn có thể vừa nhìn được mục tiêu chung vừa nhận ra phần hệ thống cần thay đổi. Năng lực cải tổ phát huy khi bạn giữ lại những nền tảng còn hữu ích và dự phòng đủ nguồn lực cho quá trình chuyển đổi. Nếu nhiều sức ép hội về, bạn cần phân biệt sự quan tâm với việc mang thay toàn bộ cảm xúc và trách nhiệm của người thân.",
+      "Thiên Di": "Bạn có thể vừa nhìn được mục tiêu chung vừa nhận ra phần hệ thống cần thay đổi. Năng lực cải tổ phát huy khi bạn giữ lại những nền tảng còn hữu ích và dự phòng đủ nguồn lực cho quá trình chuyển đổi. Nếu nhiều sức ép hội về, chi phí thích nghi và điều kiện thực hiện cần được tính kỹ trước một thay đổi lớn."
+    }
   },
   {
     "id": "tham_vu_dong_hanh",
@@ -313,10 +523,24 @@
         "Mùi"
       ]
     },
-    "luanGiai": "Tài tinh gặp Đào Hoa/Đa tài — kết hợp năng lực thực thi tài chính với sự khéo léo ngoại giao. Thường phát đạt vững chắc từ trung vận (sau tuổi 30).",
+    "luanGiai": "Bạn có thể nối khả năng tính toán với việc hiểu khách hàng và xây quan hệ trao đổi. Cơ hội kinh doanh có cơ sở hơn khi sự khéo léo đi cùng chất lượng thực hiện và kỷ luật tiền bạc.",
     "diemManh": "Giỏi kiếm tiền, năng động, càng trưởng thành kinh nghiệm và tài lộc càng vượng.",
     "thachThuc": "Tiền vận thường bận rộn, dễ nôn nóng muốn thành công sớm.",
-    "loiKhuyen": "Kiên trì tích lũy nội lực trước tuổi 30 để bùng nổ bền vững ở trung vận."
+    "loiKhuyen": "Kiên trì tích lũy nội lực trước tuổi 30 để bùng nổ bền vững ở trung vận.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có thể nối khả năng tính toán với việc hiểu khách hàng và xây quan hệ trao đổi. Cơ hội kinh doanh có cơ sở hơn khi sự khéo léo đi cùng chất lượng thực hiện và kỷ luật tiền bạc. Bạn có thêm điều kiện rèn sự tự tin qua những việc nhỏ làm được đều đặn, thay vì phụ thuộc một lần thể hiện.",
+      "Quan Lộc": "Bạn có thể nối khả năng tính toán với việc hiểu khách hàng và xây quan hệ trao đổi. Cơ hội kinh doanh có cơ sở hơn khi sự khéo léo đi cùng chất lượng thực hiện và kỷ luật tiền bạc. Bạn có thêm điều kiện xây một hồ sơ năng lực đáng tin bằng kết quả có thể kiểm chứng và những cam kết được giữ đúng.",
+      "Tài Bạch": "Bạn có thể nối khả năng tính toán với việc hiểu khách hàng và xây quan hệ trao đổi. Cơ hội kinh doanh có cơ sở hơn khi sự khéo léo đi cùng chất lượng thực hiện và kỷ luật tiền bạc. Bạn có thêm điều kiện tạo một khoản dự phòng và duy trì kỷ luật thu chi trước khi mở rộng quy mô kiếm tiền.",
+      "Phu Thê": "Bạn có thể nối khả năng tính toán với việc hiểu khách hàng và xây quan hệ trao đổi. Cơ hội kinh doanh có cơ sở hơn khi sự khéo léo đi cùng chất lượng thực hiện và kỷ luật tiền bạc. Bạn có thêm điều kiện xây một quan hệ vững bằng sự quan tâm đều đặn và những thỏa thuận cả hai tự nguyện thực hiện.",
+      "Phụ Mẫu": "Bạn có thể nối khả năng tính toán với việc hiểu khách hàng và xây quan hệ trao đổi. Cơ hội kinh doanh có cơ sở hơn khi sự khéo léo đi cùng chất lượng thực hiện và kỷ luật tiền bạc. Bạn có thêm điều kiện giữ sự gần gũi bằng những cuộc trao đổi cụ thể về việc mỗi người có thể giúp nhau đến đâu.",
+      "Huynh Đệ": "Bạn có thể nối khả năng tính toán với việc hiểu khách hàng và xây quan hệ trao đổi. Cơ hội kinh doanh có cơ sở hơn khi sự khéo léo đi cùng chất lượng thực hiện và kỷ luật tiền bạc. Bạn có thêm điều kiện giữ kết nối bền khi phân chia việc chung rõ ràng và ghi nhận điều mỗi người đã làm được.",
+      "Tử Nữ": "Bạn có thể nối khả năng tính toán với việc hiểu khách hàng và xây quan hệ trao đổi. Cơ hội kinh doanh có cơ sở hơn khi sự khéo léo đi cùng chất lượng thực hiện và kỷ luật tiền bạc. Bạn có thêm điều kiện tạo một nhịp đồng hành ổn định, nơi con được lắng nghe và có trách nhiệm phù hợp với tuổi.",
+      "Tật Ách": "Bạn có thể nối khả năng tính toán với việc hiểu khách hàng và xây quan hệ trao đổi. Cơ hội kinh doanh có cơ sở hơn khi sự khéo léo đi cùng chất lượng thực hiện và kỷ luật tiền bạc. Bạn có thêm điều kiện giữ việc chăm sóc bản thân đều đặn khi lịch ngủ, vận động và những lần kiểm tra cần thiết được ưu tiên.",
+      "Điền Trạch": "Bạn có thể nối khả năng tính toán với việc hiểu khách hàng và xây quan hệ trao đổi. Cơ hội kinh doanh có cơ sở hơn khi sự khéo léo đi cùng chất lượng thực hiện và kỷ luật tiền bạc. Bạn có thêm điều kiện giữ giá trị sử dụng của nơi ở bằng kế hoạch bảo trì và những quyết định vừa với ngân sách.",
+      "Nô Bộc": "Bạn có thể nối khả năng tính toán với việc hiểu khách hàng và xây quan hệ trao đổi. Cơ hội kinh doanh có cơ sở hơn khi sự khéo léo đi cùng chất lượng thực hiện và kỷ luật tiền bạc. Bạn có thêm điều kiện giữ quan hệ bền bằng cách chọn cộng sự qua hành động đã được kiểm chứng và thỏa thuận minh bạch.",
+      "Phúc Đức": "Bạn có thể nối khả năng tính toán với việc hiểu khách hàng và xây quan hệ trao đổi. Cơ hội kinh doanh có cơ sở hơn khi sự khéo léo đi cùng chất lượng thực hiện và kỷ luật tiền bạc. Bạn có thêm điều kiện nuôi sự vững tâm qua những kết nối có giới hạn lành mạnh và một sinh hoạt phục hồi có thể duy trì.",
+      "Thiên Di": "Bạn có thể nối khả năng tính toán với việc hiểu khách hàng và xây quan hệ trao đổi. Cơ hội kinh doanh có cơ sở hơn khi sự khéo léo đi cùng chất lượng thực hiện và kỷ luật tiền bạc. Bạn có thêm điều kiện mở rộng trải nghiệm khi chuẩn bị từng bước và giữ một phương án dự phòng khả thi."
+    }
   },
   {
     "id": "co_luong_gia_hoi",
@@ -336,10 +560,24 @@
       ],
       "motaDieuKien": "Thiên Cơ và Thiên Lương đồng cung tại Thìn/Tuất hoặc hội chiếu Mệnh."
     },
-    "luanGiai": "Trí tuệ kết hợp đạo đức che chở — rất hợp làm cố vấn chiến lược, y dược, giáo dục, luật hoặc quản trị rủi ro.",
+    "luanGiai": "Bạn có thể nhìn ra giải pháp và cân nhắc cả ảnh hưởng lâu dài của nó với người liên quan. Cách làm này hợp với cố vấn, giáo dục, chăm sóc hoặc quản lý những vấn đề cần sự tin cậy.",
     "diemManh": "Tư duy logic sâu sắc, tâm tính thiện lương, biết lường trước hậu quả.",
     "thachThuc": "Dễ suy tư quá kỹ hoặc có phần nghiêm nghị trong giao tiếp.",
-    "loiKhuyen": "Biến kế hoạch tinh tường thành hành động đều đặn mỗi ngày."
+    "loiKhuyen": "Biến kế hoạch tinh tường thành hành động đều đặn mỗi ngày.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có thể nhìn ra giải pháp và cân nhắc cả ảnh hưởng lâu dài của nó với người liên quan. Cách làm này hợp với cố vấn, giáo dục, chăm sóc hoặc quản lý những vấn đề cần sự tin cậy. Bạn có thêm điều kiện rèn sự tự tin qua những việc nhỏ làm được đều đặn, thay vì phụ thuộc một lần thể hiện.",
+      "Quan Lộc": "Bạn có thể nhìn ra giải pháp và cân nhắc cả ảnh hưởng lâu dài của nó với người liên quan. Cách làm này hợp với cố vấn, giáo dục, chăm sóc hoặc quản lý những vấn đề cần sự tin cậy. Bạn có thêm điều kiện xây một hồ sơ năng lực đáng tin bằng kết quả có thể kiểm chứng và những cam kết được giữ đúng.",
+      "Tài Bạch": "Bạn có thể nhìn ra giải pháp và cân nhắc cả ảnh hưởng lâu dài của nó với người liên quan. Cách làm này hợp với cố vấn, giáo dục, chăm sóc hoặc quản lý những vấn đề cần sự tin cậy. Bạn có thêm điều kiện tạo một khoản dự phòng và duy trì kỷ luật thu chi trước khi mở rộng quy mô kiếm tiền.",
+      "Phu Thê": "Bạn có thể nhìn ra giải pháp và cân nhắc cả ảnh hưởng lâu dài của nó với người liên quan. Cách làm này hợp với cố vấn, giáo dục, chăm sóc hoặc quản lý những vấn đề cần sự tin cậy. Bạn có thêm điều kiện xây một quan hệ vững bằng sự quan tâm đều đặn và những thỏa thuận cả hai tự nguyện thực hiện.",
+      "Phụ Mẫu": "Bạn có thể nhìn ra giải pháp và cân nhắc cả ảnh hưởng lâu dài của nó với người liên quan. Cách làm này hợp với cố vấn, giáo dục, chăm sóc hoặc quản lý những vấn đề cần sự tin cậy. Bạn có thêm điều kiện giữ sự gần gũi bằng những cuộc trao đổi cụ thể về việc mỗi người có thể giúp nhau đến đâu.",
+      "Huynh Đệ": "Bạn có thể nhìn ra giải pháp và cân nhắc cả ảnh hưởng lâu dài của nó với người liên quan. Cách làm này hợp với cố vấn, giáo dục, chăm sóc hoặc quản lý những vấn đề cần sự tin cậy. Bạn có thêm điều kiện giữ kết nối bền khi phân chia việc chung rõ ràng và ghi nhận điều mỗi người đã làm được.",
+      "Tử Nữ": "Bạn có thể nhìn ra giải pháp và cân nhắc cả ảnh hưởng lâu dài của nó với người liên quan. Cách làm này hợp với cố vấn, giáo dục, chăm sóc hoặc quản lý những vấn đề cần sự tin cậy. Bạn có thêm điều kiện tạo một nhịp đồng hành ổn định, nơi con được lắng nghe và có trách nhiệm phù hợp với tuổi.",
+      "Tật Ách": "Bạn có thể nhìn ra giải pháp và cân nhắc cả ảnh hưởng lâu dài của nó với người liên quan. Cách làm này hợp với cố vấn, giáo dục, chăm sóc hoặc quản lý những vấn đề cần sự tin cậy. Bạn có thêm điều kiện giữ việc chăm sóc bản thân đều đặn khi lịch ngủ, vận động và những lần kiểm tra cần thiết được ưu tiên.",
+      "Điền Trạch": "Bạn có thể nhìn ra giải pháp và cân nhắc cả ảnh hưởng lâu dài của nó với người liên quan. Cách làm này hợp với cố vấn, giáo dục, chăm sóc hoặc quản lý những vấn đề cần sự tin cậy. Bạn có thêm điều kiện giữ giá trị sử dụng của nơi ở bằng kế hoạch bảo trì và những quyết định vừa với ngân sách.",
+      "Nô Bộc": "Bạn có thể nhìn ra giải pháp và cân nhắc cả ảnh hưởng lâu dài của nó với người liên quan. Cách làm này hợp với cố vấn, giáo dục, chăm sóc hoặc quản lý những vấn đề cần sự tin cậy. Bạn có thêm điều kiện giữ quan hệ bền bằng cách chọn cộng sự qua hành động đã được kiểm chứng và thỏa thuận minh bạch.",
+      "Phúc Đức": "Bạn có thể nhìn ra giải pháp và cân nhắc cả ảnh hưởng lâu dài của nó với người liên quan. Cách làm này hợp với cố vấn, giáo dục, chăm sóc hoặc quản lý những vấn đề cần sự tin cậy. Bạn có thêm điều kiện nuôi sự vững tâm qua những kết nối có giới hạn lành mạnh và một sinh hoạt phục hồi có thể duy trì.",
+      "Thiên Di": "Bạn có thể nhìn ra giải pháp và cân nhắc cả ảnh hưởng lâu dài của nó với người liên quan. Cách làm này hợp với cố vấn, giáo dục, chăm sóc hoặc quản lý những vấn đề cần sự tin cậy. Bạn có thêm điều kiện mở rộng trải nghiệm khi chuẩn bị từng bước và giữ một phương án dự phòng khả thi."
+    }
   },
   {
     "id": "dong_am_cu_ty",
@@ -355,10 +593,24 @@
       ],
       "motaDieuKien": "Thiên Đồng và Thái Âm đồng cung thủ Mệnh tại Tý."
     },
-    "luanGiai": "Nước trong soi bóng quế — tâm hồn thanh nhã, phúc lộc dồi dào, thông minh tinh tế và có duyên với nghệ thuật, tài chính, bất động sản.",
+    "luanGiai": "Bạn có thể kết hợp khả năng cảm nhận tinh tế với thái độ hòa nhã khi xây nếp sống và quan hệ. Những công việc về trải nghiệm, nghệ thuật hoặc chăm lo nguồn lực có thể tạo chỗ cho năng lực này.",
     "diemManh": "Cuộc sống nhiều phúc khí, dễ gặp quý nhân nâng đỡ và hậu vận an vui.",
     "thachThuc": "Đôi khi thiếu tính quyết liệt khi đứng trước cạnh tranh gay gắt.",
-    "loiKhuyen": "Giữ nhịp sống an hòa nhưng vẫn chủ động đặt mục tiêu nghề nghiệp rõ ràng."
+    "loiKhuyen": "Giữ nhịp sống an hòa nhưng vẫn chủ động đặt mục tiêu nghề nghiệp rõ ràng.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có thể kết hợp khả năng cảm nhận tinh tế với thái độ hòa nhã khi xây nếp sống và quan hệ. Những công việc về trải nghiệm, nghệ thuật hoặc chăm lo nguồn lực có thể tạo chỗ cho năng lực này. Bạn có thêm điều kiện rèn sự tự tin qua những việc nhỏ làm được đều đặn, thay vì phụ thuộc một lần thể hiện.",
+      "Quan Lộc": "Bạn có thể kết hợp khả năng cảm nhận tinh tế với thái độ hòa nhã khi xây nếp sống và quan hệ. Những công việc về trải nghiệm, nghệ thuật hoặc chăm lo nguồn lực có thể tạo chỗ cho năng lực này. Bạn có thêm điều kiện xây một hồ sơ năng lực đáng tin bằng kết quả có thể kiểm chứng và những cam kết được giữ đúng.",
+      "Tài Bạch": "Bạn có thể kết hợp khả năng cảm nhận tinh tế với thái độ hòa nhã khi xây nếp sống và quan hệ. Những công việc về trải nghiệm, nghệ thuật hoặc chăm lo nguồn lực có thể tạo chỗ cho năng lực này. Bạn có thêm điều kiện tạo một khoản dự phòng và duy trì kỷ luật thu chi trước khi mở rộng quy mô kiếm tiền.",
+      "Phu Thê": "Bạn có thể kết hợp khả năng cảm nhận tinh tế với thái độ hòa nhã khi xây nếp sống và quan hệ. Những công việc về trải nghiệm, nghệ thuật hoặc chăm lo nguồn lực có thể tạo chỗ cho năng lực này. Bạn có thêm điều kiện xây một quan hệ vững bằng sự quan tâm đều đặn và những thỏa thuận cả hai tự nguyện thực hiện.",
+      "Phụ Mẫu": "Bạn có thể kết hợp khả năng cảm nhận tinh tế với thái độ hòa nhã khi xây nếp sống và quan hệ. Những công việc về trải nghiệm, nghệ thuật hoặc chăm lo nguồn lực có thể tạo chỗ cho năng lực này. Bạn có thêm điều kiện giữ sự gần gũi bằng những cuộc trao đổi cụ thể về việc mỗi người có thể giúp nhau đến đâu.",
+      "Huynh Đệ": "Bạn có thể kết hợp khả năng cảm nhận tinh tế với thái độ hòa nhã khi xây nếp sống và quan hệ. Những công việc về trải nghiệm, nghệ thuật hoặc chăm lo nguồn lực có thể tạo chỗ cho năng lực này. Bạn có thêm điều kiện giữ kết nối bền khi phân chia việc chung rõ ràng và ghi nhận điều mỗi người đã làm được.",
+      "Tử Nữ": "Bạn có thể kết hợp khả năng cảm nhận tinh tế với thái độ hòa nhã khi xây nếp sống và quan hệ. Những công việc về trải nghiệm, nghệ thuật hoặc chăm lo nguồn lực có thể tạo chỗ cho năng lực này. Bạn có thêm điều kiện tạo một nhịp đồng hành ổn định, nơi con được lắng nghe và có trách nhiệm phù hợp với tuổi.",
+      "Tật Ách": "Bạn có thể kết hợp khả năng cảm nhận tinh tế với thái độ hòa nhã khi xây nếp sống và quan hệ. Những công việc về trải nghiệm, nghệ thuật hoặc chăm lo nguồn lực có thể tạo chỗ cho năng lực này. Bạn có thêm điều kiện giữ việc chăm sóc bản thân đều đặn khi lịch ngủ, vận động và những lần kiểm tra cần thiết được ưu tiên.",
+      "Điền Trạch": "Bạn có thể kết hợp khả năng cảm nhận tinh tế với thái độ hòa nhã khi xây nếp sống và quan hệ. Những công việc về trải nghiệm, nghệ thuật hoặc chăm lo nguồn lực có thể tạo chỗ cho năng lực này. Bạn có thêm điều kiện giữ giá trị sử dụng của nơi ở bằng kế hoạch bảo trì và những quyết định vừa với ngân sách.",
+      "Nô Bộc": "Bạn có thể kết hợp khả năng cảm nhận tinh tế với thái độ hòa nhã khi xây nếp sống và quan hệ. Những công việc về trải nghiệm, nghệ thuật hoặc chăm lo nguồn lực có thể tạo chỗ cho năng lực này. Bạn có thêm điều kiện giữ quan hệ bền bằng cách chọn cộng sự qua hành động đã được kiểm chứng và thỏa thuận minh bạch.",
+      "Phúc Đức": "Bạn có thể kết hợp khả năng cảm nhận tinh tế với thái độ hòa nhã khi xây nếp sống và quan hệ. Những công việc về trải nghiệm, nghệ thuật hoặc chăm lo nguồn lực có thể tạo chỗ cho năng lực này. Bạn có thêm điều kiện nuôi sự vững tâm qua những kết nối có giới hạn lành mạnh và một sinh hoạt phục hồi có thể duy trì.",
+      "Thiên Di": "Bạn có thể kết hợp khả năng cảm nhận tinh tế với thái độ hòa nhã khi xây nếp sống và quan hệ. Những công việc về trải nghiệm, nghệ thuật hoặc chăm lo nguồn lực có thể tạo chỗ cho năng lực này. Bạn có thêm điều kiện mở rộng trải nghiệm khi chuẩn bị từng bước và giữ một phương án dự phòng khả thi."
+    }
   },
   {
     "id": "menh_khong_than_kiep",
@@ -369,10 +621,24 @@
       "motaDieuKien": "Địa Không và Địa Kiếp đồng thủ Mệnh hoặc chia đóng tại Mệnh và Thân.",
       "requireWeakKhongKiep": true
     },
-    "luanGiai": "Tư duy khác biệt, trực giác mạnh và sức sáng tạo táo bạo, nhưng vận trình dễ thăng trầm bất ngờ theo kiểu lên nhanh xuống nhanh.",
+    "luanGiai": "Bạn có thể nhìn vấn đề khác với thông lệ nhưng cũng dễ chịu sức ép khi hoàn cảnh và nguồn lực đổi đột ngột. Việc chia nhỏ thử nghiệm và giữ phương án dự phòng giúp sáng kiến không phải đánh đổi bằng toàn bộ nền tảng đang có.",
     "diemManh": "Dám đi con đường riêng, rất hợp lĩnh vực sáng tạo, công nghệ mới, nghệ thuật hoặc nghiên cứu độc lập.",
     "thachThuc": "Rủi ro hao tán tài sản đột ngột nếu đầu cơ mạo hiểm hoặc tin người quá mức.",
-    "loiKhuyen": "Tuyệt đối tránh đầu tư đòn bẩy cao; giữ quỹ dự phòng an toàn và tập trung chuyên môn sáng tạo."
+    "loiKhuyen": "Tuyệt đối tránh đầu tư đòn bẩy cao; giữ quỹ dự phòng an toàn và tập trung chuyên môn sáng tạo.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có thể nhìn vấn đề khác với thông lệ nhưng cũng dễ chịu sức ép khi hoàn cảnh và nguồn lực đổi đột ngột. Việc chia nhỏ thử nghiệm và giữ phương án dự phòng giúp sáng kiến không phải đánh đổi bằng toàn bộ nền tảng đang có. Khi nhiều sức ép cùng xuất hiện, bạn có thể phải dành thêm thời gian để xác định điều mình thực sự muốn.",
+      "Quan Lộc": "Bạn có thể nhìn vấn đề khác với thông lệ nhưng cũng dễ chịu sức ép khi hoàn cảnh và nguồn lực đổi đột ngột. Việc chia nhỏ thử nghiệm và giữ phương án dự phòng giúp sáng kiến không phải đánh đổi bằng toàn bộ nền tảng đang có. Nếu nhiều sức ép hội về, việc phân định quyền hạn, tiến độ và tiêu chí chất lượng sẽ quan trọng hơn chạy theo chức danh.",
+      "Tài Bạch": "Bạn có thể nhìn vấn đề khác với thông lệ nhưng cũng dễ chịu sức ép khi hoàn cảnh và nguồn lực đổi đột ngột. Việc chia nhỏ thử nghiệm và giữ phương án dự phòng giúp sáng kiến không phải đánh đổi bằng toàn bộ nền tảng đang có. Nếu sức ép tăng, điều cần nhìn trước là tiền thực nhận và nghĩa vụ phải trả, thay vì chỉ nhìn lợi nhuận trên giấy.",
+      "Phu Thê": "Bạn có thể nhìn vấn đề khác với thông lệ nhưng cũng dễ chịu sức ép khi hoàn cảnh và nguồn lực đổi đột ngột. Việc chia nhỏ thử nghiệm và giữ phương án dự phòng giúp sáng kiến không phải đánh đổi bằng toàn bộ nền tảng đang có. Nếu nhiều sức ép cùng hội về, những điều chưa nói dễ biến thành suy diễn hơn là được giải quyết bằng đối thoại.",
+      "Phụ Mẫu": "Bạn có thể nhìn vấn đề khác với thông lệ nhưng cũng dễ chịu sức ép khi hoàn cảnh và nguồn lực đổi đột ngột. Việc chia nhỏ thử nghiệm và giữ phương án dự phòng giúp sáng kiến không phải đánh đổi bằng toàn bộ nền tảng đang có. Khi sức ép tăng, bạn dễ đứng giữa việc làm người thân yên lòng và việc sống phù hợp với khả năng của mình.",
+      "Huynh Đệ": "Bạn có thể nhìn vấn đề khác với thông lệ nhưng cũng dễ chịu sức ép khi hoàn cảnh và nguồn lực đổi đột ngột. Việc chia nhỏ thử nghiệm và giữ phương án dự phòng giúp sáng kiến không phải đánh đổi bằng toàn bộ nền tảng đang có. Khi nhiều sức ép hội về, sự khác nhau về hoàn cảnh và mức đóng góp dễ bị hiểu thành thiếu quan tâm.",
+      "Tử Nữ": "Bạn có thể nhìn vấn đề khác với thông lệ nhưng cũng dễ chịu sức ép khi hoàn cảnh và nguồn lực đổi đột ngột. Việc chia nhỏ thử nghiệm và giữ phương án dự phòng giúp sáng kiến không phải đánh đổi bằng toàn bộ nền tảng đang có. Khi sức ép tăng, việc giữ an toàn cảm xúc và điều chỉnh kỳ vọng theo khả năng thực tế của trẻ trở nên cần thiết.",
+      "Tật Ách": "Bạn có thể nhìn vấn đề khác với thông lệ nhưng cũng dễ chịu sức ép khi hoàn cảnh và nguồn lực đổi đột ngột. Việc chia nhỏ thử nghiệm và giữ phương án dự phòng giúp sáng kiến không phải đánh đổi bằng toàn bộ nền tảng đang có. Nếu nhiều sức ép hội về, bạn càng cần theo dõi sinh hoạt thực tế thay vì bỏ qua mệt mỏi hoặc tự kết luận từ lá số.",
+      "Điền Trạch": "Bạn có thể nhìn vấn đề khác với thông lệ nhưng cũng dễ chịu sức ép khi hoàn cảnh và nguồn lực đổi đột ngột. Việc chia nhỏ thử nghiệm và giữ phương án dự phòng giúp sáng kiến không phải đánh đổi bằng toàn bộ nền tảng đang có. Khi nhiều sức ép hội về, pháp lý, chi phí duy trì và khả năng dùng tiền ngay cần được xem kỹ trước khi cam kết.",
+      "Nô Bộc": "Bạn có thể nhìn vấn đề khác với thông lệ nhưng cũng dễ chịu sức ép khi hoàn cảnh và nguồn lực đổi đột ngột. Việc chia nhỏ thử nghiệm và giữ phương án dự phòng giúp sáng kiến không phải đánh đổi bằng toàn bộ nền tảng đang có. Khi nhiều sức ép hội về, vai trò, quyền quyết định và điều kiện rút khỏi hợp tác cần được nói rõ từ đầu.",
+      "Phúc Đức": "Bạn có thể nhìn vấn đề khác với thông lệ nhưng cũng dễ chịu sức ép khi hoàn cảnh và nguồn lực đổi đột ngột. Việc chia nhỏ thử nghiệm và giữ phương án dự phòng giúp sáng kiến không phải đánh đổi bằng toàn bộ nền tảng đang có. Nếu nhiều sức ép hội về, bạn cần phân biệt sự quan tâm với việc mang thay toàn bộ cảm xúc và trách nhiệm của người thân.",
+      "Thiên Di": "Bạn có thể nhìn vấn đề khác với thông lệ nhưng cũng dễ chịu sức ép khi hoàn cảnh và nguồn lực đổi đột ngột. Việc chia nhỏ thử nghiệm và giữ phương án dự phòng giúp sáng kiến không phải đánh đổi bằng toàn bộ nền tảng đang có. Nếu nhiều sức ép hội về, chi phí thích nghi và điều kiện thực hiện cần được tính kỹ trước một thay đổi lớn."
+    }
   },
   {
     "id": "hinh_ky_giap_an",
@@ -382,10 +648,24 @@
       "requireHinhKyGiapAn": true,
       "motaDieuKien": "Thiên Tướng bị kẹp giữa Thiên Hình/Kình Dương và Hóa Kỵ hoặc đồng cung gặp Hình Kỵ."
     },
-    "luanGiai": "Ấn tinh chịu áp lực kẹp giữa kỷ luật/pháp lý và thị phi. Dễ gặp áp lực từ cấp trên hoặc rắc rối giấy tờ, hợp đồng.",
+    "luanGiai": "Bạn có thể phải chịu trách nhiệm trong khi quyền quyết định hoặc sự ủng hộ từ bên trên chưa đủ rõ. Hợp đồng, phạm vi công việc và hồ sơ trao đổi cần được kiểm tra kỹ để không nhận thay rủi ro của người khác.",
     "diemManh": "Rèn luyện tính cẩn trọng tuyệt đối và năng lực xử lý thủ tục chặt chẽ.",
     "thachThuc": "Dễ bị hiểu lầm, mất quyền chủ động hoặc vướng tranh chấp văn bản.",
-    "loiKhuyen": "Kiểm tra kỹ mọi điều khoản pháp lý, không đứng tên bảo lãnh tùy tiện."
+    "loiKhuyen": "Kiểm tra kỹ mọi điều khoản pháp lý, không đứng tên bảo lãnh tùy tiện.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có thể phải chịu trách nhiệm trong khi quyền quyết định hoặc sự ủng hộ từ bên trên chưa đủ rõ. Hợp đồng, phạm vi công việc và hồ sơ trao đổi cần được kiểm tra kỹ để không nhận thay rủi ro của người khác. Khi nhiều sức ép cùng xuất hiện, bạn có thể phải dành thêm thời gian để xác định điều mình thực sự muốn.",
+      "Quan Lộc": "Bạn có thể phải chịu trách nhiệm trong khi quyền quyết định hoặc sự ủng hộ từ bên trên chưa đủ rõ. Hợp đồng, phạm vi công việc và hồ sơ trao đổi cần được kiểm tra kỹ để không nhận thay rủi ro của người khác. Nếu nhiều sức ép hội về, việc phân định quyền hạn, tiến độ và tiêu chí chất lượng sẽ quan trọng hơn chạy theo chức danh.",
+      "Tài Bạch": "Bạn có thể phải chịu trách nhiệm trong khi quyền quyết định hoặc sự ủng hộ từ bên trên chưa đủ rõ. Hợp đồng, phạm vi công việc và hồ sơ trao đổi cần được kiểm tra kỹ để không nhận thay rủi ro của người khác. Nếu sức ép tăng, điều cần nhìn trước là tiền thực nhận và nghĩa vụ phải trả, thay vì chỉ nhìn lợi nhuận trên giấy.",
+      "Phu Thê": "Bạn có thể phải chịu trách nhiệm trong khi quyền quyết định hoặc sự ủng hộ từ bên trên chưa đủ rõ. Hợp đồng, phạm vi công việc và hồ sơ trao đổi cần được kiểm tra kỹ để không nhận thay rủi ro của người khác. Nếu nhiều sức ép cùng hội về, những điều chưa nói dễ biến thành suy diễn hơn là được giải quyết bằng đối thoại.",
+      "Phụ Mẫu": "Bạn có thể phải chịu trách nhiệm trong khi quyền quyết định hoặc sự ủng hộ từ bên trên chưa đủ rõ. Hợp đồng, phạm vi công việc và hồ sơ trao đổi cần được kiểm tra kỹ để không nhận thay rủi ro của người khác. Khi sức ép tăng, bạn dễ đứng giữa việc làm người thân yên lòng và việc sống phù hợp với khả năng của mình.",
+      "Huynh Đệ": "Bạn có thể phải chịu trách nhiệm trong khi quyền quyết định hoặc sự ủng hộ từ bên trên chưa đủ rõ. Hợp đồng, phạm vi công việc và hồ sơ trao đổi cần được kiểm tra kỹ để không nhận thay rủi ro của người khác. Khi nhiều sức ép hội về, sự khác nhau về hoàn cảnh và mức đóng góp dễ bị hiểu thành thiếu quan tâm.",
+      "Tử Nữ": "Bạn có thể phải chịu trách nhiệm trong khi quyền quyết định hoặc sự ủng hộ từ bên trên chưa đủ rõ. Hợp đồng, phạm vi công việc và hồ sơ trao đổi cần được kiểm tra kỹ để không nhận thay rủi ro của người khác. Khi sức ép tăng, việc giữ an toàn cảm xúc và điều chỉnh kỳ vọng theo khả năng thực tế của trẻ trở nên cần thiết.",
+      "Tật Ách": "Bạn có thể phải chịu trách nhiệm trong khi quyền quyết định hoặc sự ủng hộ từ bên trên chưa đủ rõ. Hợp đồng, phạm vi công việc và hồ sơ trao đổi cần được kiểm tra kỹ để không nhận thay rủi ro của người khác. Nếu nhiều sức ép hội về, bạn càng cần theo dõi sinh hoạt thực tế thay vì bỏ qua mệt mỏi hoặc tự kết luận từ lá số.",
+      "Điền Trạch": "Bạn có thể phải chịu trách nhiệm trong khi quyền quyết định hoặc sự ủng hộ từ bên trên chưa đủ rõ. Hợp đồng, phạm vi công việc và hồ sơ trao đổi cần được kiểm tra kỹ để không nhận thay rủi ro của người khác. Khi nhiều sức ép hội về, pháp lý, chi phí duy trì và khả năng dùng tiền ngay cần được xem kỹ trước khi cam kết.",
+      "Nô Bộc": "Bạn có thể phải chịu trách nhiệm trong khi quyền quyết định hoặc sự ủng hộ từ bên trên chưa đủ rõ. Hợp đồng, phạm vi công việc và hồ sơ trao đổi cần được kiểm tra kỹ để không nhận thay rủi ro của người khác. Khi nhiều sức ép hội về, vai trò, quyền quyết định và điều kiện rút khỏi hợp tác cần được nói rõ từ đầu.",
+      "Phúc Đức": "Bạn có thể phải chịu trách nhiệm trong khi quyền quyết định hoặc sự ủng hộ từ bên trên chưa đủ rõ. Hợp đồng, phạm vi công việc và hồ sơ trao đổi cần được kiểm tra kỹ để không nhận thay rủi ro của người khác. Nếu nhiều sức ép hội về, bạn cần phân biệt sự quan tâm với việc mang thay toàn bộ cảm xúc và trách nhiệm của người thân.",
+      "Thiên Di": "Bạn có thể phải chịu trách nhiệm trong khi quyền quyết định hoặc sự ủng hộ từ bên trên chưa đủ rõ. Hợp đồng, phạm vi công việc và hồ sơ trao đổi cần được kiểm tra kỹ để không nhận thay rủi ro của người khác. Nếu nhiều sức ép hội về, chi phí thích nghi và điều kiện thực hiện cần được tính kỹ trước một thay đổi lớn."
+    }
   },
   {
     "id": "ma_dau_doi_kiem",
@@ -400,10 +680,24 @@
       ],
       "motaDieuKien": "Kình Dương thủ Mệnh tại cung Ngọ."
     },
-    "luanGiai": "Cá tính cực mạnh, quyết liệt và dám đương đầu thử thách lớn. Nếu hội cát tinh sẽ tạo thành tựu khai phá vang dội phương xa; nếu thiếu cát tinh dễ va chạm gay gắt.",
+    "luanGiai": "Bạn có thể phản ứng quyết liệt khi gặp điều cần vượt qua, nhưng tốc độ cao cũng làm nguy cơ va chạm tăng. Việc chậm lại để kiểm tra thông tin và điều kiện an toàn sẽ giúp giữ quyền chủ động tốt hơn hành động lúc đang nóng.",
     "diemManh": "Ý chí sắt đá, không lùi bước trước khó khăn và áp lực.",
     "thachThuc": "Dễ nóng nảy, xung đột trực diện hoặc gặp thương tích do vội vàng.",
-    "loiKhuyen": "Lấy nhu thắng cương, cẩn trọng an toàn giao thông và giao tiếp ôn hòa."
+    "loiKhuyen": "Lấy nhu thắng cương, cẩn trọng an toàn giao thông và giao tiếp ôn hòa.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có thể phản ứng quyết liệt khi gặp điều cần vượt qua, nhưng tốc độ cao cũng làm nguy cơ va chạm tăng. Việc chậm lại để kiểm tra thông tin và điều kiện an toàn sẽ giúp giữ quyền chủ động tốt hơn hành động lúc đang nóng. Khi nhiều sức ép cùng xuất hiện, bạn có thể phải dành thêm thời gian để xác định điều mình thực sự muốn.",
+      "Quan Lộc": "Bạn có thể phản ứng quyết liệt khi gặp điều cần vượt qua, nhưng tốc độ cao cũng làm nguy cơ va chạm tăng. Việc chậm lại để kiểm tra thông tin và điều kiện an toàn sẽ giúp giữ quyền chủ động tốt hơn hành động lúc đang nóng. Nếu nhiều sức ép hội về, việc phân định quyền hạn, tiến độ và tiêu chí chất lượng sẽ quan trọng hơn chạy theo chức danh.",
+      "Tài Bạch": "Bạn có thể phản ứng quyết liệt khi gặp điều cần vượt qua, nhưng tốc độ cao cũng làm nguy cơ va chạm tăng. Việc chậm lại để kiểm tra thông tin và điều kiện an toàn sẽ giúp giữ quyền chủ động tốt hơn hành động lúc đang nóng. Nếu sức ép tăng, điều cần nhìn trước là tiền thực nhận và nghĩa vụ phải trả, thay vì chỉ nhìn lợi nhuận trên giấy.",
+      "Phu Thê": "Bạn có thể phản ứng quyết liệt khi gặp điều cần vượt qua, nhưng tốc độ cao cũng làm nguy cơ va chạm tăng. Việc chậm lại để kiểm tra thông tin và điều kiện an toàn sẽ giúp giữ quyền chủ động tốt hơn hành động lúc đang nóng. Nếu nhiều sức ép cùng hội về, những điều chưa nói dễ biến thành suy diễn hơn là được giải quyết bằng đối thoại.",
+      "Phụ Mẫu": "Bạn có thể phản ứng quyết liệt khi gặp điều cần vượt qua, nhưng tốc độ cao cũng làm nguy cơ va chạm tăng. Việc chậm lại để kiểm tra thông tin và điều kiện an toàn sẽ giúp giữ quyền chủ động tốt hơn hành động lúc đang nóng. Khi sức ép tăng, bạn dễ đứng giữa việc làm người thân yên lòng và việc sống phù hợp với khả năng của mình.",
+      "Huynh Đệ": "Bạn có thể phản ứng quyết liệt khi gặp điều cần vượt qua, nhưng tốc độ cao cũng làm nguy cơ va chạm tăng. Việc chậm lại để kiểm tra thông tin và điều kiện an toàn sẽ giúp giữ quyền chủ động tốt hơn hành động lúc đang nóng. Khi nhiều sức ép hội về, sự khác nhau về hoàn cảnh và mức đóng góp dễ bị hiểu thành thiếu quan tâm.",
+      "Tử Nữ": "Bạn có thể phản ứng quyết liệt khi gặp điều cần vượt qua, nhưng tốc độ cao cũng làm nguy cơ va chạm tăng. Việc chậm lại để kiểm tra thông tin và điều kiện an toàn sẽ giúp giữ quyền chủ động tốt hơn hành động lúc đang nóng. Khi sức ép tăng, việc giữ an toàn cảm xúc và điều chỉnh kỳ vọng theo khả năng thực tế của trẻ trở nên cần thiết.",
+      "Tật Ách": "Bạn có thể phản ứng quyết liệt khi gặp điều cần vượt qua, nhưng tốc độ cao cũng làm nguy cơ va chạm tăng. Việc chậm lại để kiểm tra thông tin và điều kiện an toàn sẽ giúp giữ quyền chủ động tốt hơn hành động lúc đang nóng. Nếu nhiều sức ép hội về, bạn càng cần theo dõi sinh hoạt thực tế thay vì bỏ qua mệt mỏi hoặc tự kết luận từ lá số.",
+      "Điền Trạch": "Bạn có thể phản ứng quyết liệt khi gặp điều cần vượt qua, nhưng tốc độ cao cũng làm nguy cơ va chạm tăng. Việc chậm lại để kiểm tra thông tin và điều kiện an toàn sẽ giúp giữ quyền chủ động tốt hơn hành động lúc đang nóng. Khi nhiều sức ép hội về, pháp lý, chi phí duy trì và khả năng dùng tiền ngay cần được xem kỹ trước khi cam kết.",
+      "Nô Bộc": "Bạn có thể phản ứng quyết liệt khi gặp điều cần vượt qua, nhưng tốc độ cao cũng làm nguy cơ va chạm tăng. Việc chậm lại để kiểm tra thông tin và điều kiện an toàn sẽ giúp giữ quyền chủ động tốt hơn hành động lúc đang nóng. Khi nhiều sức ép hội về, vai trò, quyền quyết định và điều kiện rút khỏi hợp tác cần được nói rõ từ đầu.",
+      "Phúc Đức": "Bạn có thể phản ứng quyết liệt khi gặp điều cần vượt qua, nhưng tốc độ cao cũng làm nguy cơ va chạm tăng. Việc chậm lại để kiểm tra thông tin và điều kiện an toàn sẽ giúp giữ quyền chủ động tốt hơn hành động lúc đang nóng. Nếu nhiều sức ép hội về, bạn cần phân biệt sự quan tâm với việc mang thay toàn bộ cảm xúc và trách nhiệm của người thân.",
+      "Thiên Di": "Bạn có thể phản ứng quyết liệt khi gặp điều cần vượt qua, nhưng tốc độ cao cũng làm nguy cơ va chạm tăng. Việc chậm lại để kiểm tra thông tin và điều kiện an toàn sẽ giúp giữ quyền chủ động tốt hơn hành động lúc đang nóng. Nếu nhiều sức ép hội về, chi phí thích nghi và điều kiện thực hiện cần được tính kỹ trước một thay đổi lớn."
+    }
   },
   {
     "id": "phiem_thuy_dao_hoa",
@@ -427,10 +721,24 @@
       ],
       "motaDieuKien": "Tham Lang thủ Mệnh tại Tý hoặc Hợi hội thêm các sao Đào Hoa, Văn tinh."
     },
-    "luanGiai": "Sức hút cá nhân mạnh, đa tài, giàu cảm xúc nghệ thuật nhưng dễ vướng vào các mối quan hệ tình cảm phức tạp.",
+    "luanGiai": "Bạn có sức hút và dễ có nhiều kết nối giàu cảm xúc, nhưng những mối quan hệ thiếu ranh giới có thể làm phân tán mục tiêu chính. Cam kết rõ và việc tách cảm tình khỏi trách nhiệm sẽ giúp bạn tránh những tình huống khó xử.",
     "diemManh": "Khả năng giao tiếp, nghệ thuật, thuyết phục và xây dựng quan hệ xã hội rộng.",
     "thachThuc": "Dễ phân tâm vì chuyện tình cảm, ảnh hưởng đến kỷ luật công việc dài hạn.",
-    "loiKhuyen": "Chuyển hóa năng lượng đào hoa vào sáng tạo, nghệ thuật và giữ ranh giới tình cảm rõ ràng."
+    "loiKhuyen": "Chuyển hóa năng lượng đào hoa vào sáng tạo, nghệ thuật và giữ ranh giới tình cảm rõ ràng.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có sức hút và dễ có nhiều kết nối giàu cảm xúc, nhưng những mối quan hệ thiếu ranh giới có thể làm phân tán mục tiêu chính. Cam kết rõ và việc tách cảm tình khỏi trách nhiệm sẽ giúp bạn tránh những tình huống khó xử. Khi nhiều sức ép cùng xuất hiện, bạn có thể phải dành thêm thời gian để xác định điều mình thực sự muốn.",
+      "Quan Lộc": "Bạn có sức hút và dễ có nhiều kết nối giàu cảm xúc, nhưng những mối quan hệ thiếu ranh giới có thể làm phân tán mục tiêu chính. Cam kết rõ và việc tách cảm tình khỏi trách nhiệm sẽ giúp bạn tránh những tình huống khó xử. Nếu nhiều sức ép hội về, việc phân định quyền hạn, tiến độ và tiêu chí chất lượng sẽ quan trọng hơn chạy theo chức danh.",
+      "Tài Bạch": "Bạn có sức hút và dễ có nhiều kết nối giàu cảm xúc, nhưng những mối quan hệ thiếu ranh giới có thể làm phân tán mục tiêu chính. Cam kết rõ và việc tách cảm tình khỏi trách nhiệm sẽ giúp bạn tránh những tình huống khó xử. Nếu sức ép tăng, điều cần nhìn trước là tiền thực nhận và nghĩa vụ phải trả, thay vì chỉ nhìn lợi nhuận trên giấy.",
+      "Phu Thê": "Bạn có sức hút và dễ có nhiều kết nối giàu cảm xúc, nhưng những mối quan hệ thiếu ranh giới có thể làm phân tán mục tiêu chính. Cam kết rõ và việc tách cảm tình khỏi trách nhiệm sẽ giúp bạn tránh những tình huống khó xử. Nếu nhiều sức ép cùng hội về, những điều chưa nói dễ biến thành suy diễn hơn là được giải quyết bằng đối thoại.",
+      "Phụ Mẫu": "Bạn có sức hút và dễ có nhiều kết nối giàu cảm xúc, nhưng những mối quan hệ thiếu ranh giới có thể làm phân tán mục tiêu chính. Cam kết rõ và việc tách cảm tình khỏi trách nhiệm sẽ giúp bạn tránh những tình huống khó xử. Khi sức ép tăng, bạn dễ đứng giữa việc làm người thân yên lòng và việc sống phù hợp với khả năng của mình.",
+      "Huynh Đệ": "Bạn có sức hút và dễ có nhiều kết nối giàu cảm xúc, nhưng những mối quan hệ thiếu ranh giới có thể làm phân tán mục tiêu chính. Cam kết rõ và việc tách cảm tình khỏi trách nhiệm sẽ giúp bạn tránh những tình huống khó xử. Khi nhiều sức ép hội về, sự khác nhau về hoàn cảnh và mức đóng góp dễ bị hiểu thành thiếu quan tâm.",
+      "Tử Nữ": "Bạn có sức hút và dễ có nhiều kết nối giàu cảm xúc, nhưng những mối quan hệ thiếu ranh giới có thể làm phân tán mục tiêu chính. Cam kết rõ và việc tách cảm tình khỏi trách nhiệm sẽ giúp bạn tránh những tình huống khó xử. Khi sức ép tăng, việc giữ an toàn cảm xúc và điều chỉnh kỳ vọng theo khả năng thực tế của trẻ trở nên cần thiết.",
+      "Tật Ách": "Bạn có sức hút và dễ có nhiều kết nối giàu cảm xúc, nhưng những mối quan hệ thiếu ranh giới có thể làm phân tán mục tiêu chính. Cam kết rõ và việc tách cảm tình khỏi trách nhiệm sẽ giúp bạn tránh những tình huống khó xử. Nếu nhiều sức ép hội về, bạn càng cần theo dõi sinh hoạt thực tế thay vì bỏ qua mệt mỏi hoặc tự kết luận từ lá số.",
+      "Điền Trạch": "Bạn có sức hút và dễ có nhiều kết nối giàu cảm xúc, nhưng những mối quan hệ thiếu ranh giới có thể làm phân tán mục tiêu chính. Cam kết rõ và việc tách cảm tình khỏi trách nhiệm sẽ giúp bạn tránh những tình huống khó xử. Khi nhiều sức ép hội về, pháp lý, chi phí duy trì và khả năng dùng tiền ngay cần được xem kỹ trước khi cam kết.",
+      "Nô Bộc": "Bạn có sức hút và dễ có nhiều kết nối giàu cảm xúc, nhưng những mối quan hệ thiếu ranh giới có thể làm phân tán mục tiêu chính. Cam kết rõ và việc tách cảm tình khỏi trách nhiệm sẽ giúp bạn tránh những tình huống khó xử. Khi nhiều sức ép hội về, vai trò, quyền quyết định và điều kiện rút khỏi hợp tác cần được nói rõ từ đầu.",
+      "Phúc Đức": "Bạn có sức hút và dễ có nhiều kết nối giàu cảm xúc, nhưng những mối quan hệ thiếu ranh giới có thể làm phân tán mục tiêu chính. Cam kết rõ và việc tách cảm tình khỏi trách nhiệm sẽ giúp bạn tránh những tình huống khó xử. Nếu nhiều sức ép hội về, bạn cần phân biệt sự quan tâm với việc mang thay toàn bộ cảm xúc và trách nhiệm của người thân.",
+      "Thiên Di": "Bạn có sức hút và dễ có nhiều kết nối giàu cảm xúc, nhưng những mối quan hệ thiếu ranh giới có thể làm phân tán mục tiêu chính. Cam kết rõ và việc tách cảm tình khỏi trách nhiệm sẽ giúp bạn tránh những tình huống khó xử. Nếu nhiều sức ép hội về, chi phí thích nghi và điều kiện thực hiện cần được tính kỹ trước một thay đổi lớn."
+    }
   },
   {
     "id": "duong_da_giap_ky",
@@ -440,10 +748,24 @@
       "requireDuongDaGiapKy": true,
       "motaDieuKien": "Cung Mệnh có Hóa Kỵ (hoặc Kình/Đà hội cùng Hóa Kỵ) bị Kình Dương và Đà La kẹp hai bên hoặc hội chiếu."
     },
-    "luanGiai": "Tạo áp lực kéo dài, dễ gặp tiểu nhân cản trở hoặc phải tự giải quyết nhiều nút thắt tâm lý và công việc.",
+    "luanGiai": "Bạn có thể gặp cảm giác bị thúc ép trong khi một số vướng mắc cứ kéo dài chưa được giải quyết. Tách từng việc, lưu thỏa thuận và chọn thời điểm trao đổi sẽ hữu ích hơn cố giải quyết tất cả bằng một lần đối đầu.",
     "diemManh": "Tôi luyện tính kiên trì, khả năng chịu đựng và nghiên cứu vấn đề đến tận cùng.",
     "thachThuc": "Hay lo âu, tự tạo áp lực hoặc dễ va chạm nếu phản ứng nóng nảy.",
-    "loiKhuyen": "Giữ tâm thế điềm tĩnh, minh bạch trong công việc và tìm quý nhân Hóa Khoa/Giải Thần trợ lực."
+    "loiKhuyen": "Giữ tâm thế điềm tĩnh, minh bạch trong công việc và tìm quý nhân Hóa Khoa/Giải Thần trợ lực.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có thể gặp cảm giác bị thúc ép trong khi một số vướng mắc cứ kéo dài chưa được giải quyết. Tách từng việc, lưu thỏa thuận và chọn thời điểm trao đổi sẽ hữu ích hơn cố giải quyết tất cả bằng một lần đối đầu. Khi nhiều sức ép cùng xuất hiện, bạn có thể phải dành thêm thời gian để xác định điều mình thực sự muốn.",
+      "Quan Lộc": "Bạn có thể gặp cảm giác bị thúc ép trong khi một số vướng mắc cứ kéo dài chưa được giải quyết. Tách từng việc, lưu thỏa thuận và chọn thời điểm trao đổi sẽ hữu ích hơn cố giải quyết tất cả bằng một lần đối đầu. Nếu nhiều sức ép hội về, việc phân định quyền hạn, tiến độ và tiêu chí chất lượng sẽ quan trọng hơn chạy theo chức danh.",
+      "Tài Bạch": "Bạn có thể gặp cảm giác bị thúc ép trong khi một số vướng mắc cứ kéo dài chưa được giải quyết. Tách từng việc, lưu thỏa thuận và chọn thời điểm trao đổi sẽ hữu ích hơn cố giải quyết tất cả bằng một lần đối đầu. Nếu sức ép tăng, điều cần nhìn trước là tiền thực nhận và nghĩa vụ phải trả, thay vì chỉ nhìn lợi nhuận trên giấy.",
+      "Phu Thê": "Bạn có thể gặp cảm giác bị thúc ép trong khi một số vướng mắc cứ kéo dài chưa được giải quyết. Tách từng việc, lưu thỏa thuận và chọn thời điểm trao đổi sẽ hữu ích hơn cố giải quyết tất cả bằng một lần đối đầu. Nếu nhiều sức ép cùng hội về, những điều chưa nói dễ biến thành suy diễn hơn là được giải quyết bằng đối thoại.",
+      "Phụ Mẫu": "Bạn có thể gặp cảm giác bị thúc ép trong khi một số vướng mắc cứ kéo dài chưa được giải quyết. Tách từng việc, lưu thỏa thuận và chọn thời điểm trao đổi sẽ hữu ích hơn cố giải quyết tất cả bằng một lần đối đầu. Khi sức ép tăng, bạn dễ đứng giữa việc làm người thân yên lòng và việc sống phù hợp với khả năng của mình.",
+      "Huynh Đệ": "Bạn có thể gặp cảm giác bị thúc ép trong khi một số vướng mắc cứ kéo dài chưa được giải quyết. Tách từng việc, lưu thỏa thuận và chọn thời điểm trao đổi sẽ hữu ích hơn cố giải quyết tất cả bằng một lần đối đầu. Khi nhiều sức ép hội về, sự khác nhau về hoàn cảnh và mức đóng góp dễ bị hiểu thành thiếu quan tâm.",
+      "Tử Nữ": "Bạn có thể gặp cảm giác bị thúc ép trong khi một số vướng mắc cứ kéo dài chưa được giải quyết. Tách từng việc, lưu thỏa thuận và chọn thời điểm trao đổi sẽ hữu ích hơn cố giải quyết tất cả bằng một lần đối đầu. Khi sức ép tăng, việc giữ an toàn cảm xúc và điều chỉnh kỳ vọng theo khả năng thực tế của trẻ trở nên cần thiết.",
+      "Tật Ách": "Bạn có thể gặp cảm giác bị thúc ép trong khi một số vướng mắc cứ kéo dài chưa được giải quyết. Tách từng việc, lưu thỏa thuận và chọn thời điểm trao đổi sẽ hữu ích hơn cố giải quyết tất cả bằng một lần đối đầu. Nếu nhiều sức ép hội về, bạn càng cần theo dõi sinh hoạt thực tế thay vì bỏ qua mệt mỏi hoặc tự kết luận từ lá số.",
+      "Điền Trạch": "Bạn có thể gặp cảm giác bị thúc ép trong khi một số vướng mắc cứ kéo dài chưa được giải quyết. Tách từng việc, lưu thỏa thuận và chọn thời điểm trao đổi sẽ hữu ích hơn cố giải quyết tất cả bằng một lần đối đầu. Khi nhiều sức ép hội về, pháp lý, chi phí duy trì và khả năng dùng tiền ngay cần được xem kỹ trước khi cam kết.",
+      "Nô Bộc": "Bạn có thể gặp cảm giác bị thúc ép trong khi một số vướng mắc cứ kéo dài chưa được giải quyết. Tách từng việc, lưu thỏa thuận và chọn thời điểm trao đổi sẽ hữu ích hơn cố giải quyết tất cả bằng một lần đối đầu. Khi nhiều sức ép hội về, vai trò, quyền quyết định và điều kiện rút khỏi hợp tác cần được nói rõ từ đầu.",
+      "Phúc Đức": "Bạn có thể gặp cảm giác bị thúc ép trong khi một số vướng mắc cứ kéo dài chưa được giải quyết. Tách từng việc, lưu thỏa thuận và chọn thời điểm trao đổi sẽ hữu ích hơn cố giải quyết tất cả bằng một lần đối đầu. Nếu nhiều sức ép hội về, bạn cần phân biệt sự quan tâm với việc mang thay toàn bộ cảm xúc và trách nhiệm của người thân.",
+      "Thiên Di": "Bạn có thể gặp cảm giác bị thúc ép trong khi một số vướng mắc cứ kéo dài chưa được giải quyết. Tách từng việc, lưu thỏa thuận và chọn thời điểm trao đổi sẽ hữu ích hơn cố giải quyết tất cả bằng một lần đối đầu. Nếu nhiều sức ép hội về, chi phí thích nghi và điều kiện thực hiện cần được tính kỹ trước một thay đổi lớn."
+    }
   },
   {
     "id": "nhat_nguyet_phan_boi",
@@ -453,10 +775,24 @@
       "requireNhatNguyetHam": true,
       "motaDieuKien": "Thái Dương và Thái Âm đều ở vị trí Hãm/Bình bất lợi trong bản đồ cung."
     },
-    "luanGiai": "Ánh sáng Nhật Nguyệt chưa đắc vị khiến công danh và tài lộc thuở trẻ phải vất vả tự lực, thường rời quê lập nghiệp mới dễ phát triển.",
+    "luanGiai": "Bạn có thể cần nhiều thời gian hơn để năng lực và nhu cầu bên trong tìm được một cách thể hiện phù hợp ra ngoài. Chọn môi trường vừa sức và tích lũy từng kỹ năng sẽ thực tế hơn so sánh tiến độ của mình với người khác.",
     "diemManh": "Tinh thần tự lập cao, không ỷ lại, có nghị lực vươn lên từ gian khó.",
     "thachThuc": "Làm nhiều hưởng chậm lúc trẻ, dễ hao tâm sức cho gia đạo.",
-    "loiKhuyen": "Kiên trì tích lũy chuyên môn, lập nghiệp nơi phương xa hoặc tìm Tuần/Triệt/Cát tinh phò trợ."
+    "loiKhuyen": "Kiên trì tích lũy chuyên môn, lập nghiệp nơi phương xa hoặc tìm Tuần/Triệt/Cát tinh phò trợ.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có thể cần nhiều thời gian hơn để năng lực và nhu cầu bên trong tìm được một cách thể hiện phù hợp ra ngoài. Chọn môi trường vừa sức và tích lũy từng kỹ năng sẽ thực tế hơn so sánh tiến độ của mình với người khác. Khi nhiều sức ép cùng xuất hiện, bạn có thể phải dành thêm thời gian để xác định điều mình thực sự muốn.",
+      "Quan Lộc": "Bạn có thể cần nhiều thời gian hơn để năng lực và nhu cầu bên trong tìm được một cách thể hiện phù hợp ra ngoài. Chọn môi trường vừa sức và tích lũy từng kỹ năng sẽ thực tế hơn so sánh tiến độ của mình với người khác. Nếu nhiều sức ép hội về, việc phân định quyền hạn, tiến độ và tiêu chí chất lượng sẽ quan trọng hơn chạy theo chức danh.",
+      "Tài Bạch": "Bạn có thể cần nhiều thời gian hơn để năng lực và nhu cầu bên trong tìm được một cách thể hiện phù hợp ra ngoài. Chọn môi trường vừa sức và tích lũy từng kỹ năng sẽ thực tế hơn so sánh tiến độ của mình với người khác. Nếu sức ép tăng, điều cần nhìn trước là tiền thực nhận và nghĩa vụ phải trả, thay vì chỉ nhìn lợi nhuận trên giấy.",
+      "Phu Thê": "Bạn có thể cần nhiều thời gian hơn để năng lực và nhu cầu bên trong tìm được một cách thể hiện phù hợp ra ngoài. Chọn môi trường vừa sức và tích lũy từng kỹ năng sẽ thực tế hơn so sánh tiến độ của mình với người khác. Nếu nhiều sức ép cùng hội về, những điều chưa nói dễ biến thành suy diễn hơn là được giải quyết bằng đối thoại.",
+      "Phụ Mẫu": "Bạn có thể cần nhiều thời gian hơn để năng lực và nhu cầu bên trong tìm được một cách thể hiện phù hợp ra ngoài. Chọn môi trường vừa sức và tích lũy từng kỹ năng sẽ thực tế hơn so sánh tiến độ của mình với người khác. Khi sức ép tăng, bạn dễ đứng giữa việc làm người thân yên lòng và việc sống phù hợp với khả năng của mình.",
+      "Huynh Đệ": "Bạn có thể cần nhiều thời gian hơn để năng lực và nhu cầu bên trong tìm được một cách thể hiện phù hợp ra ngoài. Chọn môi trường vừa sức và tích lũy từng kỹ năng sẽ thực tế hơn so sánh tiến độ của mình với người khác. Khi nhiều sức ép hội về, sự khác nhau về hoàn cảnh và mức đóng góp dễ bị hiểu thành thiếu quan tâm.",
+      "Tử Nữ": "Bạn có thể cần nhiều thời gian hơn để năng lực và nhu cầu bên trong tìm được một cách thể hiện phù hợp ra ngoài. Chọn môi trường vừa sức và tích lũy từng kỹ năng sẽ thực tế hơn so sánh tiến độ của mình với người khác. Khi sức ép tăng, việc giữ an toàn cảm xúc và điều chỉnh kỳ vọng theo khả năng thực tế của trẻ trở nên cần thiết.",
+      "Tật Ách": "Bạn có thể cần nhiều thời gian hơn để năng lực và nhu cầu bên trong tìm được một cách thể hiện phù hợp ra ngoài. Chọn môi trường vừa sức và tích lũy từng kỹ năng sẽ thực tế hơn so sánh tiến độ của mình với người khác. Nếu nhiều sức ép hội về, bạn càng cần theo dõi sinh hoạt thực tế thay vì bỏ qua mệt mỏi hoặc tự kết luận từ lá số.",
+      "Điền Trạch": "Bạn có thể cần nhiều thời gian hơn để năng lực và nhu cầu bên trong tìm được một cách thể hiện phù hợp ra ngoài. Chọn môi trường vừa sức và tích lũy từng kỹ năng sẽ thực tế hơn so sánh tiến độ của mình với người khác. Khi nhiều sức ép hội về, pháp lý, chi phí duy trì và khả năng dùng tiền ngay cần được xem kỹ trước khi cam kết.",
+      "Nô Bộc": "Bạn có thể cần nhiều thời gian hơn để năng lực và nhu cầu bên trong tìm được một cách thể hiện phù hợp ra ngoài. Chọn môi trường vừa sức và tích lũy từng kỹ năng sẽ thực tế hơn so sánh tiến độ của mình với người khác. Khi nhiều sức ép hội về, vai trò, quyền quyết định và điều kiện rút khỏi hợp tác cần được nói rõ từ đầu.",
+      "Phúc Đức": "Bạn có thể cần nhiều thời gian hơn để năng lực và nhu cầu bên trong tìm được một cách thể hiện phù hợp ra ngoài. Chọn môi trường vừa sức và tích lũy từng kỹ năng sẽ thực tế hơn so sánh tiến độ của mình với người khác. Nếu nhiều sức ép hội về, bạn cần phân biệt sự quan tâm với việc mang thay toàn bộ cảm xúc và trách nhiệm của người thân.",
+      "Thiên Di": "Bạn có thể cần nhiều thời gian hơn để năng lực và nhu cầu bên trong tìm được một cách thể hiện phù hợp ra ngoài. Chọn môi trường vừa sức và tích lũy từng kỹ năng sẽ thực tế hơn so sánh tiến độ của mình với người khác. Nếu nhiều sức ép hội về, chi phí thích nghi và điều kiện thực hiện cần được tính kỹ trước một thay đổi lớn."
+    }
   },
   {
     "id": "tu_sat_xung_pha",
@@ -476,10 +812,24 @@
       },
       "motaDieuKien": "Tam Phương Tứ Chính cung Mệnh hội từ 3 Sát tinh trở lên trong Lục Sát."
     },
-    "luanGiai": "Bản mệnh đối diện nhiều thử thách và áp lực cạnh tranh, cuộc đời đòi hỏi bản lĩnh thép và khả năng xoay xở liên tục.",
+    "luanGiai": "Bạn có thể phải xử lý nhiều sức ép về tiến độ, cạnh tranh hoặc thay đổi liên tục trong cùng một giai đoạn. Việc phân việc và đặt giới hạn rủi ro giúp sức chịu đựng không trở thành thói quen gồng mình kéo dài.",
     "diemManh": "Khả năng chịu áp lực cao, phản ứng nhanh trong môi trường biến động.",
     "thachThuc": "Dễ căng thẳng tinh thần, gặp va chạm hoặc biến cố đột ngột nếu thiếu cát tinh chế hóa.",
-    "loiKhuyen": "Tăng cường rèn luyện thể chất, quản trị rủi ro thận trọng và hạn chế đối đầu trực diện."
+    "loiKhuyen": "Tăng cường rèn luyện thể chất, quản trị rủi ro thận trọng và hạn chế đối đầu trực diện.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có thể phải xử lý nhiều sức ép về tiến độ, cạnh tranh hoặc thay đổi liên tục trong cùng một giai đoạn. Việc phân việc và đặt giới hạn rủi ro giúp sức chịu đựng không trở thành thói quen gồng mình kéo dài. Khi nhiều sức ép cùng xuất hiện, bạn có thể phải dành thêm thời gian để xác định điều mình thực sự muốn.",
+      "Quan Lộc": "Bạn có thể phải xử lý nhiều sức ép về tiến độ, cạnh tranh hoặc thay đổi liên tục trong cùng một giai đoạn. Việc phân việc và đặt giới hạn rủi ro giúp sức chịu đựng không trở thành thói quen gồng mình kéo dài. Nếu nhiều sức ép hội về, việc phân định quyền hạn, tiến độ và tiêu chí chất lượng sẽ quan trọng hơn chạy theo chức danh.",
+      "Tài Bạch": "Bạn có thể phải xử lý nhiều sức ép về tiến độ, cạnh tranh hoặc thay đổi liên tục trong cùng một giai đoạn. Việc phân việc và đặt giới hạn rủi ro giúp sức chịu đựng không trở thành thói quen gồng mình kéo dài. Nếu sức ép tăng, điều cần nhìn trước là tiền thực nhận và nghĩa vụ phải trả, thay vì chỉ nhìn lợi nhuận trên giấy.",
+      "Phu Thê": "Bạn có thể phải xử lý nhiều sức ép về tiến độ, cạnh tranh hoặc thay đổi liên tục trong cùng một giai đoạn. Việc phân việc và đặt giới hạn rủi ro giúp sức chịu đựng không trở thành thói quen gồng mình kéo dài. Nếu nhiều sức ép cùng hội về, những điều chưa nói dễ biến thành suy diễn hơn là được giải quyết bằng đối thoại.",
+      "Phụ Mẫu": "Bạn có thể phải xử lý nhiều sức ép về tiến độ, cạnh tranh hoặc thay đổi liên tục trong cùng một giai đoạn. Việc phân việc và đặt giới hạn rủi ro giúp sức chịu đựng không trở thành thói quen gồng mình kéo dài. Khi sức ép tăng, bạn dễ đứng giữa việc làm người thân yên lòng và việc sống phù hợp với khả năng của mình.",
+      "Huynh Đệ": "Bạn có thể phải xử lý nhiều sức ép về tiến độ, cạnh tranh hoặc thay đổi liên tục trong cùng một giai đoạn. Việc phân việc và đặt giới hạn rủi ro giúp sức chịu đựng không trở thành thói quen gồng mình kéo dài. Khi nhiều sức ép hội về, sự khác nhau về hoàn cảnh và mức đóng góp dễ bị hiểu thành thiếu quan tâm.",
+      "Tử Nữ": "Bạn có thể phải xử lý nhiều sức ép về tiến độ, cạnh tranh hoặc thay đổi liên tục trong cùng một giai đoạn. Việc phân việc và đặt giới hạn rủi ro giúp sức chịu đựng không trở thành thói quen gồng mình kéo dài. Khi sức ép tăng, việc giữ an toàn cảm xúc và điều chỉnh kỳ vọng theo khả năng thực tế của trẻ trở nên cần thiết.",
+      "Tật Ách": "Bạn có thể phải xử lý nhiều sức ép về tiến độ, cạnh tranh hoặc thay đổi liên tục trong cùng một giai đoạn. Việc phân việc và đặt giới hạn rủi ro giúp sức chịu đựng không trở thành thói quen gồng mình kéo dài. Nếu nhiều sức ép hội về, bạn càng cần theo dõi sinh hoạt thực tế thay vì bỏ qua mệt mỏi hoặc tự kết luận từ lá số.",
+      "Điền Trạch": "Bạn có thể phải xử lý nhiều sức ép về tiến độ, cạnh tranh hoặc thay đổi liên tục trong cùng một giai đoạn. Việc phân việc và đặt giới hạn rủi ro giúp sức chịu đựng không trở thành thói quen gồng mình kéo dài. Khi nhiều sức ép hội về, pháp lý, chi phí duy trì và khả năng dùng tiền ngay cần được xem kỹ trước khi cam kết.",
+      "Nô Bộc": "Bạn có thể phải xử lý nhiều sức ép về tiến độ, cạnh tranh hoặc thay đổi liên tục trong cùng một giai đoạn. Việc phân việc và đặt giới hạn rủi ro giúp sức chịu đựng không trở thành thói quen gồng mình kéo dài. Khi nhiều sức ép hội về, vai trò, quyền quyết định và điều kiện rút khỏi hợp tác cần được nói rõ từ đầu.",
+      "Phúc Đức": "Bạn có thể phải xử lý nhiều sức ép về tiến độ, cạnh tranh hoặc thay đổi liên tục trong cùng một giai đoạn. Việc phân việc và đặt giới hạn rủi ro giúp sức chịu đựng không trở thành thói quen gồng mình kéo dài. Nếu nhiều sức ép hội về, bạn cần phân biệt sự quan tâm với việc mang thay toàn bộ cảm xúc và trách nhiệm của người thân.",
+      "Thiên Di": "Bạn có thể phải xử lý nhiều sức ép về tiến độ, cạnh tranh hoặc thay đổi liên tục trong cùng một giai đoạn. Việc phân việc và đặt giới hạn rủi ro giúp sức chịu đựng không trở thành thói quen gồng mình kéo dài. Nếu nhiều sức ép hội về, chi phí thích nghi và điều kiện thực hiện cần được tính kỹ trước một thay đổi lớn."
+    }
   },
   {
     "id": "dao_hong_hy_hoi",
@@ -496,10 +846,24 @@
       },
       "motaDieuKien": "Hội tụ từ 2 sao trở lên trong bộ Đào Hoa, Hồng Loan, Thiên Hỷ tại Tam Phương Tứ Chính cung Mệnh."
     },
-    "luanGiai": "Nhân duyên tốt đẹp, phong thái duyên dáng, có gu thẩm mỹ và thường gặp tin vui trong giao tế, nghệ thuật, hôn nhân.",
+    "luanGiai": "Bạn có thể tạo thiện cảm qua sự quan tâm, gu thẩm mỹ và khả năng đem lại niềm vui khi kết nối. Lợi thế này phát huy khi các quan hệ có ranh giới và được giữ bằng hành động đáng tin.",
     "diemManh": "Dễ tạo thiện cảm, thuận lợi làm dịch vụ, truyền thông, nghệ thuật và quan hệ công chúng.",
     "thachThuc": "Nếu hội thêm nhiều Sát tinh hoặc Thiên Diêu dễ gặp chuyện tình cảm đa đoan.",
-    "loiKhuyen": "Phát huy duyên lành trong giao tiếp, giữ sự chân thành và chừng mực trong các mối quan hệ."
+    "loiKhuyen": "Phát huy duyên lành trong giao tiếp, giữ sự chân thành và chừng mực trong các mối quan hệ.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn có thể tạo thiện cảm qua sự quan tâm, gu thẩm mỹ và khả năng đem lại niềm vui khi kết nối. Lợi thế này phát huy khi các quan hệ có ranh giới và được giữ bằng hành động đáng tin. Bạn có thêm điều kiện rèn sự tự tin qua những việc nhỏ làm được đều đặn, thay vì phụ thuộc một lần thể hiện.",
+      "Quan Lộc": "Bạn có thể tạo thiện cảm qua sự quan tâm, gu thẩm mỹ và khả năng đem lại niềm vui khi kết nối. Lợi thế này phát huy khi các quan hệ có ranh giới và được giữ bằng hành động đáng tin. Bạn có thêm điều kiện xây một hồ sơ năng lực đáng tin bằng kết quả có thể kiểm chứng và những cam kết được giữ đúng.",
+      "Tài Bạch": "Bạn có thể tạo thiện cảm qua sự quan tâm, gu thẩm mỹ và khả năng đem lại niềm vui khi kết nối. Lợi thế này phát huy khi các quan hệ có ranh giới và được giữ bằng hành động đáng tin. Bạn có thêm điều kiện tạo một khoản dự phòng và duy trì kỷ luật thu chi trước khi mở rộng quy mô kiếm tiền.",
+      "Phu Thê": "Bạn có thể tạo thiện cảm qua sự quan tâm, gu thẩm mỹ và khả năng đem lại niềm vui khi kết nối. Lợi thế này phát huy khi các quan hệ có ranh giới và được giữ bằng hành động đáng tin. Bạn có thêm điều kiện xây một quan hệ vững bằng sự quan tâm đều đặn và những thỏa thuận cả hai tự nguyện thực hiện.",
+      "Phụ Mẫu": "Bạn có thể tạo thiện cảm qua sự quan tâm, gu thẩm mỹ và khả năng đem lại niềm vui khi kết nối. Lợi thế này phát huy khi các quan hệ có ranh giới và được giữ bằng hành động đáng tin. Bạn có thêm điều kiện giữ sự gần gũi bằng những cuộc trao đổi cụ thể về việc mỗi người có thể giúp nhau đến đâu.",
+      "Huynh Đệ": "Bạn có thể tạo thiện cảm qua sự quan tâm, gu thẩm mỹ và khả năng đem lại niềm vui khi kết nối. Lợi thế này phát huy khi các quan hệ có ranh giới và được giữ bằng hành động đáng tin. Bạn có thêm điều kiện giữ kết nối bền khi phân chia việc chung rõ ràng và ghi nhận điều mỗi người đã làm được.",
+      "Tử Nữ": "Bạn có thể tạo thiện cảm qua sự quan tâm, gu thẩm mỹ và khả năng đem lại niềm vui khi kết nối. Lợi thế này phát huy khi các quan hệ có ranh giới và được giữ bằng hành động đáng tin. Bạn có thêm điều kiện tạo một nhịp đồng hành ổn định, nơi con được lắng nghe và có trách nhiệm phù hợp với tuổi.",
+      "Tật Ách": "Bạn có thể tạo thiện cảm qua sự quan tâm, gu thẩm mỹ và khả năng đem lại niềm vui khi kết nối. Lợi thế này phát huy khi các quan hệ có ranh giới và được giữ bằng hành động đáng tin. Bạn có thêm điều kiện giữ việc chăm sóc bản thân đều đặn khi lịch ngủ, vận động và những lần kiểm tra cần thiết được ưu tiên.",
+      "Điền Trạch": "Bạn có thể tạo thiện cảm qua sự quan tâm, gu thẩm mỹ và khả năng đem lại niềm vui khi kết nối. Lợi thế này phát huy khi các quan hệ có ranh giới và được giữ bằng hành động đáng tin. Bạn có thêm điều kiện giữ giá trị sử dụng của nơi ở bằng kế hoạch bảo trì và những quyết định vừa với ngân sách.",
+      "Nô Bộc": "Bạn có thể tạo thiện cảm qua sự quan tâm, gu thẩm mỹ và khả năng đem lại niềm vui khi kết nối. Lợi thế này phát huy khi các quan hệ có ranh giới và được giữ bằng hành động đáng tin. Bạn có thêm điều kiện giữ quan hệ bền bằng cách chọn cộng sự qua hành động đã được kiểm chứng và thỏa thuận minh bạch.",
+      "Phúc Đức": "Bạn có thể tạo thiện cảm qua sự quan tâm, gu thẩm mỹ và khả năng đem lại niềm vui khi kết nối. Lợi thế này phát huy khi các quan hệ có ranh giới và được giữ bằng hành động đáng tin. Bạn có thêm điều kiện nuôi sự vững tâm qua những kết nối có giới hạn lành mạnh và một sinh hoạt phục hồi có thể duy trì.",
+      "Thiên Di": "Bạn có thể tạo thiện cảm qua sự quan tâm, gu thẩm mỹ và khả năng đem lại niềm vui khi kết nối. Lợi thế này phát huy khi các quan hệ có ranh giới và được giữ bằng hành động đáng tin. Bạn có thêm điều kiện mở rộng trải nghiệm khi chuẩn bị từng bước và giữ một phương án dự phòng khả thi."
+    }
   },
   {
     "id": "co_qua_phu_the",
@@ -512,9 +876,23 @@
       ],
       "motaDieuKien": "Cung Phu Thê có Cô Thần hoặc Quả Tú tọa thủ."
     },
-    "luanGiai": "Đời sống hôn nhân có xu hướng kết hôn muộn, hoặc hai vợ chồng giữ khoảng cách tâm lý nhất định và đề cao tính độc lập.",
+    "luanGiai": "Bạn hoặc người bạn đời có thể cần nhiều khoảng riêng và ít chủ động nói về điều đang bận lòng. Sự độc lập sẽ dễ hòa hợp hơn khi hai người duy trì thời gian trò chuyện và không dùng im lặng để thay cho câu trả lời.",
     "diemManh": "Tạo sự tự lập và biết trân trọng không gian riêng của nhau.",
     "thachThuc": "Dễ cảm thấy cô đơn trong mối quan hệ nếu thiếu sự chia sẻ cảm xúc thường xuyên.",
-    "loiKhuyen": "Chủ động lắng nghe, dành thời gian chất lượng cho bạn đời và không giữ suy nghĩ trong lòng quá lâu."
+    "loiKhuyen": "Chủ động lắng nghe, dành thời gian chất lượng cho bạn đời và không giữ suy nghĩ trong lòng quá lâu.",
+    "dienGiaiTheoCung": {
+      "Mệnh": "Bạn hoặc người bạn đời có thể cần nhiều khoảng riêng và ít chủ động nói về điều đang bận lòng. Sự độc lập sẽ dễ hòa hợp hơn khi hai người duy trì thời gian trò chuyện và không dùng im lặng để thay cho câu trả lời. Khi nhiều sức ép cùng xuất hiện, bạn có thể phải dành thêm thời gian để xác định điều mình thực sự muốn.",
+      "Quan Lộc": "Bạn hoặc người bạn đời có thể cần nhiều khoảng riêng và ít chủ động nói về điều đang bận lòng. Sự độc lập sẽ dễ hòa hợp hơn khi hai người duy trì thời gian trò chuyện và không dùng im lặng để thay cho câu trả lời. Nếu nhiều sức ép hội về, việc phân định quyền hạn, tiến độ và tiêu chí chất lượng sẽ quan trọng hơn chạy theo chức danh.",
+      "Tài Bạch": "Bạn hoặc người bạn đời có thể cần nhiều khoảng riêng và ít chủ động nói về điều đang bận lòng. Sự độc lập sẽ dễ hòa hợp hơn khi hai người duy trì thời gian trò chuyện và không dùng im lặng để thay cho câu trả lời. Nếu sức ép tăng, điều cần nhìn trước là tiền thực nhận và nghĩa vụ phải trả, thay vì chỉ nhìn lợi nhuận trên giấy.",
+      "Phu Thê": "Bạn hoặc người bạn đời có thể cần nhiều khoảng riêng và ít chủ động nói về điều đang bận lòng. Sự độc lập sẽ dễ hòa hợp hơn khi hai người duy trì thời gian trò chuyện và không dùng im lặng để thay cho câu trả lời. Nếu nhiều sức ép cùng hội về, những điều chưa nói dễ biến thành suy diễn hơn là được giải quyết bằng đối thoại.",
+      "Phụ Mẫu": "Bạn hoặc người bạn đời có thể cần nhiều khoảng riêng và ít chủ động nói về điều đang bận lòng. Sự độc lập sẽ dễ hòa hợp hơn khi hai người duy trì thời gian trò chuyện và không dùng im lặng để thay cho câu trả lời. Khi sức ép tăng, bạn dễ đứng giữa việc làm người thân yên lòng và việc sống phù hợp với khả năng của mình.",
+      "Huynh Đệ": "Bạn hoặc người bạn đời có thể cần nhiều khoảng riêng và ít chủ động nói về điều đang bận lòng. Sự độc lập sẽ dễ hòa hợp hơn khi hai người duy trì thời gian trò chuyện và không dùng im lặng để thay cho câu trả lời. Khi nhiều sức ép hội về, sự khác nhau về hoàn cảnh và mức đóng góp dễ bị hiểu thành thiếu quan tâm.",
+      "Tử Nữ": "Bạn hoặc người bạn đời có thể cần nhiều khoảng riêng và ít chủ động nói về điều đang bận lòng. Sự độc lập sẽ dễ hòa hợp hơn khi hai người duy trì thời gian trò chuyện và không dùng im lặng để thay cho câu trả lời. Khi sức ép tăng, việc giữ an toàn cảm xúc và điều chỉnh kỳ vọng theo khả năng thực tế của trẻ trở nên cần thiết.",
+      "Tật Ách": "Bạn hoặc người bạn đời có thể cần nhiều khoảng riêng và ít chủ động nói về điều đang bận lòng. Sự độc lập sẽ dễ hòa hợp hơn khi hai người duy trì thời gian trò chuyện và không dùng im lặng để thay cho câu trả lời. Nếu nhiều sức ép hội về, bạn càng cần theo dõi sinh hoạt thực tế thay vì bỏ qua mệt mỏi hoặc tự kết luận từ lá số.",
+      "Điền Trạch": "Bạn hoặc người bạn đời có thể cần nhiều khoảng riêng và ít chủ động nói về điều đang bận lòng. Sự độc lập sẽ dễ hòa hợp hơn khi hai người duy trì thời gian trò chuyện và không dùng im lặng để thay cho câu trả lời. Khi nhiều sức ép hội về, pháp lý, chi phí duy trì và khả năng dùng tiền ngay cần được xem kỹ trước khi cam kết.",
+      "Nô Bộc": "Bạn hoặc người bạn đời có thể cần nhiều khoảng riêng và ít chủ động nói về điều đang bận lòng. Sự độc lập sẽ dễ hòa hợp hơn khi hai người duy trì thời gian trò chuyện và không dùng im lặng để thay cho câu trả lời. Khi nhiều sức ép hội về, vai trò, quyền quyết định và điều kiện rút khỏi hợp tác cần được nói rõ từ đầu.",
+      "Phúc Đức": "Bạn hoặc người bạn đời có thể cần nhiều khoảng riêng và ít chủ động nói về điều đang bận lòng. Sự độc lập sẽ dễ hòa hợp hơn khi hai người duy trì thời gian trò chuyện và không dùng im lặng để thay cho câu trả lời. Nếu nhiều sức ép hội về, bạn cần phân biệt sự quan tâm với việc mang thay toàn bộ cảm xúc và trách nhiệm của người thân.",
+      "Thiên Di": "Bạn hoặc người bạn đời có thể cần nhiều khoảng riêng và ít chủ động nói về điều đang bận lòng. Sự độc lập sẽ dễ hòa hợp hơn khi hai người duy trì thời gian trò chuyện và không dùng im lặng để thay cho câu trả lời. Nếu nhiều sức ép hội về, chi phí thích nghi và điều kiện thực hiện cần được tính kỹ trước một thay đổi lớn."
+    }
   }
 ]

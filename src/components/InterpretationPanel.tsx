@@ -84,6 +84,7 @@ function NarrativeList({ title, items, kind }: { title: string; items: string[];
   const Icon = kind === 'positive' ? Check : kind === 'caution' ? CircleAlert : Lightbulb;
   return <div className={`reading-narrative reading-narrative-${kind}`}>
     <h4 className="flex items-center gap-2 text-sm font-semibold"><Icon className="h-4 w-4 shrink-0" />{title}</h4>
+    {!items.length && <p className="mt-3 text-sm leading-7 text-slate-400">{kind === 'positive' ? 'Chưa có thêm bằng chứng nổi bật để tách thành một thuận lợi riêng trong cung này.' : 'Chưa có đủ bằng chứng để tách thêm một sức ép riêng; hãy theo dõi điều kiện thực tế thay vì suy đoán bất lợi.'}</p>}
     <ul className="mt-3 space-y-3 text-sm leading-7 text-slate-300">
       {items.map(item => <li key={item} className="flex gap-2"><span aria-hidden="true" className="mt-3 h-1 w-1 shrink-0 rounded-full bg-current" /><span>{item}</span></li>)}
     </ul>
@@ -112,7 +113,7 @@ function PalaceReading({ insight, selected }: { insight: ReadingPalace; selected
     </header>
     <EvidenceStrip insight={insight} />
     <div className="reading-prose">
-      <h4 className="reading-subheading">Tổng quan & Cốt lõi</h4>
+      <h4 className="reading-subheading">Luận giải tổng quan</h4>
       <div className="mt-3 space-y-3 text-sm leading-7 text-slate-300">{insight.core.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
       {insight.interactions.length > 0 && <div className="mt-4 space-y-3">
         {insight.interactions.map(hit => <div key={hit.id} data-interaction={hit.id} className="reading-inset rounded-xl p-3 text-xs leading-relaxed">
@@ -122,15 +123,15 @@ function PalaceReading({ insight, selected }: { insight: ReadingPalace; selected
       </div>}
     </div>
     <div className="reading-prose grid gap-4 xl:grid-cols-2">
-      <NarrativeList title="Điểm mạnh / Cát lợi" items={insight.strengths} kind="positive" />
-      <NarrativeList title="Thách thức / Điểm cần lưu ý" items={insight.challenges} kind="caution" />
+      <NarrativeList title="Điểm thuận lợi nổi bật" items={insight.strengths} kind="positive" />
+      <NarrativeList title="Thách thức & Lưu ý thực tế" items={insight.challenges} kind="caution" />
     </div>
     <div className="reading-prose space-y-5">
-      <h4 className="reading-subheading">Định hướng & Lời khuyên thực tế</h4>
+      <h4 className="reading-subheading">Gợi ý & Định hướng ứng dụng</h4>
       {palace.name === 'Quan Lộc' && <div className="grid gap-3 sm:grid-cols-2" data-career-groups>
         {insight.careers.map(career => <div key={career.name} className="reading-inset rounded-xl p-4">
           <h5 className="flex items-start gap-2 text-sm font-semibold"><ArrowUpRight className="h-4 w-4 shrink-0 text-amber-300" />{career.name}</h5>
-          <p className="mt-2 text-xs leading-6 text-slate-400">{career.evidence}. {career.reason}</p>
+          <p className="mt-2 text-xs leading-6 text-slate-400">{career.evidence}.</p>
         </div>)}
       </div>}
       {palace.name === 'Tài Bạch' && <div className="space-y-3" data-finance-modes>
@@ -155,7 +156,7 @@ function PalaceReading({ insight, selected }: { insight: ReadingPalace; selected
   </section>;
 }
 
-export default function InterpretationPanel({ chart, theme, overview, fortune, aspects, selectedPalaceIndex, onSelectPalace, onJumpToPalace, requestedTab }: InterpretationPanelProps) {
+export default function InterpretationPanel({ chart, theme, fortune, aspects, selectedPalaceIndex, onSelectPalace, onJumpToPalace, requestedTab }: InterpretationPanelProps) {
   const report = useMemo(() => generateReadingReport(chart), [chart]);
   const [active, setActive] = useState('overview');
   const rootRef = useRef<HTMLElement | null>(null);
@@ -218,7 +219,8 @@ export default function InterpretationPanel({ chart, theme, overview, fortune, a
                 ['Cục', chart.thienBan.fiveElementsClass], ['Thân cư', chart.thienBan.bodyPalaceName],
               ].map(([label,value]) => <div key={label} className="reading-inset rounded-xl p-4"><dt className="reading-label">{label}</dt><dd className="mt-2 text-sm font-semibold">{value}</dd></div>)}
             </dl>
-            <p className="mt-5 text-sm leading-7 text-slate-300">{report.overview.elementAndHarmony}</p>
+            <p className="mt-5 text-sm leading-7 text-slate-300">{report.overview.corePersonality}</p>
+            <p className="mt-3 text-sm leading-7 text-slate-300">{report.overview.elementAndHarmony}</p>
             <p className="mt-3 text-sm leading-7 text-slate-300">{report.overview.bodyPalaceAnalysis}</p>
           </div>
           <div className="reading-prose">
@@ -233,7 +235,7 @@ export default function InterpretationPanel({ chart, theme, overview, fortune, a
             </div>
           </div>
           <div className="reading-prose"><LifeAspectsRadar aspects={aspects} onJumpToPalace={onJumpToPalace} /></div>
-          <div className="reading-prose"><ReadingTools chart={chart} overview={overview} fortune={fortune} selectedPalaceIndex={selectedPalaceIndex} /></div>
+          <div className="reading-prose"><ReadingTools chart={chart} overview={report.overview} fortune={fortune} selectedPalaceIndex={selectedPalaceIndex} /></div>
         </section>
         {report.palaces.map(insight => <PalaceReading key={insight.palace.name} insight={insight} selected={insight.palace.index === selectedPalaceIndex} />)}
         <section id="reading-fortune" data-reading-section aria-labelledby="heading-fortune" className="reading-section reading-card">
