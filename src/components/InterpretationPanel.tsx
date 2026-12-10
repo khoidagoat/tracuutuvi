@@ -11,10 +11,7 @@ import { NGU_HANH_COLORS } from '@/lib/tuvi-mapper';
 import MutagenBadge from './MutagenBadge';
 import LifeAspectsRadar from './LifeAspectsRadar';
 import ReadingTools from './ReadingTools';
-import AiSection from './AiSection';
-import AiChat from './AiChat';
 import FortuneSection from './FortuneSection';
-import { chartHash } from '@/lib/tuvi-ai';
 
 export type TabId = 'overview' | 'palaces' | 'fortune' | 'dictionary';
 interface InterpretationPanelProps {
@@ -95,7 +92,7 @@ function NarrativeList({ title, items, kind }: { title: string; items: string[];
   </div>;
 }
 
-function PalaceReading({ insight, selected, chart }: { insight: ReadingPalace; selected: boolean; chart: TuViChartData }) {
+function PalaceReading({ insight, selected }: { insight: ReadingPalace; selected: boolean }) {
   const { palace, topic } = insight;
   return <section id={`reading-${topic.id}`} data-reading-section data-palace={palace.name}
     aria-labelledby={`heading-${topic.id}`} className="reading-section reading-card" data-selected={selected || undefined}>
@@ -157,7 +154,6 @@ function PalaceReading({ insight, selected, chart }: { insight: ReadingPalace; s
       </div>}
       <NarrativeList title="Hành động nên ưu tiên" items={insight.advice} kind="advice" />
     </div>
-    <AiSection chart={chart} sectionId={topic.id} />
   </section>;
 }
 
@@ -241,11 +237,9 @@ export default function InterpretationPanel({ chart, theme, aspects, selectedPal
           </div>
           <div className="reading-prose"><LifeAspectsRadar aspects={aspects} onJumpToPalace={onJumpToPalace} /></div>
           <div className="reading-prose"><ReadingTools /></div>
-          <AiSection chart={chart} sectionId="overview" />
         </section>
-        {report.palaces.map(insight => <PalaceReading key={insight.palace.name} insight={insight} chart={chart} selected={insight.palace.index === selectedPalaceIndex} />)}
-        <FortuneSection key={`fortune-${chartHash(chart)}`} chart={chart} />
-        <AiChat key={`chat-${chartHash(chart)}`} chart={chart} />
+        {report.palaces.map(insight => <PalaceReading key={insight.palace.name} insight={insight} selected={insight.palace.index === selectedPalaceIndex} />)}
+        <FortuneSection key={JSON.stringify(chart.birthInput)} chart={chart} />
       </div>
     </div>
   </section>;

@@ -48,7 +48,7 @@ Tứ Hóa là "dòng chảy năng lượng" làm cho lá số tĩnh trở nên s
 - **Tình duyên / Hỷ sự:** Hội **Đào Hoa, Hồng Loan, Thiên Hỷ, Hóa Lộc** tại cung Lưu niên hoặc cung Phu Thê Lưu niên.
 - **Cẩn trọng tài chính, pháp lý & sức khỏe:** Khi **Lưu Kình Dương, Lưu Đà La, Lưu Bạch Hổ, Lưu Tang Môn** trùng phùng với Sát tinh và **Hóa Kỵ** của lá số gốc (hiện tượng *Trùng điệp Sát/Kỵ*).
 
-### 3. Quy tắc định hướng giọng văn luận giải AI
+### 3. Quy tắc định hướng giọng văn luận giải
 - Luôn chỉ rõ **cung nào, bộ sao nào** tạo nên nhận định (ví dụ: *"Do cung Quan Lộc có Vũ Khúc Miếu địa gặp Hóa Quyền..."*).
 - Không dùng từ ngữ đe dọa, mê tín hay khẳng định tuyệt đối định mệnh.
 - Với mọi tổ hợp xấu (Sát tinh, Hóa Kỵ, Hãm địa), luôn chuyển hóa thành **cảnh báo rủi ro thực tế** và **lời khuyên hành động cụ thể** (quản trị tài chính, giao tiếp, sức khỏe, kỹ năng).

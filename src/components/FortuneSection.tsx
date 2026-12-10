@@ -3,7 +3,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CalendarDays, Waypoints } from 'lucide-react';
 import { getDecadalReading, getFortuneDetails } from '@/lib/tuvi-fortune';
 import type { TuViChartData } from '@/lib/tuviTypes';
-import AiSection from './AiSection';
 import MutagenBadge from './MutagenBadge';
 
 export default function FortuneSection({ chart }: { chart: TuViChartData }) {
@@ -58,6 +57,5 @@ export default function FortuneSection({ chart }: { chart: TuViChartData }) {
         <div className="mt-3 space-y-2 text-sm leading-7 text-slate-300">{month.lines.map(line=><p key={line}>{line}</p>)}</div>
       </article>)}</div>
     </div>
-    <AiSection chart={chart} sectionId="fortune" decadalIndex={selected} />
   </section>;
 }

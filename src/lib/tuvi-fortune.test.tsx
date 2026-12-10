@@ -4,7 +4,6 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { generateTuViChart, SAMPLE_PRESETS } from './tuviEngine';
 import { getDecadalReading, getFortuneDetails, ANNUAL_STAR_NAMES } from './tuvi-fortune';
-import { chartHash, summarizeChart, makeAiRequest, aiCacheKey } from './tuvi-ai';
 import FortuneSection from '../components/FortuneSection';
 const chart = generateTuViChart({ ...SAMPLE_PRESETS[0].input, gender:'female',year:2007,month:11,day:16,timeIndex:4 });
 
@@ -35,7 +34,7 @@ test('12 mốc Đại vận có nội dung theo cung và tam hợp, xem mốc kh
   assert.notDeepEqual(getDecadalReading(chart,report.timeline[0].index).paragraphs,getDecadalReading(chart,report.timeline[1].index).paragraphs);
   assert.equal(chart.thienBan.viewYear,2026);
 });
-test('12 tháng khớp Nguyệt Hạn; JSON AI đủ gốc/lưu/Tứ Trụ, cache tách năm, mục và Đại vận',()=>{
+test('12 tháng khớp Nguyệt Hạn; giao diện giữ đủ Đại vận, sao lưu và Tứ Hóa',()=>{
   const report=getFortuneDetails(chart);
   assert.deepEqual(report.months.map(item=>item.month),Array.from({length:12},(_,i)=>i+1));
   for(const month of report.months){
@@ -44,15 +43,6 @@ test('12 tháng khớp Nguyệt Hạn; JSON AI đủ gốc/lưu/Tứ Trụ, cach
     assert.equal(month.lines.length,2);
     assert.ok(month.lines.every(line=>line.length>30));
   }
-  const snapshot=summarizeChart(chart);
-  assert.equal(snapshot.palaces.length,12);
-  assert.deepEqual(snapshot.thienBan.fourPillars,chart.thienBan.fourPillars);
-  assert.deepEqual(snapshot.palaces[chart.soulPalaceIndex].voids,['Tuần']);
-  assert.ok(snapshot.palaces.flatMap(p=>p.yearlyStars).some(star=>star.source==='Văn Xương' && star.mutagen==='Khoa'));
-  const next=generateTuViChart({...chart.birthInput,viewYear:2027});
-  assert.notEqual(chartHash(chart),chartHash(next));
-  assert.notEqual(aiCacheKey(makeAiRequest(chart,'menh')),aiCacheKey(makeAiRequest(chart,'career')));
-  assert.notEqual(aiCacheKey(makeAiRequest(chart,'fortune',{decadalIndex:0})),aiCacheKey(makeAiRequest(chart,'fortune',{decadalIndex:1})));
   const html=renderToStaticMarkup(<FortuneSection chart={chart} />);
   assert.equal((html.match(/role="tab"/g)??[]).length,12);
   assert.equal((html.match(/data-lunar-month=/g)??[]).length,12);
