@@ -76,3 +76,43 @@ npm test
 npm run lint -- --max-warnings=0
 npm run build
 ```
+
+## Rà soát mức phân hóa giữa các lá số
+
+Đợt kiểm tra tiếp theo dùng cùng 36 lá số nữ, năm sinh 1976–2011, giờ và ngày
+sinh thay đổi theo tập cố định. Bản cũ có 30/36 hồ sơ cùng câu mở đầu ngoại
+hình, 30/36 cùng câu mở đầu cách yêu và 34/36 cùng badge “Giỏi chuyên môn”.
+Điều kiện chỉ cần một sao trong cả vùng hội chiếu là nguyên nhân chính khiến
+các nhánh nội dung hội tụ vào câu chung, dù tên sao và danh sách căn cứ khác.
+
+`spouse-profiles.json` hiện có mô tả riêng theo 14 chính tinh cho thần thái,
+phong cách, cách yêu, nhu cầu, điểm dễ va chạm và cách tạo thu nhập. Phần mới
+đặt tại `tuvi-spouse-reading.ts`. Chính tinh trực thủ quyết định nội dung
+chính, chính tinh mượn từ Quan Lộc có mức ảnh hưởng riêng khi Vô Chính Diệu.
+Sao Hãm được diễn giải khác và không được lấy độ sáng của sao chiếu về để
+thay thế. Mệnh cũng được đọc chính tinh đối diện nếu Vô Chính Diệu khi đối
+chiếu nhu cầu tình cảm.
+
+Phân loại tài chính dùng trọng số 3 cho sao bản cung, 2 cho chính tinh mượn,
+0,5 cho sao hội chiếu khác. Chính tinh Hãm có hệ số 0,6. Sao chuyên môn, Lộc
+hoặc Quyền chỉ bổ sung vào nhóm liên quan. Nhóm có tổng ảnh hưởng lớn nhất
+và đạt ít nhất 1,5 mới được ưu tiên, không dùng một sao Khôi/Việt ở xa để kết
+luận người kia giỏi quản lý. Đây là phân loại nội dung, không sửa điểm cung.
+
+Gặp gỡ được đối chiếu giữa dấu hiệu dịch chuyển trực tiếp, môi trường công
+việc, sao kết nối và khuynh hướng quen biết qua thời gian. Thiên Mã ở tam hợp
+có ảnh hưởng thấp hơn Thiên Mã tọa Phu Thê. Không mặc định có Thiên Mã bất kỳ
+là mọi hồ sơ đều sẽ gặp qua di chuyển. Các nhãn có thể trùng khi cấu trúc sao
+gần nhau, nhưng luận điểm và yếu tố điều chỉnh được đọc từ lá số thực tế.
+
+Trong Phi Hóa, ngoài loại Hóa và cung đích, sao nguồn cũng góp cách bày tỏ
+nhu cầu. Vận năm chọn tín hiệu có trọng số mạnh nhất để giải thích, thay việc
+lấy tín hiệu đầu tiên. Gợi ý phân biệt cơ hội gặp gỡ, nhu cầu cam kết, hỗ trợ
+nguồn lực, tháo gỡ băn khoăn và sự đồng điệu. Công thức tín hiệu và mức điểm
+năm không thay đổi.
+
+Trên cùng tập 36 lá số, số nội dung thẻ tính cách khác nhau tăng từ 21 lên 36,
+thẻ gặp gỡ từ 19 lên 36. Câu mở đầu ngoại hình trùng nhiều nhất giảm từ 30
+xuống 5 trường hợp, tương ứng các lá số có cùng chính tinh và độ sáng dẫn
+đầu. Đây là phép chẩn đoán trên một tập cố định, không yêu cầu mọi người có
+lời luận khác nhau bằng cách ngẫu nhiên hóa câu hoặc dùng tên riêng.

@@ -11,6 +11,7 @@ export default function SpouseReading({report}:{report:SpouseReport}){
       <h2 className="mt-6 font-serif text-2xl text-amber-200" data-spouse-rhythm>{report.rhythm}</h2>
       <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-300">{report.rhythmReason}</p>
       <div className="mt-5 flex flex-wrap gap-2">{report.keywords.map(word=><span key={word} className="reading-body-badge">{word}</span>)}</div>
+      <p className="mt-4 text-sm leading-7 text-slate-300" data-spouse-basis>{report.basis.summary}.</p>
       <p className="mt-4 text-xs leading-6 text-slate-400">Các nét nhận diện là khuynh hướng theo lá số để tham khảo, không phải xác nhận ngoại hình hay hoàn cảnh của một người cụ thể.</p>
     </section>
     <section className="space-y-4" aria-labelledby="spouse-portrait" data-spouse-block="portrait">

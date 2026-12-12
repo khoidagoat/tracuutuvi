@@ -1,3 +1,4 @@
+import {describeLoveYear} from './tuvi-love-guidance';
 import { BRANCHES, STEMS, wrap12, getMinorFortune } from './tuviRules';
 import { NATAL_MUTAGENS } from './tuvi-natal-rules';
 import { getSurroundedIndices } from './tuviEngine';
@@ -71,22 +72,10 @@ export function scanLoveTimingWindow(chart: TuViChartData, startYear: number, ye
     const plus=signals.filter(s=>s.kind==='positive').reduce((sum,s)=>sum+s.points,0);
     const minus=signals.filter(s=>s.kind==='caution').reduce((sum,s)=>sum+s.points,0);
     const signalScore=Math.max(20,Math.min(95,48+Math.min(44,plus)-Math.min(30,minus)));
-    const top=signals.find(s=>s.kind==='positive'), concern=signals.find(s=>s.kind==='caution');
-    const opportunity=top?.id.startsWith('visit-')?'Sự chú ý tới mối quan hệ rõ hơn, thuận để hai người trao đổi về mức độ gắn bó mình mong muốn.'
-      :top?.id.startsWith('joy-')?'Những dịp giao tiếp có thể giúp nhận ra người có cùng mối quan tâm, nếu bản thân sẵn lòng tìm hiểu.'
-      :top?.id.includes('Lộc')?'Sự hỗ trợ và cảm giác được đón nhận có thể giúp việc bày tỏ tình cảm tự nhiên hơn.'
-      :top?.id.includes('Khoa')?'Các cuộc trao đổi có chiều sâu giúp hiểu nhu cầu của nhau trước khi quyết định tiến xa.'
-      :'Sự cởi mở giúp mở rộng cơ hội gặp gỡ hoặc làm ấm lại quan hệ đang có.';
-    const reminder=concern?.id.startsWith('ky-')?'Cần làm rõ kỳ vọng còn chưa nói ra để tránh sự quan tâm bị hiểu thành áp lực.'
-      :'Nên giữ sự đồng thuận về nhịp tiến tới, nhất là lúc một người đang chịu áp lực riêng.';
-    const explanation=signalScore>=64
-      ? `${top?.reason??'Các dấu hiệu thuận giúp việc trao đổi tình cảm có phần cởi mở hơn.'} ${concern?reminder:opportunity}`
-      : `${concern?.reason??'Các tín hiệu tình cảm chưa tập trung rõ trong năm này.'} ${top?'Vẫn có cơ hội kết nối, nhưng cần thời gian để nhận ra sự phù hợp.':'Nên chú ý chất lượng quan hệ hơn là tự đặt thời hạn phải tiến xa.'}`;
-    const adult=year-chart.birthInput.year>=18;
-    const guidance=!adult?'Ưu tiên hiểu cảm xúc, xây dựng tình bạn và giữ việc học cùng nhịp sống ổn định.'
-      :signalScore>=64?'Nếu độc thân, có thể chủ động mở rộng cơ hội gặp gỡ. Nếu đã có đôi, thuận để trao đổi về công khai, cam kết hoặc cưới hỏi khi điều kiện thực tế phù hợp.'
-      :signalScore<48?'Nên chăm sóc bản thân và làm rõ điều còn vướng trong quan hệ, tránh vội cam kết để tìm cảm giác an tâm.'
-      :'Có thể tìm hiểu và củng cố sự tin cậy từng bước, chưa cần thúc ép một quyết định lớn.';
+    // Select the strongest actual signal, with stable order for equal weights.
+    const ranked=(kind:LoveTimingSignal['kind'])=>signals.filter(s=>s.kind===kind).sort((a,b)=>b.points-a.points);
+    const top=ranked('positive')[0],concern=ranked('caution')[0];
+    const {explanation,guidance}=describeLoveYear(top,concern,signalScore,year-chart.birthInput.year>=18);
     return {year,age,canChi:`${stem} ${BRANCHES[y]}`,signalScore,level:label(signalScore),explanation,guidance,signals,highlighted:false,yearlyBranch:branchIndex(yearly),minorBranch:branchIndex(minor),annualSpouseBranch:branchIndex(annualSpouse)};
   });
   const best=[...rows].filter(r=>r.signalScore>=64).sort((a,b)=>b.signalScore-a.signalScore||a.year-b.year).slice(0,2);
