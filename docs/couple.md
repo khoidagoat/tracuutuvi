@@ -30,16 +30,43 @@ Trọng số nằm trong `COUPLE_WEIGHTS` ở `tuvi-couple-rules.ts`.
 | --- | ---: | ---: | --- |
 | Nền tảng & Duyên nợ | 15% | 01 | Nạp Âm, Cục, Can Chi năm sinh và vị trí cung |
 | Tình cảm & Rung động | 25% | 02 | Hai chiều Mệnh – Phu Thê, Mệnh – Mệnh cùng các sao tình duyên |
-| Giao tiếp & Thấu hiểu | 25% | 03 | Trung bình tám tác động của Tứ Hóa chéo |
+| Giao tiếp & Thấu hiểu | 25% | 03 | Sáu Hóa thuận và hai Hóa Kỵ theo cung nhận |
 | Tài chính & Sự nghiệp | 15% | 04 | Tài Bạch và Quan Lộc |
 | Gia đạo & Nhà cửa | 12% | 05 | Điền Trạch và Phúc Đức |
 | Duyên con cái | 8% | 05 | Tử Tức và sao gốc tại cung này, bao gồm Hồng Loan, Thiên Hỷ, Đào Hoa |
 
 `calculateBaseCompatibility` tính `baseCompatibilityScore` từ sáu điểm cố định.
-Nửa đầu điểm Nền tảng là trung bình của Nạp Âm, Cục, Can và Chi. Nửa sau
-là trung bình năm cặp vị trí Mệnh – Mệnh, hai chiều Mệnh – Phu Thê, Thân – Thân
-và Phúc Đức – Phúc Đức. Phần này chỉ so địa chi của Phúc Đức. Trong sáu chỉ
-số, chỉ Gia đạo & Nhà cửa dùng điểm sao của Phúc Đức.
+Các hệ số dưới đây là quy ước hiệu chỉnh theo [bảng đối chiếu 105 cặp](couple-scores.md).
+Có thể in lại sáu điểm và kiểm tra tính bất biến ở 2026 và 2027 bằng
+`npx tsx scripts/check-couple-scores.ts`.
+
+- **Nền tảng.** Gọi `x` là trung bình của hai nhóm có trọng số bằng nhau.
+  Nhóm đầu lấy trung bình Nạp Âm, Cục, Can và Chi. Nhóm sau lấy trung bình
+  Mệnh – Mệnh, hai chiều Mệnh – Phu Thê, Thân – Thân và Phúc Đức – Phúc Đức.
+  Điểm thô là `60 + 2,2 × (x − 62)`. Cộng 9 khi Nạp Âm tương sinh đi cùng
+  Can hợp hoặc Chi hợp đạt ít nhất 80. Cộng 4 khi ít nhất hai cặp vị trí đạt 75.
+  Trừ 8 khi Nạp Âm tương khắc đồng thời có Lục xung.
+- **Tình cảm.** Với `x` là trung bình của hai chiều đối chiếu mẫu bạn đời và
+  độ hợp giữa hai cung Mệnh, điểm thô là `56 + 1,8 × (x − 60)`. Trùng chính
+  tinh gốc tại Mệnh cộng 13, tại Phu Thê cộng 10. Khi cả hai chiều Mệnh – Phu
+  Thê cùng đạt ít nhất 75 về vị trí, cộng 18. Mỗi điều kiện chỉ tính một lần.
+- **Giao tiếp.** Từ nền 45, cộng 12 cho Lộc, 10 cho Quyền và 11 cho Khoa khi
+  tới Mệnh, Phu Thê, nơi an Thân, Phúc Đức, Điền Trạch, Tài Bạch hoặc Quan Lộc.
+  Các cung còn lại nhận 2 mỗi lần. Giới hạn tổng hỗ trợ ở 100 rồi giảm theo
+  tổng hai tỷ lệ Kỵ. Mỗi chiều lấy một mức duy nhất theo thứ tự ưu tiên
+  Mệnh hoặc Phu Thê 40%, nơi an Thân hoặc Phúc Đức hoặc Điền Trạch 20%,
+  Tài Bạch hoặc Quan Lộc hoặc Tử Tức 6%, còn lại 2%.
+- **Tài chính, gia đạo và con cái.** Từng cặp cung lấy trung bình hai người,
+  cộng 7 nếu ít nhất một cung đạt 75, cộng 10 khi trùng chính tinh gốc và
+  cộng 9 cho mỗi Lộc, Quyền, Khoa chéo vào đúng cung (tối đa 18 điểm Tứ Hóa).
+  Giới hạn từng cặp cung trong 0–100 rồi lấy trung bình Tài Bạch và Quan Lộc
+  cho tài chính, Điền Trạch và Phúc Đức cho gia đạo. Con cái chỉ dùng Tử Tức.
+
+Điểm thô từ 0 đến 65 được giữ nguyên. Trên 65, mỗi chỉ số dùng đường cong
+`65 + 29 × (1 − exp(−(x − 65) / 7,5))`, làm tròn một lần. Ví dụ, 70 thành 79,
+75 thành 86 và 85 thành 92. Cách này mở rộng vùng điểm khá và giảm dần mức
+thưởng khi nhiều căn cứ trùng nhau. Giới hạn thực tế của mỗi chỉ số là 94/100.
+Điểm tổng và nhịp vận năm không qua bước này.
 
 Vòng tròn tổng và Chương 01 dùng cùng kết quả làm tròn của tổng các tích
 điểm × trọng số chia cho 100. Chương 05 giữ riêng hai chỉ số. Cả trang dùng
@@ -124,8 +151,8 @@ Không suy ra sự kiện cưới hỏi, sinh con hoặc thành công đầu tư
 
 Kiểm thử so câu sau khi bỏ tên riêng để bắt cách lặp chỉ thay tên, kiểm tra
 14 sao ở từng ngữ cảnh, và dùng cả cặp cùng ngày giờ sinh/cùng tên. Cặp mẫu
-Minh Khôi – Ngọc Anh có sáu điểm 67, 60, 64, 64, 61, 69 ở cả 2026 và 2027.
-Trung bình có trọng số là 63,49 nên vòng tròn và Chương 01 cùng hiện 63/100.
+Minh Khôi – Ngọc Anh có sáu điểm 87, 85, 58, 76, 67, 89 ở cả 2026 và 2027.
+Trung bình có trọng số là 75,36 nên vòng tròn và Chương 01 cùng hiện 75/100.
 Nhịp vận năm lần lượt là 61/100 và 46/100.
 
 ```sh

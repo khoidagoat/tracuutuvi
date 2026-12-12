@@ -36,7 +36,7 @@ export function scoreCoupleAspects(aspects: CoupleAspect[]) {
 export interface CrossTransformation {
   from: PersonSide; to: PersonSide; sourceName: string; targetName: string; stem: string;
   mutagen: Transformation; star: string; palaceName: string; earthlyBranch: string;
-  palaceIndex: number; score: number; contribution: string; tension: string; evidence: string;
+  palaceIndex: number; supportPoints: number; pressurePercent: number; contribution: string; tension: string; evidence: string;
 }
 
 const MUTAGENS: Transformation[] = ['Lộc', 'Quyền', 'Khoa', 'Kỵ'];
@@ -100,6 +100,26 @@ function partnerFit(owner: TuViChartData, other: TuViChartData) {
   return { score, matches: matches.map(star => star.name) };
 }
 
+// Thân is a location. A placement on both Thân and Mệnh is counted only once.
+function crossImpact(mutagen: Transformation, target: TuViChartData, palace: PalaceView) {
+  const direct = ['Mệnh', 'Phu Thê'].includes(palace.name);
+  const core = direct || palace.index === target.bodyPalaceIndex || ['Phúc Đức', 'Điền Trạch'].includes(palace.name);
+  const work = ['Tài Bạch', 'Quan Lộc'].includes(palace.name);
+  if (mutagen === 'Kỵ') {
+    const pressurePercent = direct ? 40 : core ? 20 : work || palace.name === 'Tử Nữ' ? 6 : 2;
+    return { supportPoints: 0, pressurePercent };
+  }
+  const supportPoints = core || work ? { Lộc: 12, Quyền: 10, Khoa: 11 }[mutagen] : 2;
+  return { supportPoints, pressurePercent: 0 };
+}
+
+function communicationScore(cross: CrossTransformation[]) {
+  const support = cross.reduce((sum, item) => sum + item.supportPoints, 0);
+  const pressure = cross.reduce((sum, item) => sum + item.pressurePercent, 0);
+  // Apply both Kỵ after the support cap so even six strong placements cannot erase them.
+  return Math.min(100, 45 + support) * (100 - pressure) / 100;
+}
+
 export function getCrossTransformations(source: TuViChartData, target: TuViChartData, from: PersonSide): CrossTransformation[] {
   const stem = source.thienBan.yearlyCanChi.split(' ')[0];
   const stars = COUPLE_MUTAGENS[stem];
@@ -109,9 +129,8 @@ export function getCrossTransformations(source: TuViChartData, target: TuViChart
     const palace = target.palaces.find(host => natalStars(host).some(item => item.name === star));
     if (!palace) throw new Error(`Không tìm thấy sao gốc ${star} trong lá số đối chiếu.`);
     const { contribution, tension } = crossBehavior(source, target, from, mutagen, palace);
-    const close = ['Mệnh', 'Phu Thê', 'Tử Nữ', 'Điền Trạch', 'Phúc Đức'].includes(palace.name);
-    const score = mutagen === 'Lộc' ? (close ? 88 : 78) : mutagen === 'Khoa' ? 86 : mutagen === 'Quyền' ? (close ? 54 : 72) : (close ? 26 : 38);
-    return { from, to: from === 'A' ? 'B' : 'A', sourceName: source.thienBan.fullName, targetName: target.thienBan.fullName, stem, mutagen, star, palaceName: displayPalace(palace.name), earthlyBranch: palace.earthlyBranch, palaceIndex: palace.index, score,
+    const impact = crossImpact(mutagen, target, palace);
+    return { from, to: from === 'A' ? 'B' : 'A', sourceName: source.thienBan.fullName, targetName: target.thienBan.fullName, stem, mutagen, star, palaceName: displayPalace(palace.name), earthlyBranch: palace.earthlyBranch, palaceIndex: palace.index, ...impact,
       contribution, tension, evidence: `${source.thienBan.fullName} → ${target.thienBan.fullName}: Can ${stem} · ${star} Hóa ${mutagen} tại ${displayPalace(palace.name)} (${palace.canChi}).` };
   });
 }
@@ -156,12 +175,28 @@ export function getCoupleYearRhythm(chart: TuViChartData) {
   };
 }
 
-function pairedDomain(a: TuViChartData, b: TuViChartData, name: string) {
+function gradeAspect(value: number) {
+  // Only natal aspects use this curve. Keep mixed scores unchanged, then
+  // give diminishing returns up to 94. Never rescale the total or annual score.
+  const neutral = 65, upper = 94;
+  if (value <= neutral) return clampScore(value);
+  return neutral + (upper - neutral) * (1 - Math.exp(-(value - neutral) / 7.5));
+}
+
+function sharedMajor(a: PalaceView, b: PalaceView) {
+  return a.majorStars.some(star => !star.isYearly && b.majorStars.some(other => !other.isYearly && other.name === star.name));
+}
+
+function pairedDomain(a: TuViChartData, b: TuViChartData, name: string, cross: CrossTransformation[]) {
   const pa = couplePalace(a, name), pb = couplePalace(b, name);
   // Keep these domains local. Borrowing the opposite house would bring Phúc Đức
   // into Tài Bạch and Điền Trạch into Tử Tức when there are no direct majors.
+  const values = [palaceVitality(a, pa, false), palaceVitality(b, pb, false)];
+  const strength = Math.max(...values) >= 75 ? 7 : 0;
+  const support = cross.filter(item => item.palaceName === name && item.mutagen !== 'Kỵ').length;
+  const shared = sharedMajor(pa, pb) ? 10 : 0;
   return {
-    score: mean([palaceVitality(a, pa, false), palaceVitality(b, pb, false)]),
+    score: clampScore(mean(values) + strength + Math.min(18, support * 9) + shared),
     evidence: [evidenceOf(a, name, false), evidenceOf(b, name, false)],
   };
 }
@@ -179,10 +214,24 @@ export function calculateBaseCompatibility(chartA: TuViChartData, chartB: TuViCh
   const oppositeRhythms = (pa.groups.has('move') && pb.groups.has('care')) || (pb.groups.has('move') && pa.groups.has('care'));
   const soulScore = clampScore(mean([palaceVitality(chartA, pa.palace), palaceVitality(chartB, pb.palace)]) * 0.55 + (oppositeRhythms ? 50 : commonGroup ? 78 : 68) * 0.45);
   const crossTransformations = [...getCrossTransformations(chartA, chartB, 'A'), ...getCrossTransformations(chartB, chartA, 'B')];
-  const finance = pairedDomain(chartA, chartB, 'Tài Bạch'), career = pairedDomain(chartA, chartB, 'Quan Lộc');
-  const home = pairedDomain(chartA, chartB, 'Điền Trạch'), children = pairedDomain(chartA, chartB, 'Tử Tức'), roots = pairedDomain(chartA, chartB, 'Phúc Đức');
+  const domain = (name: string) => pairedDomain(chartA, chartB, name, crossTransformations);
+  const finance = domain('Tài Bạch'), career = domain('Quan Lộc');
+  const home = domain('Điền Trạch'), children = domain('Tử Tức'), roots = domain('Phúc Đức');
+  // Recenter the former averages around the medians from the baseline run.
+  // Combined signals are counted once per pair, regardless of direction.
   const birthScore = mean([element.score, cuc.score, stems.score, branches.score]);
   const positionScore = mean(overlays.map(item => item.score));
+  const concordance = overlays.filter(item => item.score >= 75).length;
+  const harmony = element.label === 'Tương sinh' && (stems.score >= 80 || branches.score >= 80);
+  const conflict = element.label === 'Tương khắc' && branches.tags.includes('Lục xung');
+  const foundation = 60 + (mean([birthScore, positionScore]) - 62) * 2.2
+    + (harmony ? 9 : 0) + (concordance >= 2 ? 4 : 0) - (conflict ? 8 : 0);
+
+  const sameSelf = sharedMajor(pa.palace, pb.palace);
+  const sameSpouse = sharedMajor(couplePalace(chartA, 'Phu Thê'), couplePalace(chartB, 'Phu Thê'));
+  const mutual = overlays[1].score >= 75 && overlays[2].score >= 75;
+  const affection = 56 + (mean([fitA.score, fitB.score, soulScore]) - 60) * 1.8
+    + (sameSelf ? 13 : 0) + (sameSpouse ? 10 : 0) + (mutual ? 18 : 0);
   const layers: CoupleLayer[] = [
     { id: 'foundation', title: 'Nền tảng Tiên Thiên', evidence: [`Nạp Âm ${chartA.thienBan.napAmElement} ↔ ${chartB.thienBan.napAmElement}: ${element.label} (${element.direction}).`, `Cục ${chartA.thienBan.cucElement} ↔ ${chartB.thienBan.cucElement}: ${cuc.label} (${cuc.direction}).`, `${stemA} ↔ ${stemB}: ${stems.label}.`, `${branchA} ↔ ${branchB}: ${branches.tags.join('; ')}.`] },
     { id: 'overlays', title: 'Chồng lấn Cung Vị', evidence: overlays.map(item => `${item.label}: ${item.palaceA.earthlyBranch} ↔ ${item.palaceB.earthlyBranch}, ${item.relation}.`) },
@@ -193,16 +242,16 @@ export function calculateBaseCompatibility(chartA: TuViChartData, chartB: TuViCh
     ] },
   ];
   const aspect = (id: AspectId, label: string, value: number, explanation: string): CoupleAspect => {
-    const score = Math.round(clampScore(value));
+    const score = Math.round(gradeAspect(value));
     return { id, label, score, weight: COUPLE_WEIGHTS[id], level: coupleScoreLabel(score), explanation };
   };
   const byId = {
-    foundation: aspect('foundation', 'Nền tảng & Duyên nợ', mean([birthScore, positionScore]), 'Nạp Âm, Cục và Can Chi năm sinh chiếm một nửa. Nửa còn lại dựa vào vị trí các cung Mệnh, Phu Thê, Thân và Phúc Đức.'),
-    affection: aspect('affection', 'Tình cảm & Rung động', mean([fitA.score, fitB.score, soulScore]), 'Đối chiếu Mệnh, hình mẫu Phu Thê, độ sáng chính tinh và sao trợ duyên bản mệnh.'),
-    communication: aspect('communication', 'Giao tiếp & Thấu hiểu', mean(crossTransformations.map(item => item.score)), 'Trung bình tám tác động của Tứ Hóa chéo theo hai chiều.'),
-    finance: aspect('finance', 'Tài chính & Sự nghiệp', mean([finance.score, career.score]), 'Đối chiếu Tài Bạch và Quan Lộc của hai người.'),
-    home: aspect('home', 'Gia đạo & Nhà cửa', mean([home.score, roots.score]), 'Đối chiếu Điền Trạch và Phúc Đức của hai người.'),
-    children: aspect('children', 'Duyên con cái', children.score, 'Chỉ xét cung Tử Tức và các sao tại cung này, gồm cả các sao báo tin vui của hai người.'),
+    foundation: aspect('foundation', 'Nền tảng & Duyên nợ', foundation, 'Xét Nạp Âm, Cục, Can Chi và vị trí các cung. Nhiều dấu hiệu cùng thuận hoặc cùng xung sẽ có ảnh hưởng rõ hơn.'),
+    affection: aspect('affection', 'Tình cảm & Rung động', affection, 'Xét chính tinh, sao trợ duyên và mức độ hai người phù hợp với hình mẫu bạn đời của nhau.'),
+    communication: aspect('communication', 'Giao tiếp & Thấu hiểu', communicationScore(crossTransformations), 'Tứ Hóa chéo hai chiều, xét mức hỗ trợ và sức ép theo từng cung nhận.'),
+    finance: aspect('finance', 'Tài chính & Sự nghiệp', mean([finance.score, career.score]), 'Xét Tài Bạch và Quan Lộc, tính cả thế mạnh của từng người và sự hỗ trợ qua Tứ Hóa.'),
+    home: aspect('home', 'Gia đạo & Nhà cửa', mean([home.score, roots.score]), 'Xét Điền Trạch và Phúc Đức, tính cả thế mạnh của từng người và sự hỗ trợ qua Tứ Hóa.'),
+    children: aspect('children', 'Duyên con cái', children.score, 'Chỉ xét Tử Tức, gồm chính tinh, sao báo tin vui và Tứ Hóa thuận tại cung này.'),
   } satisfies Record<AspectId, CoupleAspect>;
   const aspects = Object.values(byId);
   const { weightedScore, total } = scoreCoupleAspects(aspects);

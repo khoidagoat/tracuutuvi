@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { generateTuViChart } from './tuviEngine';
 import { calculateBaseCompatibility, couplePalace, generateCoupleReport, getCrossTransformations, getCoupleYearRhythm, scoreCoupleAspects, type CoupleAspect } from './tuvi-couple';
 import { normalizeCoupleInput, parseCoupleQuery, sampleCouple, serializeCoupleQuery } from './tuvi-couple-input';
-import { compareBranches, comparePalaceBranches, compareStems, coupleScoreLabel, yearlyFortuneLabel } from './tuvi-couple-rules';
+import { compareBranches, compareElements, comparePalaceBranches, compareStems, coupleScoreLabel, yearlyFortuneLabel } from './tuvi-couple-rules';
 import { natalStars } from './tuvi-interpreter';
 import { buildCoupleNarrative, coupleBehavior } from './tuvi-couple-narrative';
 import { MAJOR_BEHAVIORS, MINOR_BEHAVIORS, TRANSFORMATION_BEHAVIORS, type BehaviorContext } from './tuvi-couple-voices';
@@ -51,12 +51,13 @@ test('Bảng Tứ Hóa đủ 10 Can khớp chính engine cá nhân, gồm Xươn
 
 test('Điểm tổng lấy trực tiếp từ sáu thanh /100, làm tròn sau khi cộng và không chặn khoảng cũ', () => {
   assert.deepEqual(report.aspects.map(item => item.id), ['foundation', 'affection', 'communication', 'finance', 'home', 'children']);
-  assert.deepEqual(report.aspects.map(item => item.score), [67, 60, 64, 64, 61, 69]);
-  assert.equal(report.aspects[2].score, Math.round(report.crossTransformations.reduce((n, x) => n + x.score, 0) / 8));
+  assert.deepEqual(report.aspects.map(item => item.score), [87, 85, 58, 76, 67, 89]);
+  assert.deepEqual(report.crossTransformations.map(x => x.supportPoints), [12, 10, 2, 0, 12, 10, 11, 0]);
+  assert.deepEqual(report.crossTransformations.map(x => x.pressurePercent), [0, 0, 0, 2, 0, 0, 0, 40]);
   assert.deepEqual(report.aspects.map(item => item.weight), [15, 25, 25, 15, 12, 8]);
-  assert.equal(report.weightedScore, 63.49);
-  assert.equal(report.baseCompatibilityScore, 63);
-  assert.equal(report.label, 'Bù trừ & Cần thấu hiểu');
+  assert.equal(report.weightedScore, 75.36);
+  assert.equal(report.baseCompatibilityScore, 75);
+  assert.equal(report.label, 'Khá hòa hợp');
   for (const score of [0, 35, 98, 100]) {
     assert.equal(scoreCoupleAspects(report.aspects.map(item => ({ ...item, score }))).total.score, score);
   }
@@ -70,6 +71,46 @@ test('Điểm tổng lấy trực tiếp từ sáu thanh /100, làm tròn sau kh
   const swapped = generateCoupleReport({ ...input, personA: input.personB, personB: input.personA });
   assert.deepEqual(scoreSnapshot(swapped), scoreSnapshot(report));
   assert.deepEqual(swapped.crossTransformations.slice(0, 4).map(item => [item.star, item.palaceName]), report.crossTransformations.slice(4).map(item => [item.star, item.palaceName]));
+});
+
+test('Hóa Kỵ ở Thiên Di chỉ gây sức ép nhẹ, ngoại trừ khi Thân cư Thiên Di', () => {
+  const target = structuredClone(report.chartB);
+  const effect = () => getCrossTransformations(report.chartA, target, 'A')[3];
+  assert.equal(effect().palaceName, 'Thiên Di');
+  assert.equal(effect().pressurePercent, 2);
+  target.bodyPalaceIndex = effect().palaceIndex;
+  assert.equal(effect().pressurePercent, 20);
+  const changed = calculateBaseCompatibility(report.chartA, target);
+  assert.ok(changed.byId.communication.score < report.aspects[2].score);
+});
+
+test('Ba cặp thuận và hai cặp xung phân hóa ở cả hai đầu thang, đối xứng khi đảo vai', () => {
+  const cases = [
+    [[1994, 7, 6, 10], [1999, 7, 17, 1]],
+    [[1992, 7, 27, 11], [1996, 7, 5, 10]],
+    [[1992, 7, 27, 11], [1997, 8, 1, 11]],
+    [[1980, 12, 19, 0], [1998, 3, 17, 8]],
+    [[1991, 5, 26, 6], [1997, 12, 3, 10]],
+  ];
+  for (const [i, pair] of cases.entries()) {
+    const [a, b] = pair.map(([year, month, day, timeIndex], side) =>
+      generateTuViChart({ ...(side ? input.personB : input.personA), year, month, day, timeIndex, viewYear: 2026 }));
+    const result = calculateBaseCompatibility(a, b);
+    assert.deepEqual(result.aspects, calculateBaseCompatibility(b, a).aspects);
+    const total = result.baseCompatibilityScore;
+    if (i < 3) {
+      assert.ok(total >= 78 && total <= 89);
+      for (const axis of [result.byId.foundation, result.byId.affection]) assert.ok(axis.score >= 82 && axis.score <= 94);
+    } else {
+      const [x, y] = [a.thienBan, b.thienBan];
+      assert.equal(compareElements(x.napAmElement, y.napAmElement).label, 'Tương khắc');
+      assert.ok(compareBranches(x.yearlyCanChi.split(' ')[1], y.yearlyCanChi.split(' ')[1]).tags.includes('Lục xung'));
+      const pressure = result.crossTransformations.filter(t => t.mutagen === 'Kỵ');
+      assert.equal(pressure.length, 2);
+      assert.ok(pressure.every(t => ['Mệnh', 'Phu Thê'].includes(t.palaceName) && t.pressurePercent === 40));
+      assert.ok(total >= 42 && total <= 55);
+    }
+  }
 });
 
 test('2026 và 2027 giữ nguyên sáu chỉ số, bản mệnh, tóm tắt và mọi chương ngoài chương 06', () => {
