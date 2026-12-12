@@ -3,11 +3,11 @@ import { test } from 'node:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { generateTuViChart } from './tuviEngine';
-import { generateCoupleReport, getCrossTransformations, getCoupleYearRhythm } from './tuvi-couple';
+import { calculateBaseCompatibility, couplePalace, generateCoupleReport, getCrossTransformations, getCoupleYearRhythm, scoreCoupleAspects, type CoupleAspect } from './tuvi-couple';
 import { normalizeCoupleInput, parseCoupleQuery, sampleCouple, serializeCoupleQuery } from './tuvi-couple-input';
-import { compareBranches, comparePalaceBranches, compareStems, coupleScoreLabel, normalizeCoupleScore } from './tuvi-couple-rules';
+import { compareBranches, comparePalaceBranches, compareStems, coupleScoreLabel, yearlyFortuneLabel } from './tuvi-couple-rules';
 import { natalStars } from './tuvi-interpreter';
-import { coupleBehavior } from './tuvi-couple-narrative';
+import { buildCoupleNarrative, coupleBehavior } from './tuvi-couple-narrative';
 import { MAJOR_BEHAVIORS, MINOR_BEHAVIORS, TRANSFORMATION_BEHAVIORS, type BehaviorContext } from './tuvi-couple-voices';
 import { getFortuneDetails } from './tuvi-fortune';
 import CoupleReading from '../components/couple/CoupleReading';
@@ -16,7 +16,7 @@ import CoupleComparison from '../components/couple/CoupleComparison';
 
 const input = sampleCouple(2026);
 const report = generateCoupleReport(input);
-const scoreSnapshot = (value: typeof report) => ({ total: value.totalScore, layers: value.layers.map(layer => layer.score), aspects: value.aspects.map(aspect => aspect.score) });
+const scoreSnapshot = (value: typeof report) => ({ base: value.baseCompatibilityScore, year: value.yearlyFortuneScore, aspects: value.aspects.map(aspect => aspect.score) });
 
 test('Cặp mẫu 1995 Tý sớm và 2007 Thìn: Tứ Hóa Ất → Đinh và Đinh → Ất đúng sao và cung nhận', () => {
   assert.equal(report.chartA.thienBan.soulBranch, 'Thân');
@@ -49,16 +49,21 @@ test('Bảng Tứ Hóa đủ 10 Can khớp chính engine cá nhân, gồm Xươn
   assert.equal(getCrossTransformations(beforeTet, report.chartA, 'B')[0].stem, 'Đinh');
 });
 
-test('Điểm tất định, đúng 5 trọng số, đúng công thức 48–95 và 6 chỉ số /10', () => {
-  assert.deepEqual(report.layers.map(layer => layer.weight), [20, 20, 25, 20, 15]);
-  assert.equal(report.layers.reduce((sum, layer) => sum + layer.weight, 0), 100);
-  assert.equal(report.totalScore, Math.max(48, Math.min(95, Math.round(report.layers.reduce((sum, layer) => sum + layer.score * layer.weight / 100, 0)))));
-  assert.equal(normalizeCoupleScore(15), 48);
-  assert.equal(normalizeCoupleScore(100), 95);
-  assert.deepEqual([48, 57, 58, 69, 70, 81, 82, 95].map(coupleScoreLabel), ['Nhiều thử thách cần nỗ lực', 'Nhiều thử thách cần nỗ lực', 'Bù trừ & Cần thấu hiểu', 'Bù trừ & Cần thấu hiểu', 'Khá hòa hợp', 'Khá hòa hợp', 'Rất hòa hợp', 'Rất hòa hợp']);
-  assert.ok(report.totalScore >= 48 && report.totalScore <= 95);
-  assert.equal(report.aspects.length, 6);
-  assert.ok(report.aspects.every(aspect => Number.isFinite(aspect.score) && aspect.score >= 0 && aspect.score <= 10));
+test('Điểm tổng lấy trực tiếp từ sáu thanh /100, làm tròn sau khi cộng và không chặn khoảng cũ', () => {
+  assert.deepEqual(report.aspects.map(item => item.id), ['foundation', 'affection', 'communication', 'finance', 'home', 'children']);
+  assert.deepEqual(report.aspects.map(item => item.score), [67, 60, 64, 64, 61, 69]);
+  assert.equal(report.aspects[2].score, Math.round(report.crossTransformations.reduce((n, x) => n + x.score, 0) / 8));
+  assert.deepEqual(report.aspects.map(item => item.weight), [15, 25, 25, 15, 12, 8]);
+  assert.equal(report.weightedScore, 63.49);
+  assert.equal(report.baseCompatibilityScore, 63);
+  assert.equal(report.label, 'Bù trừ & Cần thấu hiểu');
+  for (const score of [0, 35, 98, 100]) {
+    assert.equal(scoreCoupleAspects(report.aspects.map(item => ({ ...item, score }))).total.score, score);
+  }
+  assert.deepEqual([0, 49, 50, 64, 65, 79, 80, 100].map(coupleScoreLabel), [
+    'Nhiều thử thách', 'Nhiều thử thách', 'Bù trừ & Cần thấu hiểu', 'Bù trừ & Cần thấu hiểu',
+    'Khá hòa hợp', 'Khá hòa hợp', 'Rất hòa hợp', 'Rất hòa hợp',
+  ]);
   assert.deepEqual(generateCoupleReport(input), report);
   const renamed = generateCoupleReport({ ...input, personA: { ...input.personA, fullName: 'A & B ❤️' }, personB: { ...input.personB, fullName: 'Tên khác' } });
   assert.deepEqual(scoreSnapshot(renamed), scoreSnapshot(report), 'Không dùng tên để ngẫu nhiên hóa điểm');
@@ -67,13 +72,63 @@ test('Điểm tất định, đúng 5 trọng số, đúng công thức 48–95 
   assert.deepEqual(swapped.crossTransformations.slice(0, 4).map(item => [item.star, item.palaceName]), report.crossTransformations.slice(4).map(item => [item.star, item.palaceName]));
 });
 
-test('Đổi năm chỉ đổi tầng vận năm; Tứ Hóa chéo và bốn tầng bản mệnh giữ nguyên', () => {
+test('2026 và 2027 giữ nguyên sáu chỉ số, bản mệnh, tóm tắt và mọi chương ngoài chương 06', () => {
   const next = generateCoupleReport({ ...input, year: 2027 });
-  assert.deepEqual(next.layers.slice(0, 4), report.layers.slice(0, 4));
+  assert.deepEqual(next.aspects, report.aspects);
+  assert.equal(next.baseCompatibilityScore, report.baseCompatibilityScore);
+  assert.equal(next.weightedScore, report.weightedScore);
+  assert.equal(next.label, report.label);
+  assert.deepEqual(next.layers, report.layers);
   assert.deepEqual(next.crossTransformations, report.crossTransformations);
-  assert.notDeepEqual(next.yearRhythms, report.yearRhythms);
+  assert.equal(next.summary, report.summary);
+  const fixed = (r: typeof report) => r.chapters.filter(c => c.id !== 'year');
+  assert.deepEqual(fixed(next), fixed(report));
+  const annual = report.chapters[5], upcoming = next.chapters[5];
+  assert.ok(annual.id === 'year' && upcoming.id === 'year');
+  assert.notDeepEqual(upcoming.compatible, annual.compatible);
+  assert.notDeepEqual(upcoming.frictions, annual.frictions);
+  assert.deepEqual([report.yearlyFortuneScore, next.yearlyFortuneScore], [61, 46]);
+  assert.deepEqual([59, 60, 74, 75].map(yearlyFortuneLabel), [
+    'Cần kiên nhẫn giữ hòa khí', 'Ổn định', 'Ổn định', 'Thuận lợi tiến xa',
+  ]);
+  for (const r of [report, next]) {
+    assert.equal(r.yearlyFortuneScore, Math.round((r.yearRhythms[0].score + r.yearRhythms[1].score) / 2));
+    assert.ok(r.yearRhythms.every(person => person.signals.every(signal => signal.star.startsWith('L.'))));
+  }
+});
+
+test('Thay sức mạnh cung Phúc Đức chỉ làm đổi Gia đạo, sao hỷ tại Tử Tức chỉ làm đổi Con cái', () => {
+  const changed = (chart: typeof report.chartA) => calculateBaseCompatibility(chart, report.chartB).aspects
+    .filter((aspect, i) => aspect.score !== report.aspects[i].score).map(aspect => aspect.id);
+  const family = structuredClone(report.chartA);
+  const roots = couplePalace(family, 'Phúc Đức');
+  // A has no majors at Tài Bạch. Even that opposite palace must not re-use Phúc Đức.
+  assert.equal(couplePalace(family, 'Tài Bạch').majorStars.length, 0);
+  for (const star of roots.majorStars) star.brightnessShort = 'H';
+  roots.tuanTrietBadges = ['Tuần', 'Triệt'];
+  assert.deepEqual(changed(family), ['home']);
+  const parent = structuredClone(report.chartA);
+  const children = couplePalace(parent, 'Tử Tức');
+  const joy = parent.palaces.flatMap(natalStars).find(star => star.name === 'Hồng Loan')!;
+  children.leftStars.push({ ...joy, isYearly: true });
+  assert.deepEqual(changed(parent), []);
+  children.leftStars.push({ ...joy });
+  assert.deepEqual(changed(parent), ['children']);
+  const position = structuredClone(report.chartA);
+  couplePalace(position, 'Phúc Đức').earthlyBranch = 'Dậu';
+  assert.deepEqual(changed(position), ['foundation'], 'Nền tảng chỉ xét vị trí Phúc Đức');
+});
+
+test('Điểm năm phản ánh riêng cả Lưu Niên và Tiểu Hạn, không dùng điểm Đại vận', () => {
   const before = getCoupleYearRhythm(report.chartA);
-  assert.ok(before.signals.every(signal => signal.star.startsWith('L.')));
+  for (const flag of ['isYearlyPalace', 'isAgePalace', 'isCurrentDecadal'] as const) {
+    const chart = structuredClone(report.chartA);
+    chart.palaces.forEach(p => { p[flag] = p.name === 'Huynh Đệ'; });
+    const after = getCoupleYearRhythm(chart);
+    if (flag === 'isCurrentDecadal') assert.equal(after.score, before.score);
+    else assert.notEqual(after.score, before.score);
+    assert.deepEqual(calculateBaseCompatibility(chart, report.chartB).aspects, report.aspects);
+  }
 });
 
 test('Can hợp/xung, Chi hợp/xung/hại/hình và vị trí cung dùng đúng vòng 12 chi', () => {
@@ -91,7 +146,7 @@ test('Can hợp/xung, Chi hợp/xung/hại/hình và vị trí cung dùng đúng
   assert.ok(report.overlays.some(item => item.label === 'Thân A ↔ Thân B'));
 });
 
-const chapterText = (value: typeof report) => value.chapters.flatMap(chapter => [chapter.opening, ...chapter.compatible.map(point => point.text), ...chapter.frictions.map(point => point.text), chapter.reconciliation]);
+const chapterText = (value: typeof report) => value.chapters.flatMap(chapter => chapter.id === 'advice' ? chapter.rules.map(rule => rule.text) : [chapter.opening, ...chapter.compatible.map(point => point.text), ...chapter.frictions.map(point => point.text), chapter.reconciliation]);
 const normalizeSentence = (sentence: string, names: string[]) => names.reduce((text, name) => text.replaceAll(name, ''), sentence).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
 function assertFreshProse(value: typeof report) {
@@ -100,7 +155,7 @@ function assertFreshProse(value: typeof report) {
   for (const text of chapterText(value)) {
     assert.ok(text.length > 40);
     assert.ok(names.some(name => text.includes(name)), `Thiếu tên riêng: ${text}`);
-    assert.doesNotMatch(text, /theo lối đọc biểu tượng|chỉ tính nửa mức khớp|nhóm khí chất|trong bộ quy tắc này|undefined|NaN|tuyệt mệnh|khắc chết|chắc chắn chia tay|bạn (?:cần|nên|hãy|có|thường|dễ)/iu);
+    assert.doesNotMatch(text, /theo lối đọc biểu tượng|chỉ tính nửa mức khớp|nhóm khí chất|tạo nhịp đệm|khí chất tương đồng|năng lượng hội chiếu|trong bộ quy tắc này|undefined|NaN|tuyệt mệnh|khắc chết|chắc chắn chia tay|bạn (?:cần|nên|hãy|có|thường|dễ)/iu);
     for (const sentence of text.split(/(?<=[.!?])\s+/u)) {
       const normalized = normalizeSentence(sentence, names);
       if (normalized.length < 16) continue;
@@ -110,11 +165,11 @@ function assertFreshProse(value: typeof report) {
   }
 }
 
-test('Minh Khôi – Ngọc Anh 2026: bảy chương đủ bốn phần, tên riêng và không lặp câu kể cả khi bỏ tên', () => {
-  assert.equal(report.totalScore, 65, 'Viết lại văn bản không đổi điểm đã kiểm chứng');
+test('Minh Khôi – Ngọc Anh 2026: sáu chương đủ bốn phần và ba nguyên tắc, tên riêng và không lặp câu kể cả khi bỏ tên', () => {
   assert.equal(report.chapters.length, 7);
   assert.equal(new Set(report.chapters.map(item => item.id)).size, 7);
   for (const chapter of report.chapters) {
+    if (chapter.id === 'advice') continue;
     assert.ok(chapter.compatible.length >= 2 && chapter.compatible.length <= 3);
     assert.ok(chapter.frictions.length >= 2 && chapter.frictions.length <= 3);
     assert.ok(chapter.opening.split(/(?<=[.!?])\s+/u).length >= 2);
@@ -123,9 +178,11 @@ test('Minh Khôi – Ngọc Anh 2026: bảy chương đủ bốn phần, tên ri
     assert.equal(new Set([...chapter.compatible, ...chapter.frictions].map(point => point.id)).size, chapter.compatible.length + chapter.frictions.length);
   }
   assertFreshProse(report);
+  assert.ok(report.chapters[1].id === 'personality');
+  assert.ok(report.chapters[6].id === 'advice');
   assert.match(report.chapters[1].compatible.map(point=>point.evidence.join(' ')).join(' '), /Vô Chính Diệu/);
-  assert.equal(report.chapters[6].compatible.length, 3);
-  report.chapters[6].compatible.forEach((rule, i) => assert.ok(rule.title.startsWith(`${i+1}.`)));
+  assert.equal(report.chapters[6].rules.length, 3);
+  report.chapters[6].rules.forEach((rule, i) => assert.ok(rule.title.startsWith(`${i+1}.`)));
 });
 
 test('Từ điển 14 chính tinh: vai A/B khác câu ở Mệnh, Phu Thê, Tài Bạch, Điền Trạch, Tử Tức', () => {
@@ -160,6 +217,7 @@ test('Hai người cùng ngày giờ sinh, cùng sao và cùng tên vẫn không
 
 test('Nhịp năm dùng đủ dữ liệu tháng thực, tháng thuận và tháng cần chậm lại không trùng nhau', () => {
   const annual = report.chapters.find(chapter => chapter.id === 'year')!;
+  assert.ok(annual.id === 'year');
   const good = annual.compatible.flatMap(point => point.months ?? []);
   const careful = annual.frictions.flatMap(point => point.months ?? []);
   assert.equal(good.length, 2); assert.equal(careful.length, 2);
@@ -211,9 +269,87 @@ test('UI mặc định đủ 6 cặp cung, 6 chỉ số, 7 chương và 8 Tứ H
   assert.equal((comparison.match(/role="tab"/g) ?? []).length, 3);
   assert.equal((reading.match(/data-couple-chapter=/g) ?? []).length, 7);
   assert.equal((reading.match(/data-cross-mutagen=/g) ?? []).length, 8);
-  assert.equal((reading.match(/data-chapter-block=\"compatible\"/g) ?? []).length, 7);
-  assert.equal((reading.match(/data-chapter-block=\"frictions\"/g) ?? []).length, 7);
-  assert.equal((reading.match(/data-chapter-opening/g) ?? []).length, 7);
-  assert.equal((reading.match(/data-chapter-reconciliation/g) ?? []).length, 7);
+  assert.equal((reading.match(/data-chapter-block=\"compatible\"/g) ?? []).length, 6);
+  assert.equal((reading.match(/data-chapter-block=\"frictions\"/g) ?? []).length, 6);
+  assert.equal((reading.match(/data-chapter-opening/g) ?? []).length, 6);
+  assert.equal((reading.match(/data-chapter-reconciliation/g) ?? []).length, 6);
   assert.doesNotMatch(summary + comparison + reading, /data-ai|GEMINI|paywall|VIP|api\/interpret/i);
+});
+
+test('Sáu thanh và tiêu đề 01–06 dùng cùng điểm, thang đo và nhãn, kể cả khi đổi năm hoặc đổi cặp', () => {
+  const mapping = [['total', 'foundation'], ['affection'], ['communication'], ['finance'], ['home', 'children'], ['year']];
+  for (const result of [report, generateCoupleReport({ ...input, year: 2027 }),
+    generateCoupleReport({ ...input, personB: { ...input.personB, year: 1998, timeIndex: 0 } })]) {
+    const summary = renderToStaticMarkup(<CoupleSummary report={result} onShare={() => {}} onExport={async () => {}} exporting={false} />);
+    const reading = renderToStaticMarkup(<CoupleReading report={result} />);
+    assert.doesNotMatch(summary + reading, /\/\s*10\b|trên 10\b|48–95/u);
+    assert.equal((summary.match(/aria-valuemax="100"/g) ?? []).length, 6);
+    assert.ok(summary.includes(`Tương hợp bản mệnh: ${result.baseCompatibilityScore} trên 100`));
+    assert.ok(summary.includes(`Nhịp vận năm ${result.input.year}: `));
+    assert.ok(summary.includes(`>${result.yearlyFortuneScore}/100</strong>`));
+    assert.ok(summary.includes(result.yearlyFortuneLabel));
+    assert.ok(!summary.includes('data-couple-aspect="year"'));
+    assert.equal(result.aspects.reduce((sum, x) => sum + x.weight, 0), 100);
+    assert.equal(result.baseCompatibilityScore, Math.round(result.aspects.reduce((sum, x) => sum + x.score * x.weight, 0) / 100));
+    for (const aspect of result.aspects) {
+      const bar = summary.split(`data-couple-aspect="${aspect.id}"`)[1].split('data-couple-aspect=')[0];
+      assert.ok(Number.isInteger(aspect.score) && aspect.score >= 0 && aspect.score <= 100);
+      assert.ok(bar.includes(`aria-valuenow="${aspect.score}"`) && bar.includes(`width:${aspect.score}%`));
+      assert.ok(bar.replace(/<[^>]*>/g, '').includes(`${aspect.score}/100`));
+      assert.ok(bar.includes(coupleScoreLabel(aspect.score).replace('&', '&amp;')));
+    }
+    for (const [i, ids] of mapping.entries()) {
+      const chapter = result.chapters[i];
+      assert.ok(chapter.id !== 'advice');
+      assert.deepEqual(chapter.scores.map(item => item.id), ids);
+      const header = reading.split(`data-couple-chapter="${chapter.id}"`)[1].split('</header>')[0];
+      for (const id of ids) {
+        const aspect = result.aspects.find(item => item.id === id);
+        const score = id === 'total' ? result.baseCompatibilityScore : id === 'year' ? result.yearlyFortuneScore : aspect!.score;
+        const titles: Record<string, string> = { total: 'Tương hợp bản mệnh', foundation: 'Nền tảng', home: 'Gia đạo',
+          children: 'Con cái', year: `Nhịp vận năm ${result.input.year}` };
+        const title = titles[id] ?? aspect!.label;
+        const level = id === 'year' ? yearlyFortuneLabel(score) : coupleScoreLabel(score);
+        const badge = header.split(`data-chapter-score="${id}"`)[1].split('</div>')[0];
+        assert.ok(badge.includes(`${title.replace('&', '&amp;')}: ${score}/100`));
+        assert.ok(badge.includes(level.replace('&', '&amp;')));
+      }
+    }
+    assertFreshProse(result);
+  }
+});
+
+test('Đúng chủ đề cả hai chiều, lời khuyên theo từng tháng và ba nguyên tắc riêng cho cặp mẫu', () => {
+  const chapter = report.chapters[2];
+  assert.ok(chapter.id === 'cross');
+  assert.match(chapter.compatible[0].text, /Minh Khôi.*khoản chi.*Ngọc Anh.*ngày kỷ niệm/);
+  assert.match(chapter.compatible[1].text, /chỗ gửi trẻ.*chuyện gia đình/);
+  assert.match(chapter.frictions[0].text, /lịch hẹn.*tiến thêm/);
+  assert.match(chapter.frictions[1].text, /đi xa.*câu đùa/);
+  const annual = report.chapters[5];
+  assert.ok(annual.id === 'year');
+  assert.match(annual.frictions[0].text, /Tháng 2 âm, Minh Khôi.*mệt.*tháng 8 âm, Minh Khôi.*cha mẹ/);
+  assert.match(annual.reconciliation, /tháng 4 âm.*tháng 9 âm/);
+});
+
+test('Giữ nguyên hai lá số, đổi mức điểm làm nổi bật thử thách dưới 60 hoặc lợi thế từ 75', () => {
+  const openings = (score: number) => {
+    const pick = (id: CoupleAspect['id']): CoupleAspect => ({ ...report.aspects.find(item => item.id === id)!, score, level: coupleScoreLabel(score) });
+    const { chapters } = buildCoupleNarrative({ ...report, scores: {
+      foundation: pick('foundation'), total: { id: 'total', label: 'Tương hợp bản mệnh', score, level: coupleScoreLabel(score) },
+      affection: pick('affection'), communication: pick('communication'), finance: pick('finance'),
+      home: pick('home'), children: pick('children'), year: { id: 'year', label: 'Nhịp vận năm 2026', score, level: yearlyFortuneLabel(score) },
+    } });
+    return chapters.flatMap(c => c.id === 'advice' ? [] : [c.opening]);
+  };
+  const difficult = openings(59), middle = openings(60), upper = openings(74), strong = openings(75);
+  assert.deepEqual(middle, upper);
+  const pressures = [/Trở ngại/, /Lúc giận/, /cãi nhau/, /cãi nhau/, /Ở chung.*điểm khó nhất/, /căng thẳng/];
+  const advantages = [/Lợi thế/, /Điểm mạnh/, /đặc biệt hợp/, /Lợi thế/, /thế mạnh.*lợi thế/, /Điểm thuận/];
+  for (let i = 0; i < 6; i++) {
+    assert.notEqual(difficult[i], middle[i]);
+    assert.notEqual(strong[i], upper[i]);
+    assert.match(difficult[i], pressures[i]);
+    assert.match(strong[i], advantages[i]);
+  }
 });

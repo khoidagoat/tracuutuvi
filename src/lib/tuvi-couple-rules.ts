@@ -21,8 +21,16 @@ const CONTROLS: Record<FiveElement, FiveElement> = { Kim: 'Mộc', Mộc: 'Thổ
 export const clampScore = (n: number) => Math.max(0, Math.min(100, n));
 export const mean = (numbers: number[]) => numbers.length ? numbers.reduce((a, b) => a + b, 0) / numbers.length : 50;
 
-export const normalizeCoupleScore = (weighted: number) => Math.max(48, Math.min(95, Math.round(weighted)));
-export const coupleScoreLabel = (score: number) => score >= 82 ? 'Rất hòa hợp' : score >= 70 ? 'Khá hòa hợp' : score >= 58 ? 'Bù trừ & Cần thấu hiểu' : 'Nhiều thử thách cần nỗ lực';
+export const COUPLE_WEIGHTS = {
+  foundation: 15, affection: 25, communication: 25, finance: 15, home: 12, children: 8,
+} as const;
+
+export const coupleScoreLabel = (score: number) => score >= 80 ? 'Rất hòa hợp'
+  : score >= 65 ? 'Khá hòa hợp'
+  : score >= 50 ? 'Bù trừ & Cần thấu hiểu' : 'Nhiều thử thách';
+
+export const yearlyFortuneLabel = (score: number) => score >= 75 ? 'Thuận lợi tiến xa'
+  : score >= 60 ? 'Ổn định' : 'Cần kiên nhẫn giữ hòa khí';
 
 export function compareElements(a: FiveElement, b: FiveElement) {
   if (a === b) return { label: 'Tỷ hòa', score: 78, direction: 'cùng hành', text: 'Hai người dễ nhận ra điều khiến nhau yên tâm, nhưng vẫn cần dành chỗ cho sở thích và cách lựa chọn riêng.' };

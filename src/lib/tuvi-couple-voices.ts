@@ -10,15 +10,15 @@ export const MAJOR_BEHAVIORS: Record<string, Record<BehaviorContext, BehaviorVoi
     self: v('thường chủ động thu xếp chuyện chung và muốn giữ lời đã hứa', 'dễ tạo cảm giác chững chạc, có thể cùng gánh một quyết định khó', 'dễ chốt phương án trước khi nghe hết ý kiến khác', 'có thể thấy tự ái nếu góp ý được nói ngay trước mặt mọi người'),
     partner: v('yên tâm khi người thương có trách nhiệm với lời hẹn', 'muốn được trân trọng và có vị trí rõ ràng trong kế hoạch dài hạn', 'dễ biến mong muốn được tôn trọng thành đòi hỏi phải được nghe theo', 'khó mở lòng nếu cảm thấy tình cảm bị đem so sánh với người khác'),
     money: v('sẵn sàng đứng ra lập kế hoạch cho khoản chi lớn', 'coi trọng việc dành tiền cho mục tiêu có ích lâu dài', 'dễ mặc định người thu xếp tiền cũng là người được quyết định', 'có lúc chi nhiều để giữ hình ảnh dù ngân sách đang cần tiết chế'),
-    home: v('muốn tạo một mái nhà chỉn chu để người thân an tâm', 'thích cùng xây nếp nhà có trách nhiệm và sự tôn trọng', 'có thể áp nếp sinh hoạt của mình thành luật chung', 'dễ khó chịu khi chuyện riêng của gia đình bị góp ý công khai'),
-    children: v('nghiêng về việc đặt giới hạn rõ để trẻ biết điều gì nên làm', 'muốn đồng hành với trẻ qua những cam kết và việc làm gương', 'dễ yêu cầu trẻ làm đúng ngay mà chưa nghe lý do', 'có thể đặt kỳ vọng cao rồi vô tình khiến trẻ sợ mắc lỗi'),
+    home: v('thích thu xếp nhà cửa gọn gàng để lúc có khách cả nhà không phải cuống lên', 'thích cùng xây nếp nhà có trách nhiệm và sự tôn trọng', 'có thể áp nếp sinh hoạt của mình thành luật chung', 'dễ khó chịu khi chuyện riêng của gia đình bị góp ý công khai'),
+    children: v('nghiêng về việc đặt giới hạn rõ để trẻ biết điều gì nên làm', 'muốn làm gương cho trẻ, chẳng hạn cất điện thoại khi cả nhà ăn cơm', 'dễ yêu cầu trẻ làm đúng ngay mà chưa nghe lý do', 'có thể đặt kỳ vọng cao rồi vô tình khiến trẻ sợ mắc lỗi'),
   },
   'Thiên Phủ': {
     self: v('hay chăm lo những việc nhỏ để mối quan hệ có cảm giác ổn định', 'thường bày tỏ sự quan tâm bằng việc nhớ lịch và giữ nếp sinh hoạt', 'dễ chần chừ khi kế hoạch quen thuộc phải đổi đột ngột', 'có thể giữ cách cũ quá lâu vì ngại sự bất an của thay đổi'),
     partner: v('cần một người sống đáng tin và biết vun vén', 'thấy gần gũi với người không hứa nhiều nhưng luôn có mặt', 'dễ sốt ruột nếu người thương tiêu tiền hoặc thay lịch bất chợt', 'có thể coi sự khác biệt trong thói quen là thiếu trách nhiệm'),
     money: v('thích để dành một khoản dự phòng trước khi mua sắm', 'khá chú ý việc cân đối thu nhập với các khoản đều đặn', 'dễ siết chi tiêu đến mức việc vui chung cũng bị trì hoãn', 'có thể cảm thấy bất an khi chưa biết từng khoản tiền đi đâu'),
     home: v('coi trọng một chỗ ở yên ổn và đủ tiện nghi', 'thích vun đắp tổ ấm từ bữa ăn, đồ dùng và những nếp nhỏ', 'dễ muốn mọi món đồ phải ở đúng vị trí quen thuộc', 'có thể ngại chuyển nhà dù điều kiện mới phù hợp hơn'),
-    children: v('muốn chuẩn bị điều kiện chăm sóc trước khi bàn chuyện có con', 'nghiêng về việc giữ giờ ăn, giờ ngủ ổn định cho trẻ', 'dễ bao bọc quá kỹ vì muốn tránh mọi rủi ro', 'có thể thiếu linh hoạt khi trẻ phát triển khác kế hoạch đã chuẩn bị'),
+    children: v('thường tính trước ai có thể trông trẻ khi cả hai cùng bận', 'nghiêng về việc giữ giờ ăn, giờ ngủ ổn định cho trẻ', 'dễ bao bọc quá kỹ vì muốn tránh mọi rủi ro', 'có thể thiếu linh hoạt khi trẻ phát triển khác kế hoạch đã chuẩn bị'),
   },
   'Vũ Khúc': {
     self: v('thường làm điều thiết thực thay cho lời ngọt ngào', 'dễ nhận phần việc khó và âm thầm làm đến nơi đến chốn', 'có thể nói quá ngắn khiến sự quan tâm nghe thành lạnh lùng', 'dễ mang cách giải quyết công việc vào lúc người thương chỉ cần được an ủi'),
@@ -51,13 +51,13 @@ export const MAJOR_BEHAVIORS: Record<string, Record<BehaviorContext, BehaviorVoi
   'Thiên Cơ': {
     self: v('hay nghĩ ra cách tháo gỡ để cả hai đỡ vất vả', 'thích cùng trao đổi nhiều phương án trước khi quyết định', 'dễ nghĩ quá nhiều rồi đổi ý khi người thương đã chuẩn bị xong', 'có thể hỏi thêm mãi khiến một việc đơn giản trở thành căng thẳng'),
     partner: v('thấy gắn bó với người chịu trò chuyện và linh hoạt cùng mình', 'cần một người có thể nghe hết các băn khoăn trước khi chốt việc', 'dễ kiểm tra quá nhiều khả năng vì sợ lựa chọn sai', 'có thể cần sự chắc chắn mà người thương chưa kịp đưa ra'),
-    money: v('giỏi tìm cách tiết kiệm công sức hoặc sắp xếp lại nguồn thu', 'thường muốn so sánh kỹ các lựa chọn trước một khoản chi', 'dễ chuyển kế hoạch tiền bạc khi thấy một cơ hội mới', 'có thể trì hoãn quá lâu vì chưa tìm được phương án hoàn hảo'),
+    money: v('hay tính xem khoản nào có thể cắt bớt để dành tiền cho việc lớn', 'thường muốn so sánh kỹ các lựa chọn trước một khoản chi', 'dễ muốn dùng tiền đã để dành khi thấy một cơ hội mới', 'dễ cân nhắc lâu đến mức lỡ cả hạn đăng ký'),
     home: v('thích tìm cách tổ chức nhà cửa tiện hơn cho cả hai', 'sẵn lòng điều chỉnh lịch sinh hoạt khi hoàn cảnh thay đổi', 'dễ đề xuất thay đổi liên tục khiến người cùng nhà khó theo kịp', 'có thể lo hết các tình huống trước khi một việc thực sự xảy ra'),
     children: v('thích giải thích và cùng trẻ tìm hiểu vì sao mọi việc diễn ra', 'muốn điều chỉnh cách dạy theo tính cách của từng trẻ', 'dễ đọc nhiều cách nuôi dạy rồi khó thống nhất một hướng', 'có thể sốt ruột khi đã giải thích mà trẻ vẫn cần thử lại nhiều lần'),
   },
   'Thiên Đồng': {
     self: v('dễ tạo không khí gần gũi và biết làm dịu một ngày căng thẳng', 'thích những buổi bên nhau đơn giản, vui vẻ hơn là phô trương', 'hay né một cuộc nói chuyện khó để giữ không khí yên ổn', 'có thể thuận miệng đồng ý rồi chần chừ khi phải thực hiện'),
-    partner: v('mong được yêu bằng sự nhẹ nhàng và cảm giác được ở là chính mình', 'thấy thoải mái với người biết đùa vui mà vẫn quan tâm đúng lúc', 'dễ thấy ngợp nếu liên tục bị yêu cầu phải quyết định ngay', 'có thể nhường ý kiến nhưng sau đó lại không thật sự thoải mái'),
+    partner: v('dễ mở lòng khi được đối xử nhẹ nhàng và không phải giữ ý từng câu', 'thấy thoải mái với người biết đùa vui mà vẫn quan tâm đúng lúc', 'dễ thấy ngợp nếu liên tục bị yêu cầu phải quyết định ngay', 'có thể nhường ý kiến nhưng sau đó lại không thật sự thoải mái'),
     money: v('biết dành một phần tiền cho niềm vui chung vừa sức', 'thích việc kiếm sống không lấy hết thời gian của gia đình', 'dễ chi những món nhỏ theo cảm xúc rồi quên cộng lại', 'có thể ngại nói về nợ hoặc khoản thiếu vì sợ mất vui'),
     home: v('muốn nhà là nơi có thể thư giãn mà không phải giữ ý quá nhiều', 'thích cùng nấu ăn, xem phim hoặc chia sẻ một thú vui nhỏ', 'dễ để việc nhà trôi đi vì nghĩ có thể làm vào lúc khác', 'có thể ngại góp ý nên một thói quen khó chịu cứ kéo dài'),
     children: v('dễ chơi cùng trẻ và tạo cảm giác gần gũi', 'thích khích lệ trẻ qua những trải nghiệm vui và ít áp lực', 'dễ chiều theo ý trẻ để tránh một trận khóc', 'có thể thiếu nhất quán nếu hôm nay cho phép còn hôm sau lại cấm'),
@@ -101,7 +101,7 @@ export const MAJOR_BEHAVIORS: Record<string, Record<BehaviorContext, BehaviorVoi
     self: v('dám thay đổi điều không còn phù hợp và yêu khá mãnh liệt', 'có thể mang lại bước ngoặt khi cả hai đang mắc kẹt trong thói quen', 'dễ muốn bỏ ngay một kế hoạch khi đang thất vọng', 'có thể nói lời quá mạnh trong lúc nóng rồi sau đó mới thấy tiếc'),
     partner: v('cần một người chấp nhận trưởng thành cùng những lần đổi hướng', 'muốn có khoảng thử cách sống mới mà vẫn được tin tưởng', 'dễ cảm thấy bị bó buộc khi mọi chuyện phải theo một nếp cố định', 'có thể thay kỳ vọng quá nhanh khiến người thương không kịp thích nghi'),
     money: v('sẵn lòng bỏ cách làm cũ để tìm nguồn thu phù hợp hơn', 'có thể nhìn thấy cơ hội khi hoàn cảnh buộc phải sắp xếp lại', 'dễ bỏ phương án an toàn trước khi có khoản dự phòng', 'có thể chốt một thay đổi công việc lớn mà chưa tính tác động tới gia đình'),
-    home: v('thích cải thiện những nếp sinh hoạt đang làm cả hai mệt', 'sẵn lòng thử cách chia việc hoặc chỗ ở mới nếu hợp hơn', 'dễ thay đổi đồ đạc và kế hoạch nhà cửa mà chưa hỏi ý kiến', 'có thể xem việc người thương muốn giữ nếp cũ là cản trở mình'),
+    home: v('thích cải thiện những nếp sinh hoạt đang làm cả hai mệt', 'sẵn lòng đổi ca nấu ăn, dọn dẹp khi lịch làm của hai người thay đổi', 'dễ thay đổi đồ đạc và kế hoạch nhà cửa mà chưa hỏi ý kiến', 'có thể xem việc người thương muốn giữ nếp cũ là cản trở mình'),
     children: v('muốn trẻ có quyền thử, sai và tìm cách riêng', 'nghiêng về việc thay cách dạy khi cách cũ không còn phù hợp', 'dễ đổi nguyên tắc nuôi dạy khiến trẻ không biết đâu là giới hạn', 'có thể bỏ một thói quen tốt quá sớm vì chưa thấy hiệu quả ngay'),
   },
 };
@@ -118,7 +118,7 @@ export const MINOR_BEHAVIORS = [
   { id: 'khoi-viet', names: ['Thiên Khôi', 'Thiên Việt'], good: ['có thể cùng tìm lời khuyên đáng tin khi một việc vượt quá sức', 'dễ nâng đỡ người thương bằng kinh nghiệm và những kết nối có ích'], friction: ['không nên để ý kiến người ngoài thay quyết định của hai người', 'cần tách lời góp ý có ích khỏi áp lực phải sống vừa lòng người khác'] },
   { id: 'co-qua', names: ['Cô Thần', 'Quả Tú'], good: ['biết tôn trọng một khoảng riêng để lấy lại cân bằng', 'có thể tự sắp xếp cảm xúc trước khi quay lại cuộc trò chuyện'], friction: ['dễ rút vào im lặng khiến người thương tưởng mình bị bỏ rơi', 'có thể muốn được hỏi han nhưng lại tỏ ra không cần ai'] },
   { id: 'khong-kiep', names: ['Địa Không', 'Địa Kiếp'], good: ['có thể nhìn ra điều cần bỏ bớt để cuộc sống nhẹ hơn', 'sẵn lòng cùng sắp xếp lại khi một kế hoạch không còn phù hợp'], friction: ['dễ phản ứng cực đoan khi kỳ vọng bị hụt', 'có thể muốn thay đổi mọi thứ ngay lúc đang thất vọng'] },
-  { id: 'kinh-da', names: ['Kình Dương', 'Đà La'], good: ['có sự bền bỉ để cùng xử lý một việc khó', 'không dễ bỏ cuộc khi đã nhận trách nhiệm với gia đình'], friction: ['dễ giữ ý mình đến mức chuyện nhỏ kéo dài thành giằng co', 'có thể nói cứng hoặc trì hoãn nhượng bộ dù đã hiểu ý người thương'] },
+  { id: 'kinh-da', names: ['Kình Dương', 'Đà La'], good: ['có sự bền bỉ để cùng xử lý một việc khó', 'không dễ bỏ cuộc khi đã nhận trách nhiệm với gia đình'], friction: ['dễ giữ ý mình đến mức chuyện nhỏ kéo dài thành giằng co', 'có lúc đã hiểu ý người thương nhưng vẫn ngại xuống nước trước'] },
   { id: 'hoa-linh', names: ['Hỏa Tinh', 'Linh Tinh'], good: ['có thể hành động nhanh khi người thương cần một sự hỗ trợ rõ ràng', 'mang sự nhiệt thành vào những việc đã cùng lựa chọn'], friction: ['dễ cao giọng khi đang mệt hoặc bị thúc ép', 'có thể nói câu làm đau trong vài phút nóng nảy rồi mới muốn giải thích'] },
 ] as const;
 
@@ -137,8 +137,8 @@ export const WORK_BEHAVIORS = {
 } as const;
 
 export const HOUSE_PLAN_BEHAVIORS = {
-  lead: ['thích một kế hoạch chỗ ở có mốc tích lũy và ngân sách rõ ràng', 'coi trọng việc giữ được nền tảng tài chính khi tính chuyện nhà cửa'],
+  lead: ['muốn biết mỗi tháng để dành được bao nhiêu và bao giờ đủ tiền mua nhà', 'coi trọng việc giữ được nền tảng tài chính khi tính chuyện nhà cửa'],
   care: ['muốn việc mua hay thuê nhà giúp cả hai có cuộc sống yên ổn hơn', 'thường để ý sự gần gũi, tiện sinh hoạt và cảm giác an toàn của tổ ấm'],
   think: ['hay cân nhắc giá cả, vị trí và khả năng thay đổi trước khi chốt nơi ở', 'có thể góp phần kiểm tra các lựa chọn để tránh một quyết định vội'],
-  move: ['sẵn lòng xem một chỗ ở mới nếu nơi cũ không còn phù hợp', 'có xu hướng tìm cách cải thiện điều kiện sống thay vì chịu bất tiện mãi'],
+  move: ['sẵn lòng xem một chỗ ở mới nếu nơi cũ không còn phù hợp', 'sẵn sàng đổi chỗ ở sớm nếu việc đi lại quá bất tiện'],
 } as const;

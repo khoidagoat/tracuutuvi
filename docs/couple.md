@@ -21,16 +21,31 @@ Các đường dẫn dùng trailing slash để hoạt động trên static serv
 
 ## Năm tầng và chấm điểm
 
-Điểm mỗi tầng nằm trong 0–100. Điểm tổng là trung bình theo trọng số, làm tròn
-và chặn trong 48–95; không cộng điểm theo tên hay lấy số ngẫu nhiên.
+Năm tầng đối chiếu cung cấp căn cứ cho lời luận. Chỉ sáu chỉ số dưới đây
+được dùng để tính tổng. Mỗi chỉ số làm tròn thành số nguyên trên thang 100
+rồi dùng trực tiếp cho thanh điểm, tiêu đề chương và phép nhân trọng số.
+Trọng số nằm trong `COUPLE_WEIGHTS` ở `tuvi-couple-rules.ts`.
 
-| Tầng | Trọng số | Căn cứ |
-| --- | ---: | --- |
-| Tiên Thiên | 20% | Nạp Âm, Cục, Thiên Can, Địa Chi năm sinh âm lịch |
-| Cung vị | 20% | Hai Mệnh, hai chiều Mệnh–Phu Thê, hai Thân, hai Phúc Đức |
-| Chính tinh và gu bạn đời | 25% | Nhóm khí chất, độ sáng, hình mẫu Phu Thê, sao hỗ trợ/áp lực trực thủ |
-| Tứ Hóa chéo | 20% | Bốn sao từ Can A tìm ở B và ngược lại, đủ tám tương tác |
-| Gia đạo và năm xem | 15% | Tài Bạch, Điền Trạch, Tử Tức, Phúc Đức, nhịp năm của cả hai |
+| Chỉ số | Trọng số | Chương | Căn cứ |
+| --- | ---: | ---: | --- |
+| Nền tảng & Duyên nợ | 15% | 01 | Nạp Âm, Cục, Can Chi năm sinh và vị trí cung |
+| Tình cảm & Rung động | 25% | 02 | Hai chiều Mệnh – Phu Thê, Mệnh – Mệnh cùng các sao tình duyên |
+| Giao tiếp & Thấu hiểu | 25% | 03 | Trung bình tám tác động của Tứ Hóa chéo |
+| Tài chính & Sự nghiệp | 15% | 04 | Tài Bạch và Quan Lộc |
+| Gia đạo & Nhà cửa | 12% | 05 | Điền Trạch và Phúc Đức |
+| Duyên con cái | 8% | 05 | Tử Tức và sao gốc tại cung này, bao gồm Hồng Loan, Thiên Hỷ, Đào Hoa |
+
+`calculateBaseCompatibility` tính `baseCompatibilityScore` từ sáu điểm cố định.
+Nửa đầu điểm Nền tảng là trung bình của Nạp Âm, Cục, Can và Chi. Nửa sau
+là trung bình năm cặp vị trí Mệnh – Mệnh, hai chiều Mệnh – Phu Thê, Thân – Thân
+và Phúc Đức – Phúc Đức. Phần này chỉ so địa chi của Phúc Đức. Trong sáu chỉ
+số, chỉ Gia đạo & Nhà cửa dùng điểm sao của Phúc Đức.
+
+Vòng tròn tổng và Chương 01 dùng cùng kết quả làm tròn của tổng các tích
+điểm × trọng số chia cho 100. Chương 05 giữ riêng hai chỉ số. Cả trang dùng
+chung nhãn Rất hòa hợp từ 80, Khá hòa hợp từ 65, Bù trừ & Cần thấu hiểu từ 50
+và Nhiều thử thách dưới 50. Lời mở đầu nêu khó khăn chính khi điểm dưới 60
+và lợi thế cụ thể từ 75. Điểm con cái chỉ phản ánh góc nhìn về cách chăm trẻ.
 
 Nạp Âm tương sinh được xét có hướng nhưng điểm đối chiếu không thiên vị A/B.
 Lục hợp và Nhị hợp là hai tên của cùng sáu cặp Chi, không cộng hai lần. Nếu một
@@ -38,8 +53,11 @@ cặp có cả hợp và hình/xung, giữ các nhãn làm căn cứ nhưng lấ
 điểm quan hệ Chi, không cộng nhiều hình phạt cho cùng một cặp. Tự hình được ghi
 rõ là một quy ước truyền thống, không dùng để kết luận tính cách hay số phận.
 
-Vô Chính Diệu dùng chính tinh cung xung chiếu và luôn ghi rõ việc mượn sao.
-Mức khớp trực tiếp giảm một nửa khi một trong hai bộ sao là bộ mượn. Độ sáng,
+Khi so Mệnh và Phu Thê, cung Vô Chính Diệu mượn chính tinh cung xung chiếu.
+Riêng các điểm tài chính, gia đạo và con cái lấy sao tại chính cung của hai người,
+dùng nền 55 nếu không có chính tinh. Nhờ vậy Tài Bạch không lấy lại điểm sao
+của Phúc Đức, và Tử Tức không cộng sao của Điền Trạch.
+Phần điểm thưởng do trùng chính tinh ở Mệnh và Phu Thê giảm một nửa khi có bộ sao mượn. Độ sáng,
 cát tinh, sát tinh và Tuần/Triệt điều chỉnh nền cung, không chuyển sao lưu vào
 đánh giá tính cách gốc.
 
@@ -49,16 +67,19 @@ Văn Xương, Văn Khúc, Tả Phù, Hữu Bật. Vị trí nhận luôn lấy t
 lá số người nhận, không nhầm với sao `L.` hoặc với cung có Hóa cùng loại sẵn có.
 Không sửa Tứ Hóa bản mệnh của một trong hai lá số khi tính phép đối chiếu.
 
-Các dấu hiệu năm được xác định trên trục Mệnh–Phu Thê–Tử Tức và Tam Phương
-Tứ Chính. Sao lưu trực thủ có trọng số đầy đủ, hội chiếu tính nửa; một sao tại
-một cung chỉ ghi một lần, ưu tiên trực thủ. Hồng Loan/Thiên Hỷ/Đào Hoa gốc
-được hiển thị như nền, không giả thành sao lưu của năm xem. Đại vận hiện tại
-và Tiểu Hạn bổ sung bối cảnh; đổi năm chỉ ảnh hưởng tầng năm và các chỉ số liên quan.
+## Nhịp vận năm xem
 
-Sáu chỉ số /10 có căn cứ riêng và được mô tả qua thuộc tính tiếp cận của từng
-thanh điểm. Không suy ra số con, giới tính con hoặc khả năng sinh sản từ Tử Tức.
-Các nhãn điểm tổng: 82–95 Rất hòa hợp; 70–81 Khá hòa hợp; 58–69 Bù trừ & Cần
-thấu hiểu; 48–57 Nhiều thử thách cần nỗ lực.
+`yearlyFortuneScore` chỉ xuất hiện trong huy hiệu năm và Chương 06. Mỗi người
+lấy trung bình điểm hai cung Lưu Niên và Tiểu Hạn, cộng điều chỉnh theo sao lưu
+trên trục Mệnh – Phu Thê – Tử Tức và các cung hội chiếu. Một sao thuận cộng 7,
+một sao cần lưu ý trừ 6. Hội chiếu tính nửa, mỗi sao chỉ tính một lần, ưu tiên
+trực thủ. Giới hạn từng người trong 0–100, sau đó làm tròn trung bình của cả hai.
+Đại vận không tham gia phép tính này. Các gợi ý theo tháng dùng dữ liệu vận tháng
+riêng của từng người.
+
+Từ 75 là **Thuận lợi tiến xa**, 60–74 là **Ổn định**, dưới 60 là **Cần kiên nhẫn
+giữ hòa khí**. Điểm năm không tham gia tổng bản mệnh, phần tóm tắt, các chương
+01–05 hay ba nguyên tắc ở Chương 07.
 
 ## URL và dữ liệu cá nhân
 
@@ -82,10 +103,10 @@ Người nhận link sẽ thấy thông tin sinh của cả hai được ghi tro
 
 ### Nội dung dễ đọc và chống lặp
 
-`tuvi-couple-narrative.ts` sinh bảy chương với cùng bốn trường nội dung:
+`tuvi-couple-narrative.ts` sinh sáu chương đầu với bốn trường nội dung
 `opening`, `compatible`, `frictions`, `reconciliation`. Mỗi điểm hợp/lệch pha có
-tiêu đề, tình huống cụ thể và căn cứ riêng. Chương bảy dùng ba điểm hợp để trình
-bày ba nguyên tắc thực hành cho cặp đôi. Căn cứ sao, cung và công thức được đặt
+tiêu đề, tình huống cụ thể và căn cứ riêng. Chương bảy chỉ hiển thị ba nguyên tắc
+thực hành riêng cho hai người trong trường `rules`. Căn cứ sao, cung và công thức được đặt
 trong phần mở rộng; không chèn thuật ngữ chấm điểm vào lời tư vấn chính.
 
 `tuvi-couple-voices.ts` có câu viết riêng cho vai A/B, 14 chính tinh và năm ngữ
@@ -103,7 +124,9 @@ Không suy ra sự kiện cưới hỏi, sinh con hoặc thành công đầu tư
 
 Kiểm thử so câu sau khi bỏ tên riêng để bắt cách lặp chỉ thay tên, kiểm tra
 14 sao ở từng ngữ cảnh, và dùng cả cặp cùng ngày giờ sinh/cùng tên. Cặp mẫu
-Minh Khôi – Ngọc Anh năm 2026 vẫn giữ điểm tổng 65 như trước khi viết lại.
+Minh Khôi – Ngọc Anh có sáu điểm 67, 60, 64, 64, 61, 69 ở cả 2026 và 2027.
+Trung bình có trọng số là 63,49 nên vòng tròn và Chương 01 cùng hiện 63/100.
+Nhịp vận năm lần lượt là 61/100 và 46/100.
 
 ```sh
 npm test
