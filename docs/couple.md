@@ -169,3 +169,10 @@ npm run build
 Thìn, tám vị trí Tứ Hóa cụ thể, bảng đủ 10 Can so với engine cá nhân, mốc năm âm
 trước Tết, quy tắc Can/Chi, đối xứng khi đảo A/B, bất biến theo tên, thay đổi năm,
 URL/tháng nhuận/dữ liệu sai và cấu trúc đủ sáu cặp cung, sáu chỉ số, bảy chương.
+
+Phần diễn giải chi tiết bổ sung động cơ phía sau tính cách, hệ quả khi hai nhu cầu
+khác nhau và khả năng bổ trợ. `tuvi-couple-depth.ts` chứa các lý do theo năm khía
+cạnh và nhóm chính tinh. Mỗi chiều Tứ Hóa có phần giải thích riêng, hiển thị thành
+đoạn để dễ đọc. Chương gia đạo bàn thêm mối liên hệ với gia đình và quyền tự chủ.
+Ba nguyên tắc cuối giải thích vì sao lời khuyên ấy phù hợp với cặp đang xem.
+Các phần mở đầu và gợi ý dung hòa vẫn ngắn để người đọc dễ nắm ý chính.

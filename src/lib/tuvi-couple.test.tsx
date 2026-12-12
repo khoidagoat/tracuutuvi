@@ -397,10 +397,10 @@ test('Đủ bốn Hóa ở 12 cung theo hai chiều, có người tác động v
 test('Gợi ý dung hòa theo đúng hai cung nhận Kỵ, giữ tháng âm từ dữ liệu thực', () => {
   const chapter = report.chapters[2];
   assert.ok(chapter.id === 'cross');
-  assert.match(chapter.compatible[0].text, /Minh Khôi.*Ngọc Anh.*tiền.*Ngọc Anh.*Minh Khôi.*dịu dàng/);
-  assert.match(chapter.compatible[1].text, /tự lập.*gia đình/);
-  assert.match(chapter.frictions[0].text, /định hướng.*cam kết/);
-  assert.match(chapter.frictions[1].text, /quan hệ riêng.*đánh giá/);
+  assert.match(chapter.compatible[0].text, /Minh Khôi[\s\S]*Ngọc Anh[\s\S]*tiền[\s\S]*Ngọc Anh[\s\S]*Minh Khôi[\s\S]*dịu dàng/);
+  assert.match(chapter.compatible[1].text, /tự lập[\s\S]*gia đình/);
+  assert.match(chapter.frictions[0].text, /định hướng[\s\S]*cam kết/);
+  assert.match(chapter.frictions[1].text, /quan hệ riêng[\s\S]*đánh giá/);
   for (const t of report.crossTransformations.filter(x => x.mutagen === 'Kỵ')) {
     assert.ok(chapter.reconciliation.includes(influenceFor(t.palaceName).advice));
   }

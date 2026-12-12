@@ -12,7 +12,7 @@ function InsightBlock({ points, kind }: { points: CoupleNarrativePoint[]; kind: 
   return <div className={`couple-insight-block couple-insight-${kind}`} data-chapter-block={kind}>
     <h4><Icon className="h-4 w-4 shrink-0" aria-hidden="true" />{positive ? 'Hợp nhau ở điểm nào' : 'Khắc & Dễ lệch pha ở điểm nào'}</h4>
     <ul>{points.map(point => <li key={point.id} data-narrative-point={point.id}>
-      <h5>{point.title}</h5><p>{point.text}</p>
+      <h5>{point.title}</h5>{point.text.split(/\n\n+/).map((paragraph, index) => <p key={index} className={index ? "mt-3" : undefined}>{paragraph}</p>)}
     </li>)}</ul>
   </div>;
 }
@@ -56,7 +56,7 @@ export default function CoupleReading({ report }: { report: CoupleReport }) {
           <div className="couple-chapter-body">
             {chapter.id === 'advice' ? <div className="couple-insight-block couple-insight-compatible">
               <ul>{chapter.rules.map(rule => <li key={rule.id} data-narrative-point={rule.id}>
-                <h5>{rule.title}</h5><p>{rule.text}</p>
+                <h5>{rule.title}</h5>{rule.text.split(/\n\n+/).map((paragraph, index) => <p key={index} className={index ? "mt-3" : undefined}>{paragraph}</p>)}
               </li>)}</ul>
             </div> : <>
             <p className="couple-chapter-opening" data-chapter-opening>{chapter.opening}</p>

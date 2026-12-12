@@ -1,3 +1,4 @@
+import { RELATIONSHIP_MOTIVES, CROSS_MEANINGS } from './tuvi-couple-depth';
 import { getSurroundedIndices } from './tuviEngine';
 import { describeStar, natalStars } from './tuvi-interpreter';
 import { getFortuneDetails } from './tuvi-fortune';
@@ -38,7 +39,7 @@ export function coupleBehavior(chart: TuViChartData, role: CoupleRole, context: 
   const support = family ? voice(family.good, role) : second ? voice(MAJOR_BEHAVIORS[second.name][context].good, role) : '';
   const evidence = `${name} · ${CONTEXT_PALACE[context]} tại ${palace.canChi}: ${borrowed ? `Vô Chính Diệu; tham khảo sao cung ${opposite.name} tại ${opposite.earthlyBranch}: ` : ''}${stars.map(describeStar).join(', ') || 'chưa có chính tinh'}${palace.tuanTrietBadges.length ? `; ${palace.tuanTrietBadges.join('/')}` : ''}.`;
   return {
-    name, role, palace, stars, primary: primary?.name, borrowed, evidence,
+    name, role, context, palace, stars, primary: primary?.name, borrowed, evidence,
     group: STAR_PROFILES[primary?.name ?? '']?.group ?? 'think',
     good: `${name} ${named(voice(authored.good, role))}`,
     friction: `${name} ${named(voice(authored.friction, role))}`,
@@ -70,8 +71,23 @@ const point = (id: string, title: string, text: string, evidence: string[] = [],
   ({ id, title, text, evidence, ...(months ? { months } : {}) });
 
 type Person = ReturnType<typeof coupleBehavior>;
-const pair = (id: string, title: string, x: Person, y: Person, tone: 'good' | 'friction') =>
-  point(id, title, `${x[tone]}. ${y[tone]}.`, [x.evidence, y.evidence]);
+const sharedConsequences: Record<BehaviorContext, { good: string; friction: string }> = {
+  self: { good: 'Cách nhìn gần nhau giúp nhanh nhận ra thiện ý, nhưng mỗi người vẫn có mức độ tự chủ riêng.', friction: 'Cùng bảo vệ lòng tự trọng có thể khiến cả hai chờ đối phương xuống nước trước.' },
+  partner: { good: 'Nhu cầu tình cảm gần nhau giúp dễ đón nhận sự quan tâm, miễn là không mặc nhiên cho rằng người kia luôn hiểu mình.', friction: 'Cùng mong được trấn an có thể khiến hai người đều đợi được chăm sóc trong lúc chưa ai nói rõ điều đang thiếu.' },
+  money: { good: 'Đồng điệu về giá trị của tiền giúp dễ thống nhất ưu tiên, dù khả năng đóng góp của mỗi người có thể khác.', friction: 'Nếu cùng dè dặt hoặc cùng muốn tự quyết về tiền, bất đồng dễ kéo dài vì không ai muốn nới giới hạn trước.' },
+  home: { good: 'Quan niệm gần nhau về tổ ấm giúp giảm va chạm khi bàn tới nơi ở và trách nhiệm gia đình.', friction: 'Cùng cần được tôn trọng nếp sống riêng có thể khiến một điều chỉnh nhỏ cũng bị hiểu thành phải nhường hết cho người kia.' },
+  children: { good: 'Sự đồng thuận về giá trị giáo dục giúp người lớn nhất quán hơn, đồng thời vẫn cần linh hoạt theo nhu cầu của trẻ.', friction: 'Khi có chung một nỗi lo về trẻ, cả hai dễ củng cố sự lo lắng của nhau thay vì nhìn lại kỳ vọng ban đầu.' },
+};
+
+function pair(id: string, title: string, x: Person, y: Person, tone: 'good' | 'friction') {
+  const motiveA = RELATIONSHIP_MOTIVES[x.context][x.group][tone];
+  const motiveB = RELATIONSHIP_MOTIVES[y.context][y.group][tone];
+  const reason = x.group === y.group
+    ? `Ở khía cạnh này, ${x.name} và ${y.name} có một điểm gần nhau, đó là ${motiveA}. ${tone === 'good'
+      ? sharedConsequences[x.context].good : sharedConsequences[x.context].friction}`
+    : `Với ${x.name}, ${motiveA}. Ở ${y.name}, ${motiveB}.`;
+  return point(id, title, `${x[tone]}. ${y[tone]}.\n\n${reason}`, [x.evidence, y.evidence]);
+}
 
 function rated(score: CoupleScore, challenge: string, mixed: string, advantage: string) {
   return score.score < 60 ? challenge : score.score >= 75 ? advantage : mixed;
@@ -126,19 +142,19 @@ function yearChapter({ chartA, chartB, yearRhythms, scores }: NarrativeInput): C
       `Điểm thuận của ${both} trong năm ${year} là dễ tìm được tiếng nói chung về tương lai. Đây là dịp để cả hai hiểu rõ hơn mình muốn gắn bó đến đâu.`),
     compatible: [
       point('months-easier', 'Lúc dễ tìm được đồng thuận', plan
-        ? `Tháng ${start} và tháng ${backup} âm lịch thuận để ${both} bàn sâu hơn về những dự định mà cả hai đều mong muốn.`
-        : `Tháng ${start} và tháng ${backup} âm lịch có phần thuận hơn để ${both} chia sẻ mong muốn, kể cả khi chưa sẵn sàng quyết định.`,
+        ? `Tháng ${start} và tháng ${backup} âm lịch thuận để ${both} bàn sâu hơn về những dự định mà cả hai đều mong muốn. Điểm thuận ở đây là dễ nghe hết quan điểm của nhau và cân nhắc sự sẵn sàng của cả hai trước khi đi tới quyết định.`
+        : `Tháng ${start} và tháng ${backup} âm lịch có phần thuận hơn để ${both} chia sẻ mong muốn, kể cả khi chưa sẵn sàng quyết định. Những khoảng thuận hơn có thể dùng để hiểu rõ mong đợi của nhau, không cần biến sự đồng lòng nhất thời thành một lời hứa vượt quá khả năng hiện tại.`,
       easier.map(m => m.evidence), [start, backup]),
       point('year-support', 'Điều có thể làm cùng nhau', yearRhythms.some(r => r.signals.some(s => s.tone === 'positive' && s.palace === 'Phu Thê'))
-        ? `${both} dễ gần nhau hơn khi nói về ý nghĩa của sự cam kết và những điều mỗi người trân trọng trong tình cảm.`
-        : `${both} có thể nâng đỡ nhau bằng cách cùng nhìn lại điều gì đáng theo đuổi và điều gì đang khiến mỗi người quá sức.`),
+        ? `${both} dễ gần nhau hơn khi nói về ý nghĩa của sự cam kết và những điều mỗi người trân trọng trong tình cảm. Sự gần gũi này có thể giúp hai người nói thật hơn về mức độ gắn bó mình mong muốn, thay vì chỉ chú ý đến việc người kia có đồng ý tiến xa hay không.`
+        : `${both} có thể nâng đỡ nhau bằng cách cùng nhìn lại điều gì đáng theo đuổi và điều gì đang khiến mỗi người quá sức. Việc nhận ra giới hạn hiện tại giúp tránh đặt thêm áp lực lên một người chỉ vì người còn lại đang có nhiều động lực hơn.`),
     ],
     frictions: [
-      point('months-sensitive', 'Khi cảm xúc cần được để ý', `Tháng ${first.month} âm, ${sensitive(first)}. ${later}`,
+      point('months-sensitive', 'Khi cảm xúc cần được để ý', `Tháng ${first.month} âm, ${sensitive(first)}. ${later}\n\nĐây là những khoảng cần chú ý tới cách đón nhận cảm xúc của nhau. Khi một người đang căng thẳng, sự im lặng hoặc góp ý quá nhanh dễ được hiểu khác với ý định ban đầu, nên việc xác nhận điều đang lo sẽ hữu ích hơn là vội kết luận về tình cảm.`,
         [first.evidence, second.evidence], [first.month, second.month]),
       point('year-pressure', 'Khi mức độ sẵn sàng khác nhau', priority.lower < 60
-        ? `Nếu ${priority.person} cần chậm lại, ${priority.person === a ? b : a} có thể hiểu sự dè dặt ấy là thiếu tin tưởng vào mối quan hệ.`
-        : `Ngay cả khi khá đồng lòng, ${both} vẫn có thể ngại nói ra băn khoăn vì sợ làm người kia mất hứng.`),
+        ? `Nếu ${priority.person} cần chậm lại, ${priority.person === a ? b : a} có thể hiểu sự dè dặt ấy là thiếu tin tưởng vào mối quan hệ. Sự chênh lệch nhịp độ này đáng được nhìn như nhu cầu khác nhau ở thời điểm hiện tại, để người đi chậm không phải gắng hứa chỉ vì sợ làm người kia thất vọng.`
+        : `Ngay cả khi khá đồng lòng, ${both} vẫn có thể ngại nói ra băn khoăn vì sợ làm người kia mất hứng. Càng để những băn khoăn nằm ngoài cuộc trao đổi, hai người càng khó nhận ra lúc nào một người đang đồng ý vì nể thay vì thực sự sẵn sàng.`),
     ],
     reconciliation: `Khi bàn chuyện chung vào tháng ${start} âm hoặc tháng ${backup} âm, ${both} nên nói rõ điều mình đã sẵn sàng và điều còn cần thời gian.`,
     evidence,
@@ -199,7 +215,7 @@ export function buildCoupleNarrative(input: NarrativeInput): { summary: string; 
       `${pull} Sự gắn bó sẽ vững hơn khi cả hai hiểu rõ ${attention}.`,
       `${pull} Lợi thế của hai người là sẵn lòng tìm hiểu điều quan trọng với nhau trước khi tính chuyện lâu dài.`),
     compatible: [
-      point('attraction', 'Điều khiến hai người quý nhau', `${selfA.support || selfA.good}. ${selfB.support || selfB.good}.`, [selfA.evidence, selfB.evidence]),
+      point('attraction', 'Điều khiến hai người quý nhau', `${selfA.support || selfA.good}. ${selfB.support || selfB.good}.\n\n${mutual ? "Sức hút này có thể đến từ cảm giác người kia có điều mình đang tìm kiếm, nên việc mở lòng thường tự nhiên hơn. Sự thân thuộc vẫn cần thời gian để trở thành niềm tin qua cách cả hai cư xử khi bất đồng." : "Sự hấp dẫn có thể đến từ những điều mỗi người ít thể hiện ở bản thân. Muốn đi xa, cả hai cần hiểu cả những nhu cầu kín đáo phía sau nét tính cách khiến mình chú ý."}`, [selfA.evidence, selfB.evidence]),
       point('elements', 'Cách hai người nâng đỡ nhau', element.label === 'Tương sinh'
         ? `Sự ủng hộ của ${source} có thể giúp ${recipient} yên tâm bộc lộ những mong muốn còn ngại nói ra.`
         : element.label === 'Tỷ hòa'
@@ -212,7 +228,7 @@ export function buildCoupleNarrative(input: NarrativeInput): { summary: string; 
         : `${both} có thể hiểu khác nhau về sự gắn bó. Sự gần gũi mà một người thấy vừa đủ đôi khi vẫn khiến người kia băn khoăn.`),
       point('direction', 'Cách đi đến quyết định', aligned
         ? `Khi đã cùng hướng tới một điều, ${both} dễ bỏ qua những giới hạn riêng mà mỗi người vẫn muốn giữ.`
-        : `${both} có thể cùng mong một kết quả nhưng khác nhau về mức độ sẵn lòng thay đổi để đạt được điều đó.`),
+        : `${both} có thể cùng mong một kết quả nhưng khác nhau về mức độ sẵn lòng thay đổi để đạt được điều đó. Một người cần thấy triển vọng mới yên tâm bước tiếp, trong khi người kia cần giữ được những điểm tựa quen thuộc. Khác biệt này dễ thành áp lực nếu sự dè dặt bị hiểu là thiếu tình cảm.`),
     ],
     reconciliation: aligned
       ? `${both} nên nói rõ giới hạn riêng ngay cả khi đã đồng ý về hướng đi chung.`
@@ -238,7 +254,7 @@ export function buildCoupleNarrative(input: NarrativeInput): { summary: string; 
         `${selfA.support ? selfA.good : selfA.name + ' ' + care[selfA.group][0]}. ${selfB.support ? selfB.good : selfB.name + ' ' + care[selfB.group][1]}.`, [selfA.evidence, selfB.evidence]),
     ],
     frictions: [
-      point('love-reaction', 'Phản ứng khi bất đồng', `${left.text}. ${right.text}.`, [selfA.evidence, selfB.evidence]),
+      point('love-reaction', 'Phản ứng khi bất đồng', `${left.text}. ${right.text}.\n\n${selfA.group === selfB.group ? "Khi cả hai phản ứng gần giống nhau, mỗi người dễ nghĩ đối phương phải tự hiểu vì sao mình buồn. Điều thiếu lúc ấy thường là lời giải thích về nhu cầu đang bị bỏ qua." : `Sự khác biệt trong phản ứng có thể khiến ${a} thấy mình đang nói điều cần thiết, còn ${b} lại chú ý nhiều hơn đến giọng điệu khi nghe. Nếu chỉ tiếp tục bảo vệ ý mình, hai người sẽ khó nhận ra cảm giác bị tổn thương ở phía còn lại.`}`, [selfA.evidence, selfB.evidence]),
       pair('love-worry', 'Điều dễ làm tổn thương nhau', loveA, loveB, 'friction'),
     ],
     reconciliation: left.advice === right.advice ? `${both} nên ${left.advice} để cuộc trò chuyện dễ tiếp tục hơn.`
@@ -249,7 +265,11 @@ export function buildCoupleNarrative(input: NarrativeInput): { summary: string; 
   const byType = (type: CrossTransformation['mutagen']) => cross.filter(item => item.mutagen === type);
   const exchange = (type: CrossTransformation['mutagen'], title: string, field: 'contribution' | 'tension') => {
     const directions = byType(type);
-    return point(`cross-${type}`, title, directions.map(item => item[field] + '.').join(' '), directions.map(item => item.evidence));
+    return point(`cross-${type}`, title, directions.map((item, index) => {
+      const host = influenceFor(item.palaceName);
+      const meaning = CROSS_MEANINGS[type][index as 0 | 1];
+      return `${item[field]}. ${meaning}, nhất là trong cách ${item.sourceName} và ${item.targetName} nhìn nhận ${host.topic}.`;
+    }).join('\n\n'), directions.map(item => item.evidence));
   };
   const [worryA, worryB] = byType('Kỵ').map(item => influenceFor(item.palaceName));
   const concern = worryA === worryB ? worryA.topic : `${worryA.topic} và ${worryB.topic}`;
@@ -286,11 +306,11 @@ export function buildCoupleNarrative(input: NarrativeInput): { summary: string; 
       `Lợi thế của ${both} là biết cân nhắc mục tiêu lâu dài khi nói về tiền và công việc. Sự ủng hộ của người này có thể giúp người kia tự tin hơn vào lựa chọn riêng.`),
     compatible: [
       pair('money-values', 'Điều mỗi người coi trọng khi dùng tiền', moneyA, moneyB, 'good'),
-      point('work-support', 'Cách nâng đỡ nhau trong công việc', `${workA.good}. ${workB.good}.`, [workA.evidence, workB.evidence]),
+      point('work-support', 'Cách nâng đỡ nhau trong công việc', `${workA.good}. ${workB.good}.\n\n${scores.finance.score >= 75 ? "Khả năng bổ trợ này rõ nhất khi một người được quyền chọn hướng đi, còn người kia góp thêm góc nhìn và sự động viên. Cùng quan tâm đến tương lai không đòi hỏi hai người phải có cùng tham vọng hoặc cùng cách phát triển." : "Sự hỗ trợ hữu ích hơn khi cả hai hiểu người kia đang cần lời khuyên, sự ghi nhận hay thời gian tự cân nhắc. Khi khả năng tài chính còn hạn chế, kỳ vọng nghề nghiệp cũng cần được đặt vừa sức từng người."}`, [workA.evidence, workB.evidence]),
     ],
     frictions: [
       pair('money-pressure', 'Khi ưu tiên tài chính khác nhau', moneyA, moneyB, 'friction'),
-      point('work-pressure', 'Khi công việc ảnh hưởng đến tình cảm', `${workA.friction}. ${workB.friction}.`, [workA.evidence, workB.evidence]),
+      point('work-pressure', 'Khi công việc ảnh hưởng đến tình cảm', `${workA.friction}. ${workB.friction}.\n\nKhi áp lực kéo dài, ${a} có thể không còn đủ bình tĩnh để đón nhận điều ${b} muốn chia sẻ, và ngược lại. Nếu chỉ nhìn vào sự ít quan tâm ở bề ngoài, cả hai dễ bỏ sót cảm giác quá tải hoặc nỗi sợ mình chưa làm đủ tốt.`, [workA.evidence, workB.evidence]),
     ],
     reconciliation: moneyTip,
   };
@@ -324,6 +344,11 @@ export function buildCoupleNarrative(input: NarrativeInput): { summary: string; 
     opening: `${homeFocus} ${kidsFocus}`,
     compatible: [
       pair('home-values', 'Điều tạo cảm giác thuộc về một mái nhà', homeA, homeB, 'good'),
+      point('family-roots', 'Gắn bó với gia đình mà vẫn có khoảng riêng',
+        `${a} và ${b} đều mang theo những quan niệm về bổn phận, sự hiếu thuận và cách thể hiện tình thân. ${scores.home.score >= 75
+          ? 'Điểm thuận là cả hai có khả năng trân trọng giá trị của nhau mà không buộc đối phương phải sống giống gia đình mình.'
+          : 'Điều cần tìm hiểu là mỗi người coi việc nào thuộc trách nhiệm với người thân, việc nào nên để hai người tự lựa chọn.'}\n\nKhi ranh giới ấy rõ ràng, sự gắn bó với gia đình có thể trở thành chỗ dựa tinh thần. Nếu không nói ra, một người dễ xem việc nhường người thân là lẽ tự nhiên, còn người kia cảm thấy mong muốn của mình bị đặt sau cùng.`,
+        [chartA, chartB].map(chart => `${chart.thienBan.fullName} · Phúc Đức tại ${palaceFor(chart, 'Phúc Đức').canChi}.`)),
       pair('children-values', 'Giá trị muốn truyền cho trẻ', childA, childB, 'good'),
     ],
     frictions: [
@@ -346,5 +371,17 @@ export function buildCoupleNarrative(input: NarrativeInput): { summary: string; 
       point('rule-priority', '3. Nói sớm về điều còn vướng', `Khi nói về ${attention}, ${both} hãy bắt đầu bằng cảm nhận của mình. Cách nói này giúp người kia hiểu điều cần thay đổi mà không phải tự bảo vệ mình.`),
     ], evidence: [],
   };
+  const ruleReasons = [
+    fitsA && fitsB
+      ? 'Sự quen thuộc dễ khiến cả hai ngừng hỏi xem người kia có còn thấy thoải mái hay không. Giữ được sự tò mò về nhau giúp tình cảm thích nghi khi mỗi người trưởng thành và thay đổi.'
+      : 'Cách quan tâm không giống nhau dễ tạo cảm giác cho đi nhiều mà vẫn chưa được hiểu. Việc ghi nhận thiện ý rồi nói thêm nhu cầu của mình giúp cả hai điều chỉnh mà không thấy bị phủ nhận.',
+    controlA === controlB
+      ? 'Cả hai cùng muốn có tiếng nói ở một chủ đề nên sự chủ động rất dễ trở thành cuộc giằng co. Hãy phân biệt điều cần đồng thuận với điều mỗi người có thể tự chịu trách nhiệm.'
+      : 'Mỗi người có thể mạnh dạn ở một khía cạnh và dè dặt ở khía cạnh khác. Tôn trọng sự khác nhau ấy giúp người đang chủ động không vô tình lấn át người cần thêm thời gian.',
+    ranked[5].score < 60
+      ? 'Đây là khía cạnh cần kiên nhẫn hơn của mối quan hệ, nên sự tiến bộ có thể đến từ việc bớt phòng thủ trước khi tìm được tiếng nói chung. Ghi nhận một điều người kia đã hiểu đúng giúp cuộc trao đổi không chỉ xoay quanh thiếu sót.'
+      : 'Kỳ vọng có thể thay đổi theo thời gian, ngay cả ở điều hai người từng rất đồng lòng. Nên xem lại những gì đã thống nhất khi cảm thấy cách cũ không còn phù hợp.',
+  ];
+  advice.rules = advice.rules.map((rule, index) => ({ ...rule, text: `${rule.text}\n\n${ruleReasons[index]}` }));
   return { summary, chapters: [overview, love, exchangeChapter, finance, family, yearChapter(input), advice] };
 }
