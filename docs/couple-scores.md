@@ -1,5 +1,9 @@
 # Đối chiếu điểm bản mệnh trước và sau hiệu chỉnh
 
+Bảng lịch sử này ghi lại đợt hiệu chỉnh công thức ở commit `f24c3f7`, trước
+[đợt sửa quy tắc an sao](engine-audit.md). Vị trí sao sửa đúng có thể làm kết
+quả chạy lại khác bảng, dù công thức chấm điểm cặp đôi vẫn giữ nguyên.
+
 Bản gốc là commit `8076350`. Bảng ghi ngày dương lịch và giờ sinh theo địa chi.
 Mỗi ô điểm ghi **trước → sau**. Sáu cột lần lượt có trọng số 15%, 25%, 25%, 15%, 12% và 8%.
 Tất cả 105 cặp đều giữ nguyên sáu điểm mới và tổng khi đổi năm xem từ 2026 sang 2027.

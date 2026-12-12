@@ -39,7 +39,6 @@ function StarRow({
       {isYearlyMutagen ? (
         <>
           <MutagenBadge mutagen={star.mutagen} yearly />
-          {star.mutagenSource && <span className="w-full text-[10px] text-slate-400">{star.mutagenSource}</span>}
         </>
       ) : (
         <>

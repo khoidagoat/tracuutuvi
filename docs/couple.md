@@ -157,7 +157,7 @@ Kiểm thử so câu sau khi bỏ tên riêng để bắt cách lặp chỉ thay
 14 sao ở từng ngữ cảnh, và dùng cả cặp cùng ngày giờ sinh/cùng tên. Cặp mẫu
 Minh Khôi – Ngọc Anh có sáu điểm 87, 85, 58, 76, 67, 89 ở cả 2026 và 2027.
 Trung bình có trọng số là 75,36 nên vòng tròn và Chương 01 cùng hiện 75/100.
-Nhịp vận năm lần lượt là 61/100 và 46/100.
+Nhịp vận năm lần lượt là 59/100 và 46/100.
 
 ```sh
 npm test

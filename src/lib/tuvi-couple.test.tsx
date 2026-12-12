@@ -128,7 +128,7 @@ test('2026 và 2027 giữ nguyên sáu chỉ số, bản mệnh, tóm tắt và 
   assert.ok(annual.id === 'year' && upcoming.id === 'year');
   assert.notDeepEqual(upcoming.compatible, annual.compatible);
   assert.notDeepEqual(upcoming.frictions, annual.frictions);
-  assert.deepEqual([report.yearlyFortuneScore, next.yearlyFortuneScore], [61, 46]);
+  assert.deepEqual([report.yearlyFortuneScore, next.yearlyFortuneScore], [59, 46]);
   assert.deepEqual([59, 60, 74, 75].map(yearlyFortuneLabel), [
     'Cần kiên nhẫn giữ hòa khí', 'Ổn định', 'Ổn định', 'Thuận lợi tiến xa',
   ]);

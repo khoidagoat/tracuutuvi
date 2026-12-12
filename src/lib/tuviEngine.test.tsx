@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { astro } from 'iztro';
 import { generateTuViChart, getElementRelation, SAMPLE_PRESETS } from './tuviEngine';
 import { BRANCHES, STEMS, PALACE_GRID, getVoidBranches, getMinorFortune, getDecadalDirection, getVietnameseSoulMaster, getLuuHaIndex, getDauQuanIndex, getVoidBadgeAnchor, calculateBoneWeight, wrap12 } from './tuviRules';
+import { natalStarPositions, effectiveLunarMonth, BAC_SI, THAI_TUE } from './tuvi-natal-rules';
 import { isVietnameseStar, mapIztroStar } from './tuvi-mapper';
 import type { BirthInput } from './tuviTypes';
 import { computeLifeAspects, getMutagenBadgeStyle } from './tuviInterpreter';
@@ -104,12 +105,15 @@ test('Giữ sao iztro dùng trong Tử Vi Việt Nam, hai vòng phụ và bổ s
     const raw = preset.input.calendarType === 'solar'
       ? astro.bySolar(date, preset.input.timeIndex, preset.input.gender, true, 'vi-VN')
       : astro.byLunar(date, preset.input.timeIndex, preset.input.gender, preset.input.isLeapMonth, true, 'vi-VN');
+    const t=result.thienBan;
+    const [can,chi]=t.yearlyCanChi.split(' ');
+    const replaced=natalStarPositions(can,chi,preset.input.gender,effectiveLunarMonth(t.lunarMonth,t.lunarDay,t.isLeapMonth),t.lunarDay,preset.input.timeIndex);
     raw.palaces.forEach(p => {
       const palace = result.palaces[p.index];
       const names = new Set(allStars(palace).map(s => s.name));
       for (const star of [...p.majorStars, ...p.minorStars, ...p.adjectiveStars]) {
         const mapped = mapIztroStar(star.name, p.earthlyBranch);
-        if (mapped.isTuanTriet || star.name === 'Thiên Không' || !isVietnameseStar(star.name)) continue;
+        if (mapped.tenVN in replaced || BAC_SI.includes(mapped.tenVN) || THAI_TUE.includes(mapped.tenVN) || mapped.isTuanTriet || star.name === 'Thiên Không' || !isVietnameseStar(star.name)) continue;
         assert.ok(names.has(mapped.tenVN), `${p.earthlyBranch}: thiếu ${mapped.tenVN}`);
       }
       for (const name of [p.boshi12, palace.suiqian12]) {

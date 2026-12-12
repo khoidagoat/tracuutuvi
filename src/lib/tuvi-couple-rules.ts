@@ -1,20 +1,7 @@
 import { BRANCHES, STEMS } from './tuviRules';
 import type { FiveElement } from './tuviTypes';
 
-// Lộc, Quyền, Khoa, Kỵ. Same convention as the existing chart engine,
-// including auxiliary stars (Tả Phù/Hữu Bật) after Vietnamese normalization.
-export const COUPLE_MUTAGENS: Record<string, readonly [string, string, string, string]> = {
-  Giáp: ['Liêm Trinh', 'Phá Quân', 'Vũ Khúc', 'Thái Dương'],
-  Ất: ['Thiên Cơ', 'Thiên Lương', 'Tử Vi', 'Thái Âm'],
-  Bính: ['Thiên Đồng', 'Thiên Cơ', 'Văn Xương', 'Liêm Trinh'],
-  Đinh: ['Thái Âm', 'Thiên Đồng', 'Thiên Cơ', 'Cự Môn'],
-  Mậu: ['Tham Lang', 'Thái Âm', 'Hữu Bật', 'Thiên Cơ'],
-  Kỷ: ['Vũ Khúc', 'Tham Lang', 'Thiên Lương', 'Văn Khúc'],
-  Canh: ['Thái Dương', 'Vũ Khúc', 'Thái Âm', 'Thiên Đồng'],
-  Tân: ['Cự Môn', 'Thái Dương', 'Văn Khúc', 'Văn Xương'],
-  Nhâm: ['Thiên Lương', 'Tử Vi', 'Tả Phù', 'Vũ Khúc'],
-  Quý: ['Phá Quân', 'Cự Môn', 'Thái Âm', 'Tham Lang'],
-};
+export { NATAL_MUTAGENS as COUPLE_MUTAGENS } from './tuvi-natal-rules';
 
 export const GENERATES: Record<FiveElement, FiveElement> = { Kim: 'Thủy', Thủy: 'Mộc', Mộc: 'Hỏa', Hỏa: 'Thổ', Thổ: 'Kim' };
 const CONTROLS: Record<FiveElement, FiveElement> = { Kim: 'Mộc', Mộc: 'Thổ', Thổ: 'Thủy', Thủy: 'Hỏa', Hỏa: 'Kim' };
