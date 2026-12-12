@@ -132,15 +132,19 @@ Người nhận link sẽ thấy thông tin sinh của cả hai được ghi tro
 
 `tuvi-couple-narrative.ts` sinh sáu chương đầu với bốn trường nội dung
 `opening`, `compatible`, `frictions`, `reconciliation`. Mỗi điểm hợp/lệch pha có
-tiêu đề, tình huống cụ thể và căn cứ riêng. Chương bảy chỉ hiển thị ba nguyên tắc
+tiêu đề, xu hướng ứng xử và căn cứ riêng. Chương bảy chỉ hiển thị ba nguyên tắc
 thực hành riêng cho hai người trong trường `rules`. Căn cứ sao, cung và công thức được đặt
 trong phần mở rộng; không chèn thuật ngữ chấm điểm vào lời tư vấn chính.
 
 `tuvi-couple-voices.ts` có câu viết riêng cho vai A/B, 14 chính tinh và năm ngữ
 cảnh: Mệnh, Phu Thê, Tài Bạch, Điền Trạch, Tử Tức. Hai vai có cả cách diễn đạt
 điểm thuận lẫn điều dễ va chạm; không chỉ thay tên trong một câu mẫu. Các nhóm
-sao phụ và bốn Tứ Hóa cũng có hai giọng riêng. Việc thay giọng không đổi bảng
-Tứ Hóa hoặc điểm số.
+sao phụ và bốn Tứ Hóa cũng có hai giọng riêng. Lộc và Khoa diễn tả cách mỗi
+người nâng đỡ đối phương. Quyền và Kỵ chỉ ra sức ép và điều dễ gây tổn thương.
+Mỗi chiều dùng nhóm cung của người nhận. Chín nhóm bao phủ đủ 12 cung.
+Lời khuyên dựa trên điểm dễ bất đồng vừa nêu, không giả định hai người
+đã sống chung, có con hoặc có ràng buộc tài chính. Việc thay giọng không
+đổi bảng Tứ Hóa hoặc điểm số.
 
 Tháng được gợi ý từ dữ liệu của `getFortuneDetails` cho cả hai người. Xếp hạng
 khoảng dễ thu xếp dùng 70% mức thấp hơn giữa hai người và 30% trung bình, tránh

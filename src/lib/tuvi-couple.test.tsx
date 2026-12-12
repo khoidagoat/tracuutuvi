@@ -7,8 +7,8 @@ import { calculateBaseCompatibility, couplePalace, generateCoupleReport, getCros
 import { normalizeCoupleInput, parseCoupleQuery, sampleCouple, serializeCoupleQuery } from './tuvi-couple-input';
 import { compareBranches, compareElements, comparePalaceBranches, compareStems, coupleScoreLabel, yearlyFortuneLabel } from './tuvi-couple-rules';
 import { natalStars } from './tuvi-interpreter';
-import { buildCoupleNarrative, coupleBehavior } from './tuvi-couple-narrative';
-import { MAJOR_BEHAVIORS, MINOR_BEHAVIORS, TRANSFORMATION_BEHAVIORS, type BehaviorContext } from './tuvi-couple-voices';
+import { buildCoupleNarrative, coupleBehavior, crossBehavior } from './tuvi-couple-narrative';
+import { MAJOR_BEHAVIORS, MONEY_GUIDANCE, MINOR_BEHAVIORS, FAMILY_BEHAVIORS, WORK_BEHAVIORS, TRANSFORMATION_BEHAVIORS, influenceFor, type BehaviorContext } from './tuvi-couple-voices';
 import { getFortuneDetails } from './tuvi-fortune';
 import CoupleReading from '../components/couple/CoupleReading';
 import CoupleSummary from '../components/couple/CoupleSummary';
@@ -243,7 +243,7 @@ test('Từ điển 14 chính tinh: vai A/B khác câu ở Mệnh, Phu Thê, Tài
       assert.notEqual(normalizeSentence(left.friction, ['Cùng tên']), normalizeSentence(right.friction, ['Cùng tên']));
     }
   }
-  for (const entry of [...MINOR_BEHAVIORS, ...Object.values(TRANSFORMATION_BEHAVIORS)]) {
+  for (const entry of Object.values(WORK_BEHAVIORS)) {
     assert.notEqual(entry.good[0], entry.good[1]);
     assert.notEqual(entry.friction[0], entry.friction[1]);
   }
@@ -360,16 +360,57 @@ test('Sáu thanh và tiêu đề 01–06 dùng cùng điểm, thang đo và nhã
   }
 });
 
-test('Đúng chủ đề cả hai chiều, lời khuyên theo từng tháng và ba nguyên tắc riêng cho cặp mẫu', () => {
+const scripted = /đặt vé|bữa mừng|hóa đơn|khoản (?:vay|đến hạn)|vay (?:nợ|mượn)|cho (?:vay|mượn tiền)|cuộc gọi|dự án|khóa học|chia việc nhà|tách (?:ba|3) quỹ|chỗ gửi trẻ|ngày kỷ niệm|tăng ca|[“”?"]/iu;
+
+test('Bảy chương và toàn bộ từ điển dùng xu hướng, không dựng sự kiện hoặc lời thoại', () => {
+  assert.deepEqual(Object.keys(MONEY_GUIDANCE).sort(), Object.keys(MAJOR_BEHAVIORS).sort());
+  function checkWords(value: unknown) {
+    if (typeof value === 'string') assert.doesNotMatch(value, scripted);
+    else if (value && typeof value === 'object') Object.values(value).forEach(checkWords);
+  }
+  checkWords([MAJOR_BEHAVIORS, MONEY_GUIDANCE, MINOR_BEHAVIORS, FAMILY_BEHAVIORS, TRANSFORMATION_BEHAVIORS, WORK_BEHAVIORS]);
+  for (const value of [report, generateCoupleReport({ ...input, year: 2027 }),
+    generateCoupleReport({ ...input, personB: input.personA })]) {
+    assert.doesNotMatch([value.summary, ...chapterText(value)].join(' '), scripted);
+  }
+});
+
+test('Đủ bốn Hóa ở 12 cung theo hai chiều, có người tác động và người nhận, kể cả khi trùng cung', () => {
+  const groups = new Set();
+  for (const palace of report.chartB.palaces) {
+    const group = influenceFor(palace.name);
+    groups.add(group);
+    for (const kind of ['Lộc', 'Quyền', 'Khoa', 'Kỵ'] as const) {
+      const field = kind === 'Quyền' || kind === 'Kỵ' ? 'tension' : 'contribution';
+      const left = crossBehavior(report.chartA, report.chartB, 'A', kind, palace)[field];
+      const right = crossBehavior(report.chartB, report.chartA, 'B', kind, report.chartA.palaces.find(p => p.name === palace.name)!)[field];
+      assert.match(left, /^Minh Khôi .*Ngọc Anh/);
+      assert.match(right, /^Ngọc Anh .*Minh Khôi/);
+      assert.notEqual(normalizeSentence(left, ['Minh Khôi','Ngọc Anh']), normalizeSentence(right, ['Minh Khôi','Ngọc Anh']));
+      assert.doesNotMatch(left + right, scripted);
+    }
+  }
+  assert.equal(groups.size, Object.keys(TRANSFORMATION_BEHAVIORS).length);
+  assert.equal(influenceFor('Tử Nữ'), influenceFor('Tử Tức'));
+});
+
+test('Gợi ý dung hòa theo đúng hai cung nhận Kỵ, giữ tháng âm từ dữ liệu thực', () => {
   const chapter = report.chapters[2];
   assert.ok(chapter.id === 'cross');
-  assert.match(chapter.compatible[0].text, /Minh Khôi.*khoản chi.*Ngọc Anh.*ngày kỷ niệm/);
-  assert.match(chapter.compatible[1].text, /chỗ gửi trẻ.*chuyện gia đình/);
-  assert.match(chapter.frictions[0].text, /lịch hẹn.*tiến thêm/);
-  assert.match(chapter.frictions[1].text, /đi xa.*câu đùa/);
+  assert.match(chapter.compatible[0].text, /Minh Khôi.*Ngọc Anh.*tiền.*Ngọc Anh.*Minh Khôi.*dịu dàng/);
+  assert.match(chapter.compatible[1].text, /tự lập.*gia đình/);
+  assert.match(chapter.frictions[0].text, /định hướng.*cam kết/);
+  assert.match(chapter.frictions[1].text, /quan hệ riêng.*đánh giá/);
+  for (const t of report.crossTransformations.filter(x => x.mutagen === 'Kỵ')) {
+    assert.ok(chapter.reconciliation.includes(influenceFor(t.palaceName).advice));
+  }
+  const finance = report.chapters[3], family = report.chapters[4];
+  assert.ok(finance.id === 'finance' && family.id === 'family');
+  assert.ok(finance.reconciliation.includes(MONEY_GUIDANCE['Thiên Cơ']));
+  assert.match(family.reconciliation, /thói quen riêng.*giữ ổn định/);
   const annual = report.chapters[5];
   assert.ok(annual.id === 'year');
-  assert.match(annual.frictions[0].text, /Tháng 2 âm, Minh Khôi.*mệt.*tháng 8 âm, Minh Khôi.*cha mẹ/);
+  assert.match(annual.frictions[0].text, /Tháng 2 âm.*Minh Khôi.*tháng 8 âm.*gia đình/);
   assert.match(annual.reconciliation, /tháng 4 âm.*tháng 9 âm/);
 });
 
@@ -385,7 +426,7 @@ test('Giữ nguyên hai lá số, đổi mức điểm làm nổi bật thử th
   };
   const difficult = openings(59), middle = openings(60), upper = openings(74), strong = openings(75);
   assert.deepEqual(middle, upper);
-  const pressures = [/Trở ngại/, /Lúc giận/, /cãi nhau/, /cãi nhau/, /Ở chung.*điểm khó nhất/, /căng thẳng/];
+  const pressures = [/Trở ngại/, /Lúc giận/, /hiểu lầm/, /bất đồng/, /Điểm khó.*khác nhau/, /căng thẳng/];
   const advantages = [/Lợi thế/, /Điểm mạnh/, /đặc biệt hợp/, /Lợi thế/, /thế mạnh.*lợi thế/, /Điểm thuận/];
   for (let i = 0; i < 6; i++) {
     assert.notEqual(difficult[i], middle[i]);
