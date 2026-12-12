@@ -5,7 +5,7 @@ import {
   Activity, ArrowUpRight, Baby, BriefcaseBusiness, Check, CircleAlert, Coins,
   Compass, Heart, House, Landmark, Lightbulb, Map, Network, Sparkles, Users, Waypoints,
 } from 'lucide-react';
-import type { ChartTheme, FortuneReport, LifeAspectScore, OverviewReport, StarView, TuViChartData } from '@/lib/tuviTypes';
+import type { ChartTheme, CurrentLifeContext, FortuneReport, LifeAspectScore, OverviewReport, StarView, TuViChartData } from '@/lib/tuviTypes';
 import { describeStar, generateReadingReport, READING_TOPICS, type ReadingPalace } from '@/lib/tuvi-interpreter';
 import { NGU_HANH_COLORS } from '@/lib/tuvi-mapper';
 import MutagenBadge from './MutagenBadge';
@@ -92,6 +92,28 @@ function NarrativeList({ title, items, kind }: { title: string; items: string[];
   </div>;
 }
 
+function CurrentContext({ context }: { context: CurrentLifeContext | null | undefined }) {
+  if (!context) return null;
+  return <div className="reading-inset rounded-xl p-4" data-current-context>
+    <h4 className="reading-subheading">{context.title}</h4>
+    <p className="mt-2 text-sm leading-7 text-slate-300">{context.text}</p>
+  </div>;
+}
+
+function CausalReading({ findings }: { findings: ReadingPalace['causality'] }) {
+  return <div className="space-y-4" data-causal-reading>
+    {findings.map(finding => <div key={finding.id} data-causal-rule={finding.id}
+      className={`reading-narrative reading-narrative-${finding.tone}`}>
+      <h4 className="flex items-start gap-2 text-sm font-semibold">
+        {finding.tone === 'positive' ? <Check className="h-4 w-4 shrink-0" /> : <CircleAlert className="h-4 w-4 shrink-0" />}{finding.title}
+      </h4>
+      <p className="mt-2 text-xs leading-6 text-slate-400"><strong>Cơ sở trên lá số:</strong> {finding.cause}.</p>
+      <p className="mt-2 text-sm leading-7 text-slate-300">{finding.effect}</p>
+      <p className="mt-2 text-sm leading-7 text-slate-300"><strong>Cách ứng phó:</strong> {finding.advice}</p>
+    </div>)}
+  </div>;
+}
+
 function PalaceReading({ insight, selected }: { insight: ReadingPalace; selected: boolean }) {
   const { palace, topic } = insight;
   return <section id={`reading-${topic.id}`} data-reading-section data-palace={palace.name}
@@ -103,15 +125,16 @@ function PalaceReading({ insight, selected }: { insight: ReadingPalace; selected
         </h3>
         {palace.isBodyPalace && <span className="reading-body-badge mt-3 inline-flex">{'<CƯ THÂN>'}</span>}
       </div>
-      <div className="reading-score">
-        <div className="flex items-baseline gap-1"><strong className="font-mono text-3xl">{insight.scoreLabel}</strong><span className="text-xs text-slate-400">/10</span></div>
+      <div className="reading-score" data-palace-score={palace.name} data-score={insight.palaceScore} data-level={insight.scoreLevel}>
+        <div className="flex items-baseline gap-1"><strong className="font-mono text-3xl">{insight.scoreLabel}</strong><span className="text-xs text-slate-400">/100</span></div>
         <span className="mt-1 block text-xs text-slate-400">{insight.scoreLevel}</span>
         <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[var(--chart-inset)]" role="progressbar"
-          aria-label={`Điểm cung ${palace.name}`} aria-valuemin={0} aria-valuemax={10} aria-valuenow={Number(insight.scoreLabel)}>
+          aria-label={`Điểm cung ${palace.name}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Number(insight.scoreLabel)}>
           <div className="h-full rounded-full bg-amber-500" style={{ width: `${insight.palaceScore}%` }} />
         </div>
       </div>
     </header>
+    {insight.currentContext && <div className="reading-prose"><CurrentContext context={insight.currentContext} /></div>}
     <EvidenceStrip insight={insight} />
     <div className="reading-prose">
       <h4 className="reading-subheading">Luận giải tổng quan</h4>
@@ -123,10 +146,12 @@ function PalaceReading({ insight, selected }: { insight: ReadingPalace; selected
         </div>)}
       </div>}
     </div>
-    <div className="reading-prose grid gap-4 xl:grid-cols-2">
-      <NarrativeList title="Điểm thuận lợi nổi bật" items={insight.strengths} kind="positive" />
-      <NarrativeList title="Thách thức & Lưu ý thực tế" items={insight.challenges} kind="caution" />
-    </div>
+    {insight.causality.length > 0
+      ? <div className="reading-prose"><CausalReading findings={insight.causality} /></div>
+      : <div className="reading-prose grid gap-4 xl:grid-cols-2">
+          <NarrativeList title="Điểm thuận lợi nổi bật" items={insight.strengths} kind="positive" />
+          <NarrativeList title="Thách thức & Lưu ý thực tế" items={insight.challenges} kind="caution" />
+        </div>}
     <div className="reading-prose space-y-5">
       <h4 className="reading-subheading">Gợi ý & Định hướng ứng dụng</h4>
       {palace.name === 'Quan Lộc' && <div className="grid gap-3 sm:grid-cols-2" data-career-groups>
@@ -157,7 +182,7 @@ function PalaceReading({ insight, selected }: { insight: ReadingPalace; selected
   </section>;
 }
 
-export default function InterpretationPanel({ chart, theme, aspects, selectedPalaceIndex, onSelectPalace, onJumpToPalace, requestedTab }: InterpretationPanelProps) {
+export default function InterpretationPanel({ chart, theme, selectedPalaceIndex, onSelectPalace, onJumpToPalace, requestedTab }: InterpretationPanelProps) {
   const report = useMemo(() => generateReadingReport(chart), [chart]);
   const [active, setActive] = useState('overview');
   const rootRef = useRef<HTMLElement | null>(null);
@@ -214,7 +239,8 @@ export default function InterpretationPanel({ chart, theme, aspects, selectedPal
         <section id="reading-overview" data-reading-section aria-labelledby="heading-overview" className="reading-section reading-card">
           <header className="reading-card-heading"><div><p className="reading-label">Nền tảng lá số</p><h3 id="heading-overview" className="mt-2 font-serif text-2xl font-semibold text-amber-50">Tổng quan lá số</h3></div><Compass className="h-7 w-7 text-amber-300" /></header>
           <div className="reading-prose">
-            <dl className="grid gap-3 sm:grid-cols-3">
+            <CurrentContext context={report.overview.currentContext} />
+            <dl className="mt-4 grid gap-3 sm:grid-cols-3">
               {[
                 ['Bản Mệnh', `${chart.thienBan.napAm} · ${chart.thienBan.napAmElement}`],
                 ['Cục', chart.thienBan.fiveElementsClass], ['Thân cư', chart.thienBan.bodyPalaceName],
@@ -235,7 +261,7 @@ export default function InterpretationPanel({ chart, theme, aspects, selectedPal
               {!matchedPatterns.length && <p className="text-sm leading-7 text-slate-400">Chưa hội đủ điều kiện của các cách cục trong bộ quy tắc. Các cung bên dưới được đọc theo tổ hợp sao thực tế tại từng vị trí.</p>}
             </div>
           </div>
-          <div className="reading-prose"><LifeAspectsRadar aspects={aspects} onJumpToPalace={onJumpToPalace} /></div>
+          <div className="reading-prose"><LifeAspectsRadar aspects={report.aspects} onJumpToPalace={onJumpToPalace} /></div>
           <div className="reading-prose"><ReadingTools /></div>
         </section>
         {report.palaces.map(insight => <PalaceReading key={insight.palace.name} insight={insight} selected={insight.palace.index === selectedPalaceIndex} />)}

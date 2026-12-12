@@ -3,11 +3,14 @@ import palaceTopics from '@/data/tuvi/luan-giai-cung.json';
 import interactionKnowledge from '@/data/tuvi/tuong-tac.json';
 import groupKnowledge from '@/data/tuvi/dien-giai-nhom-sao.json';
 import majorVoice from '@/data/tuvi/van-phong-chinh-tinh.json';
+import scoring from '@/data/tuvi/palace-score-rules.json';
 import { detectCachCuc } from './tuviInterpreter';
 import tuHoaKnowledge from '@/data/tuvi/tu-hoa.json';
 import { getSurroundedIndices } from './tuviEngine';
 import { generateOverviewReport, generateFortuneReport, computeLifeAspects, interpretPalace } from './tuviInterpreter';
-import type { FiveElement, PalaceView, StarView, TuViChartData } from './tuviTypes';
+import type { FiveElement, LifeAspectScore, PalaceScoreLevel, PalaceView, StarView, TuViChartData } from './tuviTypes';
+import { explainTuViTerms, getCurrentLifeContext } from './tuvi-reading-context';
+import { getPalaceCausality } from './tuvi-palace-causality';
 
 interface MajorKnowledge {
   banChat: string;
@@ -44,6 +47,78 @@ export const READING_TOPICS = palaceTopics;
 export const KNOWLEDGE_SOURCES = interactionKnowledge.sources;
 export const natalStars = (palace: PalaceView) => [...palace.majorStars, ...palace.leftStars, ...palace.rightStars].filter(star => !star.isYearly);
 export const describeStar = (star: StarView) => `${star.name}${star.brightness ? ` (${star.brightness})` : ''}`;
+
+/** The sole natal palace score used by cards, radar, fortune context and export. */
+export function calculatePalaceScore(palace: PalaceView, chart: TuViChartData): number {
+  const majors = palace.majorStars.filter(star => !star.isYearly);
+  const around = getSurroundedIndices(palace.index);
+  const opposite = chart.palaces[around.opposite];
+  const brightness = (stars: StarView[]) => stars.length ? stars.reduce((sum, star) => sum + (scoring.brightness[star.brightnessShort as keyof typeof scoring.brightness] ?? scoring.brightness.unknown), 0) / stars.length : scoring.brightness.unknown;
+  const borrowed = majors.length === 0;
+  const effective = borrowed ? opposite.majorStars.filter(star => !star.isYearly) : majors;
+  let score = borrowed ? scoring.emptyBase + (effective.length ? (brightness(effective) - 60) * scoring.borrowedWeight : 0) : brightness(majors);
+  const voids = new Set(palace.tuanTrietBadges).size;
+  if (voids) score += Math.min(voids, 2) * (borrowed ? scoring.voidOnEmpty : brightness(majors) >= 65 ? scoring.voidOnBright : scoring.voidOnWeak);
+  let support = 0, pressure = 0, transformations = 0;
+  const hosts = [
+    { host: palace, weight: scoring.fieldWeights.local },
+    { host: opposite, weight: scoring.fieldWeights.opposite },
+    { host: chart.palaces[around.triadA], weight: scoring.fieldWeights.triad },
+    { host: chart.palaces[around.triadB], weight: scoring.fieldWeights.triad },
+  ];
+  for (const { host, weight } of hosts) {
+    const stars = natalStars(host);
+    const seenTransformations = new Set<string>();
+    for (const star of stars) {
+      const mutagen = star.mutagen || (star.name.startsWith('Hóa ') ? star.name.slice(4) : '');
+      if (mutagen in scoring.mutagens && !seenTransformations.has(mutagen)) {
+        transformations += scoring.mutagens[mutagen as keyof typeof scoring.mutagens] * weight;
+        seenTransformations.add(mutagen);
+      }
+      if (star.type === 'major' || star.name.startsWith('Hóa ')) continue;
+      const delta = ((scoring.auxiliaryOverrides as Record<string, number>)[star.name] ?? Math.max(-4, Math.min(4, star.diemCatHung)) * scoring.auxiliaryFactor) * weight;
+      if (delta >= 0) support += delta; else pressure += delta;
+    }
+    const names = new Set(stars.map(star => star.name));
+    if (names.has('Địa Không') && names.has('Địa Kiếp')) pressure += scoring.khongKiepTogether * weight;
+    // Borrowed majors already supply the Vô Chính Diệu baseline: never count them twice.
+    if (host.index !== palace.index && !(borrowed && host.index === opposite.index)) {
+      const projected = host.majorStars.filter(star => !star.isYearly);
+      if (projected.length) score += (brightness(projected) - 60) * weight * 0.3;
+    }
+  }
+  score += Math.min(scoring.supportCap, support) + Math.max(-scoring.pressureCap, pressure) + transformations;
+  return Math.max(scoring.minimum, Math.min(scoring.maximum, Math.round(score)));
+}
+
+export function getPalaceScoreLevel(score: number): PalaceScoreLevel {
+  if (score >= 80) return 'Rất cát lợi';
+  if (score >= 65) return 'Khá thuận lợi';
+  if (score >= 50) return 'Trung bình (Có thuận có thử thách)';
+  return 'Nhiều thử thách cần lưu ý';
+}
+
+export function getPalaceScoreSummary(score: number, palaceName: string): string {
+  if (score >= 80) return `Cung ${palaceName} có nền hỗ trợ nổi bật, thuận để phát huy năng lực và tích lũy kết quả bằng những việc làm đều đặn.`;
+  if (score >= 65) return `Cung ${palaceName} có điểm tựa để tiến lên, nhưng vẫn cần phân biệt cơ hội thật với việc vượt quá sức và nguồn lực.`;
+  if (score >= 50) return `Cung ${palaceName} có cả mặt thuận và sức ép, nên một sao sáng chưa đủ để kết luận mọi việc sẽ dễ dàng.`;
+  return `Cung ${palaceName} cần ưu tiên giảm áp lực và giữ nền tảng trước khi mở rộng, vì các điểm khó đang đòi hỏi sự chuẩn bị kỹ hơn.`;
+}
+
+export function calculateLifeAspectScores(chart: TuViChartData): LifeAspectScore[] {
+  const axes = [
+    { key: 'career', title: 'Sự nghiệp', palace: 'Quan Lộc' },
+    { key: 'wealth', title: 'Tài lộc', palace: 'Tài Bạch' },
+    { key: 'love', title: 'Tình duyên', palace: 'Phu Thê' },
+    { key: 'health', title: 'Sức khỏe', palace: 'Tật Ách' },
+    { key: 'network', title: 'Quý nhân', palace: 'Nô Bộc' },
+  ] as const;
+  return axes.map(axis => {
+    const palace = chart.palaces.find(host => host.name === axis.palace)!;
+    const score = calculatePalaceScore(palace, chart);
+    return { key: axis.key, label: `${axis.title} (${axis.palace})`, score, level: getPalaceScoreLevel(score), relatedPalaces: [axis.palace], summary: `${getPalaceScoreSummary(score, axis.palace)} Điểm lấy trực tiếp từ cung ${axis.palace}, cùng thang /100 với thẻ luận giải bên dưới.` };
+  });
+}
 
 export interface StarEvidence {
   star: StarView;
@@ -266,10 +341,11 @@ export function interpretReadingPalace(chart: TuViChartData, palaceIndex: number
     add(`pattern-${pattern.id}`, tone, `Với ${pattern.ten} trên trục Mệnh – Tài – Quan – Di, ${lowerFirst(firstSentence(pattern.luanGiai))} ${lastSentence(pattern.dienGiaiTheoCung[palace.name])}`, names, 90);
   }
   const factors = chooseFactors(candidates);
-  const strengths = factors.filter(item => item.tone === 'positive').map(item => item.text);
-  const challenges = factors.filter(item => item.tone === 'caution').map(item => item.text);
+  const strengths = factors.filter(item => item.tone === 'positive').map(item => explainTuViTerms(base.palaceScore < 60 ? `Khi giữ được giới hạn về sức lực và nguồn lực, ${lowerFirst(item.text)}` : item.text));
+  const challenges = factors.filter(item => item.tone === 'caution').map(item => explainTuViTerms(item.text));
   const traits = effectiveMajors.map(star => voices[star.name]?.[bright(star) ? 'bright' : 'subdued'] ?? '');
   const first = paragraph([
+    getPalaceScoreSummary(base.palaceScore, palace.name),
     borrowed
       ? `Cung ${palace.name} tại ${palace.canChi} ở thế Vô Chính Diệu, nghĩa là không có chính tinh trực tiếp tọa thủ.`
       : `Tại ${palace.canChi}, cung ${palace.name} có ${joinNames(effectiveMajors.map(describeStar))} trực tiếp định hình xu hướng.`,
@@ -344,13 +420,16 @@ export function interpretReadingPalace(chart: TuViChartData, palaceIndex: number
   const health = elements.map(element => ({ element, ...HEALTH_ELEMENTS[element], evidence: [...new Set(healthSources.filter(star => star.element === element).map(describeStar))].slice(0, 4).join(', ') }));
 
   return {
-    ...base, topic, core, strengths: [...new Set(strengths)], challenges: [...new Set(challenges)],
-    advice: [...new Set(advice)].slice(0, 3), interactions, supports, transformations, factors,
+    ...base, topic, core: core.map(explainTuViTerms), strengths: [...new Set(strengths)], challenges: [...new Set(challenges)],
+    advice: [...new Set(advice)].slice(0, 3).map(explainTuViTerms),
+    currentContext: ['Mệnh', 'Quan Lộc', 'Tài Bạch', 'Phu Thê'].includes(palace.name) ? getCurrentLifeContext(chart, palace.name) : null,
+    causality: getPalaceCausality(palace, chart, base.palaceScore, calculatePalaceScore),
+    interactions: interactions.map(hit => ({ ...hit, title: explainTuViTerms(hit.title), explanation: explainTuViTerms(hit.explanation) })), supports, transformations, factors,
     borrowedStars: borrowed ? effectiveMajors : [],
     careers, financeModes, health,
     partner: effectiveMajors.map(star => `Khi đọc khí chất người phối ngẫu qua ${describeStar(star)}, ${stateMeaning(star, 'Phu Thê').replace(/^Bạn /, 'bạn ')} Đây là gợi ý để trao đổi về nhu cầu của cả hai, không phải khuôn mẫu bắt người kia phải giống.`),
-    scoreLabel: (base.palaceScore / 10).toFixed(1),
-    scoreLevel: base.palaceScore >= 75 ? 'Cát lợi' : base.palaceScore >= 55 ? 'Trung bình' : 'Nhiều thử thách',
+    scoreLabel: String(base.palaceScore),
+    scoreLevel: getPalaceScoreLevel(base.palaceScore),
   };
 }
 
@@ -363,8 +442,10 @@ export function generateReadingReport(chart: TuViChartData) {
     overview: {
       ...overview,
       corePersonality: menh.core[0],
+      elementAndHarmony: explainTuViTerms(overview.elementAndHarmony),
+      bodyPalaceAnalysis: explainTuViTerms(overview.bodyPalaceAnalysis),
       patternNames: overview.patternNames.map(pattern => ({ ...pattern,
-        description: matched.find(rule => rule.id === pattern.id)?.dienGiaiTheoCung['Mệnh'] ?? pattern.description,
+        description: explainTuViTerms(matched.find(rule => rule.id === pattern.id)?.dienGiaiTheoCung['Mệnh'] ?? pattern.description),
       })),
       narrative: { strengths: menh.strengths, challenges: menh.challenges, advice: menh.advice },
     },

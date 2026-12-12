@@ -19,7 +19,9 @@ import type {
   TuViChartData,
 } from './tuviTypes';
 import { getSurroundedIndices } from './tuviEngine';
-import { mapMutagenInfo } from './tuvi-mapper';
+// Compatibility exports delegate all displayed palace scores to the canonical reader.
+import { calculatePalaceScore, calculateLifeAspectScores, getPalaceScoreSummary } from './tuvi-interpreter';
+import { explainTuViTerms, getCurrentLifeContext } from './tuvi-reading-context';
 
 interface ChinhTinhEntry {
   ten: string;
@@ -276,52 +278,6 @@ export function detectCachCuc(chart: TuViChartData): Array<CachCucRule> {
   return matched;
 }
 
-function rawPalaceDelta(palace: PalaceView): number {
-  let delta = 0;
-
-  if (palace.majorStars.length === 0) {
-    delta -= 2.5;
-  } else {
-    for (const s of palace.majorStars) {
-      const base = s.diemCoBan > 0 ? s.diemCoBan : 3.5;
-      delta += base * s.heSo * 2.2;
-      if (s.mutagen) {
-        const mInfo = mapMutagenInfo(s.mutagen);
-        if (mInfo) delta += mInfo.diemCatHung * 1.8;
-      }
-    }
-  }
-
-  for (const s of [...palace.leftStars, ...palace.rightStars].filter(star => !star.isYearly)) {
-    const coef = s.brightnessShort ? s.heSo : 1;
-    delta += s.diemCatHung * coef * 1.6;
-    if (s.mutagen) {
-      const mInfo = mapMutagenInfo(s.mutagen);
-      if (mInfo) delta += mInfo.diemCatHung * 1.5;
-    }
-  }
-
-  if (palace.tuanTrietBadges.length > 0 && palace.majorStars.length > 0) {
-    const avgHeSo = palace.majorStars.reduce((acc, s) => acc + s.heSo, 0) / palace.majorStars.length;
-    delta += avgHeSo < 0.8 ? 4 : -2.5;
-  }
-
-  return delta;
-}
-
-function computePalaceScore(chart: TuViChartData, palace: PalaceView): number {
-  let score = 52 + rawPalaceDelta(palace);
-
-  const surrounded = getSurroundedIndices(palace.index);
-  for (const idx of [surrounded.opposite, surrounded.triadA, surrounded.triadB]) {
-    const p = chart.palaces[idx];
-    if (!p) continue;
-    score += rawPalaceDelta(p) * 0.22;
-  }
-
-  return Math.max(30, Math.min(98, Math.round(score)));
-}
-
 function extractTuHoaForPalace(palace: PalaceView) {
   const impacts: Array<{ starName: string; mutagen: string; text: string }> = [];
   for (const s of getNatalStars(palace)) {
@@ -567,7 +523,8 @@ export function interpretPalace(chart: TuViChartData, palaceIndex: number): Pala
     synthesis += ` ${tuHoaImpacts.map((t) => t.text).join(' ')}`;
   }
 
-  const palaceScore = computePalaceScore(chart, palace);
+  const palaceScore = calculatePalaceScore(palace, chart);
+  synthesis = explainTuViTerms(`${getPalaceScoreSummary(palaceScore, palace.name)} ${synthesis.split(/(?<=[.!?])\s+/)[0]}`);
   const narrative = buildPalaceNarrative(
     chart,
     palace,
@@ -590,86 +547,16 @@ export function interpretPalace(chart: TuViChartData, palaceIndex: number): Pala
     hungScore: hungCount,
     palaceScore,
     synthesis,
-    narrative,
+    narrative: {
+      strengths: narrative.strengths.map(text => explainTuViTerms(palaceScore < 60 ? `Khi đã giữ được các giới hạn về sức lực và nguồn lực, ${text.charAt(0).toLocaleLowerCase('vi') + text.slice(1)}` : text)),
+      challenges: narrative.challenges.map(explainTuViTerms),
+      advice: narrative.advice.map(explainTuViTerms),
+    },
   };
 }
 
-function scoreLevel(score: number): LifeAspectScore['level'] {
-  if (score >= 76) return 'Vượng';
-  if (score >= 62) return 'Khá';
-  if (score >= 50) return 'Trung bình';
-  return 'Cần lưu tâm';
-}
-
 export function computeLifeAspects(chart: TuViChartData): LifeAspectScore[] {
-  const byName = (name: string) => chart.palaces.find((p) => p.name === name) ?? chart.palaces[chart.soulPalaceIndex];
-
-  const menh = byName('Mệnh');
-  const quan = byName('Quan Lộc');
-  const tai = byName('Tài Bạch');
-  const dien = byName('Điền Trạch');
-  const phuc = byName('Phúc Đức');
-  const phuThe = byName('Phu Thê');
-  const tat = byName('Tật Ách');
-  const no = byName('Nô Bộc');
-  const di = byName('Thiên Di');
-  const phuMau = byName('Phụ Mẫu');
-
-  const sMenh = computePalaceScore(chart, menh);
-  const sQuan = computePalaceScore(chart, quan);
-  const sTai = computePalaceScore(chart, tai);
-  const sDien = computePalaceScore(chart, dien);
-  const sPhuc = computePalaceScore(chart, phuc);
-  const sPhuThe = computePalaceScore(chart, phuThe);
-  const sTat = computePalaceScore(chart, tat);
-  const sNo = computePalaceScore(chart, no);
-  const sDi = computePalaceScore(chart, di);
-  const sPhuMau = computePalaceScore(chart, phuMau);
-
-  const clamp = (n: number) => Math.max(30, Math.min(98, Math.round(n)));
-
-  const items: Array<Omit<LifeAspectScore, 'level'>> = [
-    {
-      key: 'career',
-      label: 'Sự nghiệp',
-      score: clamp(sQuan * 0.55 + sMenh * 0.3 + sDi * 0.15),
-      summary: `Tính từ hệ số sao & Đắc/Hãm tại Quan Lộc (${quan.canChi}), Mệnh và Thiên Di.`,
-      relatedPalaces: ['Quan Lộc', 'Mệnh', 'Thiên Di'],
-    },
-    {
-      key: 'wealth',
-      label: 'Tài lộc',
-      score: clamp(sTai * 0.55 + sDien * 0.25 + sPhuc * 0.2),
-      summary: `Tổng hợp tài tinh tại Tài Bạch (${tai.canChi}), Điền Trạch (${dien.canChi}) và Phúc Đức.`,
-      relatedPalaces: ['Tài Bạch', 'Điền Trạch', 'Phúc Đức'],
-    },
-    {
-      key: 'love',
-      label: 'Tình duyên',
-      score: clamp(sPhuThe * 0.6 + sPhuc * 0.2 + sMenh * 0.2),
-      summary: `Đánh giá từ cung Phu Thê (${phuThe.canChi}) phối hợp Phúc Đức và Mệnh.`,
-      relatedPalaces: ['Phu Thê', 'Phúc Đức', 'Mệnh'],
-    },
-    {
-      key: 'health',
-      label: 'Sức khỏe',
-      score: clamp(sTat * 0.5 + sPhuc * 0.3 + sMenh * 0.2),
-      summary: `Phản ánh thể chất tại Tật Ách (${tat.canChi}), Phúc Đức và sao giải ách.`,
-      relatedPalaces: ['Tật Ách', 'Phúc Đức', 'Mệnh'],
-    },
-    {
-      key: 'network',
-      label: 'Quý nhân',
-      score: clamp(sNo * 0.4 + sDi * 0.35 + sPhuMau * 0.25),
-      summary: `Mức độ hỗ trợ từ Nô Bộc (${no.canChi}), Thiên Di và Phụ Mẫu.`,
-      relatedPalaces: ['Nô Bộc', 'Thiên Di', 'Phụ Mẫu'],
-    },
-  ];
-
-  return items.map((item) => ({
-    ...item,
-    level: scoreLevel(item.score),
-  }));
+  return calculateLifeAspectScores(chart);
 }
 
 export function generateOverviewReport(chart: TuViChartData): OverviewReport {
@@ -749,6 +636,7 @@ export function generateOverviewReport(chart: TuViChartData): OverviewReport {
   ).slice(0, 4);
 
   return {
+    currentContext: getCurrentLifeContext(chart),
     patternNames,
     corePersonality: menhMajorsText,
     elementAndHarmony,

@@ -8,7 +8,7 @@ import type {
   OverviewReport,
   TuViChartData,
 } from '@/lib/tuviTypes';
-import { interpretPalace } from '@/lib/tuviInterpreter';
+import { generateReadingReport } from '@/lib/tuvi-interpreter';
 
 interface PrintableReportProps {
   chart: TuViChartData;
@@ -24,13 +24,14 @@ interface PrintableReportProps {
  * a section or palace card in half.
  */
 const PrintableReport = forwardRef<HTMLDivElement, PrintableReportProps>(function PrintableReport(
-  { chart, theme, aspects, overview, fortune },
+  { chart, theme, fortune },
   ref
 ) {
+  const { palaces, aspects, overview } = generateReadingReport(chart);
   // Group 12 palaces (starting from Mệnh) into pairs for clean A4 blocks
   const orderedPalaces = Array.from({ length: 12 }, (_, offset) => {
     const idx = (chart.soulPalaceIndex + offset) % 12;
-    return interpretPalace(chart, idx);
+    return palaces.find(item => item.palace.index === idx)!;
   });
 
   const palacePairs: Array<typeof orderedPalaces> = [];
@@ -92,7 +93,7 @@ const PrintableReport = forwardRef<HTMLDivElement, PrintableReportProps>(functio
             {aspects.map((a) => (
               <div key={a.key} className="rounded-lg border border-amber-700/20 bg-white p-2 text-center">
                 <div className="text-[11px] font-semibold text-slate-700">{a.label}</div>
-                <div className="text-lg font-bold text-amber-700">{a.score}%</div>
+                <div className="text-lg font-bold text-amber-700">{a.score}/100</div>
                 <div className="text-[10px] text-slate-500">{a.level}</div>
               </div>
             ))}
@@ -105,6 +106,7 @@ const PrintableReport = forwardRef<HTMLDivElement, PrintableReportProps>(functio
         <h2 className="font-serif text-xl font-bold text-amber-900 border-b border-amber-700/20 pb-2">
           I. Tổng Quan Bản Mệnh & Cách Cục
         </h2>
+        {overview.currentContext && <p className="text-xs leading-relaxed"><strong>{overview.currentContext.title}:</strong> {overview.currentContext.text}</p>}
         <div className="flex flex-wrap gap-2">
           {overview.patternNames.map((pat) => (
             <div key={pat.name} className="rounded-lg border border-amber-700/25 bg-amber-50 px-3 py-1.5 text-xs">
@@ -199,7 +201,7 @@ const PrintableReport = forwardRef<HTMLDivElement, PrintableReportProps>(functio
                     )}
                   </div>
                   <span className="text-[11px] font-semibold text-amber-800">
-                    Cát khí: {item.palaceScore}/100 · Đại vận {item.palace.decadalRange[0]}–{item.palace.decadalRange[1]}
+                    Cát khí: {item.palaceScore}/100 · {item.scoreLevel} · Đại vận {item.palace.decadalRange[0]}–{item.palace.decadalRange[1]}
                   </span>
                 </div>
 
@@ -209,16 +211,18 @@ const PrintableReport = forwardRef<HTMLDivElement, PrintableReportProps>(functio
                   | <strong>Cát tinh:</strong> {item.palace.leftStars.map((s) => `${s.name}${s.mutagenSource ? ` (${s.mutagenSource})` : ''}${s.mutagen && !s.isYearly ? ` Hóa ${s.mutagen}` : ''}`).join(', ') || 'Ít'}{' '}
                   | <strong>Sát tinh:</strong> {item.palace.rightStars.map((s) => `${s.name}${s.mutagenSource ? ` (${s.mutagenSource})` : ''}${s.mutagen && !s.isYearly ? ` Hóa ${s.mutagen}` : ''}`).join(', ') || 'Ít'}
                 </p>
-                <p className="text-xs text-slate-800 leading-relaxed">{item.synthesis}</p>
+                {item.currentContext && <p className="text-xs leading-relaxed text-slate-700"><strong>{item.currentContext.title}:</strong> {item.currentContext.text}</p>}
+                {item.causality.map(finding => <p key={finding.id} className="text-xs leading-relaxed text-slate-700"><strong>{finding.title}:</strong> {finding.cause}. {finding.effect} {finding.advice}</p>)}
+                <p className="text-xs text-slate-800 leading-relaxed">{item.core.join(" ")}</p>
                 <div className="grid grid-cols-3 gap-2 text-[11px] pt-1">
                   <div className="rounded bg-emerald-50/80 p-2 text-slate-700">
-                    <strong className="text-emerald-900">Điểm mạnh:</strong> {item.narrative.strengths[0]}
+                    <strong className="text-emerald-900">Điểm mạnh:</strong> {item.strengths[0]}
                   </div>
                   <div className="rounded bg-rose-50/80 p-2 text-slate-700">
-                    <strong className="text-rose-900">Thách thức:</strong> {item.narrative.challenges[0]}
+                    <strong className="text-rose-900">Thách thức:</strong> {item.challenges[0]}
                   </div>
                   <div className="rounded bg-amber-50/80 p-2 text-slate-700">
-                    <strong className="text-amber-900">Lời khuyên:</strong> {item.narrative.advice[0]}
+                    <strong className="text-amber-900">Lời khuyên:</strong> {item.advice[0]}
                   </div>
                 </div>
               </div>

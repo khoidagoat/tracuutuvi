@@ -167,11 +167,17 @@ export interface NapAmDictEntry {
   meaning: string;
 }
 
+export type PalaceScoreLevel = 'Rất cát lợi' | 'Khá thuận lợi' | 'Trung bình (Có thuận có thử thách)' | 'Nhiều thử thách cần lưu ý';
+export interface CurrentLifeContext {
+  title: string; age: number; year: number; text: string;
+  decadalRange: [number, number] | null; decadalPalace: string | null;
+}
+
 export interface LifeAspectScore {
   key: 'career' | 'wealth' | 'love' | 'health' | 'network';
   label: string;
   score: number;
-  level: 'Vượng' | 'Khá' | 'Trung bình' | 'Cần lưu tâm';
+  level: PalaceScoreLevel;
   summary: string;
   relatedPalaces: string[];
 }
@@ -191,6 +197,7 @@ export interface PatternMatch {
 }
 
 export interface OverviewReport {
+  currentContext?: CurrentLifeContext;
   patternNames: PatternMatch[];
   corePersonality: string;
   elementAndHarmony: string;

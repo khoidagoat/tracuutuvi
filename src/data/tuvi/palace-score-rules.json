@@ -1,0 +1,17 @@
+{
+  "minimum": 35,
+  "maximum": 95,
+  "brightness": { "M": 80, "V": 76, "Đ": 70, "B": 60, "H": 46, "unknown": 58 },
+  "emptyBase": 54,
+  "borrowedWeight": 0.65,
+  "fieldWeights": { "local": 1, "opposite": 0.35, "triad": 0.25 },
+  "mutagens": { "Lộc": 8, "Quyền": 5, "Khoa": 7, "Kỵ": -13 },
+  "auxiliaryFactor": 1.6,
+  "auxiliaryOverrides": { "Địa Không": -7, "Địa Kiếp": -7, "Kình Dương": -5, "Đà La": -5, "Hỏa Tinh": -4, "Linh Tinh": -4, "Đại Hao": -5, "Tiểu Hao": -3 },
+  "supportCap": 18,
+  "pressureCap": 24,
+  "khongKiepTogether": -5,
+  "voidOnBright": -5,
+  "voidOnWeak": 2,
+  "voidOnEmpty": 2
+}

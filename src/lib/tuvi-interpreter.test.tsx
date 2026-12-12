@@ -37,7 +37,7 @@ test('Mệnh Mùi Vô Chính Diệu có Tuần, Nhật Nguyệt Sửu xung chi�
   const combination = reading.interactions.find(hit => hit.id === 'vcd-tuan-nhat-nguyet');
   assert.ok(combination);
   assert.deepEqual(combination.evidence.map(item => [item.star.name, item.canChi]), [['Thái Dương', 'Quý Sửu'], ['Thái Âm', 'Quý Sửu']]);
-  assert.ok(reading.core.some(text => text.includes('Vô Chính Diệu có Tuần + Nhật Nguyệt xung chiếu')));
+  assert.ok(reading.core.some(text => /Vô Chính Diệu.*có Tuần.*Nhật Nguyệt xung chiếu/u.test(text)));
   assert.ok(reading.core.some(text => text.includes('Thái Dương (Hãm)')));
   assert.ok(reading.core.some(text => text.includes('Thái Âm (Miếu)')));
   assert.equal(reading.factors.filter(item => item.id === 'interaction-vcd-tuan-nhat-nguyet').length, 1);
@@ -106,7 +106,7 @@ test('Cả 14 mục đều có nội dung mặc định, đủ điều hướng 
     assert.equal((html.match(/data-reading-link=/g) ?? []).length, 14);
     assert.equal((html.match(/data-reading-section=/g) ?? []).length, 14);
     for (const id of ['overview', ...READING_TOPICS.map(topic => topic.id), 'fortune']) assert.ok(html.includes(`id="reading-${id}"`));
-    assert.ok(html.includes('Vô Chính Diệu có Tuần + Nhật Nguyệt xung chiếu'));
+    assert.match(html, /Vô Chính Diệu.*có Tuần.*Nhật Nguyệt xung chiếu/u);
     assert.ok(html.includes('&lt;CƯ THÂN&gt;'));
     assert.ok(html.includes(`data-chart-theme="${theme}"`));
     assert.ok(!/paywall|blur\(|blur-|line-clamp|premium|mua gói|đăng ký để đọc/i.test(html));

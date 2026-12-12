@@ -19,13 +19,13 @@ const ASPECT_ICONS: Record<LifeAspectScore['key'], React.ReactNode> = {
 
 function getLevelBadgeClass(level: LifeAspectScore['level']): string {
   switch (level) {
-    case 'Vượng':
+    case 'Rất cát lợi':
       return 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40';
-    case 'Khá':
+    case 'Khá thuận lợi':
       return 'bg-amber-500/20 text-amber-200 border-amber-400/40';
-    case 'Trung bình':
+    case 'Trung bình (Có thuận có thử thách)':
       return 'bg-sky-500/15 text-sky-300 border-sky-400/35';
-    case 'Cần lưu tâm':
+    case 'Nhiều thử thách cần lưu ý':
     default:
       return 'bg-rose-500/20 text-rose-300 border-rose-400/40';
   }
@@ -33,20 +33,20 @@ function getLevelBadgeClass(level: LifeAspectScore['level']): string {
 
 function getBarGradient(level: LifeAspectScore['level']): string {
   switch (level) {
-    case 'Vượng':
+    case 'Rất cát lợi':
       return 'from-emerald-500 to-teal-300';
-    case 'Khá':
+    case 'Khá thuận lợi':
       return 'from-amber-500 to-yellow-300';
-    case 'Trung bình':
+    case 'Trung bình (Có thuận có thử thách)':
       return 'from-sky-500 to-cyan-300';
-    case 'Cần lưu tâm':
+    case 'Nhiều thử thách cần lưu ý':
     default:
       return 'from-rose-500 to-orange-300';
   }
 }
 
 export default function LifeAspectsRadar({ aspects, onJumpToPalace }: LifeAspectsRadarProps) {
-  const cx = 180;
+  const cx = 190;
   const cy = 152;
   const maxR = 92;
   const levels = [0.25, 0.5, 0.75, 1];
@@ -76,14 +76,14 @@ export default function LifeAspectsRadar({ aspects, onJumpToPalace }: LifeAspect
           </h2>
         </div>
         <p className="text-xs text-slate-400">
-          Tổng hợp định lượng từ độ sáng chính tinh, Tứ Hóa và mật độ cát/hung tinh tại các cung chủ quản.
+          Mỗi chỉ số lấy đúng điểm của một cung bên dưới, cùng thang /100 và cùng nhãn đánh giá; không lấy trung bình nhiều cung.
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-center">
         {/* SVG Pentagon Radar Chart */}
         <div className="lg:col-span-5 flex flex-col items-center justify-center rounded-xl border border-amber-500/15 bg-[var(--chart-center)] p-3">
-          <svg viewBox="0 0 360 305" className="w-full max-w-[350px] h-auto overflow-visible" role="img" aria-label="Biểu đồ Radar 5 khía cạnh cuộc đời">
+          <svg viewBox="0 0 380 320" className="w-full max-w-[440px] h-auto overflow-visible" role="img" aria-label="Biểu đồ Radar 5 khía cạnh cuộc đời">
             <defs>
               <radialGradient id="radarFill" cx="50%" cy="50%" r="55%">
                 <stop offset="0%" stopColor="#fbbf24" stopOpacity="0.45" />
@@ -143,7 +143,7 @@ export default function LifeAspectsRadar({ aspects, onJumpToPalace }: LifeAspect
                 Math.abs(lx - cx) < 12 ? 'middle' : lx > cx ? 'start' : 'end';
 
               return (
-                <g key={aspect.key}>
+                <g key={aspect.key} aria-label={`${aspect.label}: ${aspect.score}/100 — ${aspect.level}`}>
                   <circle cx={vx} cy={vy} r="4" fill="#fde68a" stroke="#080d1a" strokeWidth="1.5" />
                   <text
                     x={lx}
@@ -151,18 +151,19 @@ export default function LifeAspectsRadar({ aspects, onJumpToPalace }: LifeAspect
                     textAnchor={textAnchor}
                     fill="currentColor"
                     className="text-amber-100"
-                    fontSize="11.5"
+                    fontSize="15"
                     fontWeight="600"
                   >
-                    {aspect.label}
+                    {aspect.label.split(' (')[0]}
+                    <tspan x={lx} dy={18}>({aspect.relatedPalaces[0]})</tspan>
                   </text>
                   <text
                     x={lx}
-                    y={ly + 11}
+                    y={ly + 34}
                     textAnchor={textAnchor}
                     fill="currentColor"
                     className="text-amber-300"
-                    fontSize="10.5"
+                    fontSize="14"
                     fontWeight="700"
                   >
                     {aspect.score}/100
@@ -178,6 +179,7 @@ export default function LifeAspectsRadar({ aspects, onJumpToPalace }: LifeAspect
           {aspects.map((aspect) => (
             <div
               key={aspect.key}
+              data-radar-palace={aspect.relatedPalaces[0]} data-score={aspect.score} data-level={aspect.level}
               className="rounded-xl border border-slate-800/90 bg-[var(--chart-center)] p-3.5 transition hover:border-amber-500/30"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -208,7 +210,7 @@ export default function LifeAspectsRadar({ aspects, onJumpToPalace }: LifeAspect
                       ))}
                     </div>
                   )}
-                  <span className="font-mono text-sm font-bold text-amber-300">{aspect.score}%</span>
+                  <span className="font-mono text-sm font-bold text-amber-300">{aspect.score}/100</span>
                 </div>
               </div>
 
