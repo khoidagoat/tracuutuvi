@@ -1,0 +1,16 @@
+{
+  "Tử Vi": {"appearance":"dáng vẻ đĩnh đạc, ánh nhìn tự tin, thường tạo cảm giác chững chạc", "character":"coi trọng trách nhiệm và vị thế của mình trong mối quan hệ", "weak":"dễ nhạy cảm khi thấy mình không được ghi nhận"},
+  "Thiên Phủ": {"appearance":"diện mạo đầy đặn hoặc phúc hậu, phong thái điềm đạm và chỉn chu", "character":"chuộng sự ổn định, biết vun vén và gìn giữ điều đã có", "weak":"có thể thận trọng đến mức khó đón nhận thay đổi"},
+  "Vũ Khúc": {"appearance":"đường nét rõ, ánh mắt tập trung, cách thể hiện gọn gàng và mạnh mẽ", "character":"thực tế, coi trọng năng lực tự lập và hành động hơn lời nói", "weak":"dễ để sự nghiêm túc trở thành khô khan, ít chia sẻ cảm xúc"},
+  "Thiên Tướng": {"appearance":"nét mặt cân đối, vẻ ngoài nhã nhặn, cách cư xử có chừng mực", "character":"đề cao công bằng và sự chăm sóc qua lại", "weak":"có thể nhường nhịn rồi giữ sự bất bình trong lòng"},
+  "Thái Dương": {"appearance":"vẻ ngoài sáng sủa, tư thế tự tin, thần thái cởi mở và chững chạc", "character":"nhiệt tình, thích gánh vác và đứng ra bảo vệ người thân", "weak":"dễ đưa ý kiến quá mạnh hoặc thấy hụt hẫng khi thiếu sự ghi nhận"},
+  "Thái Âm": {"appearance":"đường nét mềm mại, nét mặt dịu và phong thái tinh tế", "character":"giàu cảm xúc, coi trọng sự riêng tư và cảm giác an toàn", "weak":"dễ nghĩ nhiều, thu mình nếu không cảm thấy được lắng nghe"},
+  "Thiên Cơ": {"appearance":"ánh nhìn linh hoạt, vẻ thông minh và nhanh nhẹn, cách nói chuyện có suy xét", "character":"biết tính toán đường dài, thích trao đổi và tìm cách thích nghi", "weak":"có thể do dự hoặc thay đổi ý định khi lo quá nhiều khả năng"},
+  "Thiên Đồng": {"appearance":"nét mặt hiền hòa, dễ mến, thường tạo cảm giác trẻ trung", "character":"dễ gần, chuộng sự nhẹ nhàng và muốn tình cảm bớt áp lực", "weak":"dễ né bất đồng hoặc chậm nói rõ điều mình cần"},
+  "Thiên Lương": {"appearance":"vẻ điềm tĩnh, đường nét hiền hậu, thần thái đáng tin", "character":"chu đáo, có nguyên tắc và coi trọng cách sống có trước có sau", "weak":"có thể khuyên bảo nhiều đến mức người kia thấy bị xét nét"},
+  "Cự Môn": {"appearance":"ánh mắt có chiều sâu, biểu cảm rõ, sức hút thường nằm ở cách trò chuyện", "character":"thích phân tích rõ ràng và cần sự minh bạch trong tình cảm", "weak":"dễ tranh luận đúng sai hoặc suy diễn khi đối phương im lặng"},
+  "Liêm Trinh": {"appearance":"diện mạo có nét sắc, ánh nhìn nổi bật, phong thái biết giữ ý", "character":"yêu có nguyên tắc, coi trọng sự chân thành và ranh giới riêng", "weak":"dễ nhạy cảm với cảm giác bị xem nhẹ hoặc thiếu nhất quán"},
+  "Tham Lang": {"appearance":"có duyên trong biểu cảm, dễ thu hút và thường biết chăm chút vẻ ngoài", "character":"cởi mở, thích trải nghiệm và coi trọng sự cuốn hút giữa hai người", "weak":"có thể thay đổi theo hứng hoặc cần tự do nhiều hơn người kia mong đợi"},
+  "Thất Sát": {"appearance":"đường nét sắc sảo, ánh mắt quyết đoán, phong thái mạnh mẽ", "character":"tự lập, dứt khoát và sẵn lòng đương đầu khó khăn", "weak":"dễ nóng hoặc quyết nhanh khi chưa nghe hết ý người kia"},
+  "Phá Quân": {"appearance":"vẻ ngoài có cá tính, đường nét rõ, thần thái mạnh và ít gò theo khuôn", "character":"dám đổi hướng, thích tự chủ và không ngại bắt đầu lại", "weak":"có thể phản ứng cực đoan khi thấy tình cảm bị bó buộc"}
+}

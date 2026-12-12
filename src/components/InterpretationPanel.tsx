@@ -1,5 +1,7 @@
 'use client';
 
+import { PersonalPalaceDetails, LoveTimingWindow } from './PersonalPalaceDetails';
+
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity, ArrowUpRight, Baby, BriefcaseBusiness, Check, CircleAlert, Coins,
@@ -173,10 +175,11 @@ function PalaceReading({ insight, selected }: { insight: ReadingPalace; selected
           <p className="mt-1 text-xs text-amber-200">{item.evidence}</p><p className="mt-2 text-sm leading-7 text-slate-300">{item.action}</p>
         </div>)}
       </div>}
-      {palace.name === 'Phu Thê' && <div className="reading-inset space-y-3 rounded-xl p-4 text-sm leading-7" data-partner-guidance>
-        <h5 className="font-semibold">Khí chất người phối ngẫu & Cách giữ hòa khí</h5>
-        {insight.partner.map(text => <p key={text} className="text-slate-300">{text}</p>)}
+      {palace.name === 'Phu Thê' && <div className="space-y-4" data-partner-guidance>
+        <PersonalPalaceDetails items={insight.partnerDetails} kind="partner" />
+        {insight.loveTiming && <LoveTimingWindow years={insight.loveTiming} />}
       </div>}
+      {palace.name === 'Điền Trạch' && <PersonalPalaceDetails items={insight.propertyDetails} kind="property" />}
       <NarrativeList title="Hành động nên ưu tiên" items={insight.advice} kind="advice" />
     </div>
   </section>;

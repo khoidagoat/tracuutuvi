@@ -230,6 +230,18 @@ const PrintableReport = forwardRef<HTMLDivElement, PrintableReportProps>(functio
           </div>
         </div>
       ))}
+      {palaces.filter(item=>item.partnerDetails.length||item.propertyDetails.length).map(item=><React.Fragment key={`depth-${item.palace.index}`}>
+        <div data-pdf-block className="rounded-xl border border-amber-700/25 bg-white p-5 space-y-4">
+          <h2 className="font-serif text-xl font-semibold text-amber-900">Phân tích chuyên sâu · {item.palace.name}</h2>
+          {[...item.partnerDetails,...item.propertyDetails].map(detail=><div key={detail.id} className="space-y-1 text-xs leading-relaxed text-slate-700">
+            <strong>{detail.title}</strong><p>{detail.text}</p>
+          </div>)}
+        </div>
+        {item.loveTiming && <div data-pdf-block className="rounded-xl border border-amber-700/25 bg-white p-5 space-y-3 text-xs leading-relaxed text-slate-700">
+          <h2 className="font-serif text-xl font-semibold text-amber-900">Nhịp tình duyên {item.loveTiming[0].year}–{item.loveTiming.at(-1)!.year}</h2>
+          {item.loveTiming.map(row=><p key={row.year}><strong>{row.year} · {row.level}{row.highlighted?' · Năm nổi bật':''}</strong> {row.explanation} {row.guidance}</p>)}
+        </div>}
+      </React.Fragment>)}
     </div>
   );
 });
