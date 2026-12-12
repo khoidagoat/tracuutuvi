@@ -113,7 +113,8 @@ test('Cả 14 mục đều có nội dung mặc định, đủ điều hướng 
     assert.ok(html.includes('data-career-groups'));
     assert.ok(html.includes('data-finance-modes'));
     assert.ok(html.includes('data-health-guidance'));
-    assert.ok(html.includes('data-partner-guidance'));
+    assert.ok(html.includes('data-spouse-cta'));
+    assert.ok(!html.includes('data-partner-guidance'));
   }
 });
 

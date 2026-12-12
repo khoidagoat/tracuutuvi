@@ -367,3 +367,11 @@
   .couple-palace-detail + .couple-palace-detail { border-left:0; border-top:1px solid var(--reading-border); }
   .couple-overlay-table :is(th,td) { padding:.6rem .4rem; font-size:.625rem; }
 }
+
+/* The three primary destinations remain visible on narrow screens. */
+@media (max-width:639px) {
+  .chart-navigation-link { min-width:0; justify-content:center; flex-direction:column; gap:.25rem; padding:.45rem .2rem; text-align:center; font-size:.6875rem; line-height:1.4; }
+}
+.spouse-workspace .reading-card { overflow:hidden; }
+.spouse-form :is(section,input,select), .spouse-form [class*='bg-[#080d1a]'] { background:var(--chart-panel); }
+.spouse-form input, .spouse-form select { color:var(--chart-text); }

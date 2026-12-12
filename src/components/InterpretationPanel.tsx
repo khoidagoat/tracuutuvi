@@ -1,6 +1,6 @@
 'use client';
 
-import { PersonalPalaceDetails, LoveTimingWindow } from './PersonalPalaceDetails';
+import { PersonalPalaceDetails } from './PersonalPalaceDetails';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -11,6 +11,9 @@ import type { ChartTheme, CurrentLifeContext, FortuneReport, LifeAspectScore, Ov
 import { describeStar, generateReadingReport, READING_TOPICS, type ReadingPalace } from '@/lib/tuvi-interpreter';
 import { NGU_HANH_COLORS } from '@/lib/tuvi-mapper';
 import MutagenBadge from './MutagenBadge';
+import Link from 'next/link';
+import {personalChartHref} from '@/lib/tuvi-current-birth';
+import type {BirthInput} from '@/lib/tuviTypes';
 import LifeAspectsRadar from './LifeAspectsRadar';
 import ReadingTools from './ReadingTools';
 import FortuneSection from './FortuneSection';
@@ -116,7 +119,7 @@ function CausalReading({ findings }: { findings: ReadingPalace['causality'] }) {
   </div>;
 }
 
-function PalaceReading({ insight, selected }: { insight: ReadingPalace; selected: boolean }) {
+function PalaceReading({ insight, selected, input }: { insight: ReadingPalace; selected: boolean; input:BirthInput }) {
   const { palace, topic } = insight;
   return <section id={`reading-${topic.id}`} data-reading-section data-palace={palace.name}
     aria-labelledby={`heading-${topic.id}`} className="reading-section reading-card" data-selected={selected || undefined}>
@@ -141,13 +144,16 @@ function PalaceReading({ insight, selected }: { insight: ReadingPalace; selected
     <div className="reading-prose">
       <h4 className="reading-subheading">Luận giải tổng quan</h4>
       <div className="mt-3 space-y-3 text-sm leading-7 text-slate-300">{insight.core.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
-      {insight.interactions.length > 0 && <div className="mt-4 space-y-3">
+      {palace.name !== 'Phu Thê' && insight.interactions.length > 0 && <div className="mt-4 space-y-3">
         {insight.interactions.map(hit => <div key={hit.id} data-interaction={hit.id} className="reading-inset rounded-xl p-3 text-xs leading-relaxed">
           <strong className="text-amber-200">{hit.title}</strong>
           <p className="mt-1 text-slate-400">{hit.evidence.map(({ star, palace: host, relation }) => `${describeStar(star)} tại ${host} (${relation.toLowerCase()})`).join(' · ')}{palace.tuanTrietBadges.length ? ` · ${palace.tuanTrietBadges.join(', ')} trực thủ` : ''}</p>
         </div>)}
       </div>}
     </div>
+    {palace.name === 'Phu Thê' ? <div className="reading-prose">
+      <Link data-spouse-cta href={personalChartHref('/ban-doi/',input)} className="inline-flex w-full items-center justify-center rounded-xl border border-amber-500/50 bg-amber-500/15 px-5 py-4 text-center text-sm font-semibold leading-6 text-amber-200 transition hover:bg-amber-500/25">Xem chân dung bạn đời &amp; vận duyên 5 năm →</Link>
+    </div> : <>
     {insight.causality.length > 0
       ? <div className="reading-prose"><CausalReading findings={insight.causality} /></div>
       : <div className="reading-prose grid gap-4 xl:grid-cols-2">
@@ -175,13 +181,10 @@ function PalaceReading({ insight, selected }: { insight: ReadingPalace; selected
           <p className="mt-1 text-xs text-amber-200">{item.evidence}</p><p className="mt-2 text-sm leading-7 text-slate-300">{item.action}</p>
         </div>)}
       </div>}
-      {palace.name === 'Phu Thê' && <div className="space-y-4" data-partner-guidance>
-        <PersonalPalaceDetails items={insight.partnerDetails} kind="partner" />
-        {insight.loveTiming && <LoveTimingWindow years={insight.loveTiming} />}
-      </div>}
       {palace.name === 'Điền Trạch' && <PersonalPalaceDetails items={insight.propertyDetails} kind="property" />}
       <NarrativeList title="Hành động nên ưu tiên" items={insight.advice} kind="advice" />
     </div>
+    </>}
   </section>;
 }
 
@@ -267,7 +270,7 @@ export default function InterpretationPanel({ chart, theme, selectedPalaceIndex,
           <div className="reading-prose"><LifeAspectsRadar aspects={report.aspects} onJumpToPalace={onJumpToPalace} /></div>
           <div className="reading-prose"><ReadingTools /></div>
         </section>
-        {report.palaces.map(insight => <PalaceReading key={insight.palace.name} insight={insight} selected={insight.palace.index === selectedPalaceIndex} />)}
+        {report.palaces.map(insight => <PalaceReading key={insight.palace.name} input={chart.birthInput} insight={insight} selected={insight.palace.index === selectedPalaceIndex} />)}
         <FortuneSection key={JSON.stringify(chart.birthInput)} chart={chart} />
       </div>
     </div>

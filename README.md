@@ -81,3 +81,11 @@ Bảng tháng dùng cung `monthlyFortune` đã an theo Tiểu Hạn; tháng nhu�
 cung với tháng mang tên đó. Mức thuận lợi là chỉ số tham khảo nội bộ từ điểm cung
 bản mệnh, ảnh hưởng sao lưu và nền Đại vận hiện hành, không phải xác suất sự kiện.
 Chọn xem Đại vận khác không đổi năm xem hoặc sao lưu của năm đang xem.
+
+## Bạn đời & Vận duyên
+
+Menu chính có ba mục Lá số cá nhân, Bạn đời & Vận duyên (`/ban-doi/`) và
+Lá số cặp đôi. Thông tin sinh đã lập thành công được dùng chung giữa trang
+cá nhân và trang bạn đời. Có thể mở từ CTA cuối thẻ Phu Thê, sửa thông tin
+hoặc năm xem ngay trong trang hồ sơ, rồi quay về cá nhân với dữ liệu đó.
+[Quy tắc và kiểm chứng tính năng](docs/spouse.md).

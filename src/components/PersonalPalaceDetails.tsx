@@ -14,7 +14,7 @@ export function PersonalPalaceDetails({ items, kind }: { items: PersonalDetail[]
   </div>;
 }
 
-export function LoveTimingWindow({ years }: { years: LoveTimingYear[] }) {
+export function LoveTimingWindow({ years, showBars = false }: { years: LoveTimingYear[]; showBars?: boolean }) {
   if(!years.length)return null;
   const best=years.filter(row=>row.highlighted);
   return <section className="reading-inset rounded-xl p-4" data-love-timing>
@@ -27,6 +27,7 @@ export function LoveTimingWindow({ years }: { years: LoveTimingYear[] }) {
         <h6 className="font-semibold text-amber-200">{row.year} · {row.canChi}</h6>
         <span className="reading-body-badge text-xs">{row.level}{row.highlighted?' · Năm nổi bật':''}</span>
       </div>
+      {showBars&&<div className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--chart-inset)]" role="progressbar" aria-label={`Mức tín hiệu tình duyên năm ${row.year}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={row.signalScore} aria-valuetext={row.level}><div className="h-full rounded-full bg-amber-500" style={{width:`${row.signalScore}%`}}/></div>}
       <p className="mt-2 text-sm leading-7 text-slate-300">{row.explanation}</p>
       <p className="mt-2 text-xs leading-6 text-slate-400">{row.guidance}</p>
       <details className="mt-2 text-xs leading-6 text-slate-400"><summary className="cursor-pointer">Các tín hiệu trong năm</summary>

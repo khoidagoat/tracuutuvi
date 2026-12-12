@@ -1,5 +1,10 @@
 # Luận giải cá nhân chuyên sâu — Nhóm 2
 
+Phần chân dung bạn đời và cửa sổ tình duyên đã được chuyển sang `/ban-doi/`.
+Xem [hồ sơ Bạn đời & Vận duyên](spouse.md) về giao diện hiện tại và đồng bộ dữ liệu.
+Cung Phu Thê trên trang cá nhân giữ tổng quan, điểm cung và CTA tới trang mới.
+Các mô tả bên dưới ghi lại phần quy tắc được tái sử dụng trong hồ sơ.
+
 Hai cung Phu Thê và Điền Trạch nhận thêm dữ liệu có cấu trúc trong
 `tuvi-personal-depth.ts`. Nội dung mới đọc sao bản mệnh tại cung, hai cung tam
 hợp và cung đối diện, loại sao lưu. Mỗi phần có danh sách bằng chứng, ghi rõ

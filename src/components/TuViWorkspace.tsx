@@ -23,7 +23,6 @@ import { exportElementToPng, exportReportContainerToPdf } from '@/lib/exportUtil
 import {
   deleteSavedChart,
   loadSavedCharts,
-  parseInputFromSearch,
   saveChartToHistory,
   serializeInputToQuery,
   type SavedChartItem,
@@ -34,6 +33,7 @@ import type { ChartTheme } from '@/lib/tuviTypes';
 import InterpretationPanel, { type TabId } from './InterpretationPanel';
 import PrintableReport from './PrintableReport';
 import ChartNavigation from './ChartNavigation';
+import {resolveCurrentBirth,saveCurrentBirth,loadPersonalTheme,savePersonalTheme} from '@/lib/tuvi-current-birth';
 
 const DEFAULT_INPUT: BirthInput = SAMPLE_PRESETS[0].input;
 
@@ -64,10 +64,12 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       setSavedCharts(loadSavedCharts());
-      const parsedFromUrl = parseInputFromSearch(window.location.search);
+      setChartTheme(loadPersonalTheme());
+      const parsedFromUrl = resolveCurrentBirth(window.location.search);
       if (parsedFromUrl) {
         try {
           const nextChart = generateTuViChart(parsedFromUrl);
+          saveCurrentBirth(parsedFromUrl);
           setFormInput(parsedFromUrl);
           setChart(nextChart);
           setSelectedPalaceIndex(nextChart.soulPalaceIndex);
@@ -107,6 +109,7 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
       setErrorMsg(null);
       setExportNotice(null);
       const nextChart = generateTuViChart(nextInput);
+      saveCurrentBirth(nextInput);
       setFormInput(nextInput);
       setChart(nextChart);
       setSelectedPalaceIndex(nextChart.soulPalaceIndex);
@@ -291,7 +294,7 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
             </span>
           </div>
         </div>
-        <ChartNavigation active="individual" />
+        <ChartNavigation active="individual" input={chart.birthInput} />
       </header>
 
       {/* Main Content */}
@@ -347,7 +350,7 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
 
         <TuViGrid
           theme={chartTheme}
-          onThemeChange={setChartTheme}
+          onThemeChange={theme => { setChartTheme(theme); savePersonalTheme(theme); }}
           chart={chart}
           selectedPalaceIndex={selectedPalaceIndex}
           onSelectPalace={setSelectedPalaceIndex}

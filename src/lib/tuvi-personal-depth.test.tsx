@@ -8,30 +8,34 @@ import {calculatePalaceScore,calculateLifeAspectScores,generateReadingReport,sca
 import {interpretPartnerDetails,interpretPropertyDetails} from './tuvi-personal-depth';
 import InterpretationPanel from '../components/InterpretationPanel';
 import PrintableReport from '../components/PrintableReport';
+import {generateSpouseReport} from './tuvi-spouse';
 const inputs=[{...SAMPLE_PRESETS[0].input,timeIndex:0}, {...SAMPLE_PRESETS[0].input,year:2007,month:11,day:16,gender:'female' as const,timeIndex:4}];
 const charts=inputs.map(generateTuViChart);
 const natal=(p:typeof charts[number]['palaces'][number])=>[...p.majorStars,...p.leftStars,...p.rightStars].filter(s=>!s.isYearly);
 
-test('Hai mốc 2026 giữ nguyên 12 điểm và Radar, đủ ba phần Phu Thê, bốn phần Điền, năm nhịp năm',()=>{
+test('Hai mốc 2026 giữ nguyên 12 điểm và Radar, thẻ Phu Thê chuyển sang hồ sơ riêng',()=>{
  const baseline=[[66,46,70,63,45,72,73,40,84,66,48,64],[74,65,83,53,80,57,90,62,77,78,86,70]];
  charts.forEach((chart,i)=>{
    const original=structuredClone(chart),report=generateReadingReport(chart);
    assert.deepEqual(chart.palaces.map(p=>calculatePalaceScore(p,chart)),baseline[i]);
    assert.deepEqual(report.aspects.map(a=>a.score),i?[78,65,53,74,86]:[48,70,45,46,64]);
    const spouse=report.palaces.find(p=>p.palace.name==='Phu Thê')!,home=report.palaces.find(p=>p.palace.name==='Điền Trạch')!;
-   assert.equal(spouse.partnerDetails.length,3);assert.equal(home.propertyDetails.length,4);
-   assert.deepEqual(spouse.loveTiming?.map(r=>r.year),[2026,2027,2028,2029,2030]);
+   const dossier=generateSpouseReport(chart,spouse.palaceScore);
+   assert.equal(dossier.cards.length,4);assert.equal(home.propertyDetails.length,4);
+   assert.deepEqual(dossier.years.map(r=>r.year),[2026,2027,2028,2029,2030]);
    assert.equal(spouse.palaceScore,calculatePalaceScore(spouse.palace,chart));
    assert.deepEqual(chart,original);
    for(const theme of ['dark','light'] as const){
      const html=renderToStaticMarkup(<InterpretationPanel chart={chart} theme={theme} overview={report.overview} fortune={report.fortune} aspects={report.aspects} selectedPalaceIndex={chart.soulPalaceIndex} onSelectPalace={()=>{}} onJumpToPalace={()=>{}}/>);
-     assert.equal((html.match(/data-personal-detail=/g)||[]).length,7);
-     assert.equal((html.match(/data-love-year=/g)||[]).length,5);
+     assert.equal((html.match(/data-personal-detail=/g)||[]).length,4);
+     assert.equal((html.match(/data-love-year=/g)||[]).length,0);
+     assert.ok(html.includes('data-spouse-cta='));
+     assert.match(html,/href="\/ban-doi\/?\?name=/);
      assert.equal((html.match(/aria-valuemax="100"/g)||[]).length,12);
      for(const a of report.aspects)assert.ok(html.includes(`data-radar-palace="${a.relatedPalaces[0]}" data-score="${a.score}"`));
      const print=renderToStaticMarkup(<PrintableReport chart={chart} theme={theme} aspects={report.aspects} overview={report.overview} fortune={report.fortune}/>);
-     for(const item of [...spouse.partnerDetails,...home.propertyDetails])assert.ok(print.includes(item.title.replaceAll('&','&amp;')));
-     assert.ok(print.includes('Nhịp tình duyên 2026–2030'));
+     for(const item of home.propertyDetails)assert.ok(print.includes(item.title.replaceAll('&','&amp;')));
+     assert.ok(!print.includes('Nhịp tình duyên 2026–2030'));
    }
  });
 });
@@ -109,7 +113,7 @@ test('Điền chỉ luận pháp lý và điện nước theo sao thực trong t
  assert.ok(details[3].evidence.some(e=>e.includes('Quan Phủ')));assert.ok(details[3].evidence.some(e=>e.includes('Linh Tinh')));
  for(const chart of charts){
   const report=generateReadingReport(chart);
-  const text=report.palaces.flatMap(r=>[...r.partnerDetails,...r.propertyDetails]).map(r=>r.text).join(' ');
+  const text=report.palaces.flatMap(r=>r.propertyDetails).map(r=>r.text).join(' ');
   assert.doesNotMatch(text,/15 phút|2–3 câu|đặt vé|hóa đơn|chắc chắn kết hôn|chắc chắn giàu/iu);
   assert.deepEqual(calculateLifeAspectScores(chart),report.aspects);
  }

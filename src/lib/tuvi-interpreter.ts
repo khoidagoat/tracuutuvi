@@ -1,5 +1,4 @@
-import { interpretPartnerDetails, interpretPropertyDetails } from './tuvi-personal-depth';
-import { scanLoveTimingWindow, type LoveTimingYear } from './tuvi-love-timing';
+import { interpretPropertyDetails } from './tuvi-personal-depth';
 export { scanLoveTimingWindow } from './tuvi-love-timing';
 import majorKnowledge from '@/data/tuvi/chinh-tinh.json';
 import palaceTopics from '@/data/tuvi/luan-giai-cung.json';
@@ -430,9 +429,7 @@ export function interpretReadingPalace(chart: TuViChartData, palaceIndex: number
     interactions: interactions.map(hit => ({ ...hit, title: explainTuViTerms(hit.title), explanation: explainTuViTerms(hit.explanation) })), supports, transformations, factors,
     borrowedStars: borrowed ? effectiveMajors : [],
     careers, financeModes, health,
-    partnerDetails: palace.name === 'Phu Thê' ? interpretPartnerDetails(chart, base.palaceScore) : [],
     propertyDetails: palace.name === 'Điền Trạch' ? interpretPropertyDetails(chart, base.palaceScore) : [],
-    loveTiming: null as LoveTimingYear[] | null,
     partner: effectiveMajors.map(star => `Khi đọc khí chất người phối ngẫu qua ${describeStar(star)}, ${stateMeaning(star, 'Phu Thê').replace(/^Bạn /, 'bạn ')} Đây là gợi ý để trao đổi về nhu cầu của cả hai, không phải khuôn mẫu bắt người kia phải giống.`),
     scoreLabel: String(base.palaceScore),
     scoreLevel: getPalaceScoreLevel(base.palaceScore),
@@ -441,8 +438,6 @@ export function interpretReadingPalace(chart: TuViChartData, palaceIndex: number
 
 export function generateReadingReport(chart: TuViChartData) {
   const palaces = READING_TOPICS.map(topic => interpretReadingPalace(chart, chart.palaces.find(p => p.name === topic.palace)!.index));
-  const partner = palaces.find(item => item.palace.name === 'Phu Thê');
-  if (partner && chart.thienBan.viewYear >= chart.thienBan.lunarYear) partner.loveTiming = scanLoveTimingWindow(chart, chart.thienBan.viewYear);
   const menh = palaces.find(item => item.palace.name === 'Mệnh')!;
   const overview = generateOverviewReport(chart);
   const matched = detectCachCuc(chart);
