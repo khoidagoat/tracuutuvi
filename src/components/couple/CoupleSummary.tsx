@@ -41,7 +41,7 @@ export default function CoupleSummary({ report, theme = 'dark', onShare, onExpor
           <div className="couple-aspect-track mt-2" role="progressbar" aria-label={aspect.label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={aspect.score} aria-valuetext={`${aspect.score} trên 100, ${aspect.level}. ${aspect.explanation}`}><span style={{ width: `${aspect.score}%` }} /></div>
         </div>)}
       </div>
-      <p className="couple-summary-footnote">Điểm số là thang tổng hợp định lượng từ các yếu tố Tử Vi để dễ đối chiếu, nên đọc kèm luận giải chi tiết bên dưới.</p>
+      <p className="couple-summary-footnote">Mức độ hòa hợp nên được đọc cùng các cung sao và luận giải chi tiết bên dưới.</p>
     </div>
     <div className="couple-summary-actions"><p className="text-xs leading-6 text-slate-400">Lưu một góc nhìn, mở thêm một cuộc trò chuyện.</p><div className="flex flex-wrap gap-2">
       <button type="button" onClick={onShare} className="couple-button"><Link2 className="h-4 w-4" />Sao chép link cặp đôi</button>

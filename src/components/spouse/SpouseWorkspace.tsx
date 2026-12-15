@@ -8,6 +8,7 @@ import {normalizeCurrentBirth,resolveCurrentBirth,saveCurrentBirth,loadPersonalT
 import type {BirthInput,ChartTheme,TuViChartData} from '@/lib/tuviTypes';
 import BirthChartForm from '../BirthChartForm';
 import ChartNavigation from '../ChartNavigation';
+import SiteFooter from '../SiteFooter';
 import SpouseReading from './SpouseReading';
 
 export default function SpouseWorkspace(){
@@ -82,5 +83,6 @@ export default function SpouseWorkspace(){
         {report?<SpouseReading report={report}/>:<p className="text-sm leading-7 text-slate-400">Nhập thông tin sinh để xem hồ sơ. Khi đã lập lá số cá nhân, thông tin sẽ được dùng ngay tại đây.</p>}
       </>}
     </main>
+    <SiteFooter className="couple-footer" />
   </div>;
 }

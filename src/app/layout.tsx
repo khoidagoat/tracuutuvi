@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: 'Huyền Cơ Tử Vi — Lập Lá Số & Luận Giải Tử Vi Đẩu Số',
   description:
-    'Ứng dụng tra cứu, lập lá số Tử Vi Đẩu Số chuẩn Âm Dương lịch, phân tích Tam Phương Tứ Chính, Tứ Hóa và vận hạn năm 2026 Bính Ngọ.',
+    'Huyền Cơ Tử Vi — Lập lá số, luận giải Mệnh–Thân, các cung, cách cục, Tứ Hóa và vận hạn theo Tử Vi Đẩu Số.',
 };
 
 export default function RootLayout({

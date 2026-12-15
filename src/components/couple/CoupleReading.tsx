@@ -66,16 +66,16 @@ export default function CoupleReading({ report }: { report: CoupleReport }) {
             <details className="couple-chapter-evidence"><summary>Căn cứ trên hai lá số</summary>
               {evidence.length > 0 && <ul className="mt-3 list-disc space-y-2 pl-4 text-xs leading-6 text-slate-400">{evidence.map((text, i) => <li key={i}>{text}</li>)}</ul>}
               {chapter.id === 'year' && <p className="mt-3 text-xs leading-6 text-slate-400">
-                Điểm năm lấy trung bình của hai người, dựa trên Lưu Niên, Tiểu Hạn và các sao lưu trong năm. Mức dưới 60 cần kiên nhẫn giữ hòa khí, từ 60 đến 74 là ổn định, từ 75 thuận lợi tiến xa.
+                Lưu Niên và Tiểu Hạn cho thấy nhịp thuận nghịch của năm, giúp hai người chọn lúc tiến xa hoặc kiên nhẫn giữ hòa khí.
               </p>}
               {chapter.id === 'overview' && <div className="mt-4 space-y-3">
-                <h4 className="text-sm font-semibold text-amber-200">Cách tính điểm tương hợp bản mệnh</h4>
-                <p className="text-xs leading-6 text-slate-400">Điểm bản mệnh là tổng của sáu điểm dưới đây nhân với trọng số tương ứng, làm tròn đến số nguyên. Nhịp vận năm được tính riêng ở Chương 06.</p>
+                <h4 className="text-sm font-semibold text-amber-200">Sáu phương diện hòa hợp</h4>
+                <p className="text-xs leading-6 text-slate-400">Nền tảng của hai người cần được nhìn cùng cách yêu, cách trò chuyện và khả năng cùng lo toan cuộc sống.</p>
                 <ul className="space-y-1 text-xs leading-6">{report.aspects.map(item =>
                   <li key={item.id} className="flex justify-between gap-2"><span>{item.label}</span>
-                    <span className="shrink-0 font-mono">{item.score} × {item.weight}%</span></li>)}</ul>
-                <p className="text-sm font-semibold text-amber-200">Tổng {report.weightedScore.toLocaleString('vi-VN')} · {report.baseCompatibilityScore}/100</p>
-                <h4 className="text-sm font-semibold">Năm tầng đối chiếu trên hai lá số</h4>
+                    <span className="shrink-0 font-mono">{item.score}/100</span></li>)}</ul>
+                <p className="text-sm font-semibold text-amber-200">Tương hợp bản mệnh: {report.baseCompatibilityScore}/100</p>
+                <h4 className="text-sm font-semibold">Các cung sao đối chiếu</h4>
                 {report.layers.map(layer => <div key={layer.id} className="reading-inset rounded-lg p-3">
                   <p className="text-xs font-semibold">{layer.title}</p>
                   <ul className="mt-2 list-disc pl-4 text-xs leading-6 text-slate-400">{layer.evidence.map((item, i) => <li key={i}>{item}</li>)}</ul>

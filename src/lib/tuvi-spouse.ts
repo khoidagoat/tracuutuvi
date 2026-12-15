@@ -32,7 +32,7 @@ export function getSpouseTransformations(chart:TuViChartData){
       if(!host)throw new Error(`Không tìm thấy sao gốc ${star}.`);
       const relevant=(side?toSelf:toPartner).has(host.index);
       const topic=topics[host.name]??(host.isBodyPalace?'lựa chọn và trách nhiệm cá nhân':'chủ đề của cung này');
-      const text=!relevant?`Hóa ${labels[i]} ở ${pretty(host.name)} nằm ngoài các cung đích đang xét trong chiều này, nên không gán thêm tác động cho quan hệ bạn đời.`
+      const text=!relevant?`Hóa ${labels[i]} ở ${pretty(host.name)} nhấn mạnh chủ đề riêng của cung này. Cần xét cùng các sao tại Mệnh và Phu Thê khi nhìn về duyên đôi lứa.`
         :side===0?`Khi gắn bó, bạn ${words.outward[labels[i]]} trong ${topic}. ${labels[i]==='Quyền'?'Sự dẫn dắt dễ được đón nhận hơn khi người kia vẫn được nói điều mình muốn.':labels[i]==='Kỵ'?'Nói rõ điều khiến mình bất an giúp giảm việc dò đoán cảm xúc của nhau.':'Điều này có ích hơn khi sự hỗ trợ phù hợp với nhu cầu thật của đối phương.'}`
         :`Mối quan hệ với bạn đời ${words.inward[labels[i]]}, nhất là về ${topic}. ${labels[i]==='Kỵ'?'Cần tách cảm giác lo lắng khỏi kết luận về ý định của người kia.':'Khả năng bổ trợ phụ thuộc vào việc hai người tôn trọng mục tiêu và giới hạn của nhau.'}`;
       const profile=SPOUSE_PROFILES[star];

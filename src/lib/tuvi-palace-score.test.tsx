@@ -148,7 +148,10 @@ test('Giọng văn theo điểm: khó khăn đặt giới hạn, điểm cao nê
   assert.ok(reading.palaceScore < 50);
   assert.match(reading.core[0], /^Cung Tài Bạch cần ưu tiên giảm áp lực/);
   assert.match(reading.causality.find(f => f.id === 'wealth-skill-income')!.effect, /chưa nên coi/);
-  assert.match(reading.causality.find(f => f.id === 'wealth-health-cost')!.evidence[0].relation, /bối cảnh.*không gán/);
+  const healthEvidence = reading.causality.find(f => f.id === 'wealth-health-cost')!.evidence[0];
+  assert.match(healthEvidence.relation, /bối cảnh sức khỏe.*xét riêng/u);
+  assert.equal(healthEvidence.palaceIndex, health.index);
+  assert.equal(healthEvidence.palace, 'Tật Ách');
   const network = interpretReadingPalace(sample, sample.palaces.find(p => p.name === 'Nô Bộc')!.index);
   assert.ok(network.palaceScore >= 80); assert.match(network.core[0], /nền hỗ trợ/);
 });

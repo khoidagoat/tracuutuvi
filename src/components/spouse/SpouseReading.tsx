@@ -12,7 +12,7 @@ export default function SpouseReading({report}:{report:SpouseReport}){
       <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-300">{report.rhythmReason}</p>
       <div className="mt-5 flex flex-wrap gap-2">{report.keywords.map(word=><span key={word} className="reading-body-badge">{word}</span>)}</div>
       <p className="mt-4 text-sm leading-7 text-slate-300" data-spouse-basis>{report.basis.summary}.</p>
-      <p className="mt-4 text-xs leading-6 text-slate-400">Các nét nhận diện là khuynh hướng theo lá số để tham khảo, không phải xác nhận ngoại hình hay hoàn cảnh của một người cụ thể.</p>
+      <p className="mt-4 text-xs leading-6 text-slate-400">Hình mẫu trong lá số là một góc tham khảo; sự phù hợp còn cần thời gian tìm hiểu con người thực tế.</p>
     </section>
     <section className="space-y-4" aria-labelledby="spouse-portrait" data-spouse-block="portrait">
       <h2 id="spouse-portrait" className="font-serif text-2xl font-semibold">Chân dung bạn đời tương lai</h2>
@@ -27,7 +27,7 @@ export default function SpouseReading({report}:{report:SpouseReport}){
     </section>
     <section className="reading-card p-5 sm:p-7" aria-labelledby="spouse-influences" data-spouse-block="influences">
       <h2 id="spouse-influences" className="font-serif text-2xl font-semibold">Tương tác ngầm giữa bạn &amp; Bạn đời</h2>
-      <p className="mt-3 text-sm leading-7 text-slate-400">Đọc cách trao và nhận trong tình cảm qua Can của cung Mệnh và cung Phu Thê. Các chiều dưới đây mô tả khuynh hướng khi gắn bó, giúp nhận ra lúc nào quan tâm dễ trở thành sức ép.</p>
+      <p className="mt-3 text-sm leading-7 text-slate-400">Can cung Mệnh và Phu Thê cho thấy cách trao và nhận trong tình cảm: điều gì giúp hai người gần nhau, điều gì dễ khiến sự quan tâm trở thành sức ép.</p>
       <div className="mt-5 grid gap-5 lg:grid-cols-2">{report.interactions.map(direction=><div key={direction.id} data-spouse-direction={direction.id}>
         <h3 className="font-semibold text-amber-200 flex items-center gap-2"><ArrowUpRight className="h-4 w-4"/>{direction.title}</h3>
         <p className="mt-1 text-xs leading-6 text-slate-400">Phi Hóa từ Can {direction.stem} của cung {direction.from}</p>
@@ -36,9 +36,9 @@ export default function SpouseReading({report}:{report:SpouseReport}){
           <p className="mt-2 text-sm leading-7 text-slate-300">{effect.text}</p>
           <p className="mt-2 text-xs leading-6 text-slate-400">{effect.star} tại {effect.palace}, {effect.branch}</p>
         </article>)}</div>
-        {!direction.effects.some(effect=>effect.relevant)&&<p className="mt-3 text-sm leading-7 text-slate-300">Các sao được Phi Hóa trong chiều này nằm ngoài nhóm cung đích đang xét. Chưa có căn cứ để nhấn mạnh một tác động riêng lên quan hệ bạn đời.</p>}
+        {!direction.effects.some(effect=>effect.relevant)&&<p className="mt-3 text-sm leading-7 text-slate-300">{direction.id==='self-to-partner'?'Tứ Hóa từ Mệnh không hội vào Phu Thê, Phúc Đức hay Thiên Di.':'Tứ Hóa từ Phu Thê không hội vào Mệnh, Thân, Tài Bạch hay Quan Lộc.'} Quan hệ tình cảm cần được nhìn thêm ở các sao gốc tại Mệnh–Phu Thê.</p>}
         <details className="mt-3 text-xs leading-6 text-slate-400"><summary className="cursor-pointer">Xem đủ bốn vị trí Phi Hóa</summary>
-          <ul className="mt-2 list-disc pl-4">{direction.effects.map(effect=><li key={effect.mutagen}>Can {effect.stem} · {effect.star} Hóa {effect.mutagen} tại {effect.palace} ({effect.branch}){effect.relevant?'':' · ngoài nhóm cung đích'}</li>)}</ul>
+          <ul className="mt-2 list-disc pl-4">{direction.effects.map(effect=><li key={effect.mutagen}>Can {effect.stem} · {effect.star} Hóa {effect.mutagen} tại {effect.palace} ({effect.branch})</li>)}</ul>
         </details>
       </div>)}</div>
     </section>

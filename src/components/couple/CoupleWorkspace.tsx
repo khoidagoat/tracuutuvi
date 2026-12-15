@@ -8,6 +8,7 @@ import { NGU_HANH_COLORS } from '@/lib/tuvi-mapper';
 import { exportElementToPng } from '@/lib/exportUtils';
 import type { ChartTheme } from '@/lib/tuviTypes';
 import ChartNavigation from '../ChartNavigation';
+import SiteFooter from '../SiteFooter';
 import CoupleForm from './CoupleForm';
 import CoupleSummary from './CoupleSummary';
 import CoupleComparison from './CoupleComparison';
@@ -116,7 +117,7 @@ export default function CoupleWorkspace({ defaultYear }: { defaultYear: number }
         </> : ready && <div className="couple-empty"><Heart className="mx-auto h-6 w-6 text-amber-300" /><p className="mt-3 font-serif text-xl">Mỗi người một lá số. Cùng nhau một câu chuyện.</p><p className="mt-2 text-xs leading-6 text-slate-400">Điền thông tin của hai người hoặc chọn mẫu thử để bắt đầu.</p></div>}
       </div>
     </main>
-    <footer className="couple-footer"><p className="font-serif text-lg">Huyền Cơ Tử Vi</p><p className="mt-2 text-xs leading-6 text-slate-400">Một góc nhìn văn hóa để cùng trò chuyện. Sự gắn bó được xây bằng lựa chọn và cách hai người đối xử với nhau.</p></footer>
+    <SiteFooter className="couple-footer" />
     {notice && <div role={notice.error ? 'alert' : 'status'} className="couple-toast" data-error={notice.error || undefined}>{notice.message}</div>}
   </div>;
 }

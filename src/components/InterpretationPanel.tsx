@@ -175,7 +175,7 @@ function PalaceReading({ insight, selected, input }: { insight: ReadingPalace; s
         </div>)}
       </div>}
       {palace.name === 'Tật Ách' && <div className="space-y-3" data-health-guidance>
-        <p className="text-xs leading-relaxed text-slate-400">Các liên hệ ngũ hành dưới đây là biểu tượng truyền thống để gợi ý thói quen chăm sóc. Triệu chứng thực tế cần được đánh giá y khoa.</p>
+        <p className="text-xs leading-relaxed text-slate-400">Ngũ hành gợi cách giữ nhịp sinh hoạt, không thay thế việc thăm khám. Các triệu chứng cần được đánh giá y khoa.</p>
         {insight.health.map(item => <div key={item.element} className="reading-inset rounded-xl p-4">
           <h5 className="text-sm font-semibold">Hành {item.element} — {item.organs}</h5>
           <p className="mt-1 text-xs text-amber-200">{item.evidence}</p><p className="mt-2 text-sm leading-7 text-slate-300">{item.action}</p>
@@ -264,7 +264,7 @@ export default function InterpretationPanel({ chart, theme, selectedPalaceIndex,
                 <p className="mt-2 text-xs leading-6 text-slate-400">Điều kiện trên lá số — {pattern.conditionNote}</p>
                 <p className="mt-2 text-sm leading-7 text-slate-300">{pattern.description}</p>
               </div>)}
-              {!matchedPatterns.length && <p className="text-sm leading-7 text-slate-400">Chưa hội đủ điều kiện của các cách cục trong bộ quy tắc. Các cung bên dưới được đọc theo tổ hợp sao thực tế tại từng vị trí.</p>}
+              {!matchedPatterns.length && <p className="text-sm leading-7 text-slate-400">Lá số không nghiêng hẳn về một cách cục nổi bật. Nét riêng nằm ở các sao tại từng cung và thế hội chiếu.</p>}
             </div>
           </div>
           <div className="reading-prose"><LifeAspectsRadar aspects={report.aspects} onJumpToPalace={onJumpToPalace} /></div>

@@ -31,14 +31,13 @@ export function explainTuViTerms(text: string): string {
 export function getCurrentLifeContext(chart: TuViChartData, scope = 'Tổng quan'): CurrentLifeContext {
   const { nominalAge: age, viewYear: year } = chart.thienBan;
   const current = chart.palaces.find(palace => palace.isCurrentDecadal && age >= palace.decadalRange[0] && age <= palace.decadalRange[1]);
-  if (age < 1) return { title: 'Nhịp sống & Trạng thái hiện tại', age, year, decadalRange: null, decadalPalace: null, text: `Năm xem ${year} nằm trước năm sinh âm lịch nên chưa có bối cảnh tuổi hiện tại để diễn giải. Hãy chọn năm xem từ năm sinh trở đi để đọc phần nhịp sống.` };
+  if (age < 1) return { title: 'Nhịp sống & Trạng thái hiện tại', age, year, decadalRange: null, decadalPalace: null, text: `Năm ${year} nằm trước năm sinh âm lịch. Hãy chọn năm xem từ năm sinh trở đi.` };
   const stage = stages.ages.find(item => age >= item.min && age <= item.max)!;
   const decadeMeaning = current ? stages.decades[current.name as keyof typeof stages.decades] : '';
   const phase = current
     ? `Đại vận ${current.decadalRange[0]}–${current.decadalRange[1]} tuổi đang đi qua ${current.name}, tức giai đoạn mười năm có thêm trọng tâm về ${decadeMeaning}.`
-    : 'Tuổi đang xem chưa nằm trong các mốc Đại vận hiển thị, vì vậy chưa gán một chủ đề mười năm cho giai đoạn này.';
+    : 'Các cung bản mệnh là điểm tựa để nhìn nhận nhu cầu và lựa chọn trong giai đoạn này.';
   const scoped = scope === 'Tổng quan' ? stage.overview : stage.scopes[scope as keyof typeof stage.scopes] ?? stage.overview;
-  const perspective = scope === 'Tổng quan' ? ' Đây là bối cảnh để nhìn lại lựa chọn hiện nay, rồi mới cân nhắc hướng dài hạn; mức độ đúng với trải nghiệm cần được đối chiếu với hoàn cảnh thực tế.' : '';
   return { title: 'Nhịp sống & Trạng thái hiện tại', age, year, decadalRange: current?.decadalRange ?? null, decadalPalace: current?.name ?? null,
-    text: `Ở tuổi ${age} âm lịch trong năm ${year}, ${scoped} ${phase}${perspective}` };
+    text: `Ở tuổi ${age} âm lịch trong năm ${year}, ${scoped} ${phase}` };
 }

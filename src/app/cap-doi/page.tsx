@@ -3,7 +3,7 @@ import CoupleWorkspace from '@/components/couple/CoupleWorkspace';
 
 export const metadata: Metadata = {
   title: 'Lá Số Cặp Đôi — Tình Duyên & Hôn Nhân | Huyền Cơ Tử Vi',
-  description: 'Đối chiếu hai lá số Tử Vi Việt Nam qua 5 tầng, Tứ Hóa chéo và 7 chương về tình duyên, hôn nhân, gia đạo. Miễn phí, chia sẻ kết quả bằng liên kết.',
+  description: 'Đối chiếu hai lá số qua Mệnh–Thân, Phu Thê và Tứ Hóa, với bảy chương về tình duyên, hôn nhân và gia đạo tại Huyền Cơ Tử Vi.',
 };
 
 export default function CouplePage() {

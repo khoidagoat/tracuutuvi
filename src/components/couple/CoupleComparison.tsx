@@ -31,7 +31,7 @@ function PalaceDetail({ chart, palace, side }: { chart: TuViChartData; palace: P
       {palace.tuanTrietBadges.map(name => <span key={name} className="reading-void">{name.toUpperCase()}</span>)}
       {!transformations.length && !palace.tuanTrietBadges.length && <span className="text-xs leading-6 text-slate-400">Không có Tứ Hóa gốc hoặc Tuần/Triệt trực thủ.</span>}
     </div>
-    <p className="mt-3 text-xs leading-6 text-slate-400">Sao nổi bật: {prominent.map(star => describeStar(star)).join(' · ') || 'chưa có nhóm trợ duyên hoặc áp lực nổi bật trực thủ theo bộ quy tắc.'}</p>
+    <p className="mt-3 text-xs leading-6 text-slate-400">{prominent.length ? `Sao nổi bật: ${prominent.map(star => describeStar(star)).join(' · ')}` : 'Cung này cần được xét thêm các sao hội chiếu.'}</p>
   </article>;
 }
 

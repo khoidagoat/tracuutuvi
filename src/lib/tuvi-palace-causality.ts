@@ -43,8 +43,8 @@ export function getPalaceCausality(palace: PalaceView, chart: TuViChartData, sco
     const healthScore = calculateScore(health, chart);
     if (healthScore < 50) {
       const existing = matched.find(item => item.id === 'wealth-health-cost');
-      const cause = `Cung Tật Ách có ${healthScore}/100, cho thấy nếp chăm sóc và nghỉ ngơi cần được ưu tiên trong cách đọc này`;
-      const contextEvidence = { star: 'Điểm cung Tật Ách', palace: health.name, palaceIndex: health.index, relation: 'bối cảnh sức khỏe; không gán thành sao chiếu về Tài Bạch' };
+      const cause = `Cung Tật Ách có ${healthScore}/100, cần chú ý nếp sinh hoạt và dành nguồn lực cho việc chăm sóc sức khỏe`;
+      const contextEvidence = { star: 'Điểm cung Tật Ách', palace: health.name, palaceIndex: health.index, relation: 'bối cảnh sức khỏe và khoản chi chăm sóc, xét riêng với các sao chiếu Tài Bạch' };
       if (existing) {
         existing.cause += `; ${cause.charAt(0).toLocaleLowerCase('vi') + cause.slice(1)}`;
         existing.evidence.push(contextEvidence);

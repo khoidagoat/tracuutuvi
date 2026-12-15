@@ -4,7 +4,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
   ChevronDown,
-  Compass,
   Edit3,
   History,
   Link2,
@@ -33,6 +32,7 @@ import type { ChartTheme } from '@/lib/tuviTypes';
 import InterpretationPanel, { type TabId } from './InterpretationPanel';
 import PrintableReport from './PrintableReport';
 import ChartNavigation from './ChartNavigation';
+import SiteFooter from './SiteFooter';
 import {resolveCurrentBirth,saveCurrentBirth,loadPersonalTheme,savePersonalTheme} from '@/lib/tuvi-current-birth';
 
 const DEFAULT_INPUT: BirthInput = SAMPLE_PRESETS[0].input;
@@ -287,11 +287,6 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
                 </>
               )}
             </button>
-
-            <span className="hidden xl:inline-flex items-center gap-1.5 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1 text-xs text-amber-200">
-              <Compass className="h-3.5 w-3.5 text-amber-400" />
-              <span>Iztro · vi-VN</span>
-            </span>
           </div>
         </div>
         <ChartNavigation active="individual" input={chart.birthInput} />
@@ -383,17 +378,7 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
         />
       </main>
 
-      {/* Footer */}
-      <footer className="mt-10 border-t border-amber-500/15 bg-[#060911] py-6 text-center text-xs text-slate-400">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-1">
-          <p className="font-serif text-sm text-amber-200/80">
-            Huyền Cơ Tử Vi — Tinh Hoa Tử Vi Đẩu Số Phương Đông
-          </p>
-          <p>
-            Thuật toán an sao & chuyển đổi Âm Dương lịch chính xác qua thư viện iztro. Nội dung luận giải mang tính tham khảo chiêm nghiệm văn hóa truyền thống.
-          </p>
-        </div>
-      </footer>
+      <SiteFooter className="mt-10 border-t border-amber-500/15 bg-[#060911] px-4 py-6 text-center text-xs leading-6 text-slate-400" />
     </div>
   );
 }
