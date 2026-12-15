@@ -1,0 +1,82 @@
+{
+  "Tỷ Kiên": {
+    "keyword": "tự chủ",
+    "nature": "Muốn giữ quyền tự quyết và được công nhận năng lực riêng.",
+    "contrast": "Nhu cầu độc lập có thể làm việc tiếp nhận hỗ trợ trở nên khó hơn.",
+    "work": "Có lợi khi phát triển chuyên môn và chịu trách nhiệm rõ trong hợp tác.",
+    "pressure": "Dễ thành cố chấp khi xem góp ý như sự phủ nhận bản thân.",
+    "relationship": "Cần quan hệ bình đẳng, mỗi bên vẫn giữ được bản sắc của mình."
+  },
+  "Kiếp Tài": {
+    "keyword": "kết nối và cạnh tranh",
+    "nature": "Quan tâm đến bạn đồng hành và dễ được thúc đẩy bởi môi trường ngang hàng.",
+    "contrast": "Muốn hòa nhập nhưng cũng nhạy khi thấy mình bị so sánh.",
+    "work": "Phù hợp công việc phối hợp và mở mạng lưới khi quyền lợi được làm rõ.",
+    "pressure": "Cần giữ ranh giới nguồn lực, tránh quyết định vì nể nang hoặc muốn hơn thua.",
+    "relationship": "Tình cảm cần sự tin cậy, tránh để so sánh hay tác động bên ngoài lấn vào quyết định riêng."
+  },
+  "Thực Thần": {
+    "keyword": "biểu đạt và bồi đắp",
+    "nature": "Thiên về tạo giá trị bằng kỹ năng, sự chăm chút và nhịp làm việc bền.",
+    "contrast": "Sự dễ chịu cần đi cùng động lực hoàn thành điều đã bắt đầu.",
+    "work": "Có thể phát triển nghề chuyên môn, sáng tạo hoặc dịch vụ dựa trên chất lượng ổn định.",
+    "pressure": "Dễ chậm tiến khi quá ưu tiên cảm giác thoải mái.",
+    "relationship": "Thường coi trọng sự chăm sóc tự nhiên và cảm giác dễ chịu khi ở cạnh nhau."
+  },
+  "Thương Quan": {
+    "keyword": "đổi mới và phản biện",
+    "nature": "Muốn hiểu tận gốc vấn đề, khó thuận theo điều thiếu thuyết phục.",
+    "contrast": "Tư duy độc lập có thể xung với nhu cầu được chấp nhận.",
+    "work": "Hợp môi trường có chỗ cho sáng kiến, phân tích và cải tiến cách làm.",
+    "pressure": "Sự phản biện quá gắt dễ làm quan hệ công việc căng thẳng.",
+    "relationship": "Cần đối thoại thật lòng, đồng thời tránh biến khác biệt thành tranh luận thắng thua."
+  },
+  "Thiên Tài": {
+    "keyword": "nắm bắt cơ hội",
+    "nature": "Nhạy với khả năng tạo giá trị và thường quan tâm đến cơ hội ngoài khuôn quen thuộc.",
+    "contrast": "Sự linh hoạt cần một nền nguồn lực đủ vững.",
+    "work": "Có thể hợp kinh doanh, kết nối nguồn lực và công việc có quyền chủ động cao.",
+    "pressure": "Dễ phân tán vốn hoặc kỳ vọng quá nhanh khi cơ hội đến dồn dập.",
+    "relationship": "Dễ bị thu hút bởi sức sống và sự rộng rãi, cần giữ tính nhất quán khi cảm xúc đổi nhịp."
+  },
+  "Chính Tài": {
+    "keyword": "tích lũy và thực tế",
+    "nature": "Coi trọng kết quả có thể duy trì, trách nhiệm và sự rõ ràng về giá trị.",
+    "contrast": "Mong muốn an toàn đôi khi làm giảm sự linh hoạt.",
+    "work": "Hợp hướng thu nhập ổn định, quản trị chi phí và xây dựng uy tín dài hạn.",
+    "pressure": "Dễ mang nỗi lo thiếu hụt vào mọi quyết định hoặc đánh giá quan hệ quá thực dụng.",
+    "relationship": "Coi trọng sự đáng tin và cùng vun đắp, nhưng vẫn cần biểu lộ cảm xúc."
+  },
+  "Thất Sát": {
+    "keyword": "quyết đoán và chịu sức ép",
+    "nature": "Có động lực vượt khó, phản ứng nhanh khi đứng trước yêu cầu mạnh.",
+    "contrast": "Sự can đảm cần đi cùng khả năng nhận hỗ trợ.",
+    "work": "Hợp việc xử lý tình huống khó và chịu trách nhiệm nếu có nền kỹ năng vững.",
+    "pressure": "Dễ quá tải hoặc chọn cách đối đầu khi cảm thấy bị thúc ép.",
+    "relationship": "Có sức hút với sự mạnh mẽ, nhưng cần tránh để quyền quyết định chỉ nghiêng về một phía."
+  },
+  "Chính Quan": {
+    "keyword": "trách nhiệm và trật tự",
+    "nature": "Coi trọng chuẩn mực, sự công nhận và những cam kết có thể tin cậy.",
+    "contrast": "Nhu cầu làm đúng dễ khiến việc thử một hướng mới trở nên dè dặt.",
+    "work": "Có lợi trong tổ chức, quản lý và công việc cần quy trình rõ ràng.",
+    "pressure": "Dễ tự gây áp lực vì sợ sai hoặc để kỳ vọng bên ngoài quyết định thay mình.",
+    "relationship": "Cần sự nghiêm túc và tôn trọng, đồng thời nên cho cảm xúc không gian tự nhiên."
+  },
+  "Thiên Ấn": {
+    "keyword": "đào sâu và trực giác",
+    "nature": "Thiên về quan sát, tìm hiểu chiều sâu và hình thành góc nhìn riêng.",
+    "contrast": "Sự độc lập trong tư duy có thể làm việc chia sẻ trở nên chậm.",
+    "work": "Có thể phát huy ở nghiên cứu, phân tích chuyên biệt và công việc cần phát hiện điều ít người chú ý.",
+    "pressure": "Dễ khép kín hoặc nghĩ nhiều khi thiếu phản hồi thực tế.",
+    "relationship": "Cần được thấu hiểu mà vẫn có khoảng riêng, tránh để im lặng thành khoảng cách."
+  },
+  "Chính Ấn": {
+    "keyword": "học hỏi và nâng đỡ",
+    "nature": "Coi trọng tri thức, sự bảo trợ và cảm giác an tâm khi có nền tảng rõ.",
+    "contrast": "Mong muốn chắc chắn có thể làm chậm quyết định tự chủ.",
+    "work": "Có lợi trong chuyên môn, giáo dục, tư vấn và công việc dựa vào độ tin cậy.",
+    "pressure": "Dễ dựa quá nhiều vào điều quen thuộc hoặc chờ đủ an toàn mới hành động.",
+    "relationship": "Coi trọng sự chăm sóc và thấu hiểu, nhưng cần giữ tính bình đẳng trong gắn bó."
+  }
+}

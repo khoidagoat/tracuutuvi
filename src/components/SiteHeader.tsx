@@ -10,7 +10,7 @@ import type { BirthInput } from '@/lib/tuviTypes';
 import ChartNavigation from './ChartNavigation';
 
 type SiteHeaderProps = {
-  active: 'individual' | 'spouse' | 'couple';
+  active: 'individual' | 'spouse' | 'couple' | 'battu';
   input?: BirthInput;
   onShare: () => void | Promise<void>;
   shareDisabled?: boolean;

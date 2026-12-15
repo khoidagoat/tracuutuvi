@@ -24,7 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: 'Huyền Cơ Tử Vi — Lập Lá Số & Luận Giải Tử Vi Đẩu Số',
   description:
-    'Huyền Cơ Tử Vi — Lập lá số, luận giải Mệnh–Thân, các cung, cách cục, Tứ Hóa và vận hạn theo Tử Vi Đẩu Số.',
+    'Huyền Cơ Tử Vi — Lập lá số cá nhân, bạn đời, cặp đôi và Bát Tự. Luận giải Tử Vi Đẩu Số, Tứ Trụ, Ngũ Hành và vận hạn.',
 };
 
 export default function RootLayout({

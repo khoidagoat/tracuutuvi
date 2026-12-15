@@ -1,0 +1,32 @@
+{
+  "Mộc": {
+    "colors": "xanh lá và các sắc tự nhiên",
+    "direction": "Đông, Đông Nam",
+    "environment": "Không gian có sức sống và cơ hội học hỏi giúp duy trì động lực phát triển.",
+    "work": "Phù hợp tham khảo các môi trường giáo dục, phát triển sản phẩm, thiết kế và công việc cần nuôi dưỡng giá trị lâu dài."
+  },
+  "Hỏa": {
+    "colors": "đỏ, cam ấm và hồng trầm",
+    "direction": "Nam",
+    "environment": "Môi trường sáng sủa, giao tiếp cởi mở và mục tiêu dễ nhận biết giúp năng lực được bộc lộ.",
+    "work": "Có thể tìm sự phù hợp trong truyền thông, trình bày, sáng tạo và công việc cần kết nối cảm hứng."
+  },
+  "Thổ": {
+    "colors": "vàng đất, nâu và be",
+    "direction": "trung tâm, Đông Bắc, Tây Nam",
+    "environment": "Nếp sống ổn định và môi trường có trách nhiệm rõ ràng giúp giữ sức bền.",
+    "work": "Có thể tham khảo vận hành, quản trị nguồn lực, xây dựng nền tảng và công việc cần sự đều đặn."
+  },
+  "Kim": {
+    "colors": "trắng, xám và ánh kim dịu",
+    "direction": "Tây, Tây Bắc",
+    "environment": "Không gian gọn, tiêu chuẩn minh bạch và phản hồi cụ thể giúp tập trung tốt hơn.",
+    "work": "Có thể tham khảo kỹ thuật, kiểm định, pháp chế, tài chính và công việc cần độ chính xác."
+  },
+  "Thủy": {
+    "colors": "xanh lam, xanh đậm và đen",
+    "direction": "Bắc",
+    "environment": "Môi trường có khoảng yên tĩnh và khả năng linh hoạt giúp suy nghĩ được thông suốt.",
+    "work": "Có thể tham khảo nghiên cứu, tư vấn, phân tích thông tin, lưu thông và công việc cần thích nghi."
+  }
+}

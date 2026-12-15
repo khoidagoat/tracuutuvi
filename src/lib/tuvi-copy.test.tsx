@@ -14,6 +14,10 @@ import InterpretationPanel from '../components/InterpretationPanel';
 import SpouseReading from '../components/spouse/SpouseReading';
 import CoupleReading from '../components/couple/CoupleReading';
 import SiteFooter from '../components/SiteFooter';
+import { BAT_TU_SAMPLE } from './bat-tu-input';
+import { generateBatTuChart } from './bat-tu-engine';
+import { generateBatTuReport } from './bat-tu-interpreter';
+import BatTuReading from '../components/battu/BatTuReading';
 
 // Uppercase only and Unicode boundaries preserve Vietnamese names and the pronoun “ai”.
 const aiLabel = /(?<![\p{L}\p{N}_])AI(?![\p{L}\p{N}_])/u;
@@ -115,4 +119,17 @@ test('Lời lưu ý và thương hiệu chung nhất quán, nhận diện đúng
   clean(footer, 'shared footer');
   for (const text of ['AI', 'Luận giải AI', 'AI phân tích', '“AI”', 'AI—Luận giải']) assert.ok(aiLabel.test(text), text);
   for (const text of ['Tài', 'Mai', 'Hai', 'Giai', 'Hiện tại', 'Thái', 'THÁI', 'ai', 'Thai Phụ']) assert.ok(!aiLabel.test(text), text);
+});
+
+test('Luận Bát Tự giữ giọng tự nhiên ở đủ mười Nhật Chủ, năm xem và Đại Vận',()=>{
+  for(let i=0;i<30;i++){
+    const chart=generateBatTuChart({...BAT_TU_SAMPLE,day:1+i%28,timeIndex:i%13,exactTime:undefined,gender:i%2?'male':'female'});
+    for(const year of [2026,2027]){
+      const report=generateBatTuReport(chart,year,i%9);
+      for(const text of strings(report))clean(text,`Bát Tự ${i}, ${year}`);
+      const html=renderToStaticMarkup(<BatTuReading report={report}/>);
+      clean(html,'Bát Tự hiển thị');
+      assert.doesNotMatch(html,/chia (?:ba|3) quỹ|đặt vé|hóa đơn|cuộc gọi nhỡ|nhận thêm dự án/iu);
+    }
+  }
 });

@@ -405,3 +405,37 @@
   .site-header-button { padding:.45rem .5rem; font-size:.6875rem; }
   .site-history-panel { left:0; right:auto; }
 }
+
+/* Four Pillars uses the shared page palette in both themes. */
+.battu-workspace { --battu-wood:#51c28c; --battu-fire:#f1877e; --battu-earth:#d6b16a; --battu-metal:#c6d2e5; --battu-water:#76b0ed; }
+.battu-workspace[data-chart-theme=light] { --battu-wood:#236347; --battu-fire:#ad3931; --battu-earth:#79531e; --battu-metal:#4c5363; --battu-water:#265f9b; }
+.battu-workspace [data-element="Mộc"] { color:var(--battu-wood); }
+.battu-workspace [data-element="Hỏa"] { color:var(--battu-fire); }
+.battu-workspace [data-element="Thổ"] { color:var(--battu-earth); }
+.battu-workspace [data-element="Kim"] { color:var(--battu-metal); }
+.battu-workspace [data-element="Thủy"] { color:var(--battu-water); }
+.battu-eyebrow { color:var(--color-amber-200); font-size:.625rem; letter-spacing:.15em; text-transform:uppercase; }
+.battu-capture { padding:1px; background:var(--chart-background); }
+.battu-pillars { width:100%; min-width:690px; border-collapse:collapse; text-align:center; font-size:.75rem; }
+.battu-pillars :is(th,td) { padding:1rem .65rem; border-top:1px solid var(--reading-border); border-right:1px solid var(--reading-border); vertical-align:top; line-height:1.8; }
+.battu-pillars thead th { background:var(--chart-center); font-weight:600; }
+.battu-pillars tbody th { color:var(--chart-muted); font-weight:500; }
+.battu-pillars [data-master=true] { background:color-mix(in srgb,#c7a35c 8%,var(--chart-panel)); }
+.battu-character { display:block; font-family:var(--font-serif),serif; font-size:2rem; font-weight:600; }
+.battu-bar { height:.6rem; border-radius:1rem; background:var(--chart-center); overflow:hidden; }
+.battu-bar span { display:block; height:100%; background:currentColor; border-radius:inherit; }
+.battu-badge { display:inline-block; border:1px solid var(--reading-border); border-radius:1rem; padding:.25rem .6rem; font-size:.625rem; line-height:1.7; background:var(--chart-panel); }
+.battu-cycle { display:flex; flex-direction:column; align-items:flex-start; gap:.45rem; padding:1rem; border:1px solid var(--chart-border); border-radius:.8rem; background:var(--chart-center); text-align:left; }
+.battu-cycle strong { font-size:1.1rem; font-family:var(--font-serif),serif; }
+.battu-cycle span { font-size:.625rem; color:var(--chart-muted); line-height:1.6; }
+.battu-cycle[aria-pressed=true] { border-color:#c7a35c; background:color-mix(in srgb,#c7a35c 12%,var(--chart-panel)); box-shadow:inset 0 0 0 1px #c7a35c; }
+.battu-field { display:grid; gap:.5rem; align-content:start; min-width:0; font-size:.75rem; color:var(--chart-muted); }
+.battu-field :is(input,select) { width:100%; min-width:0; min-height:44px; border:1px solid var(--chart-border); border-radius:.6rem; padding:.65rem; background:var(--chart-center); color:var(--chart-text); font-size:.875rem; }
+.battu-toc { position:sticky; top:var(--site-header-height,9rem); z-index:20; display:flex; gap:.4rem; overflow-x:auto; padding:.6rem; border:1px solid var(--reading-border); border-radius:.8rem; background:var(--chart-background); }
+.battu-toc a { flex-shrink:0; padding:.5rem .7rem; font-size:.625rem; border-radius:.5rem; color:var(--chart-muted); }
+.battu-toc a:hover { color:var(--chart-text); background:var(--chart-selected); }
+.battu-workspace section[id] { scroll-margin-top:calc(var(--site-header-height,9rem) + 5rem); }
+.battu-reading-positive,.battu-reading-caution { border:1px solid; border-radius:.8rem; padding:1.2rem; }
+.battu-reading-positive { border-color:color-mix(in srgb,#519c74 50%,transparent); background:color-mix(in srgb,#519c74 5%,var(--chart-panel)); }
+.battu-reading-caution { border-color:color-mix(in srgb,#c7a35c 50%,transparent); background:color-mix(in srgb,#c7a35c 5%,var(--chart-panel)); }
+@media(max-width:767px) { .chart-navigation-link { min-height:44px; } }

@@ -9,11 +9,13 @@
     "test": "tsx --test src/lib/*.test.tsx"
   },
   "dependencies": {
+    "astronomy-engine": "^2.1.19",
     "html-to-image": "^1.11.13",
     "iztro": "^2.6.5",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.88.0",
     "lunar-lite": "^0.2.9",
+    "lunar-typescript": "1.8.7",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"

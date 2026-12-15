@@ -40,7 +40,16 @@ chia sẻ kết quả qua URL hoặc tải thẻ tổng quan PNG. Hai tab lá s�
 PNG/PDF và nền tối/giấy cổ sáng. Xem quy tắc và cách kiểm chứng tại
 [docs/couple.md](docs/couple.md).
 
-## Kiểm chứng lá số
+## Bát Tự
+
+Truy cập `/bat-tu/` để lập Tứ Trụ theo giờ Việt Nam và Tiết Khí. Có giờ phút
+chính xác, Nhật Chủ, Thập Thần, Ngũ Hành, chín Đại Vận chọn được, Lưu Niên,
+mười hai tháng Tiết Khí và sáu mục luận giải. Dùng chung hồ sơ, lịch sử,
+liên kết chia sẻ và nền sáng/tối của website. Tải PNG gồm bảng Tứ Trụ và Ngũ Hành.
+Các quy ước thiên văn, giới hạn của phép phù ức và ca hồi quy được ghi tại
+[docs/bat-tu.md](docs/bat-tu.md).
+
+## Kiểm chứng lá số Tử Vi
 
 Chạy `npm test`, `npm run lint -- --max-warnings=0` và `npm run build`.
 Các test bao gồm mẫu nam 15/08/1995, giờ Tý sớm, năm xem 2026, 60 Can Chi,
