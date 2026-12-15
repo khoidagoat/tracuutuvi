@@ -168,7 +168,7 @@ test('Lưới đúng 12 chi, header/footer đầy đủ và không cắt danh s�
 
 test('Tuần/Triệt chung ranh giới và SVG có đúng ba đường nối', () => {
   const combined = generateTuViChart({ ...input, year: 1994 });
-  const html = renderToStaticMarkup(<TuViGrid theme="dark" onThemeChange={() => {}} chart={combined} selectedPalaceIndex={combined.soulPalaceIndex} onSelectPalace={() => {}} onExportPng={async () => {}} onExportPdf={async () => {}} />);
+  const html = renderToStaticMarkup(<TuViGrid theme="dark" chart={combined} selectedPalaceIndex={combined.soulPalaceIndex} onSelectPalace={() => {}} onExportPng={async () => {}} onExportPdf={async () => {}} />);
   assert.match(html, /TUẦN - TRIỆT/);
   const svg = html.match(/<svg viewBox="100 100 200 200"[\s\S]*?<\/svg>/)?.[0] ?? '';
   assert.equal((svg.match(/<line /g) ?? []).length, 3);
@@ -255,7 +255,7 @@ test('Badge dọc Ngọ–Mùi và Tý–Sửu neo sát Thiên Bàn, Tứ Hóa g
   assert.deepEqual(getVoidBadgeAnchor([6, 7]), { x: 87.5, y: 25 });
   assert.deepEqual(getVoidBadgeAnchor([0, 1]), { x: 12.5, y: 75 });
   const female = generateTuViChart(femaleInput);
-  const html = renderToStaticMarkup(<TuViGrid theme="dark" onThemeChange={() => {}} chart={female} selectedPalaceIndex={female.soulPalaceIndex}
+  const html = renderToStaticMarkup(<TuViGrid theme="dark" chart={female} selectedPalaceIndex={female.soulPalaceIndex}
     onSelectPalace={() => {}} onExportPng={async () => {}} onExportPdf={async () => {}} />);
   assert.match(html, /left:50%;top:25%[^>]*>TUẦN/);
   for (const mutagen of ['Lộc', 'Quyền', 'Khoa', 'Kỵ']) {
@@ -319,15 +319,15 @@ test('Lai nhân cung khớp Can năm sinh, mỗi lá số có một cung đượ
   }
 });
 
-test('Lưới xuất đủ thông tin và điều khiển nền sáng/tối', () => {
+test('Lưới xuất đủ thông tin theo nền toàn trang, không còn bộ chọn nền riêng', () => {
   const chart = generateTuViChart(femaleInput);
   for (const theme of ['dark', 'light'] as const) {
-    const html = renderToStaticMarkup(<TuViGrid chart={chart} theme={theme} onThemeChange={() => {}}
+    const html = renderToStaticMarkup(<TuViGrid chart={chart} theme={theme}
       selectedPalaceIndex={chart.soulPalaceIndex} onSelectPalace={() => {}}
       onExportPng={async () => {}} onExportPdf={async () => {}} />);
     assert.ok(html.includes(`data-chart-theme="${theme}"`));
-    assert.ok(html.includes('Nền Huyền Học (Tối)'));
-    assert.ok(html.includes('Nền Giấy Cổ (Sáng)'));
+    assert.ok(!html.includes('Nền Huyền Học (Tối)'));
+    assert.ok(!html.includes('Nền Giấy Cổ (Sáng)'));
     assert.ok(html.includes('Lai nhân cung'));
     assert.ok(html.includes('L. Hóa Khoa'));
     assert.ok(html.includes('data-chart-canvas'));

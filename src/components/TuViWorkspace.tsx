@@ -1,16 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  Check,
-  ChevronDown,
-  Edit3,
-  History,
-  Link2,
-  MoonStar,
-  Sparkles,
-  Trash2,
-} from 'lucide-react';
+import { Edit3, Sparkles } from 'lucide-react';
 import type { BirthInput, TuViChartData } from '@/lib/tuviTypes';
 import { generateTuViChart, SAMPLE_PRESETS } from '@/lib/tuviEngine';
 import {
@@ -20,20 +11,17 @@ import {
 } from '@/lib/tuviInterpreter';
 import { exportElementToPng, exportReportContainerToPdf } from '@/lib/exportUtils';
 import {
-  deleteSavedChart,
-  loadSavedCharts,
   saveChartToHistory,
   serializeInputToQuery,
-  type SavedChartItem,
 } from '@/lib/tuviShare';
 import BirthChartForm, { VIEW_YEAR_CAN_CHI } from './BirthChartForm';
 import TuViGrid from './TuViGrid';
-import type { ChartTheme } from '@/lib/tuviTypes';
 import InterpretationPanel, { type TabId } from './InterpretationPanel';
 import PrintableReport from './PrintableReport';
-import ChartNavigation from './ChartNavigation';
+import SiteHeader from './SiteHeader';
+import { useSiteTheme } from '@/lib/use-site-theme';
 import SiteFooter from './SiteFooter';
-import {resolveCurrentBirth,saveCurrentBirth,loadPersonalTheme,savePersonalTheme} from '@/lib/tuvi-current-birth';
+import {resolveCurrentBirth,saveCurrentBirth} from '@/lib/tuvi-current-birth';
 
 const DEFAULT_INPUT: BirthInput = SAMPLE_PRESETS[0].input;
 
@@ -42,7 +30,7 @@ interface TuViWorkspaceProps {
 }
 
 export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
-  const [chartTheme, setChartTheme] = useState<ChartTheme>('dark');
+  const { theme: chartTheme } = useSiteTheme();
   const [formInput, setFormInput] = useState<BirthInput>(DEFAULT_INPUT);
   const [chart, setChart] = useState<TuViChartData>(initialChart);
   const [selectedPalaceIndex, setSelectedPalaceIndex] = useState<number>(initialChart.soulPalaceIndex);
@@ -54,17 +42,11 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
   const [isExportingPng, setIsExportingPng] = useState(false);
   const [isExportingPdf, setIsExportingPdf] = useState(false);
 
-  const [savedCharts, setSavedCharts] = useState<SavedChartItem[]>([]);
-  const [isHistoryOpen, setIsHistoryOpen] = useState<boolean>(false);
-
   const printableRef = useRef<HTMLDivElement | null>(null);
-  const historyMenuRef = useRef<HTMLDivElement | null>(null);
 
   // Read browser storage after hydration and cancel the pending read on unmount.
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      setSavedCharts(loadSavedCharts());
-      setChartTheme(loadPersonalTheme());
       const parsedFromUrl = resolveCurrentBirth(window.location.search);
       if (parsedFromUrl) {
         try {
@@ -81,18 +63,6 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
     });
     return () => cancelAnimationFrame(frame);
   }, []);
-
-  // Close history dropdown on outside click
-  useEffect(() => {
-    if (!isHistoryOpen) return;
-    const handleOutside = (e: MouseEvent) => {
-      if (historyMenuRef.current && !historyMenuRef.current.contains(e.target as Node)) {
-        setIsHistoryOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleOutside);
-    return () => document.removeEventListener('mousedown', handleOutside);
-  }, [isHistoryOpen]);
 
   const aspects = useMemo(() => computeLifeAspects(chart), [chart]);
   const overview = useMemo(() => generateOverviewReport(chart), [chart]);
@@ -117,7 +87,7 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
       syncUrlParams(nextInput);
 
       const summaryLabel = `${nextChart.thienBan.fullName} · ${nextChart.thienBan.genderText} · ${nextChart.thienBan.solarDateText} (${nextChart.thienBan.fiveElementsClass})`;
-      setSavedCharts(saveChartToHistory(nextInput, summaryLabel));
+      saveChartToHistory(nextInput, summaryLabel);
     } catch (err) {
       setErrorMsg(
         err instanceof Error
@@ -125,16 +95,6 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
           : 'Không thể lập lá số. Vui lòng kiểm tra lại ngày tháng năm sinh.'
       );
     }
-  };
-
-  const handleSelectSavedChart = (item: SavedChartItem) => {
-    setIsHistoryOpen(false);
-    handleGenerate(item.input);
-  };
-
-  const handleDeleteSavedChart = (e: React.MouseEvent, id: string) => {
-    e.stopPropagation();
-    setSavedCharts(deleteSavedChart(id));
   };
 
   const handleCopyShareLink = async () => {
@@ -189,120 +149,20 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      {/* Top Mystical Header */}
-      <header className="border-b border-amber-500/20 bg-[#070b14]/85 backdrop-blur-md sticky top-0 z-30">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-400/40 bg-gradient-to-br from-amber-500/20 to-amber-700/10 shadow-[0_0_20px_rgba(245,158,11,0.2)]">
-              <MoonStar className="h-5 w-5 text-amber-300" />
-            </div>
-            <div>
-              <h1 className="font-serif text-xl sm:text-2xl font-bold tracking-wide text-amber-50">
-                Huyền Cơ Tử Vi
-              </h1>
-              <p className="text-[11px] text-amber-300/80 tracking-wider uppercase hidden sm:block">
-                Lập Lá Số & Luận Giải Đẩu Số Hiện Đại
-              </p>
-            </div>
-          </div>
-
-          {/* Header Actions: Saved Charts + Copy Share Link */}
-          <div className="flex items-center gap-2">
-            <div className="relative" ref={historyMenuRef}>
-              <button
-                type="button"
-                onClick={() => setIsHistoryOpen((o) => !o)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-[#0c1324] px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-amber-400/50 hover:text-amber-200 cursor-pointer"
-              >
-                <History className="h-3.5 w-3.5 text-amber-400" />
-                <span>Lá số đã lưu ({savedCharts.length})</span>
-                <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
-              </button>
-
-              {isHistoryOpen && (
-                <div className="absolute right-0 mt-2 w-80 max-w-[90vw] rounded-xl border border-amber-500/30 bg-[#0b1326] p-2 shadow-[0_20px_50px_rgba(0,0,0,0.85)] z-50">
-                  <div className="px-2 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-amber-300 border-b border-slate-800">
-                    10 Lá Số Tra Cứu Gần Nhất
-                  </div>
-                  {savedCharts.length === 0 ? (
-                    <p className="px-2 py-4 text-center text-xs text-slate-400">
-                      Chưa có lá số nào được lưu. Bấm &ldquo;An Sao Lập Lá Số&rdquo; để lưu tự động.
-                    </p>
-                  ) : (
-                    <div className="mt-1 max-h-72 overflow-y-auto space-y-1">
-                      {savedCharts.map((item) => (
-                        <div
-                          key={item.id}
-                          role="button"
-                          tabIndex={0}
-                          onClick={() => handleSelectSavedChart(item)}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault();
-                              handleSelectSavedChart(item);
-                            }
-                          }}
-                          className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs hover:bg-amber-500/15 transition cursor-pointer"
-                        >
-                          <div className="min-w-0">
-                            <div className="font-medium text-amber-100 truncate">
-                              {item.input.fullName || 'Đương số ẩn danh'}
-                            </div>
-                            <div className="text-[11px] text-slate-400 truncate">
-                              {item.summaryLabel}
-                            </div>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={(e) => handleDeleteSavedChart(e, item.id)}
-                            aria-label="Xóa lá số đã lưu"
-                            className="shrink-0 rounded p-1 text-slate-500 hover:bg-rose-500/20 hover:text-rose-300 cursor-pointer"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-
-            <button
-              type="button"
-              onClick={handleCopyShareLink}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/40 bg-amber-500/15 px-3 py-1.5 text-xs font-medium text-amber-200 transition hover:bg-amber-500/25 cursor-pointer"
-            >
-              {copiedLink ? (
-                <>
-                  <Check className="h-3.5 w-3.5 text-emerald-300" />
-                  <span className="text-emerald-200">Đã sao chép link</span>
-                </>
-              ) : (
-                <>
-                  <Link2 className="h-3.5 w-3.5 text-amber-300" />
-                  <span className="hidden sm:inline">Sao chép link lá số</span>
-                  <span className="sm:hidden">Chia sẻ</span>
-                </>
-              )}
-            </button>
-          </div>
-        </div>
-        <ChartNavigation active="individual" input={chart.birthInput} />
-      </header>
+    <div className="tuvi-theme individual-workspace min-h-screen flex flex-col" data-chart-theme={chartTheme}>
+      <SiteHeader active="individual" input={chart.birthInput} onShare={handleCopyShareLink} copied={copiedLink} onSelectSavedChart={handleGenerate} />
 
       {/* Main Content */}
       <main className="mx-auto w-full max-w-7xl flex-1 space-y-5 px-4 py-5 sm:px-6 lg:py-6">
         {/* Collapsible Form or Compact Summary Bar */}
         {isFormCollapsed ? (
-          <section className="flex flex-col gap-3 rounded-2xl border border-amber-500/30 bg-[#0c1324]/90 px-4 py-3 sm:flex-row sm:items-center sm:justify-between shadow-[0_12px_35px_-15px_rgba(0,0,0,0.75)]">
+          <section className="flex flex-col gap-3 rounded-2xl border border-amber-500/30 bg-[var(--chart-panel)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between shadow-[0_12px_35px_-15px_rgba(0,0,0,0.75)]">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm">
               <span className="inline-flex items-center gap-1.5 font-serif text-base font-bold text-amber-100">
                 <Sparkles className="h-4 w-4 text-amber-400" />
                 {chart.thienBan.fullName}
               </span>
-              <span className="rounded-md bg-slate-800/90 px-2 py-0.5 text-xs text-amber-200 font-medium">
+              <span className="rounded-md bg-[var(--chart-inset)] px-2 py-0.5 text-xs text-amber-200 font-medium">
                 {chart.thienBan.genderText} · {chart.thienBan.fiveElementsClass}
               </span>
               <span className="text-slate-300 text-xs">
@@ -345,7 +205,6 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
 
         <TuViGrid
           theme={chartTheme}
-          onThemeChange={theme => { setChartTheme(theme); savePersonalTheme(theme); }}
           chart={chart}
           selectedPalaceIndex={selectedPalaceIndex}
           onSelectPalace={setSelectedPalaceIndex}
@@ -378,7 +237,7 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
         />
       </main>
 
-      <SiteFooter className="mt-10 border-t border-amber-500/15 bg-[#060911] px-4 py-6 text-center text-xs leading-6 text-slate-400" />
+      <SiteFooter className="mt-10 border-t border-amber-500/15 bg-[var(--chart-center)] px-4 py-6 text-center text-xs leading-6 text-slate-400" />
     </div>
   );
 }

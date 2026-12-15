@@ -303,7 +303,7 @@ test('Ngày không tồn tại, tháng nhuận sai, năm trước sinh và link 
 
 test('UI mặc định đủ 6 cặp cung, 6 chỉ số, 7 chương và 8 Tứ Hóa chéo; không có khung hội thoại', () => {
   const summary = renderToStaticMarkup(<CoupleSummary report={report} onShare={() => {}} onExport={async () => {}} exporting={false} />);
-  const comparison = renderToStaticMarkup(<CoupleComparison report={report} theme="light" onThemeChange={() => {}} onNotice={() => {}} />);
+  const comparison = renderToStaticMarkup(<CoupleComparison report={report} theme="light" onNotice={() => {}} />);
   const reading = renderToStaticMarkup(<CoupleReading report={report} />);
   assert.equal((summary.match(/data-couple-aspect=/g) ?? []).length, 6);
   assert.equal((comparison.match(/data-couple-palace=/g) ?? []).length, 6);

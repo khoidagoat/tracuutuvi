@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Be_Vietnam_Pro, Cormorant_Garamond, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
+import { SITE_THEME_INIT_SCRIPT } from '@/lib/tuvi-site-theme';
 
 const beVietnamPro = Be_Vietnam_Pro({
   subsets: ['latin', 'vietnamese'],
@@ -34,9 +35,11 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
+      suppressHydrationWarning
       className={`${beVietnamPro.variable} ${cormorantGaramond.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#070b14] text-slate-100 font-sans selection:bg-amber-500/30 selection:text-amber-100">
+      <head><script dangerouslySetInnerHTML={{ __html: SITE_THEME_INIT_SCRIPT }} /></head>
+      <body className="min-h-full bg-[var(--chart-background)] text-[var(--chart-text)] font-sans selection:bg-amber-500/30 selection:text-amber-100">
         {children}
       </body>
     </html>

@@ -1,13 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { Heart, Moon, MoonStar, Sun } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import { generateCoupleReport, type CoupleReport } from '@/lib/tuvi-couple';
 import { parseCoupleQuery, sampleCouple, serializeCoupleQuery, type CoupleInput } from '@/lib/tuvi-couple-input';
 import { NGU_HANH_COLORS } from '@/lib/tuvi-mapper';
 import { exportElementToPng } from '@/lib/exportUtils';
-import type { ChartTheme } from '@/lib/tuviTypes';
-import ChartNavigation from '../ChartNavigation';
+import SiteHeader from '../SiteHeader';
+import { useSiteTheme } from '@/lib/use-site-theme';
 import SiteFooter from '../SiteFooter';
 import CoupleForm from './CoupleForm';
 import CoupleSummary from './CoupleSummary';
@@ -22,7 +22,7 @@ function blankCouple(year: number): CoupleInput {
 export default function CoupleWorkspace({ defaultYear }: { defaultYear: number }) {
   const [input, setInput] = useState(() => blankCouple(defaultYear));
   const [report, setReport] = useState<CoupleReport | null>(null);
-  const [theme, setTheme] = useState<ChartTheme>('dark');
+  const { theme } = useSiteTheme();
   const [error, setError] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [exporting, setExporting] = useState(false);
@@ -95,13 +95,7 @@ export default function CoupleWorkspace({ defaultYear }: { defaultYear: number }
   };
   const dirty = report !== null && JSON.stringify(input) !== JSON.stringify(report.input);
   return <div className="tuvi-theme couple-workspace" data-chart-theme={theme} style={Object.fromEntries(Object.entries(NGU_HANH_COLORS).map(([element, colors]) => [`--tuvi-${element}`, theme === 'light' ? colors.hexLight : colors.hexDark])) as CSSProperties}>
-    <header className="couple-site-header">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-3"><span className="couple-brand-mark"><MoonStar className="h-5 w-5" /></span><p className="font-serif text-xl font-semibold text-amber-50 sm:text-2xl">Huyền Cơ Tử Vi</p></div>
-        <div className="couple-theme-switch" role="group" aria-label="Nền trang cặp đôi">{([{ id: 'dark', label: 'Nền Tối', icon: Moon }, { id: 'light', label: 'Nền Giấy Cổ Sáng', icon: Sun }] as const).map(({ id, label, icon: Icon }) => <button key={id} type="button" aria-label={label} aria-pressed={theme === id} onClick={() => setTheme(id)} title={label}><Icon className="h-4 w-4" /><span>{label}</span></button>)}</div>
-      </div>
-      <ChartNavigation active="couple" />
-    </header>
+    <SiteHeader active="couple" onShare={share} shareDisabled={!report} />
     <main className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
       <section className="couple-hero" aria-labelledby="couple-page-heading">
         <div><p className="couple-eyebrow"><span />Hai lá số · Một hành trình</p><h1 id="couple-page-heading" className="font-serif">Lá số cặp đôi<span>Tình duyên & Hôn nhân</span></h1><p className="couple-hero-description">Có những điều chỉ rõ hơn khi đặt hai người cạnh nhau. Cùng nhìn lại cách yêu, những khác biệt và điều có thể vun đắp cho một cuộc sống chung.</p></div>
@@ -112,7 +106,7 @@ export default function CoupleWorkspace({ defaultYear }: { defaultYear: number }
         {report ? <>
           <CoupleSummary report={report} theme={theme} onShare={() => void share()} onExport={exportSummary} exporting={exporting} />
           {shareFallback && <div className="couple-share-fallback"><label htmlFor="couple-share-url" className="text-sm font-medium">Liên kết cặp đôi</label><textarea id="couple-share-url" readOnly value={shareFallback} onFocus={e => e.currentTarget.select()} rows={3} /></div>}
-          <CoupleComparison key={JSON.stringify(report.input)} report={report} theme={theme} onThemeChange={setTheme} onNotice={notify} />
+          <CoupleComparison key={JSON.stringify(report.input)} report={report} theme={theme} onNotice={notify} />
           <CoupleReading key={`reading-${JSON.stringify(report.input)}`} report={report} />
         </> : ready && <div className="couple-empty"><Heart className="mx-auto h-6 w-6 text-amber-300" /><p className="mt-3 font-serif text-xl">Mỗi người một lá số. Cùng nhau một câu chuyện.</p><p className="mt-2 text-xs leading-6 text-slate-400">Điền thông tin của hai người hoặc chọn mẫu thử để bắt đầu.</p></div>}
       </div>

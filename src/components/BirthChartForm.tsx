@@ -55,7 +55,7 @@ export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: 
   };
 
   return (
-    <section className="relative rounded-2xl border border-amber-500/25 bg-[#0c1324]/90 p-5 sm:p-6 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md">
+    <section className="relative rounded-2xl border border-amber-500/25 bg-[var(--chart-panel)] p-5 sm:p-6 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-amber-500/15 pb-4">
         <div>
           <div className="flex items-center gap-2 text-amber-400 text-xs font-semibold uppercase tracking-[0.18em]">
@@ -109,14 +109,14 @@ export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: 
               value={value.fullName}
               onChange={(e) => handleField('fullName', e.target.value)}
               placeholder="Ví dụ: Nguyễn Minh Khôi"
-              className="w-full rounded-xl border border-slate-700/80 bg-[#080d1a] px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-amber-400/70 focus:ring-2 focus:ring-amber-500/20"
+              className="w-full rounded-xl border border-slate-700/80 bg-[var(--chart-center)] px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-amber-400/70 focus:ring-2 focus:ring-amber-500/20"
             />
           </div>
 
           {/* Giới tính */}
           <div className="md:col-span-3">
             <span className="mb-1.5 block text-xs font-medium text-slate-300">Giới tính (Âm Dương)</span>
-            <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-slate-700/80 bg-[#080d1a] p-1">
+            <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-slate-700/80 bg-[var(--chart-center)] p-1">
               {(
                 [
                   { code: 'male', label: 'Nam' },
@@ -145,7 +145,7 @@ export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: 
           {/* Loại lịch */}
           <div className="md:col-span-4">
             <span className="mb-1.5 block text-xs font-medium text-slate-300">Hệ lịch nhập vào</span>
-            <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-slate-700/80 bg-[#080d1a] p-1">
+            <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-slate-700/80 bg-[var(--chart-center)] p-1">
               {(
                 [
                   { code: 'solar', label: 'Dương lịch' },
@@ -185,7 +185,7 @@ export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: 
                   aria-label="Ngày sinh"
                   value={value.day}
                   onChange={(e) => handleField('day', Number(e.target.value))}
-                  className="w-full rounded-xl border border-slate-700/80 bg-[#080d1a] px-3 py-2.5 text-sm text-slate-100 outline-none transition focus:border-amber-400/70"
+                  className="w-full rounded-xl border border-slate-700/80 bg-[var(--chart-center)] px-3 py-2.5 text-sm text-slate-100 outline-none transition focus:border-amber-400/70"
                 >
                   {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => (
                     <option key={d} value={d}>
@@ -199,7 +199,7 @@ export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: 
                   aria-label="Tháng sinh"
                   value={value.month}
                   onChange={(e) => handleField('month', Number(e.target.value))}
-                  className="w-full rounded-xl border border-slate-700/80 bg-[#080d1a] px-3 py-2.5 text-sm text-slate-100 outline-none transition focus:border-amber-400/70"
+                  className="w-full rounded-xl border border-slate-700/80 bg-[var(--chart-center)] px-3 py-2.5 text-sm text-slate-100 outline-none transition focus:border-amber-400/70"
                 >
                   {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
                     <option key={m} value={m}>
@@ -216,7 +216,7 @@ export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: 
                   max={2099}
                   value={value.year}
                   onChange={(e) => handleField('year', Number(e.target.value) || 1995)}
-                  className="w-full rounded-xl border border-slate-700/80 bg-[#080d1a] px-3 py-2.5 text-sm text-slate-100 outline-none transition focus:border-amber-400/70"
+                  className="w-full rounded-xl border border-slate-700/80 bg-[var(--chart-center)] px-3 py-2.5 text-sm text-slate-100 outline-none transition focus:border-amber-400/70"
                 />
               </div>
             </div>
@@ -227,7 +227,7 @@ export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: 
                   type="checkbox"
                   checked={value.isLeapMonth}
                   onChange={(e) => handleField('isLeapMonth', e.target.checked)}
-                  className="h-4 w-4 rounded border-amber-500/40 bg-[#080d1a] text-amber-500 focus:ring-amber-500/30"
+                  className="h-4 w-4 rounded border-amber-500/40 bg-[var(--chart-center)] text-amber-500 focus:ring-amber-500/30"
                 />
                 <span>Tháng nhuận (Âm lịch)</span>
               </label>
@@ -244,7 +244,7 @@ export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: 
               id="timeIndex"
               value={value.timeIndex}
               onChange={(e) => handleField('timeIndex', Number(e.target.value))}
-              className="w-full rounded-xl border border-slate-700/80 bg-[#080d1a] px-3.5 py-2.5 text-sm text-slate-100 outline-none transition focus:border-amber-400/70"
+              className="w-full rounded-xl border border-slate-700/80 bg-[var(--chart-center)] px-3.5 py-2.5 text-sm text-slate-100 outline-none transition focus:border-amber-400/70"
             >
               {TIME_BRANCH_OPTIONS.map((opt) => (
                 <option key={opt.index} value={opt.index}>
@@ -267,7 +267,7 @@ export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: 
               id="viewYear"
               value={value.viewYear}
               onChange={(e) => handleField('viewYear', Number(e.target.value) || 2026)}
-              className="w-full rounded-xl border border-slate-700/80 bg-[#080d1a] px-3.5 py-2.5 text-sm text-slate-100 outline-none transition focus:border-amber-400/70"
+              className="w-full rounded-xl border border-slate-700/80 bg-[var(--chart-center)] px-3.5 py-2.5 text-sm text-slate-100 outline-none transition focus:border-amber-400/70"
             >
               {!VIEW_YEAR_OPTIONS.some((o) => o.year === value.viewYear) && (
                 <option value={value.viewYear}>
@@ -284,7 +284,7 @@ export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: 
         </div>
 
         {/* Live Conversion Preview + Submit */}
-        <div className="flex flex-col gap-3 rounded-xl border border-amber-500/20 bg-[#080d1a]/80 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-xl border border-amber-500/20 bg-[var(--chart-center)] p-3.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-0.5 text-xs">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-slate-300">
               <span>

@@ -35,7 +35,7 @@ function PalaceDetail({ chart, palace, side }: { chart: TuViChartData; palace: P
   </article>;
 }
 
-function IndividualChart({ chart, theme, onThemeChange, onNotice }: { chart: TuViChartData; theme: ChartTheme; onThemeChange: (theme: ChartTheme) => void; onNotice: (message: string, error?: boolean) => void }) {
+function IndividualChart({ chart, theme, onNotice }: { chart: TuViChartData; theme: ChartTheme; onNotice: (message: string, error?: boolean) => void }) {
   const [selected, setSelected] = useState(chart.soulPalaceIndex);
   const [pngBusy, setPngBusy] = useState(false);
   const [pdfBusy, setPdfBusy] = useState(false);
@@ -56,12 +56,12 @@ function IndividualChart({ chart, theme, onThemeChange, onNotice }: { chart: TuV
     catch { onNotice('Chưa thể xuất PDF. Vui lòng thử lại.', true); }
     finally { setPdfBusy(false); }
   };
-  return <><TuViGrid chart={chart} theme={theme} onThemeChange={onThemeChange} selectedPalaceIndex={selected} onSelectPalace={setSelected} onExportPng={exportPng} onExportPdf={exportPdf} isExportingPng={pngBusy} isExportingPdf={pdfBusy} />
+  return <><TuViGrid chart={chart} theme={theme} selectedPalaceIndex={selected} onSelectPalace={setSelected} onExportPng={exportPng} onExportPdf={exportPdf} isExportingPng={pngBusy} isExportingPdf={pdfBusy} />
     <PrintableReport ref={printable} chart={chart} theme={theme} aspects={aspects} overview={overview} fortune={fortune} />
   </>;
 }
 
-export default function CoupleComparison({ report, theme, onThemeChange, onNotice }: { report: CoupleReport; theme: ChartTheme; onThemeChange: (theme: ChartTheme) => void; onNotice: (message: string, error?: boolean) => void }) {
+export default function CoupleComparison({ report, theme, onNotice }: { report: CoupleReport; theme: ChartTheme; onNotice: (message: string, error?: boolean) => void }) {
   const [tab, setTab] = useState('compare');
   const tabs = [{ id: 'compare', label: 'So sánh cung trọng tâm', icon: Columns2 }, { id: 'a', label: `Lá số của ${report.chartA.thienBan.fullName}`, icon: UserRound }, { id: 'b', label: `Lá số của ${report.chartB.thienBan.fullName}`, icon: UserRound }];
   return <section className="couple-comparison" aria-labelledby="couple-comparison-heading">
@@ -78,7 +78,7 @@ export default function CoupleComparison({ report, theme, onThemeChange, onNotic
           <PalaceDetail side="A" chart={report.chartA} palace={couplePalace(report.chartA, name)} />
           <PalaceDetail side="B" chart={report.chartB} palace={couplePalace(report.chartB, name)} />
         </div>
-      </section>)}</div> : <IndividualChart key={`${tab}-${JSON.stringify(report.input)}`} chart={tab === 'a' ? report.chartA : report.chartB} theme={theme} onThemeChange={onThemeChange} onNotice={onNotice} />}
+      </section>)}</div> : <IndividualChart key={`${tab}-${JSON.stringify(report.input)}`} chart={tab === 'a' ? report.chartA : report.chartB} theme={theme} onNotice={onNotice} />}
     </div>
   </section>;
 }

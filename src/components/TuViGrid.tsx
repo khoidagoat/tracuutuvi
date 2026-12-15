@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Download, FileText, Grid, LayoutList, Loader2, Moon, Sun, Sparkles, X } from 'lucide-react';
+import { Download, FileText, Grid, LayoutList, Loader2, Sparkles, X } from 'lucide-react';
 import type { ChartTheme, PalaceView, StarView, TuViChartData } from '@/lib/tuviTypes';
 import { getSurroundedIndices } from '@/lib/tuviEngine';
 import { getVoidBadgeAnchor, PALACE_GRID } from '@/lib/tuviRules';
@@ -15,7 +15,6 @@ const minorStarsDict = minorStarsRaw as Record<string, { meaning?: string; categ
 interface TuViGridProps {
   chart: TuViChartData;
   theme: ChartTheme;
-  onThemeChange: (theme: ChartTheme) => void;
   selectedPalaceIndex: number;
   onSelectPalace: (index: number) => void;
   onExportPng: (gridEl: HTMLElement) => Promise<void>;
@@ -43,7 +42,6 @@ const ELEMENT_LEGEND: Array<{ name: keyof typeof NGU_HANH_COLORS }> = [
 export default function TuViGrid({
   chart,
   theme,
-  onThemeChange,
   selectedPalaceIndex,
   onSelectPalace,
   onExportPng,
@@ -158,20 +156,6 @@ export default function TuViGrid({
           </span>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex rounded-lg border border-amber-500/30 p-0.5" role="group" aria-label="Nền lá số">
-              {([
-                { value: 'dark', label: 'Nền Huyền Học (Tối)', icon: Moon },
-                { value: 'light', label: 'Nền Giấy Cổ (Sáng)', icon: Sun },
-              ] as const).map(({ value, label, icon: Icon }) => (
-                <button key={value} type="button" aria-pressed={theme === value}
-                  onClick={() => onThemeChange(value)} disabled={isExportingPng || isExportingPdf}
-                  className={`inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-xs transition disabled:opacity-50 ${
-                    theme === value ? 'bg-amber-500/20 font-semibold text-amber-200' : 'text-slate-400 hover:text-amber-200'
-                  }`}>
-                  <Icon className="h-3.5 w-3.5" /><span>{label}</span>
-                </button>
-              ))}
-            </div>
             <button
               type="button"
               onClick={handlePngClick}

@@ -1,20 +1,21 @@
 'use client';
 import {useEffect,useMemo,useRef,useState} from 'react';
-import {Edit3,Link2,Moon,MoonStar,Sun} from 'lucide-react';
+import {Edit3,Link2} from 'lucide-react';
 import {generateTuViChart,SAMPLE_PRESETS} from '@/lib/tuviEngine';
 import {calculatePalaceScore} from '@/lib/tuvi-interpreter';
 import {generateSpouseReport} from '@/lib/tuvi-spouse';
-import {normalizeCurrentBirth,resolveCurrentBirth,saveCurrentBirth,loadPersonalTheme,savePersonalTheme,personalChartHref} from '@/lib/tuvi-current-birth';
-import type {BirthInput,ChartTheme,TuViChartData} from '@/lib/tuviTypes';
+import {normalizeCurrentBirth,resolveCurrentBirth,saveCurrentBirth,personalChartHref} from '@/lib/tuvi-current-birth';
+import type {BirthInput,TuViChartData} from '@/lib/tuviTypes';
 import BirthChartForm from '../BirthChartForm';
-import ChartNavigation from '../ChartNavigation';
+import SiteHeader from '../SiteHeader';
+import {useSiteTheme} from '@/lib/use-site-theme';
 import SiteFooter from '../SiteFooter';
 import SpouseReading from './SpouseReading';
 
 export default function SpouseWorkspace(){
   const [input,setInput]=useState<BirthInput>({...SAMPLE_PRESETS[0].input,fullName:''});
   const [chart,setChart]=useState<TuViChartData|null>(null);
-  const [theme,setTheme]=useState<ChartTheme>('dark');
+  const {theme}=useSiteTheme();
   const [editing,setEditing]=useState(true);
   const [error,setError]=useState<string|null>(null);
   const [notice,setNotice]=useState('');
@@ -32,7 +33,7 @@ export default function SpouseWorkspace(){
       if(restored.current===search)return;
       cancelAnimationFrame(frame);
       frame=requestAnimationFrame(()=>{
-        restored.current=search;setTheme(loadPersonalTheme());
+        restored.current=search;
         const birth=resolveCurrentBirth(search);
         if(birth){
           try{
@@ -65,13 +66,7 @@ export default function SpouseWorkspace(){
     catch{setNotice(link);}
   }
   return <div className="tuvi-theme couple-workspace spouse-workspace" data-chart-theme={theme}>
-    <header className="couple-site-header">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-3"><span className="couple-brand-mark"><MoonStar className="h-5 w-5"/></span><span className="font-serif text-xl font-semibold">Huyền Cơ Tử Vi</span></div>
-        <div className="couple-theme-switch" role="group" aria-label="Nền trang bạn đời">{([{id:'dark',title:'Nền Tối',Icon:Moon},{id:'light',title:'Nền Giấy Cổ Sáng',Icon:Sun}] as const).map(({id,title,Icon})=><button key={id} type="button" aria-label={title} title={title} aria-pressed={theme===id} onClick={()=>{setTheme(id);savePersonalTheme(id);}}><Icon className="h-4 w-4"/></button>)}</div>
-      </div>
-      <ChartNavigation active="spouse" input={chart?.birthInput}/>
-    </header>
+    <SiteHeader active="spouse" input={chart?.birthInput} onShare={share} shareDisabled={!chart} onSelectSavedChart={generate}/>
     <main className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
       {!ready?<p className="text-sm text-slate-400" role="status">Đang đọc thông tin sinh…</p>:<>
         {chart&&!editing&&<section className="reading-card flex flex-wrap items-center justify-between gap-4 p-4" data-spouse-birth>
