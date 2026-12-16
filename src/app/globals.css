@@ -439,3 +439,13 @@
 .battu-reading-positive { border-color:color-mix(in srgb,#519c74 50%,transparent); background:color-mix(in srgb,#519c74 5%,var(--chart-panel)); }
 .battu-reading-caution { border-color:color-mix(in srgb,#c7a35c 50%,transparent); background:color-mix(in srgb,#c7a35c 5%,var(--chart-panel)); }
 @media(max-width:767px) { .chart-navigation-link { min-height:44px; } }
+
+.reading-basis { margin-top:1.25rem; border:1px solid var(--reading-border,var(--chart-border)); border-radius:.8rem; background:var(--chart-inset,var(--chart-center)); }
+.reading-basis summary { padding:.9rem 1rem; cursor:pointer; color:var(--chart-text); font-size:.75rem; line-height:1.8; font-weight:600; }
+.reading-basis summary span { font-size:.625rem; font-weight:400; color:var(--chart-muted); }
+.reading-basis-content { display:grid; gap:.9rem; padding:0 1rem 1rem; font-size:.75rem; line-height:1.9; }
+.reading-basis-entry { padding-top:.9rem; border-top:1px solid var(--reading-border,var(--chart-border)); }
+.reading-basis-entry h5 { font-size:.75rem; font-weight:600; color:var(--chart-text); }
+.reading-basis-observation { margin:.4rem 0; color:var(--chart-muted); }
+.reading-basis-entry [data-basis-meaning] { color:var(--chart-text); }
+.reading-basis summary:focus-visible { outline:2px solid #c7a35c; outline-offset:3px; border-radius:.8rem; }

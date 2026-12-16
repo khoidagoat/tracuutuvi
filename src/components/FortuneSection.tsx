@@ -4,6 +4,7 @@ import { CalendarDays, Waypoints } from 'lucide-react';
 import { getDecadalReading, getFortuneDetails } from '@/lib/tuvi-fortune';
 import type { TuViChartData } from '@/lib/tuviTypes';
 import MutagenBadge from './MutagenBadge';
+import ReadingBasis from './ReadingBasis';
 
 export default function FortuneSection({ chart }: { chart: TuViChartData }) {
   const details = useMemo(()=>getFortuneDetails(chart),[chart]);
@@ -34,6 +35,7 @@ export default function FortuneSection({ chart }: { chart: TuViChartData }) {
         <h5 className="font-semibold text-amber-200">Đại vận {reading.palace.decadalRange.join('–')} tuổi · {reading.palace.name} · {reading.years.join('–')}</h5>
         {reading.paragraphs.map(text=><p key={text}>{text}</p>)}
         <p><strong className="text-amber-200">Hướng ứng dụng: </strong>{reading.reading.advice.slice(0,2).join(' ')}</p>
+        <ReadingBasis basis={reading.reading.readingBasis}/>
       </div>
     </div>
     <div className="reading-prose space-y-4">

@@ -1,5 +1,6 @@
 import { generateTuViChart, getSurroundedIndices } from './tuviEngine';
 import { buildCoupleNarrative, crossBehavior } from './tuvi-couple-narrative';
+import { buildCoupleReadingBasis } from './tuvi-couple-reading-basis';
 export type { CoupleChapter } from './tuvi-couple-narrative';
 import { describeStar, natalStars } from './tuvi-interpreter';
 import { normalizeCoupleInput, type CoupleInput } from './tuvi-couple-input';
@@ -273,7 +274,8 @@ export function generateCoupleReport(rawInput: CoupleInput) {
     chartA, chartB, scores: { ...byId, total, year },
     crossTransformations: base.crossTransformations, overlays: base.overlays, yearRhythms,
   });
-  return { input, chartA, chartB, ...base, yearlyFortuneScore, yearlyFortuneLabel: year.level, summary, yearRhythms, chapters };
+  const detailedChapters=chapters.map(chapter=>({...chapter,readingBasis:buildCoupleReadingBasis(chapter.id,chartA,chartB,base.crossTransformations,yearRhythms)}));
+  return { input, chartA, chartB, ...base, yearlyFortuneScore, yearlyFortuneLabel: year.level, summary, yearRhythms, chapters:detailedChapters };
 }
 
 export type CoupleReport = ReturnType<typeof generateCoupleReport>;

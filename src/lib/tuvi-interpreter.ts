@@ -1,10 +1,10 @@
 import { interpretPropertyDetails } from './tuvi-personal-depth';
+import { buildPalaceReadingBasis } from './tuvi-reading-basis';
 export { scanLoveTimingWindow } from './tuvi-love-timing';
 import majorKnowledge from '@/data/tuvi/chinh-tinh.json';
 import palaceTopics from '@/data/tuvi/luan-giai-cung.json';
 import interactionKnowledge from '@/data/tuvi/tuong-tac.json';
 import groupKnowledge from '@/data/tuvi/dien-giai-nhom-sao.json';
-import majorVoice from '@/data/tuvi/van-phong-chinh-tinh.json';
 import scoring from '@/data/tuvi/palace-score-rules.json';
 import { detectCachCuc } from './tuviInterpreter';
 import tuHoaKnowledge from '@/data/tuvi/tu-hoa.json';
@@ -198,7 +198,6 @@ interface GroupProse {
   pressureText?: string;
 }
 const groups = groupKnowledge as Record<string, GroupProse>;
-const voices = majorVoice as Record<string, { bright: string; subdued: string }>;
 const firstSentence = (text: string) => text.trim().split(/(?<=[.!?])\s+/)[0];
 const lastSentence = (text: string) => text.trim().split(/(?<=[.!?])\s+/).at(-1)!;
 const lowerFirst = (text: string) => text.charAt(0).toLocaleLowerCase('vi') + text.slice(1);
@@ -345,16 +344,10 @@ export function interpretReadingPalace(chart: TuViChartData, palaceIndex: number
   const factors = chooseFactors(candidates);
   const strengths = factors.filter(item => item.tone === 'positive').map(item => explainTuViTerms(base.palaceScore < 60 ? `Khi giữ được giới hạn về sức lực và nguồn lực, ${lowerFirst(item.text)}` : item.text));
   const challenges = factors.filter(item => item.tone === 'caution').map(item => explainTuViTerms(item.text));
-  const traits = effectiveMajors.map(star => voices[star.name]?.[bright(star) ? 'bright' : 'subdued'] ?? '');
+  const readingBasis = buildPalaceReadingBasis(chart, palaceIndex, base.palaceScore);
   const first = paragraph([
     getPalaceScoreSummary(base.palaceScore, palace.name),
-    borrowed
-      ? `Cung ${palace.name} tại ${palace.canChi} ở thế Vô Chính Diệu, nghĩa là không có chính tinh trực tiếp tọa thủ.`
-      : `Tại ${palace.canChi}, cung ${palace.name} có ${joinNames(effectiveMajors.map(describeStar))} trực tiếp định hình xu hướng.`,
-    topic.opening,
-    borrowed && effectiveMajors.length ? `Cung này được đọc dựa trên ${joinNames(effectiveMajors.map(describeStar))} từ cung ${opposite.name} tại ${opposite.canChi} xung chiếu về.` : '',
-    ...traits,
-    topic.bridge,
+    readingBasis.paragraphs[0],
   ], topic.bridge);
   let secondParts: string[] = [];
   const moonKy = transformations.find(({ star }) => star.name === 'Thái Âm' && bright(star) && star.mutagen === 'Kỵ');
@@ -422,7 +415,7 @@ export function interpretReadingPalace(chart: TuViChartData, palaceIndex: number
   const health = elements.map(element => ({ element, ...HEALTH_ELEMENTS[element], evidence: [...new Set(healthSources.filter(star => star.element === element).map(describeStar))].slice(0, 4).join(', ') }));
 
   return {
-    ...base, topic, core: core.map(explainTuViTerms), strengths: [...new Set(strengths)], challenges: [...new Set(challenges)],
+    ...base, topic, readingBasis, core: core.map(explainTuViTerms), strengths: [...new Set(strengths)], challenges: [...new Set(challenges)],
     advice: [...new Set(advice)].slice(0, 3).map(explainTuViTerms),
     currentContext: ['Mệnh', 'Quan Lộc', 'Tài Bạch', 'Phu Thê'].includes(palace.name) ? getCurrentLifeContext(chart, palace.name) : null,
     causality: getPalaceCausality(palace, chart, base.palaceScore, calculatePalaceScore),
@@ -444,6 +437,7 @@ export function generateReadingReport(chart: TuViChartData) {
   return {
     overview: {
       ...overview,
+      readingBasis: menh.readingBasis,
       corePersonality: menh.core[0],
       elementAndHarmony: explainTuViTerms(overview.elementAndHarmony),
       bodyPalaceAnalysis: explainTuViTerms(overview.bodyPalaceAnalysis),

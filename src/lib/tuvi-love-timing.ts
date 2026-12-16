@@ -1,4 +1,6 @@
 import {describeLoveYear} from './tuvi-love-guidance';
+import {buildLoveYearReadingBasis} from './tuvi-love-reading-basis';
+import type {ReadingBasis} from './reading-basis-types';
 import { BRANCHES, STEMS, wrap12, getMinorFortune } from './tuviRules';
 import { NATAL_MUTAGENS } from './tuvi-natal-rules';
 import { getSurroundedIndices } from './tuviEngine';
@@ -10,6 +12,7 @@ export interface LoveTimingYear {
   level: 'Rất sáng duyên' | 'Có cơ hội tốt' | 'Bình ổn' | 'Cần chậm lại';
   explanation: string; guidance: string; highlighted: boolean;
   signals: LoveTimingSignal[]; yearlyBranch: string; minorBranch: string; annualSpouseBranch: string;
+  readingBasis:ReadingBasis;
 }
 const natal = (p: TuViChartData['palaces'][number]) => [...p.majorStars,...p.leftStars,...p.rightStars].filter(s=>!s.isYearly);
 const displayPalace=(name:string)=>name==='Tử Nữ'?'Tử Tức':name;
@@ -76,7 +79,8 @@ export function scanLoveTimingWindow(chart: TuViChartData, startYear: number, ye
     const ranked=(kind:LoveTimingSignal['kind'])=>signals.filter(s=>s.kind===kind).sort((a,b)=>b.points-a.points);
     const top=ranked('positive')[0],concern=ranked('caution')[0];
     const {explanation,guidance}=describeLoveYear(top,concern,signalScore,year-chart.birthInput.year>=18);
-    return {year,age,canChi:`${stem} ${BRANCHES[y]}`,signalScore,level:label(signalScore),explanation,guidance,signals,highlighted:false,yearlyBranch:branchIndex(yearly),minorBranch:branchIndex(minor),annualSpouseBranch:branchIndex(annualSpouse)};
+    const row={year,age,canChi:`${stem} ${BRANCHES[y]}`,signalScore,level:label(signalScore),explanation,guidance,signals,highlighted:false,yearlyBranch:branchIndex(yearly),minorBranch:branchIndex(minor),annualSpouseBranch:branchIndex(annualSpouse)};
+    return {...row,readingBasis:buildLoveYearReadingBasis(row)};
   });
   const best=[...rows].filter(r=>r.signalScore>=64).sort((a,b)=>b.signalScore-a.signalScore||a.year-b.year).slice(0,2);
   return rows.map(row=>({...row,highlighted:best.includes(row)}));

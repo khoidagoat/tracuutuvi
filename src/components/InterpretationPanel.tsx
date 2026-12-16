@@ -1,4 +1,5 @@
 'use client';
+import ReadingBasis from './ReadingBasis';
 
 import { PersonalPalaceDetails } from './PersonalPalaceDetails';
 
@@ -144,6 +145,8 @@ function PalaceReading({ insight, selected, input }: { insight: ReadingPalace; s
     <div className="reading-prose">
       <h4 className="reading-subheading">Luận giải tổng quan</h4>
       <div className="mt-3 space-y-3 text-sm leading-7 text-slate-300">{insight.core.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
+      <p className="mt-4 text-sm leading-7 text-slate-300" data-distinct-reading>{insight.readingBasis.paragraphs[1]}</p>
+      <ReadingBasis basis={insight.readingBasis}/>
       {palace.name !== 'Phu Thê' && insight.interactions.length > 0 && <div className="mt-4 space-y-3">
         {insight.interactions.map(hit => <div key={hit.id} data-interaction={hit.id} className="reading-inset rounded-xl p-3 text-xs leading-relaxed">
           <strong className="text-amber-200">{hit.title}</strong>
@@ -255,6 +258,7 @@ export default function InterpretationPanel({ chart, theme, selectedPalaceIndex,
             <p className="mt-5 text-sm leading-7 text-slate-300">{report.overview.corePersonality}</p>
             <p className="mt-3 text-sm leading-7 text-slate-300">{report.overview.elementAndHarmony}</p>
             <p className="mt-3 text-sm leading-7 text-slate-300">{report.overview.bodyPalaceAnalysis}</p>
+            <ReadingBasis basis={report.overview.readingBasis}/>
           </div>
           <div className="reading-prose">
             <h4 className="reading-subheading">Cách cục nổi bật</h4>

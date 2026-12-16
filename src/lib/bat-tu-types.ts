@@ -1,4 +1,5 @@
 import type { BirthInput } from './tuviTypes';
+import type { ReadingBasis } from './reading-basis-types';
 
 export type Element = 'Mộc' | 'Hỏa' | 'Thổ' | 'Kim' | 'Thủy';
 export type BatTuInput = BirthInput & { exactTime?: { hour: number; minute: number } };
@@ -28,5 +29,5 @@ export interface Transit {
   pillar: Pillar; label: string; startAt: number; endAt: number;
   favorable: boolean; pressure: boolean; relations: Relation[]; text: string;
 }
-export interface BatTuSection { id: string; title: string; paragraphs: string[]; strengths: string[]; cautions: string[] }
+export interface BatTuSection { id: string; title: string; paragraphs: string[]; strengths: string[]; cautions: string[]; readingBasis:ReadingBasis }
 export interface BatTuReport { sections: BatTuSection[]; selectedCycle: LuckCycle | null; annual: Transit; months: Transit[] }

@@ -1,6 +1,7 @@
 import profiles from '@/data/battu/day-masters.json';
 import applications from '@/data/battu/elements.json';
 import godMeanings from '@/data/battu/ten-gods.json';
+import { buildBatTuReadingBasis } from './bat-tu-reading-basis';
 import { ageText, annualTransits, formatVN, transitFor } from './bat-tu-engine';
 import { BRANCHES, ELEMENTS, STEMS, STEM_ELEMENTS } from './bat-tu-rules';
 import type { BatTuChart, BatTuReport, BatTuSection } from './bat-tu-types';
@@ -29,7 +30,7 @@ export function generateBatTuReport(chart: BatTuChart, viewYear: number, selecte
   const cycle=selectedCycle?transitFor(chart,selectedCycle.pillar.index,'Đại Vận',selectedCycle.startAt,selectedCycle.endAt):null;
   const useful=applications[b.useful];
   const careerGods=gods.filter(([g])=>/Tài|Quan|Sát|Thực|Thương|Ấn/.test(g)).slice(0,3).map(([g])=>g as keyof typeof godMeanings);
-  const sections:BatTuSection[]=[
+  const sections:Omit<BatTuSection,'readingBasis'>[]=[
     {id:'tong-quan',title:'Tổng quan Mệnh cục & Khí chất Nhật Chủ',paragraphs:[
       `${name} mang Nhật Chủ ${STEMS[master]} ${own}, tức Thiên Can của ngày sinh. ${profile.nature}`,
       `Mệnh cục nghiêng về ${b.strength.toLocaleLowerCase('vi')}. ${strength}`,
@@ -63,5 +64,9 @@ export function generateBatTuReport(chart: BatTuChart, viewYear: number, selecte
       'Các tháng phía dưới được chia theo Tiết lệnh, từ Lập Xuân đến trước Lập Xuân năm sau. Tháng thuận có thể đi cùng sức ép, nên đọc cả phần hỗ trợ và phần cần lưu tâm.'
     ],strengths:months.filter(m=>m.favorable).slice(0,4).map(m=>`${m.label}, ${m.pillar.name}. ${m.text}`),cautions:months.filter(m=>m.pressure).slice(0,4).map(m=>`${m.label}, ${m.pillar.name}. ${m.text}`)}
   ];
-  return {sections,selectedCycle,annual,months};
+  const detailedSections=sections.map(section=>{
+    const readingBasis=buildBatTuReadingBasis(chart,section.id,annual,selectedCycle);
+    return {...section,readingBasis,paragraphs:[section.paragraphs[0],...readingBasis.paragraphs,...section.paragraphs.slice(1)]};
+  });
+  return {sections:detailedSections,selectedCycle,annual,months};
 }

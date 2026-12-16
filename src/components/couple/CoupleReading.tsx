@@ -5,6 +5,7 @@ import { Check, Heart, Lightbulb, Sparkles, TriangleAlert } from 'lucide-react';
 import type { CoupleReport, CoupleScore } from '@/lib/tuvi-couple';
 import type { CoupleNarrativePoint } from '@/lib/tuvi-couple-narrative';
 import MutagenBadge from '../MutagenBadge';
+import ReadingBasis from '../ReadingBasis';
 
 function InsightBlock({ points, kind }: { points: CoupleNarrativePoint[]; kind: 'compatible' | 'frictions' }) {
   const positive = kind === 'compatible';
@@ -54,6 +55,7 @@ export default function CoupleReading({ report }: { report: CoupleReport }) {
             {chapter.id !== 'advice' && chapter.scores.map(item => <ChapterScore key={item.id} item={item} />)}
           </div><Sparkles className="h-5 w-5 shrink-0 text-amber-300" /></header>
           <div className="couple-chapter-body">
+            <div className="mb-5 space-y-3 text-sm leading-7 text-slate-300" data-distinct-reading>{chapter.readingBasis.paragraphs.map((text,i)=><p key={i}>{text}</p>)}</div>
             {chapter.id === 'advice' ? <div className="couple-insight-block couple-insight-compatible">
               <ul>{chapter.rules.map(rule => <li key={rule.id} data-narrative-point={rule.id}>
                 <h5>{rule.title}</h5>{rule.text.split(/\n\n+/).map((paragraph, index) => <p key={index} className={index ? "mt-3" : undefined}>{paragraph}</p>)}
@@ -63,7 +65,8 @@ export default function CoupleReading({ report }: { report: CoupleReport }) {
             <div className="couple-insight-grid"><InsightBlock kind="compatible" points={chapter.compatible} /><InsightBlock kind="frictions" points={chapter.frictions} /></div>
             <div className="couple-reconciliation" data-chapter-reconciliation><h4><Lightbulb className="h-4 w-4 shrink-0" aria-hidden="true" />Gợi ý dung hòa</h4><p>{chapter.reconciliation}</p></div>
             </>}
-            <details className="couple-chapter-evidence"><summary>Căn cứ trên hai lá số</summary>
+            <ReadingBasis basis={chapter.readingBasis}>
+              <h4 className="mt-4 font-semibold">Căn cứ trên hai lá số</h4>
               {evidence.length > 0 && <ul className="mt-3 list-disc space-y-2 pl-4 text-xs leading-6 text-slate-400">{evidence.map((text, i) => <li key={i}>{text}</li>)}</ul>}
               {chapter.id === 'year' && <p className="mt-3 text-xs leading-6 text-slate-400">
                 Lưu Niên và Tiểu Hạn cho thấy nhịp thuận nghịch của năm, giúp hai người chọn lúc tiến xa hoặc kiên nhẫn giữ hòa khí.
@@ -86,7 +89,7 @@ export default function CoupleReading({ report }: { report: CoupleReport }) {
                 <h4 className="mb-3 text-sm font-semibold text-amber-200">{side === 'A' ? report.chartA.thienBan.fullName : report.chartB.thienBan.fullName} → {side === 'A' ? report.chartB.thienBan.fullName : report.chartA.thienBan.fullName}</h4>
                 <div className="grid gap-2 sm:grid-cols-2">{report.crossTransformations.filter(item => item.from === side).map(item => <div key={item.mutagen} data-cross-mutagen={`${side}-${item.mutagen}`} className="reading-inset flex flex-wrap items-center gap-2 rounded-lg p-3"><MutagenBadge mutagen={item.mutagen} /><span className="text-xs text-slate-300">{item.star} · {item.palaceName} tại {item.earthlyBranch}</span></div>)}</div>
               </div>)}</div>}
-            </details>
+            </ReadingBasis>
           </div>
         </section>;
       })}</div>

@@ -4,6 +4,7 @@ import {NATAL_MUTAGENS} from './tuvi-natal-rules';
 import type {PersonalDetail} from './tuvi-personal-depth';
 import {scanLoveTimingWindow} from './tuvi-love-timing';
 import type {TuViChartData,PalaceView} from './tuviTypes';
+import type {ReadingBasis} from './reading-basis-types';
 
 const natal=(p:PalaceView)=>[...p.majorStars,...p.leftStars,...p.rightStars].filter(s=>!s.isYearly);
 const pretty=(name:string)=>name==='Tử Nữ'?'Tử Tức':name;
@@ -12,7 +13,7 @@ export interface SpouseInfluence {
   from:string; stem:string; mutagen:typeof labels[number]; star:string;
   palace:string; branch:string; relevant:boolean; text:string;
 }
-export interface SpousePortraitCard extends PersonalDetail { label?:string }
+export interface SpousePortraitCard extends PersonalDetail { label?:string;readingBasis:ReadingBasis }
 
 export function getSpouseTransformations(chart:TuViChartData){
   const soul=chart.palaces[chart.soulPalaceIndex],spouse=chart.palaces.find(p=>p.name==='Phu Thê')!;

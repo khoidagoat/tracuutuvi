@@ -1,4 +1,5 @@
 import data from '@/data/tuvi/spouse-profiles.json';
+import {buildSpouseReadingBasis} from './tuvi-reading-basis';
 import {getSurroundedIndices} from './tuviEngine';
 import type {PalaceView,StarView,TuViChartData} from './tuviTypes';
 import type {SpousePortraitCard} from './tuvi-spouse';
@@ -85,7 +86,10 @@ export function buildSpousePortrait(chart:TuViChartData,score:number){
  const rhythm=delays.length>=2?'Duyên muộn nhưng chắc':!delays.length&&joy.length>=2?'Duyên đến sớm':'Đúng độ chín';
  const rhythmReason=delays.length?`${delays.map(d=>`${d.name} tại ${d.p.name}`).join(', ')} gợi ${delays.some(d=>d.name==='Cô Thần'||d.name==='Quả Tú')?'sự dè dặt khi bộc lộ nhu cầu riêng':'những lần điều chỉnh kỳ vọng trước khi thực sự sẵn sàng gắn bó'}. ${joy.length?`${joy.map(d=>`${d.star.name} ở ${d.p.name}`).join(', ')} vẫn tạo nhu cầu gần gũi, nên sức hút và sự thận trọng có thể cùng tồn tại.`:'Nên có thời gian quan sát sự nhất quán thay vì tự ép tiến độ tình cảm.'}`
    :joy.length?`${joy.map(d=>`${d.star.name} tại ${d.p.name}`).join(', ')} tăng cơ hội mở lòng. ${profile?`Tuy vậy, nhu cầu ${profile.need} vẫn là điều quyết định bạn có muốn đi tiếp với hình mẫu này hay không.`:'Sự gắn bó vẫn cần được xác nhận bằng cách cư xử thực tế.'}`:'Mệnh–Phu Thê không nghiêng hẳn về duyên sớm hay muộn. Thời điểm tiến xa nên theo độ chín của tình cảm và khả năng cùng lo toan cuộc sống.';
- const details=(id:string,title:string,text:string,list:Entry[],label?:string):SpousePortraitCard=>({id,title,text,evidence:evidence(list),...(label?{label}:{})});
+ const details=(id:string,title:string,text:string,list:Entry[],label?:string):SpousePortraitCard=>{
+   const readingBasis=buildSpouseReadingBasis(chart,id,score);
+   return {id,title,text:`${text}\n\n${readingBasis.paragraphs.join('\n\n')}`,evidence:evidence(list),readingBasis,...(label?{label}:{})};
+ };
  return {role,rhythm,rhythmReason,keywords:[profile?.style??'Nét riêng qua tìm hiểu',summaries[financeStyle],{moving:'Duyên qua môi trường mới',work:'Hay gặp qua công việc',social:'Duyên qua kết nối xã hội',familiar:'Gần gũi qua thời gian',open:'Gắn bó qua tìm hiểu'}[meeting],delays.length?'Gắn bó qua trải nghiệm':'Chủ động tìm hiểu'],
    cards:[details('appearance','Nhan sắc, Ngoại hình & Thần thái',appearanceText,[...core,...polish,...charm],label),details('personality','Tính cách & Cách yêu',`${love}\n\n${comparison} ${weakTone} ${tension}`,[...core,...pressure]),details('partner-resources','Tài chính & Sự nghiệp của bạn đời',moneyText,[...financialStars,...resources,...risk]),details('meeting','Bối cảnh dễ gặp gỡ & Cách tiến tới',`${meetingText[meeting]}\n\n${delays.length?`${delays.map(d=>d.name+' tại '+d.p.name).join(', ')} nhắc việc tiến tới cần vượt qua sự dè dặt hoặc kỳ vọng ban đầu. ${profile?`Để gần hơn, điều nên hiểu ở đối phương là nhu cầu ${profile.need}.`:''}`:`Khi cảm thấy có thiện cảm, ${role} vẫn cần ${profile?.need??'thời gian tìm hiểu'} trước khi xác định một sự gắn bó lâu dài.`}`,[...core,...ma,...social])],
    basis:{primaryStars:primary.map(s=>s.name),borrowed,financialStyle:financeStyle,meetingStyle:meeting,summary:primary.length?`${borrowed?'Phu Thê Vô Chính Diệu, mượn':'Phu Thê có'} ${primary.map(desc).join(' và ')}${borrowed?' từ Quan Lộc xung chiếu':''}`:'Hình mẫu bạn đời cần xét thêm các sao phụ và thế hội chiếu của Phu Thê'},

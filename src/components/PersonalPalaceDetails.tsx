@@ -1,5 +1,6 @@
 import type { PersonalDetail } from '@/lib/tuvi-personal-depth';
 import type { LoveTimingYear } from '@/lib/tuvi-love-timing';
+import ReadingBasis from './ReadingBasis';
 
 export function PersonalPalaceDetails({ items, kind }: { items: PersonalDetail[]; kind: 'partner' | 'property' }) {
   return <div className="space-y-4" data-personal-details={kind}>
@@ -30,10 +31,12 @@ export function LoveTimingWindow({ years, showBars = false }: { years: LoveTimin
       {showBars&&<div className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--chart-inset)]" role="progressbar" aria-label={`Nhịp tình duyên năm ${row.year}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={row.signalScore} aria-valuetext={row.level}><div className="h-full rounded-full bg-amber-500" style={{width:`${row.signalScore}%`}}/></div>}
       <p className="mt-2 text-sm leading-7 text-slate-300">{row.explanation}</p>
       <p className="mt-2 text-xs leading-6 text-slate-400">{row.guidance}</p>
-      <details className="mt-2 text-xs leading-6 text-slate-400"><summary className="cursor-pointer">Các tín hiệu trong năm</summary>
+      <p className="mt-3 text-sm leading-7 text-slate-300" data-distinct-reading>{row.readingBasis.paragraphs[0]}</p>
+      <ReadingBasis basis={row.readingBasis}>
+        <h6 className="mt-3 font-semibold">Các tín hiệu trong năm</h6>
         <p className="mt-2">Lưu Niên tại {row.yearlyBranch} · Tiểu Hạn tại {row.minorBranch} · Lưu Phu Thê tại {row.annualSpouseBranch}</p>
         <ul className="mt-2 list-disc space-y-1 pl-4">{row.signals.map(signal=><li key={signal.id}>{signal.reason}</li>)}</ul>
-      </details>
+      </ReadingBasis>
     </li>)}</ol>
   </section>;
 }

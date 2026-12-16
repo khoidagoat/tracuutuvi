@@ -1,6 +1,7 @@
 import {Heart,Sparkles,ArrowUpRight} from 'lucide-react';
 import type {SpouseReport} from '@/lib/tuvi-spouse';
 import {LoveTimingWindow} from '../PersonalPalaceDetails';
+import ReadingBasis from '../ReadingBasis';
 
 export default function SpouseReading({report}:{report:SpouseReport}){
   return <div className="space-y-6" data-spouse-results>
@@ -20,9 +21,10 @@ export default function SpouseReading({report}:{report:SpouseReport}){
         <h3 className="flex items-start gap-2 text-base font-semibold text-amber-200"><Sparkles className="mt-1 h-4 w-4 shrink-0"/>{card.title}</h3>
         {card.label&&<p className="reading-body-badge mt-3 inline-block" data-appearance-label>{card.label}</p>}
         <div className="mt-3 space-y-3 text-sm leading-7 text-slate-300">{card.text.split(/\n\n+/).map((p,i)=><p key={i}>{p}</p>)}</div>
-        <details className="mt-4 text-xs leading-6 text-slate-400"><summary className="cursor-pointer">Căn cứ trên lá số</summary>
+        <ReadingBasis basis={card.readingBasis}>
+          <p className="mt-4 font-semibold">Các sao bổ sung đã xét</p>
           <ul className="mt-2 list-disc pl-4">{[...new Set(card.evidence)].map(text=><li key={text}>{text}</li>)}</ul>
-        </details>
+        </ReadingBasis>
       </article>)}</div>
     </section>
     <section className="reading-card p-5 sm:p-7" aria-labelledby="spouse-influences" data-spouse-block="influences">
