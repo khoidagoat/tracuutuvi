@@ -63,6 +63,5 @@ npm run lint -- --max-warnings=0
 npm run build
 ```
 
-Vị trí sao sửa đúng có thể làm điểm luận giải thay đổi. Với mẫu Minh Khôi–Ngọc
-Anh, nhịp năm 2026 đổi từ 61 thành 59 do vị trí Linh Tinh đã sửa. Công thức điểm
+Vị trí sao sửa đúng có thể làm điểm luận giải thay đổi. Với cặp đối chứng, nhịp năm 2026 đổi từ 61 thành 59 do vị trí Linh Tinh đã sửa. Công thức điểm
 không được điều chỉnh để giữ kết quả cũ.

@@ -1,12 +1,12 @@
+import { SAMPLE_PRESETS, sampleCouple } from '../../tests/birth-fixtures';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
-import {generateTuViChart,SAMPLE_PRESETS} from './tuviEngine';
+import { generateTuViChart } from './tuviEngine';
 import {calculatePalaceScore,calculateLifeAspectScores} from './tuvi-interpreter';
 import {generateSpouseReport,getSpouseTransformations} from './tuvi-spouse';
 import {generateCoupleReport} from './tuvi-couple';
-import {sampleCouple} from './tuvi-couple-input';
 import {CURRENT_BIRTH_KEY,saveCurrentBirth,loadCurrentBirth,resolveCurrentBirth,normalizeCurrentBirth,personalChartHref,savePersonalTheme,loadPersonalTheme} from './tuvi-current-birth';
 import {parseInputFromSearch,serializeInputToQuery} from './tuviShare';
 import SpouseReading from '../components/spouse/SpouseReading';
@@ -85,16 +85,16 @@ test('Ba mục điều hướng đúng thứ tự, mang theo đủ dữ liệu s
  }
 });
 
-test('Lưu/khôi phục thông tin sinh giữa hai trang, URL ưu tiên, dữ liệu lỗi và storage bị chặn không làm sập',()=>{
+test('Chỉ mở từ URL hợp lệ dù đã lưu thông tin sinh, dữ liệu lỗi và storage bị chặn không làm sập',()=>{
  const previous=Object.getOwnPropertyDescriptor(globalThis,'window');
  const data=new Map<string,string>();
  const storage={getItem:(k:string)=>data.get(k)??null,setItem:(k:string,v:string)=>{data.set(k,v);}};
  Object.defineProperty(globalThis,'window',{value:{localStorage:storage},configurable:true});
  try{
    assert.equal(loadCurrentBirth(),null);saveCurrentBirth(first);assert.deepEqual(loadCurrentBirth(),first);
-   assert.deepEqual(resolveCurrentBirth(''),first);
+   assert.equal(resolveCurrentBirth(''),null);
    assert.deepEqual(resolveCurrentBirth('?'+serializeInputToQuery(second)),second);
-   saveCurrentBirth(second);assert.deepEqual(resolveCurrentBirth(''),second);
+   saveCurrentBirth(second);assert.equal(resolveCurrentBirth(''),null);
    assert.equal(normalizeCurrentBirth({...first,month:2,day:31}),null);
    assert.equal(normalizeCurrentBirth({...first,timeIndex:19}),null);
    assert.equal(normalizeCurrentBirth({...first,calendarType:'lunar',isLeapMonth:true,month:1}),null);

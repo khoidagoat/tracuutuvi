@@ -1,13 +1,12 @@
+import { SAMPLE_PRESETS, sampleCouple, BAT_TU_SAMPLE } from '../../tests/birth-fixtures';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { generateTuViChart, SAMPLE_PRESETS } from './tuviEngine';
+import { generateTuViChart } from './tuviEngine';
 import { calculatePalaceScore, generateReadingReport } from './tuvi-interpreter';
 import { generateSpouseReport } from './tuvi-spouse';
 import { generateCoupleReport } from './tuvi-couple';
-import { sampleCouple } from './tuvi-couple-input';
-import { BAT_TU_SAMPLE } from './bat-tu-input';
 import { generateBatTuChart } from './bat-tu-engine';
 import { generateBatTuReport } from './bat-tu-interpreter';
 import type { TuViChartData } from './tuviTypes';

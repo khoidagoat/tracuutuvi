@@ -1,9 +1,11 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Edit3, Sparkles } from 'lucide-react';
 import type { BirthInput, TuViChartData } from '@/lib/tuviTypes';
-import { generateTuViChart, SAMPLE_PRESETS } from '@/lib/tuviEngine';
+import { blankBirth, type BirthDraft } from '@/lib/birth-draft';
+import { useSharedChart } from '@/lib/use-shared-chart';
+import { generateTuViChart } from '@/lib/tuviEngine';
 import {
   computeLifeAspects,
   generateFortuneReport,
@@ -23,17 +25,11 @@ import { useSiteTheme } from '@/lib/use-site-theme';
 import SiteFooter from './SiteFooter';
 import {resolveCurrentBirth,saveCurrentBirth} from '@/lib/tuvi-current-birth';
 
-const DEFAULT_INPUT: BirthInput = SAMPLE_PRESETS[0].input;
-
-interface TuViWorkspaceProps {
-  initialChart: TuViChartData;
-}
-
-export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
+export default function TuViWorkspace({defaultYear}: {defaultYear: number}) {
   const { theme: chartTheme } = useSiteTheme();
-  const [formInput, setFormInput] = useState<BirthInput>(DEFAULT_INPUT);
-  const [chart, setChart] = useState<TuViChartData>(initialChart);
-  const [selectedPalaceIndex, setSelectedPalaceIndex] = useState<number>(initialChart.soulPalaceIndex);
+  const [formInput, setFormInput] = useState<BirthDraft>(() => blankBirth(defaultYear));
+  const [chart, setChart] = useState<TuViChartData | null>(null);
+  const [selectedPalaceIndex, setSelectedPalaceIndex] = useState(0);
   const [isFormCollapsed, setIsFormCollapsed] = useState<boolean>(false);
   const [requestedTab, setRequestedTab] = useState<{ tab: TabId; seq: number } | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -44,35 +40,30 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
 
   const printableRef = useRef<HTMLDivElement | null>(null);
 
-  // Read browser storage after hydration and cancel the pending read on unmount.
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      const parsedFromUrl = resolveCurrentBirth(window.location.search);
-      if (parsedFromUrl) {
-        try {
-          const nextChart = generateTuViChart(parsedFromUrl);
-          saveCurrentBirth(parsedFromUrl);
-          setFormInput(parsedFromUrl);
-          setChart(nextChart);
-          setSelectedPalaceIndex(nextChart.soulPalaceIndex);
-          setIsFormCollapsed(true);
-        } catch {
-          // Keep the sample chart when shared input cannot be calculated.
-        }
-      }
-    });
-    return () => cancelAnimationFrame(frame);
-  }, []);
+  const clearSharedBirthQuery = useSharedChart(search => {
+    const birth = resolveCurrentBirth(search);
+    setErrorMsg(null);
+    setExportNotice(null);
+    setRequestedTab(null);
+    try {
+      const next = birth ? generateTuViChart(birth) : null;
+      setChart(next);
+      setFormInput(birth ?? blankBirth(new Date().getFullYear()));
+      setSelectedPalaceIndex(next?.soulPalaceIndex ?? 0);
+      setIsFormCollapsed(!!next);
+    } catch {
+      setChart(null);
+      setFormInput(blankBirth(new Date().getFullYear()));
+      setIsFormCollapsed(false);
+      setErrorMsg('Chưa thể lập lá số từ liên kết. Vui lòng kiểm tra thông tin sinh.');
+    }
+  });
 
-  const aspects = useMemo(() => computeLifeAspects(chart), [chart]);
-  const overview = useMemo(() => generateOverviewReport(chart), [chart]);
-  const fortune = useMemo(() => generateFortuneReport(chart), [chart]);
-
-  const syncUrlParams = (input: BirthInput) => {
-    if (typeof window === 'undefined') return;
-    const qs = serializeInputToQuery(input);
-    window.history.replaceState(null, '', `?${qs}`);
-  };
+  const reading = useMemo(() => chart && ({
+    aspects: computeLifeAspects(chart),
+    overview: generateOverviewReport(chart),
+    fortune: generateFortuneReport(chart),
+  }), [chart]);
 
   const handleGenerate = (nextInput: BirthInput) => {
     try {
@@ -84,7 +75,7 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
       setChart(nextChart);
       setSelectedPalaceIndex(nextChart.soulPalaceIndex);
       setIsFormCollapsed(true);
-      syncUrlParams(nextInput);
+      clearSharedBirthQuery();
 
       const summaryLabel = `${nextChart.thienBan.fullName} · ${nextChart.thienBan.genderText} · ${nextChart.thienBan.solarDateText} (${nextChart.thienBan.fiveElementsClass})`;
       saveChartToHistory(nextInput, summaryLabel);
@@ -98,10 +89,9 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
   };
 
   const handleCopyShareLink = async () => {
-    if (typeof window === 'undefined') return;
-    const qs = serializeInputToQuery(formInput);
+    if (!chart) return;
+    const qs = serializeInputToQuery(chart.birthInput);
     const fullUrl = `${window.location.origin}${window.location.pathname}?${qs}`;
-    window.history.replaceState(null, '', `?${qs}`);
 
     try {
       await navigator.clipboard.writeText(fullUrl);
@@ -114,7 +104,7 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
   };
 
   const handleJumpToPalaceByName = (palaceName: string) => {
-    const found = chart.palaces.find((p) => p.name === palaceName);
+    const found = chart?.palaces.find((p) => p.name === palaceName);
     if (found) {
       setSelectedPalaceIndex(found.index);
       setRequestedTab((prev) => ({ tab: 'palaces', seq: (prev?.seq ?? 0) + 1 }));
@@ -122,6 +112,7 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
   };
 
   const handleExportPng = async (gridEl: HTMLElement) => {
+    if (!chart) return;
     setIsExportingPng(true);
     setExportNotice(null);
     try {
@@ -135,7 +126,7 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
   };
 
   const handleExportPdf = async () => {
-    if (!printableRef.current) return;
+    if (!printableRef.current || !chart) return;
     setIsExportingPdf(true);
     setExportNotice(null);
     try {
@@ -150,12 +141,12 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
 
   return (
     <div className="tuvi-theme individual-workspace min-h-screen flex flex-col" data-chart-theme={chartTheme}>
-      <SiteHeader active="individual" input={chart.birthInput} onShare={handleCopyShareLink} copied={copiedLink} onSelectSavedChart={handleGenerate} />
+      <SiteHeader active="individual" input={chart?.birthInput} shareDisabled={!chart} onShare={handleCopyShareLink} copied={copiedLink} onSelectSavedChart={handleGenerate} />
 
       {/* Main Content */}
       <main className="mx-auto w-full max-w-7xl flex-1 space-y-5 px-4 py-5 sm:px-6 lg:py-6">
         {/* Collapsible Form or Compact Summary Bar */}
-        {isFormCollapsed ? (
+        {chart && isFormCollapsed ? (
           <section className="flex flex-col gap-3 rounded-2xl border border-amber-500/30 bg-[var(--chart-panel)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between shadow-[0_12px_35px_-15px_rgba(0,0,0,0.75)]">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm">
               <span className="inline-flex items-center gap-1.5 font-serif text-base font-bold text-amber-100">
@@ -203,38 +194,40 @@ export default function TuViWorkspace({ initialChart }: TuViWorkspaceProps) {
           </div>
         )}
 
-        <TuViGrid
-          theme={chartTheme}
-          chart={chart}
-          selectedPalaceIndex={selectedPalaceIndex}
-          onSelectPalace={setSelectedPalaceIndex}
-          onExportPng={handleExportPng}
-          onExportPdf={handleExportPdf}
-          isExportingPng={isExportingPng}
-          isExportingPdf={isExportingPdf}
-        />
+        {chart && reading && <>
+          <TuViGrid
+            theme={chartTheme}
+            chart={chart}
+            selectedPalaceIndex={selectedPalaceIndex}
+            onSelectPalace={setSelectedPalaceIndex}
+            onExportPng={handleExportPng}
+            onExportPdf={handleExportPdf}
+            isExportingPng={isExportingPng}
+            isExportingPdf={isExportingPdf}
+          />
 
-        <InterpretationPanel
-          theme={chartTheme}
-          aspects={aspects}
-          onJumpToPalace={handleJumpToPalaceByName}
-          key={JSON.stringify(chart.thienBan)}
-          chart={chart}
-          overview={overview}
-          fortune={fortune}
-          selectedPalaceIndex={selectedPalaceIndex}
-          onSelectPalace={setSelectedPalaceIndex}
-          requestedTab={requestedTab}
-        />
+          <InterpretationPanel
+            theme={chartTheme}
+            aspects={reading.aspects}
+            onJumpToPalace={handleJumpToPalaceByName}
+            key={JSON.stringify(chart.thienBan)}
+            chart={chart}
+            overview={reading.overview}
+            fortune={reading.fortune}
+            selectedPalaceIndex={selectedPalaceIndex}
+            onSelectPalace={setSelectedPalaceIndex}
+            requestedTab={requestedTab}
+          />
 
-        <PrintableReport
-          ref={printableRef}
-          theme={chartTheme}
-          chart={chart}
-          aspects={aspects}
-          overview={overview}
-          fortune={fortune}
-        />
+          <PrintableReport
+            ref={printableRef}
+            theme={chartTheme}
+            chart={chart}
+            aspects={reading.aspects}
+            overview={reading.overview}
+            fortune={reading.fortune}
+          />
+        </>}
       </main>
 
       <SiteFooter className="mt-10 border-t border-amber-500/15 bg-[var(--chart-center)] px-4 py-6 text-center text-xs leading-6 text-slate-400" />

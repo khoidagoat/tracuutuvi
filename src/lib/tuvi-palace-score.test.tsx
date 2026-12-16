@@ -1,15 +1,16 @@
+import { SAMPLE_PRESETS } from '../../tests/birth-fixtures';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { generateTuViChart, getSurroundedIndices, SAMPLE_PRESETS } from './tuviEngine';
+import { generateTuViChart, getSurroundedIndices } from './tuviEngine';
 import { calculatePalaceScore, getPalaceScoreLevel, generateReadingReport, interpretReadingPalace } from './tuvi-interpreter';
 import { computeLifeAspects, interpretPalace } from './tuviInterpreter';
 import { explainTuViTerms, getCurrentLifeContext } from './tuvi-reading-context';
 import InterpretationPanel from '../components/InterpretationPanel';
 import PrintableReport from '../components/PrintableReport';
 
-const input = { ...SAMPLE_PRESETS[0].input, fullName: 'Ngọc Anh', gender: 'female' as const, year: 2007, month: 11, day: 16, timeIndex: 4, viewYear: 2026 };
+const input = { ...SAMPLE_PRESETS[0].input, fullName: 'Lam Chi', gender: 'female' as const, year: 2007, month: 11, day: 16, timeIndex: 4, viewYear: 2026 };
 const sample = generateTuViChart(input);
 const all = sample.palaces.flatMap(p => [...p.majorStars, ...p.leftStars, ...p.rightStars]).filter(s => !s.isYearly);
 const star = (name: string) => structuredClone(all.find(s => s.name === name)!);

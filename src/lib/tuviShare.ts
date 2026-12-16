@@ -1,10 +1,11 @@
-import type { BirthInput, CalendarType, GenderCode } from './tuviTypes';
+import type { BirthInput } from './tuviTypes';
 
 export interface SavedChartItem {
   id: string;
   savedAt: string;
   input: BirthInput;
   summaryLabel: string;
+  userGenerated?: boolean;
 }
 
 const STORAGE_KEY = 'huyen_co_tu_vi_history_v1';
@@ -56,21 +57,18 @@ export function parseInputFromSearch(search: string): BirthInput | null {
     return null;
   }
 
-  const calRaw = params.get('calendar');
-  const calendarType: CalendarType = calRaw === 'lunar' ? 'lunar' : 'solar';
-
-  const genderRaw = params.get('gender');
-  const gender: GenderCode = genderRaw === 'female' ? 'female' : 'male';
-
-  const hourNum = Number(params.get('hour'));
-  const timeIndex = Number.isInteger(hourNum) && hourNum >= 0 && hourNum <= 12 ? hourNum : 2;
-
-  const viewYearNum = Number(params.get('year'));
-  const viewYear =
-    Number.isInteger(viewYearNum) && viewYearNum >= 1920 && viewYearNum <= 2099
-      ? viewYearNum
-      : 2026;
-
+  if (['name','dob','calendar','gender','hour','year','leap','hm'].some(key => params.getAll(key).length > 1)) return null;
+  const calendarType = params.get('calendar');
+  const gender = params.get('gender');
+  const hour = params.get('hour');
+  const yearText = params.get('year');
+  if ((calendarType !== 'solar' && calendarType !== 'lunar') ||
+      (gender !== 'male' && gender !== 'female') ||
+      !hour || !/^\d{1,2}$/.test(hour) || Number(hour) > 12 ||
+      !yearText || !/^\d{4}$/.test(yearText) || Number(yearText) < 1920 || Number(yearText) > 2099 ||
+      (params.has('leap') && (calendarType !== 'lunar' || params.get('leap') !== '1'))) return null;
+  const timeIndex = Number(hour);
+  const viewYear = Number(yearText);
   const isLeapMonth = calendarType === 'lunar' && params.get('leap') === '1';
   const fullName = params.get('name')?.trim() || 'Đương số ẩn danh';
 
@@ -93,7 +91,12 @@ export function loadSavedCharts(): SavedChartItem[] {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as SavedChartItem[]).slice(0, MAX_SAVED_CHARTS) : [];
+    if (!Array.isArray(parsed)) return [];
+    // Older Bát Tự builds wrote their default example on page load.
+    return (parsed as SavedChartItem[]).filter(item =>
+      item?.input && typeof item.summaryLabel === 'string' &&
+      (item.userGenerated || item.input.fullName !== 'Lá số mẫu' || !item.summaryLabel.startsWith('Bát Tự · '))
+    ).slice(0, MAX_SAVED_CHARTS);
   } catch {
     return [];
   }
@@ -108,6 +111,7 @@ export function saveChartToHistory(input: BirthInput, summaryLabel: string): Sav
     savedAt: new Date().toISOString(),
     input: { ...input },
     summaryLabel,
+    userGenerated: true,
   };
   const nextList = [nextItem, ...current.filter((item) => item.id !== id)].slice(0, MAX_SAVED_CHARTS);
   try {

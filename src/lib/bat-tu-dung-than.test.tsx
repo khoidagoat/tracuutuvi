@@ -1,10 +1,10 @@
+import { BAT_TU_SAMPLE } from '../../tests/birth-fixtures';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import BatTuElementsChart from '../components/battu/BatTuElementsChart';
 import BatTuReading from '../components/battu/BatTuReading';
-import { BAT_TU_SAMPLE } from './bat-tu-input';
 import { generateBatTuChart, transitFor } from './bat-tu-engine';
 import { generateBatTuReport } from './bat-tu-interpreter';
 import { ELEMENTS } from './bat-tu-rules';

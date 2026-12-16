@@ -1,10 +1,10 @@
+import { SAMPLE_PRESETS } from '../../tests/birth-fixtures';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import SiteHeader from '../components/SiteHeader';
-import { SAMPLE_PRESETS } from './tuviEngine';
 import { PERSONAL_THEME_KEY } from './tuvi-current-birth';
 import { getServerTheme, getSiteTheme, setSiteTheme, SITE_THEME_INIT_SCRIPT, subscribeSiteTheme } from './tuvi-site-theme';
 

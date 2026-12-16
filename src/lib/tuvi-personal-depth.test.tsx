@@ -1,9 +1,10 @@
+import { SAMPLE_PRESETS } from '../../tests/birth-fixtures';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import portraits from '../data/tuvi/chan-dung-ban-doi.json';
-import {generateTuViChart,SAMPLE_PRESETS} from './tuviEngine';
+import { generateTuViChart } from './tuviEngine';
 import {calculatePalaceScore,calculateLifeAspectScores,generateReadingReport,scanLoveTimingWindow} from './tuvi-interpreter';
 import {interpretPartnerDetails,interpretPropertyDetails} from './tuvi-personal-depth';
 import InterpretationPanel from '../components/InterpretationPanel';

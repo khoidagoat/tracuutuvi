@@ -1,10 +1,11 @@
+import { sampleCouple } from '../../tests/birth-fixtures';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { generateTuViChart } from './tuviEngine';
 import { calculateBaseCompatibility, couplePalace, generateCoupleReport, getCrossTransformations, getCoupleYearRhythm, scoreCoupleAspects, type CoupleAspect } from './tuvi-couple';
-import { normalizeCoupleInput, parseCoupleQuery, sampleCouple, serializeCoupleQuery } from './tuvi-couple-input';
+import { normalizeCoupleInput, parseCoupleQuery, serializeCoupleQuery } from './tuvi-couple-input';
 import { compareBranches, compareElements, comparePalaceBranches, compareStems, coupleScoreLabel, yearlyFortuneLabel } from './tuvi-couple-rules';
 import { natalStars } from './tuvi-interpreter';
 import { buildCoupleNarrative, coupleBehavior, crossBehavior } from './tuvi-couple-narrative';
@@ -206,7 +207,7 @@ function assertFreshProse(value: typeof report) {
   }
 }
 
-test('Minh Khôi – Ngọc Anh 2026: sáu chương đủ bốn phần và ba nguyên tắc, tên riêng và không lặp câu kể cả khi bỏ tên', () => {
+test('An Bình – Lam Chi 2026: sáu chương đủ bốn phần và ba nguyên tắc, tên riêng và không lặp câu kể cả khi bỏ tên', () => {
   assert.equal(report.chapters.length, 7);
   assert.equal(new Set(report.chapters.map(item => item.id)).size, 7);
   for (const chapter of report.chapters) {
@@ -268,8 +269,8 @@ test('Nhịp năm dùng đủ dữ liệu tháng thực, tháng thuận và thá
     for (const month of point.months!) {
       const a = sourceA.find(item => item.month === month)!, b = sourceB.find(item => item.month === month)!;
       const evidence = point.evidence.find(text => text.includes(`Tháng ${month} âm:`))!;
-      assert.ok(evidence.includes(`Minh Khôi ${a.score}/100`));
-      assert.ok(evidence.includes(`Ngọc Anh ${b.score}/100`));
+      assert.ok(evidence.includes(`An Bình ${a.score}/100`));
+      assert.ok(evidence.includes(`Lam Chi ${b.score}/100`));
     }
   }
   const next = generateCoupleReport({...input, year:2027});
@@ -384,9 +385,9 @@ test('Đủ bốn Hóa ở 12 cung theo hai chiều, có người tác động v
       const field = kind === 'Quyền' || kind === 'Kỵ' ? 'tension' : 'contribution';
       const left = crossBehavior(report.chartA, report.chartB, 'A', kind, palace)[field];
       const right = crossBehavior(report.chartB, report.chartA, 'B', kind, report.chartA.palaces.find(p => p.name === palace.name)!)[field];
-      assert.match(left, /^Minh Khôi .*Ngọc Anh/);
-      assert.match(right, /^Ngọc Anh .*Minh Khôi/);
-      assert.notEqual(normalizeSentence(left, ['Minh Khôi','Ngọc Anh']), normalizeSentence(right, ['Minh Khôi','Ngọc Anh']));
+      assert.match(left, /^An Bình .*Lam Chi/);
+      assert.match(right, /^Lam Chi .*An Bình/);
+      assert.notEqual(normalizeSentence(left, ['An Bình','Lam Chi']), normalizeSentence(right, ['An Bình','Lam Chi']));
       assert.doesNotMatch(left + right, scripted);
     }
   }
@@ -397,7 +398,7 @@ test('Đủ bốn Hóa ở 12 cung theo hai chiều, có người tác động v
 test('Gợi ý dung hòa theo đúng hai cung nhận Kỵ, giữ tháng âm từ dữ liệu thực', () => {
   const chapter = report.chapters[2];
   assert.ok(chapter.id === 'cross');
-  assert.match(chapter.compatible[0].text, /Minh Khôi[\s\S]*Ngọc Anh[\s\S]*tiền[\s\S]*Ngọc Anh[\s\S]*Minh Khôi[\s\S]*dịu dàng/);
+  assert.match(chapter.compatible[0].text, /An Bình[\s\S]*Lam Chi[\s\S]*tiền[\s\S]*Lam Chi[\s\S]*An Bình[\s\S]*dịu dàng/);
   assert.match(chapter.compatible[1].text, /tự lập[\s\S]*gia đình/);
   assert.match(chapter.frictions[0].text, /định hướng[\s\S]*cam kết/);
   assert.match(chapter.frictions[1].text, /quan hệ riêng[\s\S]*đánh giá/);
@@ -410,7 +411,7 @@ test('Gợi ý dung hòa theo đúng hai cung nhận Kỵ, giữ tháng âm từ
   assert.match(family.reconciliation, /thói quen riêng.*giữ ổn định/);
   const annual = report.chapters[5];
   assert.ok(annual.id === 'year');
-  assert.match(annual.frictions[0].text, /Tháng 2 âm.*Minh Khôi.*tháng 8 âm.*gia đình/);
+  assert.match(annual.frictions[0].text, /Tháng 2 âm.*An Bình.*tháng 8 âm.*gia đình/);
   assert.match(annual.reconciliation, /tháng 4 âm.*tháng 9 âm/);
 });
 

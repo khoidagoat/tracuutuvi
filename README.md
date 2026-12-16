@@ -4,6 +4,11 @@
 Không cần API key hay dịch vụ luận giải bên ngoài. Lịch sử lá số được lưu trên
 trình duyệt của người dùng.
 
+Khi truy cập trực tiếp, cả bốn trang mở biểu mẫu trống. Chỉ lập kết quả sau khi
+nhập thông tin, chọn lá số đã lưu hoặc mở liên kết có đủ dữ liệu sinh hợp lệ.
+Liên kết chia sẻ chứa thông tin sinh. Dữ liệu phục vụ kiểm thử nằm ngoài mã
+chạy trên trình duyệt.
+
 ## Phát triển
 
 ```bash

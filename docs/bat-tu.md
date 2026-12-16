@@ -83,9 +83,9 @@ Lưu Niên bắt đầu ở Lập Xuân năm xem. Mười hai Lưu Nguyệt ch�
 
 ## Lưu và chia sẻ
 
-Ưu tiên URL hợp lệ, hồ sơ hiện tại, lịch sử hợp lệ gần nhất, rồi mẫu dựng sẵn. Dùng chung hai khóa hiện có cho hồ sơ và lịch sử. Lưu thêm `exactTime` trong đối tượng hồ sơ, không thay cấu trúc bắt buộc của `BirthInput`. Các trang cũ tiếp tục chỉ đọc các trường đã biết. Cơ chế lịch sử chung vẫn gộp theo tên, ngày, khung giờ và năm xem như trước. Trong cùng khung giờ, lần lập mới lưu phút mới nhất.
+Trang mở biểu mẫu trống. Chỉ lập khi người dùng gửi biểu mẫu, chọn lịch sử hoặc mở URL có đủ thông tin hợp lệ. Mở liên kết không tự lưu vào lịch sử. Dùng chung hai khóa hiện có cho hồ sơ và lịch sử. Lưu thêm `exactTime` trong đối tượng hồ sơ, không thay cấu trúc bắt buộc của `BirthInput`. Các trang cũ tiếp tục chỉ đọc các trường đã biết. Cơ chế lịch sử chung vẫn gộp theo tên, ngày, khung giờ và năm xem như trước. Trong cùng khung giờ, lần lập mới lưu phút mới nhất.
 
-URL có các tham số của lá số cá nhân và `hm=HH:MM` nếu nhập phút, `leap=1` nếu âm lịch nhuận. `hm` hợp lệ quyết định khung giờ tương ứng, kể cả khi tham số `hour` mâu thuẫn. Đổi bản nháp trong form không thay kết quả hay URL trước khi bấm lập lại. Chọn lịch sử trên trang Bát Tự lập ngay tại chỗ. Bị chặn storage vẫn lập và chia sẻ được. PNG xuất bảng Tứ Trụ và Ngũ Hành của kết quả đang xem, gồm cột vận đang chọn.
+URL có các tham số của lá số cá nhân và `hm=HH:MM` nếu nhập phút, `leap=1` nếu âm lịch nhuận. `hm` hợp lệ quyết định khung giờ tương ứng, kể cả khi tham số `hour` mâu thuẫn. Khi lập mới, thông tin sinh không tự ghi lên thanh địa chỉ. Chọn lịch sử trên trang Bát Tự lập ngay tại chỗ. Bị chặn storage vẫn lập và chia sẻ được. PNG xuất bảng Tứ Trụ và Ngũ Hành của kết quả đang xem, gồm cột vận đang chọn.
 
 ## Hồi quy và kiểm chứng
 

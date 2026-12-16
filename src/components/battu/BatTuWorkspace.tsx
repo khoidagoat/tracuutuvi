@@ -1,8 +1,10 @@
 'use client';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Download, Edit3 } from 'lucide-react';
 import { generateBatTuChart } from '@/lib/bat-tu-engine';
-import { BAT_TU_SAMPLE, batTuHref, resolveBatTuInput, saveBatTuInput } from '@/lib/bat-tu-input';
+import { blankBirth, type BatTuDraft } from '@/lib/birth-draft';
+import { useSharedChart } from '@/lib/use-shared-chart';
+import { batTuHref, parseBatTuSearch, saveBatTuInput } from '@/lib/bat-tu-input';
 import { generateBatTuReport } from '@/lib/bat-tu-interpreter';
 import { exportElementToPng } from '@/lib/exportUtils';
 import { useSiteTheme } from '@/lib/use-site-theme';
@@ -15,37 +17,33 @@ import BatTuElementsChart from './BatTuElementsChart';
 import BatTuLuckCycles from './BatTuLuckCycles';
 import BatTuReading from './BatTuReading';
 
-export default function BatTuWorkspace(){
+export default function BatTuWorkspace({defaultYear}:{defaultYear:number}){
   const {theme}=useSiteTheme();
-  const [draft,setDraft]=useState<BatTuInput>({...BAT_TU_SAMPLE});
+  const [draft,setDraft]=useState<BatTuDraft>(()=>blankBirth(defaultYear));
   const [chart,setChart]=useState<BatTuChart|null>(null);
-  const [editing,setEditing]=useState(false),[ready,setReady]=useState(false);
+  const [editing,setEditing]=useState(true);
   const [error,setError]=useState(''),[notice,setNotice]=useState(''),[exporting,setExporting]=useState(false);
   const [selected,setSelected]=useState<number|null|undefined>();
   const capture=useRef<HTMLDivElement>(null);
   const report=useMemo(()=>chart?generateBatTuReport(chart,chart.input.viewYear,selected):null,[chart,selected]);
-  useEffect(()=>{
-    let frame=0;
-    const restore=()=>{
-      cancelAnimationFrame(frame);
-      frame=requestAnimationFrame(()=>{
-        try{
-          const next=generateBatTuChart(resolveBatTuInput(window.location.search));
-          setDraft(next.input);setChart(next);setSelected(undefined);setEditing(false);setError('');
-          saveBatTuInput(next.input,`Bát Tự · ${next.solarDate} · ${next.timeText}`);
-        }catch(e){setError(e instanceof Error?e.message:'Chưa thể đọc thông tin sinh.');setEditing(true);}
-        setReady(true);
-      });
-    };
-    restore();window.addEventListener('popstate',restore);window.addEventListener('pageshow',restore);
-    return()=>{cancelAnimationFrame(frame);window.removeEventListener('popstate',restore);window.removeEventListener('pageshow',restore);};
-  },[]);
-  function generate(value:BatTuInput){
+  const clearSharedBirthQuery = useSharedChart(search=>{
+    setNotice('');
+    setError('');
+    setSelected(undefined);
+    setChart(null);
+    setDraft(blankBirth(new Date().getFullYear()));
+    setEditing(true);
+    const birth=parseBatTuSearch(search);
+    if(birth)generate(birth,true);
+  });
+  function generate(value:BatTuInput,fromLink=false){
     try{
       const next=generateBatTuChart(value);
       setChart(next);setDraft(next.input);setSelected(undefined);setEditing(false);setError('');setNotice('');
-      saveBatTuInput(next.input,`Bát Tự · ${next.solarDate} · ${next.timeText}`);
-      window.history.replaceState(null,'',batTuHref(next.input));
+      if(!fromLink){
+        saveBatTuInput(next.input,`Bát Tự · ${next.solarDate} · ${next.timeText}`);
+        clearSharedBirthQuery();
+      }
     }catch(e){setError(e instanceof Error?e.message:'Chưa thể lập Bát Tự.');setEditing(true);}
   }
   async function share(){
@@ -70,8 +68,7 @@ export default function BatTuWorkspace(){
   return <div className="tuvi-theme couple-workspace battu-workspace" data-chart-theme={theme}>
     <SiteHeader active="battu" input={chart?.input} onShare={share} shareDisabled={!chart} onSelectSavedChart={generate}/>
     <main className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
-      {!ready?<p role="status" className="text-sm text-[var(--chart-muted)]">Đang lập Tứ Trụ…</p>:<>
-        <div className="flex flex-wrap items-center justify-between gap-3"><p className="text-sm text-[var(--chart-muted)]">Bát Tự · Mệnh cục, Ngũ Hành &amp; Vận trình</p><div className="flex flex-wrap gap-2"><button type="button" className="couple-button" onClick={()=>{setEditing(v=>!v);if(chart)setDraft(chart.input);}}><Edit3 className="h-4 w-4"/>{editing?'Đóng thông tin':'Sửa thông tin & Năm xem'}</button><button type="button" className="couple-button" disabled={!chart||exporting} onClick={()=>void download()}><Download className="h-4 w-4"/>{exporting?'Đang tạo ảnh…':'Tải ảnh PNG'}</button></div></div>
+        {chart&&<div className="flex flex-wrap items-center justify-between gap-3"><p className="text-sm text-[var(--chart-muted)]">Bát Tự · Mệnh cục, Ngũ Hành &amp; Vận trình</p><div className="flex flex-wrap gap-2"><button type="button" className="couple-button" onClick={()=>{setEditing(v=>!v);if(chart)setDraft(chart.input);}}><Edit3 className="h-4 w-4"/>{editing?'Đóng thông tin':'Sửa thông tin & Năm xem'}</button><button type="button" className="couple-button" disabled={!chart||exporting} onClick={()=>void download()}><Download className="h-4 w-4"/>{exporting?'Đang tạo ảnh…':'Tải ảnh PNG'}</button></div></div>}
         {editing&&<BatTuForm value={draft} onChange={setDraft} onSubmit={generate} error={error}/>}
         {notice&&<p role="status" className="reading-inset break-all rounded-xl p-3 text-xs leading-6">{notice}</p>}
         {chart&&report&&<>
@@ -80,7 +77,6 @@ export default function BatTuWorkspace(){
           <BatTuLuckCycles chart={chart} report={report} onSelect={setSelected}/>
           <BatTuReading report={report}/>
         </>}
-      </>}
     </main>
     <SiteFooter className="couple-footer"/>
   </div>;

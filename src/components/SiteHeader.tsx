@@ -64,7 +64,7 @@ export default function SiteHeader({ active, input, onShare, shareDisabled, copi
   };
   return <header ref={root} className="site-header" data-site-header>
     <div className="site-header-top">
-      <Link href={personalChartHref('/', input)} className="site-brand" aria-label="Huyền Cơ Tử Vi — Trang chủ">
+      <Link prefetch={input ? false : null} href={personalChartHref('/', input)} className="site-brand" aria-label="Huyền Cơ Tử Vi — Trang chủ">
         <span className="site-brand-mark"><MoonStar className="h-5 w-5" aria-hidden="true" /></span>
         <span><span className="site-brand-title font-serif">Huyền Cơ Tử Vi</span>
           <span className="site-brand-subtitle">Lập Lá Số &amp; Luận Giải Đẩu Số Hiện Đại</span></span>

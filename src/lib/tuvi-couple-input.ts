@@ -4,14 +4,6 @@ import type { BirthInput } from './tuviTypes';
 export type CouplePerson = Omit<BirthInput, 'viewYear'>;
 export interface CoupleInput { personA: CouplePerson; personB: CouplePerson; year: number }
 
-export function sampleCouple(year: number): CoupleInput {
-  return {
-    year,
-    personA: { fullName: 'Minh Khôi', gender: 'male', calendarType: 'solar', year: 1995, month: 8, day: 15, isLeapMonth: false, timeIndex: 0 },
-    personB: { fullName: 'Ngọc Anh', gender: 'female', calendarType: 'solar', year: 2007, month: 11, day: 16, isLeapMonth: false, timeIndex: 4 },
-  };
-}
-
 export function validateCouplePerson(person: CouplePerson, label: string): CouplePerson {
   if (typeof person.fullName !== 'string' || person.fullName.trim().length > 80) throw new Error(`${label}: họ tên tối đa 80 ký tự.`);
   if (!['male', 'female'].includes(person.gender) || !['solar', 'lunar'].includes(person.calendarType)) throw new Error(`${label}: giới tính hoặc loại lịch không hợp lệ.`);

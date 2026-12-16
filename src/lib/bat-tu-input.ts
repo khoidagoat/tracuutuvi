@@ -1,8 +1,7 @@
 import { normalizeCurrentBirth, CURRENT_BIRTH_KEY } from './tuvi-current-birth';
-import { loadSavedCharts, parseInputFromSearch, saveChartToHistory, serializeInputToQuery } from './tuviShare';
+import { parseInputFromSearch, saveChartToHistory, serializeInputToQuery } from './tuviShare';
 import type { BatTuInput } from './bat-tu-types';
 
-export const BAT_TU_SAMPLE: BatTuInput = {fullName:'Lá số mẫu',gender:'female',calendarType:'solar',year:2007,month:11,day:16,isLeapMonth:false,timeIndex:4,viewYear:2026,exactTime:{hour:8,minute:45}};
 export function defaultExactTime(timeIndex: number) {
   return {hour:timeIndex===0?0:timeIndex===12?23:timeIndex*2,minute:timeIndex===0||timeIndex===12?30:0};
 }
@@ -31,15 +30,6 @@ export function parseBatTuSearch(search:string):BatTuInput|null {
     if(hm!==null&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(hm))return null;
     return normalizeBatTuInput({...birth,...(hm?{exactTime:{hour:Number(hm.slice(0,2)),minute:Number(hm.slice(3))}}:{})});
   }catch{return null;}
-}
-export function resolveBatTuInput(search:string):BatTuInput {
-  const query=parseBatTuSearch(search);
-  if(query)return query;
-  if(typeof window!=='undefined'){
-    try{const saved=JSON.parse(window.localStorage.getItem(CURRENT_BIRTH_KEY)||'null');if(saved)return normalizeBatTuInput(saved);}catch{/* Try history next. */}
-    for(const saved of loadSavedCharts())try{return normalizeBatTuInput(saved.input);}catch{/* Ignore invalid history entries. */}
-  }
-  return {...BAT_TU_SAMPLE};
 }
 export function saveBatTuInput(value:BatTuInput,summary:string){
   const input=normalizeBatTuInput(value);

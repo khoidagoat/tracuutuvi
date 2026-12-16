@@ -1,3 +1,4 @@
+import { BAT_TU_SAMPLE } from '../../tests/birth-fixtures';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import React from 'react';
@@ -5,7 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Solar } from 'lunar-typescript';
 import { solar2lunar } from 'lunar-lite';
 import { ageText, annualTransits, formatVN, generateBatTuChart, makePillar, solarLongitude, solarTerms } from './bat-tu-engine';
-import { BAT_TU_SAMPLE, batTuHref, defaultExactTime, normalizeBatTuInput, parseBatTuSearch, resolveBatTuInput, saveBatTuInput } from './bat-tu-input';
+import { batTuHref, defaultExactTime, normalizeBatTuInput, parseBatTuSearch, saveBatTuInput } from './bat-tu-input';
 import { BRANCHES, ELEMENTS, findRelations, HIDDEN, mod, tenGod, voidBranches } from './bat-tu-rules';
 import { generateBatTuReport } from './bat-tu-interpreter';
 import type { BatTuInput } from './bat-tu-types';
@@ -143,22 +144,22 @@ test('URL giữ phút, tháng nhuận và Tý muộn, dữ liệu sai bị loạ
   assert.equal(parseBatTuSearch('?dob=2007-11-16&hm=24:00'),null);
   assert.equal(parseBatTuSearch('?dob=2007-02-30'),null);
 });
-test('Ưu tiên URL, hồ sơ, lịch sử, mẫu. Chọn và lưu lịch sử giữ giờ chính xác',()=>{
+test('Bát Tự không tự mở hồ sơ hoặc lịch sử. Liên kết và lịch sử giữ giờ chính xác',()=>{
   const descriptor=Object.getOwnPropertyDescriptor(globalThis,'window');
   const data=new Map<string,string>();
   Object.defineProperty(globalThis,'window',{configurable:true,value:{localStorage:{getItem:(key:string)=>data.get(key)||null,setItem:(key:string,value:string)=>data.set(key,value)}}});
   try{
-    assert.deepEqual(resolveBatTuInput(''),BAT_TU_SAMPLE);
+    assert.equal(parseBatTuSearch(''),null);
     const older={...BAT_TU_SAMPLE,fullName:'Lịch sử'};saveChartToHistory(older,'Mẫu');
-    assert.equal(resolveBatTuInput('').fullName,'Lịch sử');
+    assert.equal(parseBatTuSearch(''),null);
     const current={...BAT_TU_SAMPLE,fullName:'Hồ sơ',exactTime:{hour:8,minute:47}};saveBatTuInput(current,'Mẫu');
-    assert.equal(resolveBatTuInput('').fullName,'Hồ sơ');assert.deepEqual(resolveBatTuInput('').exactTime,current.exactTime);
-    assert.equal(resolveBatTuInput(batTuHref(BAT_TU_SAMPLE).split('?')[1]).fullName,'Lá số mẫu');
+    assert.equal(parseBatTuSearch(''),null);assert.deepEqual(parseBatTuSearch(batTuHref(current).split('?')[1]),current);
+    assert.deepEqual(parseBatTuSearch(batTuHref(BAT_TU_SAMPLE).split('?')[1]),BAT_TU_SAMPLE);
     assert.deepEqual(normalizeBatTuInput(loadSavedCharts()[0].input),current);
-    data.set(CURRENT_BIRTH_KEY,'broken');assert.equal(resolveBatTuInput('').fullName,'Hồ sơ');
+    data.set(CURRENT_BIRTH_KEY,'broken');assert.equal(parseBatTuSearch(''),null);
     const storage=(globalThis.window as unknown as {localStorage:{getItem:()=>string}}).localStorage;
     storage.getItem=()=>{throw new Error('blocked');};
-    assert.deepEqual(resolveBatTuInput(''),BAT_TU_SAMPLE);assert.doesNotThrow(()=>saveBatTuInput(current,'Mẫu'));
+    assert.equal(parseBatTuSearch(''),null);assert.doesNotThrow(()=>saveBatTuInput(current,'Mẫu'));
   }finally{if(descriptor)Object.defineProperty(globalThis,'window',descriptor);else Reflect.deleteProperty(globalThis,'window');}
 });
 test('Giao diện đủ sáu mục và điều hướng bốn trang với một mục hiện hành',()=>{

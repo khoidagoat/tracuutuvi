@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { blankPerson, type CoupleDraft } from '@/lib/birth-draft';
+import { useSharedChart } from '@/lib/use-shared-chart';
 import { Heart } from 'lucide-react';
 import { generateCoupleReport, type CoupleReport } from '@/lib/tuvi-couple';
-import { parseCoupleQuery, sampleCouple, serializeCoupleQuery, type CoupleInput } from '@/lib/tuvi-couple-input';
+import { parseCoupleQuery, serializeCoupleQuery, type CoupleInput } from '@/lib/tuvi-couple-input';
 import { NGU_HANH_COLORS } from '@/lib/tuvi-mapper';
 import { exportElementToPng } from '@/lib/exportUtils';
 import SiteHeader from '../SiteHeader';
@@ -14,9 +16,8 @@ import CoupleSummary from './CoupleSummary';
 import CoupleComparison from './CoupleComparison';
 import CoupleReading from './CoupleReading';
 
-function blankCouple(year: number): CoupleInput {
-  const input = sampleCouple(year);
-  return { ...input, personA: { ...input.personA, fullName: '' }, personB: { ...input.personB, fullName: '' } };
+function blankCouple(year: number): CoupleDraft {
+  return { year, personA: blankPerson(), personB: blankPerson() };
 }
 
 export default function CoupleWorkspace({ defaultYear }: { defaultYear: number }) {
@@ -29,36 +30,22 @@ export default function CoupleWorkspace({ defaultYear }: { defaultYear: number }
   const [notice, setNotice] = useState<{ message: string; error?: boolean } | null>(null);
   const [shareFallback, setShareFallback] = useState('');
   const results = useRef<HTMLDivElement>(null);
-  const restoredSearch = useRef<string | null>(null);
-
-  useEffect(() => {
-    let frame = 0;
-    const restore = () => {
-      const search = window.location.search;
-      cancelAnimationFrame(frame);
-      if (restoredSearch.current === search) return;
-      frame = requestAnimationFrame(() => {
-        restoredSearch.current = search;
-        const parsed = parseCoupleQuery(search);
-        setError(null);
-        setShareFallback('');
-        setNotice(null);
-        if (parsed.status === 'valid') {
-          setInput(parsed.input);
-          try { setReport(generateCoupleReport(parsed.input)); }
-          catch (err) { setReport(null); setError(err instanceof Error ? err.message : 'Chưa thể lập lá số từ liên kết.'); }
-        } else {
-          setInput(blankCouple(new Date().getFullYear()));
-          setReport(null);
-          if (parsed.status === 'invalid') setError(parsed.error);
-        }
-        setReady(true);
-      });
-    };
-    restore();
-    window.addEventListener('popstate', restore);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener('popstate', restore); };
-  }, []);
+  const clearSharedBirthQuery = useSharedChart(search => {
+    const parsed = parseCoupleQuery(search);
+    setError(null);
+    setShareFallback('');
+    setNotice(null);
+    setReport(null);
+    if (parsed.status === 'valid') {
+      setInput(parsed.input);
+      try { setReport(generateCoupleReport(parsed.input)); }
+      catch (err) { setError(err instanceof Error ? err.message : 'Chưa thể lập lá số từ liên kết.'); }
+    } else {
+      setInput(blankCouple(new Date().getFullYear()));
+      if (parsed.status === 'invalid') setError(parsed.error);
+    }
+    setReady(true);
+  });
 
   useEffect(() => {
     if (!notice) return;
@@ -67,16 +54,14 @@ export default function CoupleWorkspace({ defaultYear }: { defaultYear: number }
   }, [notice]);
 
   const notify = (message: string, isError = false) => setNotice({ message, error: isError });
-  const generate = () => {
+  const generate = (submitted: CoupleInput) => {
     try {
-      const next = generateCoupleReport(input);
+      const next = generateCoupleReport(submitted);
       setInput(next.input);
       setReport(next);
       setError(null);
       setShareFallback('');
-      const url = `${window.location.pathname}?${serializeCoupleQuery(next.input)}`;
-      if (window.location.search !== `?${serializeCoupleQuery(next.input)}`) window.history.pushState(null, '', url);
-      restoredSearch.current = window.location.search;
+      clearSharedBirthQuery();
       requestAnimationFrame(() => { results.current?.focus({ preventScroll: true }); results.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     } catch (err) { setError(err instanceof Error ? err.message : 'Chưa thể lập lá số. Hãy kiểm tra lại thông tin hai người.'); }
   };
@@ -108,7 +93,7 @@ export default function CoupleWorkspace({ defaultYear }: { defaultYear: number }
           {shareFallback && <div className="couple-share-fallback"><label htmlFor="couple-share-url" className="text-sm font-medium">Liên kết cặp đôi</label><textarea id="couple-share-url" readOnly value={shareFallback} onFocus={e => e.currentTarget.select()} rows={3} /></div>}
           <CoupleComparison key={JSON.stringify(report.input)} report={report} theme={theme} onNotice={notify} />
           <CoupleReading key={`reading-${JSON.stringify(report.input)}`} report={report} />
-        </> : ready && <div className="couple-empty"><Heart className="mx-auto h-6 w-6 text-amber-300" /><p className="mt-3 font-serif text-xl">Mỗi người một lá số. Cùng nhau một câu chuyện.</p><p className="mt-2 text-xs leading-6 text-slate-400">Điền thông tin của hai người hoặc chọn mẫu thử để bắt đầu.</p></div>}
+        </> : ready && <div className="couple-empty"><Heart className="mx-auto h-6 w-6 text-amber-300" /><p className="mt-3 font-serif text-xl">Mỗi người một lá số. Cùng nhau một câu chuyện.</p><p className="mt-2 text-xs leading-6 text-slate-400">Điền thông tin của hai người để bắt đầu.</p></div>}
       </div>
     </main>
     <SiteFooter className="couple-footer" />

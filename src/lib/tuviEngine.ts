@@ -34,54 +34,6 @@ export const TIME_BRANCH_OPTIONS: TimeBranchOption[] = [
   { index: 12, branch: 'Tý muộn', label: 'Giờ Tý muộn', range: '23:00 - 00:00' },
 ];
 
-export const SAMPLE_PRESETS: Array<{ label: string; description: string; input: BirthInput }> = [
-  {
-    label: 'Lá số mẫu (Nam - 15/08/1995)',
-    description: 'Ất Hợi · Giờ Dần · Mộc Tam Cục',
-    input: {
-      fullName: 'Nguyễn Minh Khôi',
-      gender: 'male',
-      calendarType: 'solar',
-      year: 1995,
-      month: 8,
-      day: 15,
-      isLeapMonth: false,
-      timeIndex: 2,
-      viewYear: 2026,
-    },
-  },
-  {
-    label: 'Mẫu Nữ (Âm lịch 20/05/1998)',
-    description: 'Mậu Dần · Giờ Tý muộn (23h-00h)',
-    input: {
-      fullName: 'Trần Ngọc Thảo',
-      gender: 'female',
-      calendarType: 'lunar',
-      year: 1998,
-      month: 5,
-      day: 20,
-      isLeapMonth: false,
-      timeIndex: 12,
-      viewYear: 2026,
-    },
-  },
-  {
-    label: 'Mẫu Tháng Nhuận (ÂL 10/06 nhuận 2025)',
-    description: 'Ất Tỵ · Kiểm chứng tháng nhuận',
-    input: {
-      fullName: 'Lê Gia Bảo',
-      gender: 'male',
-      calendarType: 'lunar',
-      year: 2025,
-      month: 6,
-      day: 10,
-      isLeapMonth: true,
-      timeIndex: 6,
-      viewYear: 2026,
-    },
-  },
-];
-
 const CODE_TO_BRIGHTNESS: Record<string, BrightnessLabel> = {
   M: 'Miếu',
   V: 'Vượng',

@@ -6,10 +6,8 @@ Engine an sao, công thức điểm cung, Radar và điểm cặp đôi được
 
 ## Dữ liệu và chuyển trang
 
-Thông tin sinh hợp lệ sau khi lập kết quả được lưu ở khóa
-`huyen_co_tu_vi_current_birth_v1`. Trang cá nhân và trang hồ sơ đọc cùng khóa.
-Nếu chỉ có lịch sử từ bản cũ, dùng lá số gần nhất có dữ liệu hợp lệ.
-URL được chia sẻ ưu tiên hơn dữ liệu lưu trước đó. Link điều hướng và CTA
+Mở trực tiếp trang sẽ thấy biểu mẫu trống, kể cả khi có lịch sử trên máy.
+Người dùng có thể chủ động chọn lá số đã lưu hoặc mở liên kết chia sẻ. Link điều hướng và CTA
 mang theo thông tin của kết quả đang hiển thị, gồm loại lịch, tháng nhuận,
 giờ Tý sớm/muộn và năm xem. Bản nháp chưa lập lại không thay dữ liệu chung.
 
@@ -68,7 +66,7 @@ Test riêng kiểm tra Can cung, đúng sao nguồn và phạm vi đích của P
 URL, storage, dữ liệu hỏng và trường hợp storage bị chặn.
 
 Kiểm tra trình duyệt thực tế gồm CTA cá nhân → hồ sơ, sửa thành người khác và
-đổi năm, quay lại cá nhân, tải lại, vào thẳng hồ sơ từ dữ liệu đã lưu, và trang
+đổi năm, quay lại cá nhân, tải lại, chọn hồ sơ từ lịch sử, và trang
 chưa có dữ liệu. Cả hai theme được kiểm tra ở 320, 390, 768 và 1440 px.
 
 ```sh

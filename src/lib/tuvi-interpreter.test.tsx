@@ -1,3 +1,4 @@
+import { SAMPLE_PRESETS } from '../../tests/birth-fixtures';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import React from 'react';
@@ -5,7 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import majorKnowledge from '@/data/tuvi/chinh-tinh.json';
 import patternKnowledge from '@/data/tuvi/cach-cuc.json';
 import tuHoaKnowledge from '@/data/tuvi/tu-hoa.json';
-import { generateTuViChart, SAMPLE_PRESETS } from './tuviEngine';
+import { generateTuViChart } from './tuviEngine';
 import { generateOverviewReport } from './tuviInterpreter';
 import { generateReadingReport, interpretReadingPalace, KNOWLEDGE_SOURCES, READING_TOPICS } from './tuvi-interpreter';
 import InterpretationPanel from '../components/InterpretationPanel';

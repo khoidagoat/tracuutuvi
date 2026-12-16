@@ -1,9 +1,10 @@
+import { SAMPLE_PRESETS } from '../../tests/birth-fixtures';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { astro } from 'iztro';
-import { generateTuViChart, getElementRelation, SAMPLE_PRESETS } from './tuviEngine';
+import { generateTuViChart, getElementRelation } from './tuviEngine';
 import { BRANCHES, STEMS, PALACE_GRID, getVoidBranches, getMinorFortune, getDecadalDirection, getVietnameseSoulMaster, getLuuHaIndex, getDauQuanIndex, getVoidBadgeAnchor, calculateBoneWeight, wrap12 } from './tuviRules';
 import { natalStarPositions, effectiveLunarMonth, BAC_SI, THAI_TUE } from './tuvi-natal-rules';
 import { isVietnameseStar, mapIztroStar } from './tuvi-mapper';

@@ -31,9 +31,7 @@ export function saveCurrentBirth(input:BirthInput){
   try{window.localStorage.setItem(CURRENT_BIRTH_KEY,JSON.stringify(clean));}catch{/* URLs retain input if storage is unavailable. */}
 }
 export function resolveCurrentBirth(search:string):BirthInput|null {
-  // An explicit shared URL takes precedence over the last successfully generated chart.
-  const query=normalizeCurrentBirth(parseInputFromSearch(search));
-  return query||loadCurrentBirth();
+  return normalizeCurrentBirth(parseInputFromSearch(search));
 }
 export function personalChartHref(route:'/'|'/ban-doi/',input?:BirthInput){
   return input?`${route}?${serializeInputToQuery(input)}`:route;

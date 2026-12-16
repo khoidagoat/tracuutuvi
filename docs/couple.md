@@ -120,10 +120,9 @@ xem. `l1=1` hoặc `l2=1` chỉ có khi chọn tháng nhuận. Giờ sinh dùng 
 0–12 của engine: có 12 Chi giờ, tách riêng Tý sớm (0) và Tý muộn (12).
 Tên có dấu, emoji và ký tự `&`, `+`, `#` được mã hóa bởi `URLSearchParams`.
 
-Bấm lập lá số mới cập nhật kết quả và URL; chỉnh form hoặc đảo A/B chỉ tạo bản
-nháp cho đến khi lập lại. Nút chia sẻ luôn dùng **kết quả đang hiển thị**, tránh
-gửi một cặp khác với thẻ kết quả. Mở link hoặc dùng nút Back/Forward sẽ khôi
-phục đúng form và kết quả. Không lưu thêm lịch sử cặp đôi trong localStorage.
+Trang mở hai biểu mẫu trống. Khi lập mới, thông tin hai người không tự ghi lên thanh địa chỉ.
+Nút chia sẻ luôn dùng **kết quả đang hiển thị**, kể cả khi đang sửa bản nháp.
+Liên kết hợp lệ mở đúng biểu mẫu và kết quả. Không lưu lịch sử cặp đôi trong localStorage.
 Người nhận link sẽ thấy thông tin sinh của cả hai được ghi trong link.
 
 ## Kiểm chứng
@@ -155,7 +154,7 @@ Không suy ra sự kiện cưới hỏi, sinh con hoặc thành công đầu tư
 
 Kiểm thử so câu sau khi bỏ tên riêng để bắt cách lặp chỉ thay tên, kiểm tra
 14 sao ở từng ngữ cảnh, và dùng cả cặp cùng ngày giờ sinh/cùng tên. Cặp mẫu
-Minh Khôi – Ngọc Anh có sáu điểm 87, 85, 58, 76, 67, 89 ở cả 2026 và 2027.
+đối chứng có sáu điểm 87, 85, 58, 76, 67, 89 ở cả 2026 và 2027.
 Trung bình có trọng số là 75,36 nên vòng tròn và Chương 01 cùng hiện 75/100.
 Nhịp vận năm lần lượt là 59/100 và 46/100.
 

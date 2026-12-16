@@ -1,13 +1,15 @@
 'use client';
 
-import React, { useMemo } from 'react';
-import { Calendar, Clock, Compass, Sparkles, User, Wand2 } from 'lucide-react';
+import React from 'react';
+import { hasBirth, hasDate, numericField, type BirthDraft } from '@/lib/birth-draft';
+import { normalizeCurrentBirth } from '@/lib/tuvi-current-birth';
+import { Calendar, Clock, Compass, Sparkles, User } from 'lucide-react';
 import type { BirthInput, CalendarType, GenderCode } from '@/lib/tuviTypes';
-import { previewDateConversion, SAMPLE_PRESETS, TIME_BRANCH_OPTIONS } from '@/lib/tuviEngine';
+import { previewDateConversion, TIME_BRANCH_OPTIONS } from '@/lib/tuviEngine';
 
 interface BirthChartFormProps {
-  value: BirthInput;
-  onChange: (next: BirthInput) => void;
+  value: BirthDraft;
+  onChange: (next: BirthDraft) => void;
   onSubmit: (input: BirthInput) => void;
   errorMsg?: string | null;
 }
@@ -27,31 +29,17 @@ const VIEW_YEAR_OPTIONS = Array.from({ length: 11 }, (_, idx) => {
 });
 
 export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: BirthChartFormProps) {
-  const conversion = useMemo(
-    () =>
-      previewDateConversion({
-        calendarType: value.calendarType,
-        year: value.year,
-        month: value.month,
-        day: value.day,
-        isLeapMonth: value.isLeapMonth,
-      }),
-    [value.calendarType, value.year, value.month, value.day, value.isLeapMonth]
-  );
+  const withDate = hasDate(value);
+  const conversion = withDate ? previewDateConversion(value) : null;
+  const complete = hasBirth(value) ? normalizeCurrentBirth(value) : null;
 
-  const handleField = <K extends keyof BirthInput>(key: K, fieldVal: BirthInput[K]) => {
+  const handleField = <K extends keyof BirthDraft>(key: K, fieldVal: BirthDraft[K]) => {
     onChange({ ...value, [key]: fieldVal });
-  };
-
-  const handleSampleClick = (presetIndex = 0) => {
-    const preset = SAMPLE_PRESETS[presetIndex] ?? SAMPLE_PRESETS[0];
-    onChange(preset.input);
-    onSubmit(preset.input);
   };
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onSubmit(value);
+    if (complete) onSubmit(complete);
   };
 
   return (
@@ -66,36 +54,9 @@ export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: 
             Nhập Thông Tin Lập Lá Số
           </h2>
         </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => handleSampleClick(0)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/40 bg-amber-500/10 px-3.5 py-2 text-xs sm:text-sm font-medium text-amber-200 transition hover:bg-amber-500/20 hover:border-amber-300 cursor-pointer"
-          >
-            <Wand2 className="h-3.5 w-3.5 text-amber-300" />
-            <span>Xem lá số mẫu</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSampleClick(1)}
-            className="inline-flex items-center rounded-xl border border-slate-700/80 bg-slate-800/50 px-3 py-2 text-xs text-slate-300 transition hover:border-amber-400/40 hover:text-amber-200 cursor-pointer"
-            title="Mẫu Nữ sinh giờ Tý muộn (23h-00h)"
-          >
-            Mẫu Tý muộn
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSampleClick(2)}
-            className="inline-flex items-center rounded-xl border border-slate-700/80 bg-slate-800/50 px-3 py-2 text-xs text-slate-300 transition hover:border-amber-400/40 hover:text-amber-200 cursor-pointer"
-            title="Mẫu tháng 6 nhuận năm 2025"
-          >
-            Mẫu Tháng nhuận
-          </button>
-        </div>
       </div>
 
-      <form onSubmit={handleFormSubmit} className="space-y-4">
+      <form autoComplete="off" onSubmit={handleFormSubmit} className="space-y-4">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
           {/* Họ và tên */}
           <div className="md:col-span-5">
@@ -108,7 +69,7 @@ export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: 
               type="text"
               value={value.fullName}
               onChange={(e) => handleField('fullName', e.target.value)}
-              placeholder="Ví dụ: Nguyễn Minh Khôi"
+              placeholder="Nhập tên hoặc để trống"
               className="w-full rounded-xl border border-slate-700/80 bg-[var(--chart-center)] px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-amber-400/70 focus:ring-2 focus:ring-amber-500/20"
             />
           </div>
@@ -128,6 +89,7 @@ export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: 
                   <button
                     key={g.code}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => handleField('gender', g.code)}
                     className={`rounded-lg py-1.5 text-sm font-medium transition cursor-pointer ${
                       active
@@ -157,7 +119,8 @@ export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: 
                   <button
                     key={cal.code}
                     type="button"
-                    onClick={() => handleField('calendarType', cal.code)}
+                    aria-pressed={active}
+                    onClick={() => onChange({...value,calendarType: cal.code,isLeapMonth:false})}
                     className={`rounded-lg py-1.5 text-sm font-medium transition cursor-pointer ${
                       active
                         ? 'bg-amber-500/25 text-amber-200 border border-amber-400/40 shadow-inner'
@@ -183,10 +146,11 @@ export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: 
               <div>
                 <select
                   aria-label="Ngày sinh"
-                  value={value.day}
-                  onChange={(e) => handleField('day', Number(e.target.value))}
+                  required value={value.day}
+                  onChange={(e) => handleField('day', numericField(e.target.value))}
                   className="w-full rounded-xl border border-slate-700/80 bg-[var(--chart-center)] px-3 py-2.5 text-sm text-slate-100 outline-none transition focus:border-amber-400/70"
                 >
+                  <option value="">Ngày</option>
                   {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => (
                     <option key={d} value={d}>
                       Ngày {d}
@@ -197,10 +161,11 @@ export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: 
               <div>
                 <select
                   aria-label="Tháng sinh"
-                  value={value.month}
-                  onChange={(e) => handleField('month', Number(e.target.value))}
+                  required value={value.month}
+                  onChange={(e) => handleField('month', numericField(e.target.value))}
                   className="w-full rounded-xl border border-slate-700/80 bg-[var(--chart-center)] px-3 py-2.5 text-sm text-slate-100 outline-none transition focus:border-amber-400/70"
                 >
+                  <option value="">Tháng</option>
                   {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
                     <option key={m} value={m}>
                       Tháng {m}
@@ -214,8 +179,8 @@ export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: 
                   type="number"
                   min={1901}
                   max={2099}
-                  value={value.year}
-                  onChange={(e) => handleField('year', Number(e.target.value) || 1995)}
+                  placeholder="Năm" required value={value.year}
+                  onChange={(e) => handleField('year', numericField(e.target.value))}
                   className="w-full rounded-xl border border-slate-700/80 bg-[var(--chart-center)] px-3 py-2.5 text-sm text-slate-100 outline-none transition focus:border-amber-400/70"
                 />
               </div>
@@ -242,10 +207,11 @@ export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: 
             </label>
             <select
               id="timeIndex"
-              value={value.timeIndex}
-              onChange={(e) => handleField('timeIndex', Number(e.target.value))}
+              required value={value.timeIndex}
+              onChange={(e) => handleField('timeIndex', numericField(e.target.value))}
               className="w-full rounded-xl border border-slate-700/80 bg-[var(--chart-center)] px-3.5 py-2.5 text-sm text-slate-100 outline-none transition focus:border-amber-400/70"
             >
+              <option value="">Chọn giờ sinh</option>
               {TIME_BRANCH_OPTIONS.map((opt) => (
                 <option key={opt.index} value={opt.index}>
                   {opt.label} ({opt.range})
@@ -266,7 +232,7 @@ export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: 
             <select
               id="viewYear"
               value={value.viewYear}
-              onChange={(e) => handleField('viewYear', Number(e.target.value) || 2026)}
+              onChange={(e) => handleField('viewYear', Number(e.target.value))}
               className="w-full rounded-xl border border-slate-700/80 bg-[var(--chart-center)] px-3.5 py-2.5 text-sm text-slate-100 outline-none transition focus:border-amber-400/70"
             >
               {!VIEW_YEAR_OPTIONS.some((o) => o.year === value.viewYear) && (
@@ -286,7 +252,7 @@ export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: 
         {/* Live Conversion Preview + Submit */}
         <div className="flex flex-col gap-3 rounded-xl border border-amber-500/20 bg-[var(--chart-center)] p-3.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-0.5 text-xs">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-slate-300">
+            {conversion && <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-slate-300">
               <span>
                 Dương lịch: <strong className="text-amber-100">{conversion.solarText}</strong>
               </span>
@@ -296,14 +262,17 @@ export default function BirthChartForm({ value, onChange, onSubmit, errorMsg }: 
               <span>
                 Năm Can Chi: <strong className="text-emerald-300">{conversion.yearCanChi}</strong>
               </span>
-            </div>
-            {conversion.leapNote && <p className="text-amber-400">{conversion.leapNote}</p>}
+            </div>}
+            {!complete && !errorMsg && <p className="text-slate-400">
+              {hasBirth(value) ? 'Vui lòng kiểm tra ngày sinh và tháng nhuận.' : 'Chọn giới tính và nhập đầy đủ ngày, tháng, năm, giờ sinh để lập lá số.'}
+            </p>}
+            {conversion?.leapNote && <p className="text-amber-400">{conversion.leapNote}</p>}
             {errorMsg && <p className="text-rose-400 font-medium">{errorMsg}</p>}
           </div>
 
           <button
             type="submit"
-            disabled={!conversion.valid}
+            disabled={!complete || !conversion?.valid}
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 px-6 py-2.5 text-sm font-semibold text-slate-950 shadow-[0_0_24px_rgba(245,158,11,0.35)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-50 cursor-pointer"
           >
             <Sparkles className="h-4 w-4" />

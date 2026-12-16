@@ -1,8 +1,9 @@
+import { SAMPLE_PRESETS } from '../../tests/birth-fixtures';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { generateTuViChart, SAMPLE_PRESETS } from './tuviEngine';
+import { generateTuViChart } from './tuviEngine';
 import { getDecadalReading, getFortuneDetails, ANNUAL_STAR_NAMES } from './tuvi-fortune';
 import FortuneSection from '../components/FortuneSection';
 const chart = generateTuViChart({ ...SAMPLE_PRESETS[0].input, gender:'female',year:2007,month:11,day:16,timeIndex:4 });
