@@ -43,7 +43,33 @@ Tỷ lệ hiển thị đến một chữ số thập phân. Phân bổ phần d
 
 Lực nâng đỡ là tổng hành Nhật Chủ và hành sinh Nhật Chủ so với tổng lực. Từ 55% là Thân Vượng, đến 40% là Thân Nhược, giữa hai mức là Trung Hòa. Giữ thêm số trụ có gốc và số Can nâng đỡ để diễn giải Đắc Địa, Đắc Thế. Đây là thang quy ước minh bạch, không phải tỷ lệ dự báo sự kiện.
 
-Thân Nhược ưu tiên Ấn làm Dụng, Tỷ làm Hỷ. Thân Vượng ưu tiên Thực Thương làm Dụng, Tài làm Hỷ. Trung Hòa ưu tiên hành thiếu hơn. Kỵ chọn từ nhóm dễ làm lệch cân bằng, loại trừ trùng Dụng/Hỷ. Các kết quả này là gợi ý theo phép phù ức thông thường. Chưa có bộ phán định riêng cho tòng cách, hóa khí cách, điều hậu chuyên biệt hoặc việc Hợp thực sự hóa hành. Không tự biến một tổ hợp Hợp thành hành mới. Lời luận chỉ nêu trọng tâm Lệnh tháng và sắc thái Thập Thần, tránh khẳng định một cách cục đặc biệt khi chưa đủ điều kiện.
+### Cách chọn Dụng Thần
+
+`bat-tu-combinations.ts` xét hợp hóa. `bat-tu-dung-than.ts` chọn Dụng, Hỷ, Kỵ và lưu căn cứ tại `balance.selection`. `bat-tu-useful-reading.ts` diễn giải các điều kiện trong mục 02. Bảng Ngũ Hành và ảnh PNG cho biết phương pháp được ưu tiên. Đại Vận, Lưu Niên và Lưu Nguyệt dùng cùng bộ Dụng, Hỷ, Kỵ của ngày sinh. Đổi năm hoặc chọn vận không làm thay đổi bộ này.
+
+Đây là một quy ước luận tham khảo, có ngưỡng định lượng riêng của ứng dụng. Các trường phái có thể xử lý khác nhau, nhất là khi xét tháng giao mùa, gốc yếu, tranh hợp và giả tòng. Lựa chọn theo thứ tự Hóa khí của Can ngày → Tòng cách → Điều hậu cấp thiết → Phù ức. Vẫn xét và trình bày từng căn cứ dù một hướng khác đã được ưu tiên.
+
+#### Hợp hóa
+
+- Giáp Kỷ hóa Thổ, Ất Canh hóa Kim, Bính Tân hóa Thủy, Đinh Nhâm hóa Mộc, Mậu Quý hóa Hỏa. Lục Hợp dùng Tý Sửu và Ngọ Mùi hóa Thổ, Dần Hợi hóa Mộc, Mão Tuất hóa Hỏa, Thìn Dậu hóa Kim, Tỵ Thân hóa Thủy.
+- Tam Hợp và Tam Hội phải đủ bộ, lấy hành của Chi chính giữa. Bán Hợp không đổi trọng lượng. Cặp hai trụ phải liền kề, không tranh hợp hay bị xung trực tiếp. Bộ ba được ưu tiên so với cặp Chi chồng lấn. Tranh cùng loại hoặc hai bộ ba chồng lấn thì giữ nguyên. Can và Chi xét riêng.
+- Hành hóa phải nắm lệnh tháng, hoặc được lệnh tháng sinh và có ít nhất hai gốc bản khí cùng Can lộ độc lập. Cần bản khí và Can lộ ngoài cặp Can, riêng hợp Can được phép có hai gốc bản khí thay cho Can lộ. Hành khắc có cả Can lộ và gốc bản khí riêng sẽ cản hóa.
+- Khi đủ điều kiện, chuyển đúng phần trọng lượng đã tính theo mùa của Can hoặc Chi liên quan sang hành hóa một lần. Tổng lực không tăng. Biểu đồ, Thập Thần, gốc, Tàng Can, Nhật Chủ và vượng nhược ban đầu giữ nguyên. Tỷ lệ sinh trợ sau hóa dùng riêng cho việc chọn Dụng và được ghi rõ khi khác biểu đồ.
+- Nếu hợp liên quan Can ngày, Nhật Chủ phải vô căn, hành hóa trực tiếp nắm lệnh tháng và chiếm ít nhất 55% tổng lực sau khi thử hóa. Nếu thiếu một điều kiện, trả lại lực gốc của cặp Can trước khi xét các hướng khác. Hóa khí dùng hành hóa, hỷ hành sinh nó, kỵ hành khắc nó.
+
+#### Tòng cách
+
+- Tòng Nhi, Tòng Tài và Tòng Quan Sát cần lực nâng đỡ gốc tối đa 13%, không có gốc Nhật Chủ, không có bản khí hoặc Can khác đồng hành hay sinh trợ. Hành trội phải nắm lệnh tháng, lộ Can, có ít nhất hai gốc bản khí và đạt 55% cả trước và sau khi xét hợp hóa. Thực Thương và Quan Sát cùng hiện rõ sẽ cản Tòng Nhi hoặc Tòng Quan Sát. Dùng hành trội, hỷ Tài với Tòng Nhi, hỷ Thực Thương với Tòng Tài và hỷ Tài với Tòng Quan Sát.
+- Tòng Vượng hoặc Tòng Cường cần lực nâng đỡ từ 90% cả trước và sau khi xét hợp hóa, có gốc ở ít nhất hai trụ và mọi bản khí, Can lộ đều thuộc Tỷ Kiếp hoặc Ấn. Nếu Ấn mạnh hơn Tỷ Kiếp thì xét Tòng Cường. Hai trường hợp đều dùng hành Nhật Chủ và hỷ Ấn.
+- Chưa tách riêng giả tòng, tòng thế hỗn tạp hoặc chuyên vượng theo từng hành.
+
+#### Điều hậu và phù ức
+
+Xét theo Chi tháng Tiết Khí. Từ Hợi đến Thìn xét nhu cầu Hỏa, từ Tỵ đến Tuất xét nhu cầu Thủy. Độ lạnh ẩm lấy tỷ lệ Thủy, độ nóng khô lấy tỷ lệ Hỏa. Cộng nửa tỷ lệ Thổ trong các tháng đất ẩm Sửu, Thìn hoặc đất khô Mùi, Tuất tương ứng. Mốc xét từ Tý đến Hợi lần lượt là 30, 30, 36, 45, 38, 30, 30, 30, 38, 42, 38, 30 điểm phần trăm.
+
+Khi đạt mốc và hành điều hòa dưới 8%, ưu tiên điều hậu, hỷ hành sinh Dụng. Nếu đạt ít nhất 60% mốc và hành điều hòa dưới 15%, chỉ cân nhắc bổ sung vào Hỷ khi không trùng Kỵ. Các phép so sánh dùng số chưa làm tròn. Đây là cách xét nóng lạnh, khô ẩm theo tháng và thế Ngũ Hành, chưa phải bảng điều hậu riêng từng Thiên Can theo từng ngày trong tiết.
+
+Phù ức dùng Ấn và hỷ Tỷ khi Thân Nhược, dùng Thực Thương và hỷ Tài khi Thân Vượng. Trung Hòa ưu tiên hành ít hơn và hỷ hành sinh nó. Luôn loại trừ trùng lặp giữa Dụng, Hỷ và Kỵ. Xem các lá số đối chứng và trường hợp không đủ điều kiện trong `src/lib/bat-tu-dung-than.test.tsx`.
 
 ## Quan hệ và Đại Vận
 

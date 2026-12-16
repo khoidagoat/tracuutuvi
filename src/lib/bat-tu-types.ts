@@ -12,10 +12,38 @@ export interface Pillar {
 }
 export interface Relation { kind: string; positions: number[]; names: string[]; effect: string }
 export interface LuckCycle { index: number; pillar: Pillar; startAge: number; endAge: number; startAt: number; endAt: number; startYear: number }
-export interface ElementBalance {
+export interface Combination extends Relation {
+  target: Element;
+  active: boolean;
+  reason: string;
+}
+export interface ElementRoles {
+  useful: Element;
+  favorable: Element[];
+  unfavorable: Element[];
+}
+export interface UsefulSelection {
+  method: 'Hóa khí' | 'Tòng cách' | 'Điều hậu' | 'Phù ức';
+  reason: string;
+  ordinary: ElementRoles;
+  adjusted: Record<Element,number>;
+  adjustedSupport: number;
+  combinations: Combination[];
+  climate: {
+    target: 'Hỏa' | 'Thủy';
+    need: 'urgent' | 'secondary' | 'balanced';
+    observation: string;
+    reason: string;
+  };
+  following: {
+    pattern: 'Tòng Nhi' | 'Tòng Tài' | 'Tòng Quan Sát' | 'Tòng Vượng' | 'Tòng Cường' | null;
+    reason: string;
+  };
+}
+export interface ElementBalance extends ElementRoles {
+  selection: UsefulSelection;
   percentages: Record<Element, number>; raw: Record<Element, number>;
   support: number; strength: 'Thân Vượng' | 'Thân Nhược' | 'Trung Hòa';
-  useful: Element; favorable: Element[]; unfavorable: Element[];
   season: Element; roots: number; exposedSupport: number; gods: Record<string, number>;
 }
 export interface BatTuChart {

@@ -3,8 +3,9 @@ import { ShouXingUtil } from 'lunar-typescript';
 import { lunar2solar, solar2lunar } from 'lunar-lite';
 import napAmData from '@/data/tuvi/napAm.json';
 import { defaultExactTime, normalizeBatTuInput } from './bat-tu-input';
-import { BRANCHES, ELEMENTS, HIDDEN, mod, nameOf, STAGES, STAGE_START, STEM_ELEMENTS, TERM_NAMES, tenGod, voidBranches, findRelations } from './bat-tu-rules';
-import type { BatTuChart, BatTuInput, ElementBalance, Pillar, SolarTerm, Transit } from './bat-tu-types';
+import { chooseUseful, strengthOf } from './bat-tu-dung-than';
+import { seasonalWeight, BRANCHES, ELEMENTS, HIDDEN, mod, nameOf, STAGES, STAGE_START, STEM_ELEMENTS, TERM_NAMES, tenGod, voidBranches, findRelations } from './bat-tu-rules';
+import type { BatTuChart, BatTuInput, ElementBalance, Pillar, Relation, SolarTerm, Transit } from './bat-tu-types';
 
 const DAY = 86400000;
 const ZONE = 7 * 3600000;
@@ -53,15 +54,12 @@ function pillarIndex(stem: number, branch: number) {
   for (let i = 0; i < 60; i++) if (i % 10 === mod(stem,10) && i % 12 === mod(branch,12)) return i;
   throw new Error('Can Chi không hợp lệ.');
 }
-function elementBalance(pillars: Pillar[], master: number): ElementBalance {
+function elementBalance(pillars: Pillar[], master: number, relations: Relation[]): ElementBalance {
   const raw = Object.fromEntries(ELEMENTS.map(e => [e,0])) as ElementBalance['raw'];
   const season = STEM_ELEMENTS[HIDDEN[pillars[1].branch][0]];
-  const s = ELEMENTS.indexOf(season);
-  // Prosperous, generated, generating, controlling, controlled by the month season.
-  const seasonal = [1.6,1.3,0.65,0.5,0.85];
   const gods: Record<string, number> = {};
   const add = (stem: number, amount: number, countGod=true) => {
-    const weighted = amount * seasonal[mod(ELEMENTS.indexOf(STEM_ELEMENTS[stem])-s,5)];
+    const weighted = amount * seasonalWeight(STEM_ELEMENTS[stem],season);
     raw[STEM_ELEMENTS[stem]] += weighted;
     const god = tenGod(master,stem); if(countGod)gods[god] = (gods[god] || 0) + weighted;
   };
@@ -74,13 +72,9 @@ function elementBalance(pillars: Pillar[], master: number): ElementBalance {
   const percentages = Object.fromEntries(ELEMENTS.map((e,i)=>[e,tenths[i]/10])) as ElementBalance['percentages'];
   const own = Math.floor(master/2), resource = mod(own-1,5);
   const support = (raw[ELEMENTS[own]]+raw[ELEMENTS[resource]])/total*100;
-  const strength = support >= 55 ? 'Thân Vượng' : support <= 40 ? 'Thân Nhược' : 'Trung Hòa';
-  const usefulIndex = strength === 'Thân Nhược' ? resource : strength === 'Thân Vượng' ? mod(own+1,5) : ELEMENTS.indexOf(ELEMENTS.reduce((a,b)=>raw[a]<raw[b]?a:b));
-  const favorable = strength === 'Thân Nhược' ? [ELEMENTS[own]] : strength === 'Thân Vượng' ? [ELEMENTS[mod(own+2,5)]] : [ELEMENTS[mod(usefulIndex-1,5)]];
-  const unfavorable = strength === 'Thân Vượng' ? [ELEMENTS[resource],ELEMENTS[own]] : strength === 'Thân Nhược' ? [ELEMENTS[mod(own+3,5)],ELEMENTS[mod(own+2,5)]] : [ELEMENTS.reduce((a,b)=>raw[a]>raw[b]?a:b)];
-  return {raw,percentages,support,strength,useful:ELEMENTS[usefulIndex],favorable:favorable.filter(e=>e!==ELEMENTS[usefulIndex]),unfavorable:unfavorable.filter(e=>e!==ELEMENTS[usefulIndex]&&!favorable.includes(e)),season,
+  return chooseUseful(pillars,relations,{raw,percentages,support,strength:strengthOf(support),season,
     roots:pillars.filter(p=>p.hidden.some(h=>STEM_ELEMENTS[h.stem]===ELEMENTS[own])).length,
-    exposedSupport:pillars.filter(p=>[own,resource].includes(Math.floor(p.stem/2))).length,gods};
+    exposedSupport:pillars.filter(p=>[own,resource].includes(Math.floor(p.stem/2))).length,gods});
 }
 export function generateBatTuChart(value: BatTuInput): BatTuChart {
   const input = normalizeBatTuInput(value);
@@ -117,7 +111,8 @@ export function generateBatTuChart(value: BatTuInput): BatTuChart {
     const end = new Date(start); end.setUTCFullYear(end.getUTCFullYear()+10);
     return {index:i,pillar:makePillar(pillars[1].index+direction*(i+1),master,voidDay,voidYear),startAge:startAge+i*10,endAge:startAge+(i+1)*10,startAt:start.getTime()-ZONE,endAt:end.getTime()-ZONE,startYear:start.getUTCFullYear()};
   });
-  return {input,birthAt,solarDate:`${String(d).padStart(2,'0')}/${String(m).padStart(2,'0')}/${y}`,lunarDate:`${lunar.lunarDay}/${lunar.lunarMonth}${lunar.isLeap?' nhuận':''}/${lunar.lunarYear}`,timeText:`${String(time.hour).padStart(2,'0')}:${String(time.minute).padStart(2,'0')} (UTC+7)`,pillars,dayMaster:master,terms:all.filter(t=>t.at>=birthAt-32*DAY&&t.at<=birthAt+32*DAY),previousTerm,nextTerm,balance:elementBalance(pillars,master),relations:findRelations(pillars.map(p=>p.stem),pillars.map(p=>p.branch)),voidDay,voidYear,direction,startAge,luckBoundary,cycles};
+  const relations=findRelations(pillars.map(p=>p.stem),pillars.map(p=>p.branch));
+  return {input,birthAt,solarDate:`${String(d).padStart(2,'0')}/${String(m).padStart(2,'0')}/${y}`,lunarDate:`${lunar.lunarDay}/${lunar.lunarMonth}${lunar.isLeap?' nhuận':''}/${lunar.lunarYear}`,timeText:`${String(time.hour).padStart(2,'0')}:${String(time.minute).padStart(2,'0')} (UTC+7)`,pillars,dayMaster:master,terms:all.filter(t=>t.at>=birthAt-32*DAY&&t.at<=birthAt+32*DAY),previousTerm,nextTerm,balance:elementBalance(pillars,master,relations),relations,voidDay,voidYear,direction,startAge,luckBoundary,cycles};
 }
 export function transitFor(chart: BatTuChart, index: number, label: string, startAt: number, endAt: number): Transit {
   const pillar=makePillar(index,chart.dayMaster,chart.voidDay,chart.voidYear);

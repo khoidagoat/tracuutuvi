@@ -17,7 +17,12 @@ export function tenGod(master: number, target: number): string {
 export function voidBranches(index: number) { const start = mod(index - mod(index, 10), 60); return [mod(start + 10, 12), mod(start + 11, 12)]; }
 export const TERM_NAMES = ['Tiểu Hàn', 'Đại Hàn', 'Lập Xuân', 'Vũ Thủy', 'Kinh Trập', 'Xuân Phân', 'Thanh Minh', 'Cốc Vũ', 'Lập Hạ', 'Tiểu Mãn', 'Mang Chủng', 'Hạ Chí', 'Tiểu Thử', 'Đại Thử', 'Lập Thu', 'Xử Thử', 'Bạch Lộ', 'Thu Phân', 'Hàn Lộ', 'Sương Giáng', 'Lập Đông', 'Tiểu Tuyết', 'Đại Tuyết', 'Đông Chí'];
 
-// Combinations describe tendencies only. No automatic conversion into another element.
+// The same seasonal scale is used for the natal chart and the portion redirected by a combination.
+export function seasonalWeight(element: Element, season: Element) {
+  return [1.6,1.3,0.65,0.5,0.85][mod(ELEMENTS.indexOf(element)-ELEMENTS.indexOf(season),5)];
+}
+
+// Record potential combinations first. Only the four natal pillars qualify for transformation.
 export function findRelations(stems: number[], branches: number[]): Relation[] {
   const result: Relation[] = [];
   function add(kind: string, positions: number[], names: string[], effect: string) { result.push({kind, positions, names, effect}); }

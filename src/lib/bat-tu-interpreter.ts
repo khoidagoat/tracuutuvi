@@ -18,7 +18,8 @@ export function generateBatTuReport(chart: BatTuChart, viewYear: number, selecte
   const gods=Object.entries(b.gods).sort((a,c)=>c[1]-a[1]);
   const dominant=gods[0][0] as keyof typeof godMeanings;
   const next=gods[1][0] as keyof typeof godMeanings;
-  const strength=b.strength==='Thân Vượng'
+  const special=b.selection.method==='Tòng cách'||b.selection.method==='Hóa khí';
+  const strength=special?`Khi xét thêm ${b.selection.following.pattern || 'thế hóa khí của Can ngày'}, trọng tâm chuyển sang cách phát huy ${b.useful} trong mệnh cục.`:b.strength==='Thân Vượng'
     ? 'Nội lực tương đối dồi dào, dễ tự quyết và giữ lập trường. Khi bị cản trở, sự kiên định có thể thành cứng nhắc, nên dành chỗ cho phản hồi và kết quả thực tế.'
     :b.strength==='Thân Nhược'
       ? 'Sức nâng đỡ cho Nhật Chủ còn mỏng so với phần phải đáp ứng bên ngoài. Khi được làm việc trong môi trường có nhịp rõ ràng và sự hỗ trợ đáng tin, khả năng bền bỉ sẽ dễ bộc lộ hơn.'
@@ -35,10 +36,9 @@ export function generateBatTuReport(chart: BatTuChart, viewYear: number, selecte
       `${name} mang Nhật Chủ ${STEMS[master]} ${own}, tức Thiên Can của ngày sinh. ${profile.nature}`,
       `Mệnh cục nghiêng về ${b.strength.toLocaleLowerCase('vi')}. ${strength}`,
       `Lệnh tháng ${BRANCHES[p[1].branch]} lấy ${p[1].hidden[0].god} làm trọng tâm khí chất. ${p[1].hidden.some(h=>p.some((other,i)=>i!==2&&other.stem===h.stem))?'Khí của tháng có Thiên Can cùng xuất hiện bên ngoài, nên động lực bên trong thường dễ biểu hiện thành lựa chọn rõ ràng.':'Khí của tháng thiên về phần ẩn, nên cần thêm thời gian và hoàn cảnh phù hợp để bộc lộ.'} ${dominant} là sắc thái nổi bật, bên cạnh ${next}. ${godMeanings[dominant].nature} ${godMeanings[next].contrast}`
-    ],strengths:[profile.strength,`Có gốc ${own} ở ${b.roots} trụ, giúp nhận ra nơi nội lực được giữ lại thay vì chỉ nhìn vào biểu hiện bên ngoài.`],cautions:[profile.pressure]},
+    ],strengths:[profile.strength,b.roots?`Có gốc ${own} ở ${b.roots} trụ, giúp giữ sức bền khi hoàn cảnh thay đổi.`:`Khi ${own} không có gốc trong bốn Chi, khả năng thích ứng với môi trường càng đáng chú ý.`],cautions:[profile.pressure]},
     {id:'ngu-hanh',title:'Cân bằng Ngũ Hành & Dụng Thần',paragraphs:[
-      `${ordered[0]} nổi trội nhất trong mệnh cục, còn ${ordered[4]} hiện diện ít hơn. Lệnh tháng thiên về ${b.season}, tạo nền khí hậu cho cách các hành nâng đỡ hoặc tiêu hao nhau. Ít một hành không đồng nghĩa phải bù thật nhiều hành đó.`,
-      `Dụng Thần được gợi về ${b.useful}, là hướng ưu tiên giúp mệnh cục điều hòa. ${b.strength==='Thân Nhược'?`${b.useful} nuôi dưỡng ${own}, giúp giảm cảm giác phải gồng sức trước yêu cầu bên ngoài.`:b.strength==='Thân Vượng'?`${b.useful} mở lối cho nội lực ${own} được biểu đạt thành kết quả, giảm xu hướng giữ lực quá chặt.`:'Mức cân bằng hiện có phù hợp với việc bổ sung phần đang thiếu, đồng thời tránh làm phần mạnh thêm lấn át.'}`,
+      `${ordered[0]} nổi trội nhất trong mệnh cục, còn ${ordered[4]} hiện diện ít hơn. Lệnh tháng ${BRANCHES[p[1].branch]} thiên về ${b.season}. Hành ít nhất chưa hẳn là hành cần bổ sung.`,
       `Hỷ Thần ${b.favorable.join(', ')||b.useful} là phần hỗ trợ thêm. Kỵ Thần ${b.unfavorable.join(', ')||'không nổi trội'} chỉ phương diện dễ gây mất cân bằng nếu đẩy quá mức. ${useful.environment}`
     ],strengths:[`Màu sắc có thể tham khảo ${useful.colors}, phương ${useful.direction}. Chọn theo sự thoải mái và điều kiện sống thực tế.`,useful.work],cautions:['Các lựa chọn về môi trường, nghề nghiệp và màu sắc nên hỗ trợ năng lực sẵn có, không thay thế việc đánh giá sức khỏe, chuyên môn và hoàn cảnh.']},
     {id:'tinh-cach',title:'Tính cách, Tư duy & Hợp – Xung',paragraphs:[
@@ -49,7 +49,7 @@ export function generateBatTuReport(chart: BatTuChart, viewYear: number, selecte
     {id:'su-nghiep',title:'Sự nghiệp & Tài lộc',paragraphs:[
       `${careerGods.map(g=>`${g} thiên về ${godMeanings[g].keyword}`).join('. ')}. Sự phối hợp này gợi cách ${name} xây dựng chỗ đứng qua năng lực và trách nhiệm, thay vì chỉ nhìn vào một dấu hiệu tài lộc đơn lẻ.`,
       ...careerGods.map(g=>`${g}. ${godMeanings[g].work}`),
-      b.strength==='Thân Nhược'?'Khi nguồn lực còn mỏng, cơ hội nhiều chưa chắc đã dễ giữ. Nên chọn phạm vi trách nhiệm vừa sức và nền thu nhập có thể duy trì, tránh để mong muốn tiến nhanh đẩy mức rủi ro vượt khả năng chịu đựng.':'Nội lực có thể tạo lợi thế khi cần chủ động. Sự tự tin vẫn cần đi cùng kỷ luật về nguồn lực, khả năng hợp tác và giới hạn rủi ro, nhất là lúc kết quả tốt khiến kỳ vọng tăng nhanh.'
+      special?useful.environment:b.strength==='Thân Nhược'?'Khi nguồn lực còn mỏng, cơ hội nhiều chưa chắc đã dễ giữ. Nên chọn phạm vi trách nhiệm vừa sức và nền thu nhập có thể duy trì, tránh để mong muốn tiến nhanh đẩy mức rủi ro vượt khả năng chịu đựng.':'Nội lực có thể tạo lợi thế khi cần chủ động. Sự tự tin vẫn cần đi cùng kỷ luật về nguồn lực, khả năng hợp tác và giới hạn rủi ro, nhất là lúc kết quả tốt khiến kỳ vọng tăng nhanh.'
     ],strengths:[useful.work],cautions:[godMeanings[careerGods[0]].pressure,'Tài tinh mô tả cách tiếp cận giá trị và nguồn lực, không xác nhận mức thu nhập hay kết quả đầu tư.']},
     {id:'tinh-cam',title:'Tình cảm & Gia đạo',paragraphs:[
       `Cung Phu Thê nằm tại ${BRANCHES[p[2].branch]}, Địa Chi của trụ Ngày. Bản khí ${STEMS[p[2].hidden[0].stem]} mang sắc thái ${p[2].hidden[0].god}. ${godMeanings[p[2].hidden[0].god as keyof typeof godMeanings].relationship}`,
